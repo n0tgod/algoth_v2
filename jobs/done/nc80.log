@@ -67,3 +67,15 @@
 
 сейчас 14:21 UTC; доступно 9947 МБ из 15610
 конец: 2026-11-28T14:21:44Z, код 0
+ВНИМАНИЕ: 2026-11-28T14:21:45Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (9 МБ) research/dca_paper/out/DCA-short.json (10 МБ)
+публикуется в ветку main:
+ jobs/done/nc79.log  | 15 ++++++++++++
+ jobs/done/nc80.done |  1 +
+ jobs/done/nc80.log  | 69 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/poke.log       |  3 +++
+ jobs/queue-state.md |  2 +-
+ 5 files changed, 89 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   e077ed678..8d652ae8a  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано

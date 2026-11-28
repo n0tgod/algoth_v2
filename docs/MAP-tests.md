@@ -642,6 +642,14 @@
 - L17 `check(name, cond, detail='')`
 - L23 `main()`
 
+## research/b1_book/test_pack_stale.py · 41 строк
+
+Сжатие недожатых часов (28.11): обход в фоне не трогает текущий час и последние `recent_s` секунд, старые — с…
+
+- L9 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L13 `NOW = 1795874400.0`
+- L16 `main()`
+
 ## research/b1_book/test_remote.py · 336 строк
 
 Проверки чтения часа из хранилища: промах на диске → архив дня скачан, сверен по md5 и распакован в кэш; сосе…
