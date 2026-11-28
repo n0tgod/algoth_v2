@@ -4347,260 +4347,286 @@ class Collector:
         if not wait and key in last:
             self._dca_rebuild_bg(dep, ruler, full, sizing, key)
             return self._dca_freshen(dict(last[key], rebuilding=True), DR, now)
-        if cat != sig:
-            cached = {}
-        cat = sig
-        try:
-            import tail as DT
-            _CUT_UNK = DT.CUT_UNKNOWN
-        except Exception:
-            _CUT_UNK = None
-        out = {"present": False, "journal_present": os.path.exists(DR.JOURNAL)}
-        art = None
-        if os.path.exists(DR.ARTIFACT):
+        # Одна сборка на ключ (28.11). Без готового ответа каждый запрос
+        # собирал свод САМ: после перезапуска телефон, витрина и сайт
+        # запускали по сборке параллельно, они делили GIL, ни одна не
+        # укладывалась в 30 с таймаута API, клиенты повторяли — и сборок
+        # становилось больше (28.11: 20 мин без ответа, RSS 5.7 ГБ).
+        # Теперь второй запрос ждёт первую сборку и отдаёт её результат.
+        locks = self.__dict__.setdefault("_dca_build_locks", {})
+        lk = locks.setdefault(key, threading.Lock())
+        if not lk.acquire(blocking=False):
+            with lk:
+                pass
+            _c2, cached2 = getattr(self, "_dca_cache", (0.0, {}))
+            if key in cached2:
+                return self._dca_freshen(cached2[key], DR, now)
+            last2 = getattr(self, "_dca_last", {})
+            if key in last2:
+                return self._dca_freshen(dict(last2[key]), DR, now)
+            lk.acquire()                         # прежняя сборка не дошла — собрать самим
+
+        def _build():
+            nonlocal cat, cached
+            if cat != sig:
+                cached = {}
+            cat = sig
             try:
-                with open(DR.ARTIFACT, encoding="utf-8") as f:
-                    art = json.load(f)
-            except Exception as e:
-                out["why"] = f"артефакт не читается: {e}"
-        if art is None:
-            out.setdefault(
-                "why", "прогона ещё не было: артефакта нет на этой машине")
+                import tail as DT
+                _CUT_UNK = DT.CUT_UNKNOWN
+            except Exception:
+                _CUT_UNK = None
+            out = {"present": False, "journal_present": os.path.exists(DR.JOURNAL)}
+            art = None
+            if os.path.exists(DR.ARTIFACT):
+                try:
+                    with open(DR.ARTIFACT, encoding="utf-8") as f:
+                        art = json.load(f)
+                except Exception as e:
+                    out["why"] = f"артефакт не читается: {e}"
+            if art is None:
+                out.setdefault(
+                    "why", "прогона ещё не было: артефакта нет на этой машине")
+                cached[key] = out
+                self._dca_cache = (cat, cached)
+                return out
+            acc = {}
+            rows, bad = self._dca_rows(DR, DR.JOURNAL, acc)
+            # Формат размера — ВТОРАЯ ось у каждой ячейки (решение владельца
+            # 2026-10-09): книги фиксированного билета живут в своём журнале
+            # (`rules.fixed_twin`), ключ ячейки несёт формат (`rules.cell_key`).
+            # Оси — от правил машины, а подписи — тоже оттуда: страница не
+            # выдумывает своих слов для правила, которого не считает.
+            sizings = list(getattr(DR, "SIZINGS", ("compound",)))
+            twin = getattr(DR, "fixed_twin", None)
+            ckey = getattr(DR, "cell_key", None) or (lambda rk, d, z="compound": f"{rk}:{int(d)}")
+            szof = getattr(DR, "sizing_of", None) or (lambda r: "compound")
+            out["sizings"] = sizings
+            out["sizing_title"] = dict(getattr(DR, "SIZING_TITLE", {}) or {})
+            out["sizing_plain"] = dict(getattr(DR, "SIZING_PLAIN", {}) or {})
+            frows = (self._dca_rows(DR, twin(DR.JOURNAL), acc)[0]
+                     if twin and len(sizings) > 1 else [])
+            out["present"] = True
+            out["bad_lines"] = bad
+            out["rules"] = art.get("rules") or {}
+            out["deposits"] = (out["rules"].get("DEPOSITS")
+                               or DR.DEPOSITS)
+            # линейки берутся ИЗ АРТЕФАКТА: страница обязана описывать тот
+            # прогон, который породил файл. Артефакт прежнего образца линеек
+            # не несёт — тогда книга была одна и считалась глубиной.
+            rul = out["rules"].get("RULERS")
+            order = out["rules"].get("RULER_ORDER")
+            if not rul:
+                rul, order = {DR.DEFAULT_RULER: dict(
+                    DR.RULERS[DR.DEFAULT_RULER])}, [DR.DEFAULT_RULER]
+                out["rulers_legacy"] = True
+            out["rulers"] = [dict(rul[k], key=k)
+                             for k in (order or sorted(rul)) if k in rul]
+            out["secs"] = art.get("secs")
+            out["window"] = art.get("window")
+            # Слежение за счётом (`account_watch`): находки прогона и хвост
+            # суток — словами, по ячейкам. Поля нет у прогона до 19.10 —
+            # тогда `None`, и читатель видит «не велось», а не «тихо».
+            out["watch"] = art.get("watch")
+            try:
+                out["age_h"] = round((now - os.path.getmtime(DR.ARTIFACT))
+                                     / 3600.0, 1)
+            except OSError:
+                out["age_h"] = None
+            # устаревший прогон обязан кричать сам: суточный, запас на одно
+            # пропущенное окно
+            out["stale"] = bool(out["age_h"] is not None and out["age_h"] > 36)
+            ahead_h = out["rules"].get("AHEAD_H") or DR.AHEAD_H
+            books = {}
+            art_books = art.get("books") or {}
+            # Короткие книги на сигнале `h24` — своё семейство: свой лист,
+            # свой журнал, свой артефакт (решение владельца 2026-09-07). На
+            # странице они обязаны стоять ВКЛАДКОЙ РЯДОМ с длинными, иначе
+            # владелец видит старые зеркала и считает, что ничего не
+            # изменилось (так и вышло). Поэтому семейства собираются ОДНИМ
+            # проходом: вторая копия сборки книги однажды разошлась бы с
+            # первой, и одна и та же позиция рисовалась бы по-разному.
+            out["short"] = self._dca_family(DR, now, "H24_ARTIFACT",
+                                            "H24_JOURNAL", "h24",
+                                            "коротких книг")
+            out["pair"] = self._dca_family(DR, now, "PAIR_ARTIFACT",
+                                           "PAIR_JOURNAL", "pair",
+                                           "общего счёта")
+            sh, pr = out["short"] or {}, out["pair"] or {}
+            # Лучшие сделки всех семейств (главная сайта): отобраны прогонами
+            # по деньгам нетто, здесь только сводятся — позиция один раз.
+            # Сведённое не дублируется во вкладках семейств.
+            mb = getattr(DR, "merge_best", None)
+            out["best"] = (mb([art.get("best"), sh.pop("best", None), pr.pop("best", None)])
+                           if mb else None)
+            # Слежение за счётом всех трёх семейств — ОДНИМ блоком: находки
+            # суток списком с ячейкой у каждой, по семействам — время и отказ.
+            try:
+                import account_watch as AW
+                out["watch"] = AW.merge([("sit", art.get("watch")), ("h24", sh.get("watch")),
+                                         ("pair", pr.get("watch"))])
+            except Exception as e:                            # noqa: BLE001
+                out["watch"] = {"errors": [f"сведение слежения: {e}"], "items": [],
+                                "families": {}, "n": 0}
+            fams = [(list(out["rulers"]), art_books, rows, frows)]
+            # Порядок вкладок: ОБЩИЙ СЧЁТ первым. Владелец дважды не нашёл
+            # общую статистику, стоявшую последней, — место на странице есть
+            # часть ответа, а не оформление.
+            head = []
+            for (blk, fam, jattr, badkey) in (
+                    (pr, "pair", "PAIR_JOURNAL", "pair_bad_lines"),
+                    (sh, "h24", "H24_JOURNAL", "short_bad_lines")):
+                if not blk.get("present"):
+                    continue
+                jrows, fbad = self._dca_rows(DR, getattr(DR, jattr), acc)
+                out[badkey] = fbad
+                jfix = (self._dca_rows(DR, twin(getattr(DR, jattr)), acc)[0]
+                        if twin and len(sizings) > 1 else [])
+                fams.append((list(blk.get("rulers") or []),
+                             blk.get("books") or {}, jrows, jfix))
+                add = [dict(x, family=fam) for x in (blk.get("rulers") or [])]
+                if fam == "pair":
+                    head += add
+                else:
+                    out["rulers"] = out["rulers"] + add
+            out["rulers"] = head + out["rulers"]
+            for (fam_rulers, fam_art, fam_rows, fam_fixed) in fams:
+              for rk in [x["key"] for x in fam_rulers]:
+                for d, z in ((d_, z_) for d_ in out["deposits"] for z_ in sizings):
+                    k = ckey(rk, d, z)
+                    src = fam_rows if z == sizings[0] else fam_fixed
+                    b = dict(fam_art.get(k) or {})
+                    if not b and rk == DR.DEFAULT_RULER and z == sizings[0]:
+                        # свод прежнего образца ключевался одним депозитом
+                        b = dict(fam_art.get(str(int(d))) or {})
+                    b.setdefault("sizing", z)
+                    # Версия правил спрашивается ОДНИМ предикатом
+                    # (`rules.is_current`): у семейства она СВОЯ, и вторая
+                    # копия проверки уже соврала — список сделок короткой
+                    # книги показывал позиции прежнего пола (с
+                    # ликвидациями), пока деньги считались по нынешнему.
+                    mine = [r for r in src if int(r.get("dep", 0)) == int(d)
+                            and DR.is_current(r) and DR.ruler_of(r) == rk
+                            and szof(r) == z]
+                    fwd, back = DR.split_rows(mine, ahead_h)
+                    b["n_journal"] = len(mine)
+                    b.setdefault("ruler", rk)
+                    b.setdefault("ruler_title", DR.ruler_title(rk))
+                    # ОДИН список сделок, и в нём помечено, что бэктест
+                    # (решение владельца 2026-09-04: кривая не делится, а
+                    # ведётся общая). Числа групп при этом стоят рядом
+                    # отдельно — складывать их по-прежнему нельзя, и об этом
+                    # говорит сама страница.
+                    seen = {id(r) for r in back}
+                    merged = sorted(mine,
+                                    key=lambda r: -float(r.get("exit_ts") or 0))
+                    b["trades"] = [{
+                        "at": r.get("at"), "exit_ts": r.get("exit_ts"),
+                        # сторона позиции — записью, а у строк прежнего
+                        # образца из ключа книги: без неё список короткой
+                        # книги читался как список лонгов
+                        "side": DR.row_side(r, rk),
+                        "sym": r.get("sym"), "lev": r.get("lev"),
+                        "margin": r.get("margin"), "usd": r.get("usd"),
+                        "pnl_frac": r.get("pnl_frac"), "exit": r.get("exit"),
+                        # цены и входы позиции: без них позиция не
+                        # разворачивается, а плавающая ТВХ неоткуда взяться
+                        "entry_px": r.get("entry_px"), "exit_px": r.get("exit_px"),
+                        "avg": r.get("avg"), "depth": r.get("depth"),
+                        "fills": r.get("fills"),
+                        # Плавающая ТВХ считается ОДНОЙ функцией правил
+                        # (`rules.avg_walk`) и едет готовой: вторая её
+                        # реализация на странице разошлась бы с симуляцией,
+                        # и позиция рисовалась бы не там, где посчитана.
+                        "walk": DR.avg_walk(
+                            r.get("fills"), r.get("entry_px"),
+                            DR.notional_of(r),
+                            take_frac=self._dca_take_frac(DR, r, rk),
+                            side=DR.row_side(r, rk)),
+                        # Доля цели рядом со ступенями: правило печатается
+                        # словами, а не выводится обратно из нарисованного.
+                        "take_frac": self._dca_take_frac(DR, r, rk),
+                        # уровни исполнителя из строки (спека 15 Y1): как записаны
+                        "levels": r.get("levels"),
+                        "bt": bool(id(r) in seen),
+                        # Исход посчитан по КОТИРОВКЕ, а не по принтам:
+                        # хвост ленты продолжен серединой стакана. Пометка
+                        # едет со сделкой — деньги по котировке обязаны быть
+                        # отличимы от денег по сделкам.
+                        "tail": bool(r.get("tail")),
+                    } for r in merged[:(None if full == k else DCA_TRADES)]]
+                    # Сколько закрытых ВСЕГО и сколько отдано: список есть
+                    # ХВОСТ журнала, и плитка «закрытых позиций» считает по
+                    # всему журналу. Без этих двух чисел страница печатала
+                    # бы «позиций 315» рядом с «закрытых 2095» и молчала о
+                    # том, что это разные множества (владелец заметил ровно
+                    # это). Урезать то, что ОТДАЁШЬ, законно; урезать молча
+                    # — нет.
+                    b["trades_shown"] = len(b["trades"])
+                    b["trades_total"] = len(merged)
+                    # Худшая из ОТКРЫТЫХ позиций — числом и ЗДЕСЬ, на
+                    # сервере: страница показывает её и плиткой, и подписью,
+                    # а два места, считающих одно, однажды разойдутся.
+                    # Пересчитывается ровно то, чего в артефакте нет: число
+                    # открытых, их отметку и покрытие считает сам прогон.
+                    op = b.get("open")
+                    if isinstance(op, dict):
+                        # Плавающая ТВХ открытой позиции считается ТОЙ ЖЕ
+                        # функцией, что у закрытой (`rules.avg_walk`): список
+                        # открытых разворачивается по рунгам так же, как
+                        # список закрытых, и вторая её реализация показала бы
+                        # позицию не там, где её посчитала книга.
+                        def _walk(lst, why=None):
+                            # Сторона — у КНИГИ: записи артефакта ключа не
+                            # несут, и без `rk` шорт читался бы лонгом.
+                            return [dict(q, side=DR.row_side(q, rk),
+                                         walk=DR.avg_walk(
+                                            q.get("fills"), q.get("entry_px"),
+                                            DR.notional_of(q),
+                                            take_frac=self._dca_take_frac(DR, q, rk),
+                                            side=DR.row_side(q, rk)),
+                                         take_frac=self._dca_take_frac(DR, q, rk),
+                                         **({"cut_why": q.get("cut_why") or why}
+                                            if why else {}))
+                                    for q in (lst or [])]
+                        # Причина обрыва обязана быть у КАЖДОЙ оборванной
+                        # позиции: «оборванных N» без причины читается как
+                        # «правило хвоста не работает». Запись прежнего
+                        # прогона поля не несёт — подставляется тот же текст,
+                        # которым причину называет само правило (`tail`), а
+                        # не вторая его копия на странице.
+                        b["open"] = dict(op, positions=_walk(op.get("positions")),
+                                         cut=_walk(op.get("cut"), why=_CUT_UNK),
+                                         **DR.open_stats(op.get("positions")))
+                    books[k] = b
+            out["books"] = books
+            # Цена ответа — числом в самом ответе: сколько строк разобрано
+            # ЭТИМ вызовом и сколько кусков взято из кеша. Тихий ответ за
+            # шесть секунд неотличим от тихого за полсекунды.
+            out["read"] = dict(acc, sec=round(time.time() - now, 3))
+            rk0 = ruler if ruler in {x["key"] for x in out["rulers"]} else None
+            if dep is not None and rk0:
+                k = ckey(rk0, float(dep), sizing if sizing in sizings else sizings[0])
+                if k in books:
+                    out["selected"] = k
+            if len(cached) >= 2:                      # каждый ответ ~100 МБ объектов (06.11)
+                cached.pop(next(iter(cached)))
             cached[key] = out
             self._dca_cache = (cat, cached)
+            # последний готовый ответ по ключу — для отдачи во время пересборки;
+            # ключей не больше двух (каждый — десятки МБ)
+            last = dict(getattr(self, "_dca_last", {}))
+            last.pop(key, None)
+            while len(last) >= 2:
+                last.pop(next(iter(last)))
+            last[key] = out
+            self._dca_last = last
             return out
-        acc = {}
-        rows, bad = self._dca_rows(DR, DR.JOURNAL, acc)
-        # Формат размера — ВТОРАЯ ось у каждой ячейки (решение владельца
-        # 2026-10-09): книги фиксированного билета живут в своём журнале
-        # (`rules.fixed_twin`), ключ ячейки несёт формат (`rules.cell_key`).
-        # Оси — от правил машины, а подписи — тоже оттуда: страница не
-        # выдумывает своих слов для правила, которого не считает.
-        sizings = list(getattr(DR, "SIZINGS", ("compound",)))
-        twin = getattr(DR, "fixed_twin", None)
-        ckey = getattr(DR, "cell_key", None) or (lambda rk, d, z="compound": f"{rk}:{int(d)}")
-        szof = getattr(DR, "sizing_of", None) or (lambda r: "compound")
-        out["sizings"] = sizings
-        out["sizing_title"] = dict(getattr(DR, "SIZING_TITLE", {}) or {})
-        out["sizing_plain"] = dict(getattr(DR, "SIZING_PLAIN", {}) or {})
-        frows = (self._dca_rows(DR, twin(DR.JOURNAL), acc)[0]
-                 if twin and len(sizings) > 1 else [])
-        out["present"] = True
-        out["bad_lines"] = bad
-        out["rules"] = art.get("rules") or {}
-        out["deposits"] = (out["rules"].get("DEPOSITS")
-                           or DR.DEPOSITS)
-        # линейки берутся ИЗ АРТЕФАКТА: страница обязана описывать тот
-        # прогон, который породил файл. Артефакт прежнего образца линеек
-        # не несёт — тогда книга была одна и считалась глубиной.
-        rul = out["rules"].get("RULERS")
-        order = out["rules"].get("RULER_ORDER")
-        if not rul:
-            rul, order = {DR.DEFAULT_RULER: dict(
-                DR.RULERS[DR.DEFAULT_RULER])}, [DR.DEFAULT_RULER]
-            out["rulers_legacy"] = True
-        out["rulers"] = [dict(rul[k], key=k)
-                         for k in (order or sorted(rul)) if k in rul]
-        out["secs"] = art.get("secs")
-        out["window"] = art.get("window")
-        # Слежение за счётом (`account_watch`): находки прогона и хвост
-        # суток — словами, по ячейкам. Поля нет у прогона до 19.10 —
-        # тогда `None`, и читатель видит «не велось», а не «тихо».
-        out["watch"] = art.get("watch")
+
         try:
-            out["age_h"] = round((now - os.path.getmtime(DR.ARTIFACT))
-                                 / 3600.0, 1)
-        except OSError:
-            out["age_h"] = None
-        # устаревший прогон обязан кричать сам: суточный, запас на одно
-        # пропущенное окно
-        out["stale"] = bool(out["age_h"] is not None and out["age_h"] > 36)
-        ahead_h = out["rules"].get("AHEAD_H") or DR.AHEAD_H
-        books = {}
-        art_books = art.get("books") or {}
-        # Короткие книги на сигнале `h24` — своё семейство: свой лист,
-        # свой журнал, свой артефакт (решение владельца 2026-09-07). На
-        # странице они обязаны стоять ВКЛАДКОЙ РЯДОМ с длинными, иначе
-        # владелец видит старые зеркала и считает, что ничего не
-        # изменилось (так и вышло). Поэтому семейства собираются ОДНИМ
-        # проходом: вторая копия сборки книги однажды разошлась бы с
-        # первой, и одна и та же позиция рисовалась бы по-разному.
-        out["short"] = self._dca_family(DR, now, "H24_ARTIFACT",
-                                        "H24_JOURNAL", "h24",
-                                        "коротких книг")
-        out["pair"] = self._dca_family(DR, now, "PAIR_ARTIFACT",
-                                       "PAIR_JOURNAL", "pair",
-                                       "общего счёта")
-        sh, pr = out["short"] or {}, out["pair"] or {}
-        # Лучшие сделки всех семейств (главная сайта): отобраны прогонами
-        # по деньгам нетто, здесь только сводятся — позиция один раз.
-        # Сведённое не дублируется во вкладках семейств.
-        mb = getattr(DR, "merge_best", None)
-        out["best"] = (mb([art.get("best"), sh.pop("best", None), pr.pop("best", None)])
-                       if mb else None)
-        # Слежение за счётом всех трёх семейств — ОДНИМ блоком: находки
-        # суток списком с ячейкой у каждой, по семействам — время и отказ.
-        try:
-            import account_watch as AW
-            out["watch"] = AW.merge([("sit", art.get("watch")), ("h24", sh.get("watch")),
-                                     ("pair", pr.get("watch"))])
-        except Exception as e:                            # noqa: BLE001
-            out["watch"] = {"errors": [f"сведение слежения: {e}"], "items": [],
-                            "families": {}, "n": 0}
-        fams = [(list(out["rulers"]), art_books, rows, frows)]
-        # Порядок вкладок: ОБЩИЙ СЧЁТ первым. Владелец дважды не нашёл
-        # общую статистику, стоявшую последней, — место на странице есть
-        # часть ответа, а не оформление.
-        head = []
-        for (blk, fam, jattr, badkey) in (
-                (pr, "pair", "PAIR_JOURNAL", "pair_bad_lines"),
-                (sh, "h24", "H24_JOURNAL", "short_bad_lines")):
-            if not blk.get("present"):
-                continue
-            jrows, fbad = self._dca_rows(DR, getattr(DR, jattr), acc)
-            out[badkey] = fbad
-            jfix = (self._dca_rows(DR, twin(getattr(DR, jattr)), acc)[0]
-                    if twin and len(sizings) > 1 else [])
-            fams.append((list(blk.get("rulers") or []),
-                         blk.get("books") or {}, jrows, jfix))
-            add = [dict(x, family=fam) for x in (blk.get("rulers") or [])]
-            if fam == "pair":
-                head += add
-            else:
-                out["rulers"] = out["rulers"] + add
-        out["rulers"] = head + out["rulers"]
-        for (fam_rulers, fam_art, fam_rows, fam_fixed) in fams:
-          for rk in [x["key"] for x in fam_rulers]:
-            for d, z in ((d_, z_) for d_ in out["deposits"] for z_ in sizings):
-                k = ckey(rk, d, z)
-                src = fam_rows if z == sizings[0] else fam_fixed
-                b = dict(fam_art.get(k) or {})
-                if not b and rk == DR.DEFAULT_RULER and z == sizings[0]:
-                    # свод прежнего образца ключевался одним депозитом
-                    b = dict(fam_art.get(str(int(d))) or {})
-                b.setdefault("sizing", z)
-                # Версия правил спрашивается ОДНИМ предикатом
-                # (`rules.is_current`): у семейства она СВОЯ, и вторая
-                # копия проверки уже соврала — список сделок короткой
-                # книги показывал позиции прежнего пола (с
-                # ликвидациями), пока деньги считались по нынешнему.
-                mine = [r for r in src if int(r.get("dep", 0)) == int(d)
-                        and DR.is_current(r) and DR.ruler_of(r) == rk
-                        and szof(r) == z]
-                fwd, back = DR.split_rows(mine, ahead_h)
-                b["n_journal"] = len(mine)
-                b.setdefault("ruler", rk)
-                b.setdefault("ruler_title", DR.ruler_title(rk))
-                # ОДИН список сделок, и в нём помечено, что бэктест
-                # (решение владельца 2026-09-04: кривая не делится, а
-                # ведётся общая). Числа групп при этом стоят рядом
-                # отдельно — складывать их по-прежнему нельзя, и об этом
-                # говорит сама страница.
-                seen = {id(r) for r in back}
-                merged = sorted(mine,
-                                key=lambda r: -float(r.get("exit_ts") or 0))
-                b["trades"] = [{
-                    "at": r.get("at"), "exit_ts": r.get("exit_ts"),
-                    # сторона позиции — записью, а у строк прежнего
-                    # образца из ключа книги: без неё список короткой
-                    # книги читался как список лонгов
-                    "side": DR.row_side(r, rk),
-                    "sym": r.get("sym"), "lev": r.get("lev"),
-                    "margin": r.get("margin"), "usd": r.get("usd"),
-                    "pnl_frac": r.get("pnl_frac"), "exit": r.get("exit"),
-                    # цены и входы позиции: без них позиция не
-                    # разворачивается, а плавающая ТВХ неоткуда взяться
-                    "entry_px": r.get("entry_px"), "exit_px": r.get("exit_px"),
-                    "avg": r.get("avg"), "depth": r.get("depth"),
-                    "fills": r.get("fills"),
-                    # Плавающая ТВХ считается ОДНОЙ функцией правил
-                    # (`rules.avg_walk`) и едет готовой: вторая её
-                    # реализация на странице разошлась бы с симуляцией,
-                    # и позиция рисовалась бы не там, где посчитана.
-                    "walk": DR.avg_walk(
-                        r.get("fills"), r.get("entry_px"),
-                        DR.notional_of(r),
-                        take_frac=self._dca_take_frac(DR, r, rk),
-                        side=DR.row_side(r, rk)),
-                    # Доля цели рядом со ступенями: правило печатается
-                    # словами, а не выводится обратно из нарисованного.
-                    "take_frac": self._dca_take_frac(DR, r, rk),
-                    # уровни исполнителя из строки (спека 15 Y1): как записаны
-                    "levels": r.get("levels"),
-                    "bt": bool(id(r) in seen),
-                    # Исход посчитан по КОТИРОВКЕ, а не по принтам:
-                    # хвост ленты продолжен серединой стакана. Пометка
-                    # едет со сделкой — деньги по котировке обязаны быть
-                    # отличимы от денег по сделкам.
-                    "tail": bool(r.get("tail")),
-                } for r in merged[:(None if full == k else DCA_TRADES)]]
-                # Сколько закрытых ВСЕГО и сколько отдано: список есть
-                # ХВОСТ журнала, и плитка «закрытых позиций» считает по
-                # всему журналу. Без этих двух чисел страница печатала
-                # бы «позиций 315» рядом с «закрытых 2095» и молчала о
-                # том, что это разные множества (владелец заметил ровно
-                # это). Урезать то, что ОТДАЁШЬ, законно; урезать молча
-                # — нет.
-                b["trades_shown"] = len(b["trades"])
-                b["trades_total"] = len(merged)
-                # Худшая из ОТКРЫТЫХ позиций — числом и ЗДЕСЬ, на
-                # сервере: страница показывает её и плиткой, и подписью,
-                # а два места, считающих одно, однажды разойдутся.
-                # Пересчитывается ровно то, чего в артефакте нет: число
-                # открытых, их отметку и покрытие считает сам прогон.
-                op = b.get("open")
-                if isinstance(op, dict):
-                    # Плавающая ТВХ открытой позиции считается ТОЙ ЖЕ
-                    # функцией, что у закрытой (`rules.avg_walk`): список
-                    # открытых разворачивается по рунгам так же, как
-                    # список закрытых, и вторая её реализация показала бы
-                    # позицию не там, где её посчитала книга.
-                    def _walk(lst, why=None):
-                        # Сторона — у КНИГИ: записи артефакта ключа не
-                        # несут, и без `rk` шорт читался бы лонгом.
-                        return [dict(q, side=DR.row_side(q, rk),
-                                     walk=DR.avg_walk(
-                                        q.get("fills"), q.get("entry_px"),
-                                        DR.notional_of(q),
-                                        take_frac=self._dca_take_frac(DR, q, rk),
-                                        side=DR.row_side(q, rk)),
-                                     take_frac=self._dca_take_frac(DR, q, rk),
-                                     **({"cut_why": q.get("cut_why") or why}
-                                        if why else {}))
-                                for q in (lst or [])]
-                    # Причина обрыва обязана быть у КАЖДОЙ оборванной
-                    # позиции: «оборванных N» без причины читается как
-                    # «правило хвоста не работает». Запись прежнего
-                    # прогона поля не несёт — подставляется тот же текст,
-                    # которым причину называет само правило (`tail`), а
-                    # не вторая его копия на странице.
-                    b["open"] = dict(op, positions=_walk(op.get("positions")),
-                                     cut=_walk(op.get("cut"), why=_CUT_UNK),
-                                     **DR.open_stats(op.get("positions")))
-                books[k] = b
-        out["books"] = books
-        # Цена ответа — числом в самом ответе: сколько строк разобрано
-        # ЭТИМ вызовом и сколько кусков взято из кеша. Тихий ответ за
-        # шесть секунд неотличим от тихого за полсекунды.
-        out["read"] = dict(acc, sec=round(time.time() - now, 3))
-        rk0 = ruler if ruler in {x["key"] for x in out["rulers"]} else None
-        if dep is not None and rk0:
-            k = ckey(rk0, float(dep), sizing if sizing in sizings else sizings[0])
-            if k in books:
-                out["selected"] = k
-        if len(cached) >= 2:                      # каждый ответ ~100 МБ объектов (06.11)
-            cached.pop(next(iter(cached)))
-        cached[key] = out
-        self._dca_cache = (cat, cached)
-        # последний готовый ответ по ключу — для отдачи во время пересборки;
-        # ключей не больше двух (каждый — десятки МБ)
-        last = dict(getattr(self, "_dca_last", {}))
-        last.pop(key, None)
-        while len(last) >= 2:
-            last.pop(next(iter(last)))
-        last[key] = out
-        self._dca_last = last
-        return out
+            return _build()
+        finally:
+            lk.release()
 
     def _dca_rebuild_bg(self, dep, ruler, full, sizing, key):
         """Пересборка свода в фоне, одна на ключ."""
