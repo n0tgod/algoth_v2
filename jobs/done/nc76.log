@@ -398,3 +398,13 @@
    3745847  3745844      5   00:00  sshd: [net]
     988655        1      4  343:28  /usr/lib/systemd/systemd-timesyncd
 конец: 2026-11-28T13:56:06Z, код 0
+ВНИМАНИЕ: 2026-11-28T13:56:06Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (9 МБ) research/dca_paper/out/DCA-short.json (10 МБ)
+публикуется в ветку main:
+ jobs/done/nc75.log  |  18 +++
+ jobs/done/nc76.log  | 443 +++++++++++++++++++++++++++++++++++++++++++++++-----
+ jobs/queue-state.md |   2 +-
+ 3 files changed, 419 insertions(+), 44 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   dd97550ec..f6861e463  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
