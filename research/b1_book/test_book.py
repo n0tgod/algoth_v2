@@ -8002,6 +8002,56 @@ def test_dca_serves_ruler_and_deposit_as_one_book():
         DR.JOURNAL, DR.ARTIFACT = jp0, ap0
 
 
+def test_dca_cold_build_happens_once_for_concurrent_requests():
+    """28.11: без готового ответа параллельные запросы того же ключа ждут
+    ОДНУ сборку, а не собирают каждый свою (после перезапуска сборки делили
+    GIL и ни одна не укладывалась в 30 с таймаута API)."""
+    import tempfile
+    import threading as TH
+    import json as _json
+    import collect as C
+    root = os.path.join(os.path.dirname(HERE), "dca_paper")
+    sys.path.insert(0, root)
+    import rules as DR
+    saved = {k: getattr(DR, k) for k in ("JOURNAL", "ARTIFACT", "H24_ARTIFACT", "H24_JOURNAL",
+                                          "PAIR_ARTIFACT", "PAIR_JOURNAL")}
+    td = tempfile.mkdtemp()
+    try:
+        for k in saved:
+            setattr(DR, k, os.path.join(td, k.lower() + (".json" if "ARTIFACT" in k else ".jsonl")))
+        with open(DR.ARTIFACT, "w", encoding="utf-8") as f:
+            _json.dump({"rules": {}, "books": {}}, f)
+
+        class FakeC(C.Collector):
+            def __init__(self):
+                self._dca_cache = (0.0, {})
+        c = FakeC()
+        builds = []
+        real_rows = C.Collector._dca_rows
+
+        def slow_rows(self, DR_, path, acc=None):
+            if path == DR_.JOURNAL:
+                builds.append(1)
+                time.sleep(0.4)
+            return real_rows(self, DR_, path, acc)
+        C.Collector._dca_rows = slow_rows
+        try:
+            outs = []
+            ts = [TH.Thread(target=lambda: outs.append(c.dca_paper(wait=False))) for _ in range(4)]
+            for t in ts:
+                t.start()
+            for t in ts:
+                t.join(10)
+        finally:
+            C.Collector._dca_rows = real_rows
+        check("свод: четыре одновременных холодных запроса — одна сборка", len(builds) == 1, str(len(builds)))
+        check("свод: все четыре получили ответ", len(outs) == 4 and all(o.get("present") for o in outs),
+              str([o.get("present") for o in outs]))
+    finally:
+        for k, v in saved.items():
+            setattr(DR, k, v)
+
+
 def test_dca_page_does_not_reparse_an_unchanged_journal():
     """Свод и график DCA не разбирают журнал заново, пока он не менялся.
 
