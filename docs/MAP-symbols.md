@@ -10727,6 +10727,12 @@ HTTPS-API приложения Algoth (спека 15 §7, §7a, этап Y0).
 - L12 `HERE = os.path.dirname(os.path.abspath(__file_…`
 - L18 `main()`
 
+## tools/dca_journal_size.py · 45 строк
+
+Сколько весят журналы бумажных DCA-книг (28.11), только чтение: куски каждого журнала, МБ на диске, прирост п…
+
+- L11 `ROOT = os.path.dirname(os.path.dirname(os.path…`
+
 ## tools/diag_cycle.py · 302 строк
 
 Почему молчит цикл обучения: хвост журнала и состояние манифеста.
