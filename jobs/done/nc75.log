@@ -30,3 +30,21 @@ research/dca_paper/out/fixed_pair.jsonl: кусков 139, 308 МБ
 
 всего журналов на диске 997 МБ; сейчас 11-28 13:55 UTC
 конец: 2026-11-28T13:55:54Z, код 0
+ВНИМАНИЕ: 2026-11-28T13:55:55Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (9 МБ) research/dca_paper/out/DCA-short.json (10 МБ)
+публикуется в ветку main:
+ jobs/done/nc75.done                      |    1 +
+ jobs/done/nc75.log                       |   32 +
+ jobs/done/nc76.done                      |    1 +
+ jobs/done/nc76.log                       |   43 +
+ jobs/poke.log                            |    4 +
+ jobs/queue-state.md                      |    2 +-
+ research/dca_paper/out/DCA-paper.json    | 1468 +++++++++++++++---------------
+ research/dca_paper/out/DCA-paper.md      |   36 +-
+ research/dca_paper/out/watch/latest.json |    2 +-
+ research/dca_paper/out/watch/sit.json    |    2 +-
+ research/s8_loop/out/day_brake.json      |    2 +-
+ 11 files changed, 837 insertions(+), 756 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   89481f808..dd97550ec  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
