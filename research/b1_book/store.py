@@ -152,16 +152,26 @@ class Writer:
                 f.close()
             self.files.clear()
 
-    def pack_stale(self, keep_hour=None):
+    def pack_stale(self, keep_hour=None, recent_s=None, now=None):
         """Сжать простые файлы прошлых часов, оставшиеся от прошлых
-        запусков: иначе они так и лежали бы несжатыми."""
-        keep = keep_hour or self.hour(time.time())
+        запусков: иначе они так и лежали бы несжатыми.
+
+        `recent_s` (28.11) — для обхода В ФОНЕ, пока пишет сборщик: файлы
+        часов не старше `recent_s` не трогаются, и граница пересчитывается
+        на каждом файле. Иначе обход, идущий десятки минут, застал бы час,
+        который писатель как раз закрывает, и сжал бы файл, в который ещё
+        дописывают. Недожатое здесь дожмёт следующий запуск."""
+        clock = now or time.time
+        keep = keep_hour or self.hour(clock())
         n = 0
         for base, _, files in os.walk(self.root):
             for f in files:
-                if f.endswith(".jsonl") and not f.startswith(keep):
-                    self._pack(os.path.join(base, f))
-                    n += 1
+                if not f.endswith(".jsonl") or f.startswith(keep):
+                    continue
+                if recent_s is not None and f[:13] >= self.hour(clock() - recent_s):
+                    continue
+                self._pack(os.path.join(base, f))
+                n += 1
         return n
 
 
