@@ -26,3 +26,18 @@ Applied autostash.
 == перезапускаю циклы обучения ==
   не запущен: s8_loop/train.py --pretest
   остановлен, сторож поднимет: s8_loop/train.py$
+ВНИМАНИЕ: 2026-11-28T14:47:58Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (9 МБ) research/dca_paper/out/DCA-short.json (10 МБ)
+публикуется в ветку main:
+ jobs/done/nc82.done                      |   1 +
+ jobs/done/nc82.log                       |  28 ++++++++
+ jobs/poke.log                            |   3 +
+ jobs/queue-state.md                      |   2 +-
+ research/dca_paper/out/DCA-short.md      | 116 +++++++++++++++----------------
+ research/dca_paper/out/watch/h24.json    |   2 +-
+ research/dca_paper/out/watch/latest.json |   2 +-
+ research/dca_paper/out/watch/log.jsonl   |  48 ++++++-------
+ 8 files changed, 117 insertions(+), 85 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   4cbc2a494..f9179e7a8  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
