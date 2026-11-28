@@ -1,0 +1,69 @@
+== задание nc80 ==
+строка: run tools/collector_restarts.py
+начало: 2026-11-28T14:21:42Z
+запускаю: .venv/bin/python tools/collector_restarts.py 
+== сторож о сборщике и памяти (последние 30) ==
+  [2026-11-23T23:05:01Z] ПЕРЕЗАПУСК СБОРЩИКА: снимки книги не пишутся 221 с при живом процессе — цикл обучения не трогаю
+  [2026-11-23T23:10:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 302 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-23T23:15:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 602 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-23T23:20:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 902 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-23T23:25:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 1202 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-26T12:45:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 240 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-28T14:05:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 463 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-28T14:10:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 763 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-28T14:15:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 1063 с — сборщик завис — цикл обучения не трогаю
+  [2026-11-28T14:20:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 1363 с — сборщик завис — цикл обучения не трогаю
+
+== убийства ядра по памяти ==
+  journalctl: 6 строк
+   Nov 27 14:15:54 ubuntu-8gb-nbg1-2 kernel: python invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+   Nov 27 14:15:54 ubuntu-8gb-nbg1-2 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/cron.service,task=python,pid=2503363,uid=0
+   Nov 27 14:15:54 ubuntu-8gb-nbg1-2 kernel: Out of memory: Killed process 2503363 (python) total-vm:6789276kB, anon-rss:6159484kB, file-rss:2816kB, shmem-rss:0kB, UID:0 pgtables:12532kB oom_score_adj:0
+   Nov 27 15:30:22 ubuntu-8gb-nbg1-2 kernel: systemd-journal invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=-250
+   Nov 27 15:30:22 ubuntu-8gb-nbg1-2 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/cron.service,task=python,pid=3253156,uid=0
+   Nov 27 15:30:22 ubuntu-8gb-nbg1-2 kernel: Out of memory: Killed process 3253156 (python) total-vm:6459528kB, anon-rss:6153820kB, file-rss:2688kB, shmem-rss:0kB, UID:0 pgtables:12480kB oom_score_adj:0
+
+== журнал сборщика: ошибки, сторож памяти, старт (последние 40) ==
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+  Traceback (most recent call last):
+  BrokenPipeError: [Errno 32] Broken pipe
+
+сейчас 14:21 UTC; доступно 9947 МБ из 15610
+конец: 2026-11-28T14:21:44Z, код 0
