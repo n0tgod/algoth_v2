@@ -1,12 +1,12 @@
 {
- "run_at": "2026-11-29 06:06 UTC",
+ "run_at": "2026-11-30 06:05 UTC",
  "rules": 1,
  "k": 14,
  "h": 30,
  "width": 0.1,
  "cost_bp": 11.0,
- "decisions": 119,
- "resolutions": 91,
+ "decisions": 120,
+ "resolutions": 92,
  "summary": {
   "ahead": {
    "tranches": 2,
@@ -27,24 +27,24 @@
    "coverage_median": 0.965
   },
   "backfilled": {
-   "tranches": 89,
+   "tranches": 90,
    "from": "2026-08-01",
-   "to": "2026-10-30",
-   "gross_mean_bp": 224.8,
-   "net_mean_bp": 142.4,
-   "net_median_bp": 173.0,
-   "net_pos_share": 0.674,
-   "t_naive": 2.89,
-   "t_nw": 2.18,
+   "to": "2026-10-31",
+   "gross_mean_bp": 216.7,
+   "net_mean_bp": 133.4,
+   "net_median_bp": 172.9,
+   "net_pos_share": 0.667,
+   "t_naive": 2.7,
+   "t_nw": 1.99,
    "independent": 3,
    "t_independent": 0.22,
    "net_mean_independent_bp": 101.7,
-   "funding_mean_bp": 71.4,
-   "truncated_legs_total": 6365,
+   "funding_mean_bp": 72.3,
+   "truncated_legs_total": 6442,
    "elapsed_median": 0.0752,
    "coverage_median": 0.965
   }
  },
  "verdict": "записано вперёд 2 траншей (2026-08-26 … 2026-09-09), нетто -425.0 б.п. в среднем, независимых сечений 1 — копим календарь, вердикта нет",
- "took_min": 0.6
+ "took_min": 0.7
 }
