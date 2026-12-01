@@ -1,6 +1,6 @@
 # Новостной фон (спека 19 §4)
 
-Срез 2026-12-01T21:50:02Z, новых 0, за сутки 41 (с привязкой к нашим именам 28).
+Срез 2026-12-01T22:05:03Z, новых 0, за сутки 40 (с привязкой к нашим именам 27).
 
 | лента | статей в ответе | новых | отказ |
 |---|---|---|---|
@@ -8,4 +8,4 @@
 | cointelegraph | 30 | 0 |  |
 | theblock | 20 | 0 |  |
 
-Чаще всего за сутки: BTCUSDT 19, ETHUSDT 3, WLFIUSDT 3, USD1USDT 2, ZECUSDT 1, HYPEUSDT 1, OPUSDT 1, SOLUSDT 1, FORMUSDT 1, ATOMUSDT 1, SKYUSDT 1
+Чаще всего за сутки: BTCUSDT 18, ETHUSDT 3, WLFIUSDT 2, USD1USDT 2, ZECUSDT 1, HYPEUSDT 1, OPUSDT 1, SOLUSDT 1, FORMUSDT 1, ATOMUSDT 1, SKYUSDT 1
