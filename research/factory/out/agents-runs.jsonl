@@ -2272,3 +2272,7 @@
 {"at": 1796097012.223, "role": "declare", "status": "ok", "started": 1796097002.618, "ended": 1796097012.223, "dry": false, "note": "код возврата 0"}
 {"at": 1796097301.662, "role": "task", "status": "start", "started": 1796097301.661, "ended": 1796097301.662, "dry": false, "pid": 736334}
 {"at": 1796097301.876, "role": "task", "status": "ok", "started": 1796097301.661, "ended": 1796097301.876, "dry": false, "note": "код возврата 0"}
+{"at": 1796176801.535, "role": "scout", "status": "start", "started": 1796176801.0, "ended": 1796176801.535, "dry": false, "pid": 1163510}
+{"at": 1796176802.399, "role": "scout", "status": "no-auth", "started": 1796176801.0, "ended": 1796176802.399, "dry": false, "note": "авторизации нет ни одним путём: либо claude auth login (подписка), либо ключ в /root/.anthropic/key (права 600)"}
+{"at": 1796177101.415, "role": "scout", "status": "start", "started": 1796177101.0, "ended": 1796177101.415, "dry": false, "pid": 1164914}
+{"at": 1796177101.735, "role": "scout", "status": "no-auth", "started": 1796177101.0, "ended": 1796177101.735, "dry": false, "note": "авторизации нет ни одним путём: либо claude auth login (подписка), либо ключ в /root/.anthropic/key (права 600)"}
