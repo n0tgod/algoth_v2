@@ -1,0 +1,72 @@
+== задание nc92 ==
+строка: run tools/collector_restarts.py
+начало: 2026-12-03T18:41:13Z
+запускаю: .venv/bin/python tools/collector_restarts.py 
+== сторож о сборщике и памяти (последние 30) ==
+  [2026-11-30T03:20:01Z] ПЕРЕЗАПУСК СБОРЩИКА: процесс сборщика не найден — цикл обучения не трогаю
+  [2026-11-30T10:55:01Z] ПЕРЕЗАПУСК СБОРЩИКА: status.json не обновлялся 243 с — сборщик завис — цикл обучения не трогаю
+  [2026-12-01T03:20:01Z] ПЕРЕЗАПУСК СБОРЩИКА: процесс сборщика не найден — цикл обучения не трогаю
+  [2026-12-01T03:45:01Z] ПЕРЕЗАПУСК СБОРЩИКА: процесс сборщика не найден — цикл обучения не трогаю
+  [2026-12-02T03:20:01Z] ПЕРЕЗАПУСК СБОРЩИКА: процесс сборщика не найден — цикл обучения не трогаю
+  [2026-12-03T03:10:01Z] ПЕРЕЗАПУСК СБОРЩИКА: процесс сборщика не найден — цикл обучения не трогаю
+  [2026-12-03T03:40:01Z] ПЕРЕЗАПУСК СБОРЩИКА: процесс сборщика не найден — цикл обучения не трогаю
+
+== убийства ядра по памяти ==
+  journalctl: 18 строк
+   Dec 03 03:17:19 ubuntu-8gb-nbg1-2 kernel: python invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+   Dec 03 03:17:19 ubuntu-8gb-nbg1-2 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/cron.service,task=python,pid=1612193,uid=0
+   Dec 03 03:17:19 ubuntu-8gb-nbg1-2 kernel: Out of memory: Killed process 1612193 (python) total-vm:7135672kB, anon-rss:6546560kB, file-rss:2688kB, shmem-rss:0kB, UID:0 pgtables:13240kB oom_score_adj:0
+   Dec 03 03:36:17 ubuntu-8gb-nbg1-2 kernel: python invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+   Dec 03 03:36:17 ubuntu-8gb-nbg1-2 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/cron.service,task=python,pid=1631004,uid=0
+   Dec 03 03:36:17 ubuntu-8gb-nbg1-2 kernel: Out of memory: Killed process 1631004 (python) total-vm:5133028kB, anon-rss:4440224kB, file-rss:3072kB, shmem-rss:0kB, UID:0 pgtables:9172kB oom_score_adj:0
+   Dec 03 03:44:50 ubuntu-8gb-nbg1-2 kernel: python invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+   Dec 03 03:44:50 ubuntu-8gb-nbg1-2 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/cron.service,task=python,pid=1633998,uid=0
+   Dec 03 03:44:50 ubuntu-8gb-nbg1-2 kernel: Out of memory: Killed process 1633998 (python) total-vm:7339456kB, anon-rss:6999536kB, file-rss:2688kB, shmem-rss:0kB, UID:0 pgtables:14140kB oom_score_adj:0
+   Dec 03 12:11:16 ubuntu-8gb-nbg1-2 kernel: qemu-ga invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+   Dec 03 12:11:16 ubuntu-8gb-nbg1-2 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/cron.service,task=python,pid=1641832,uid=0
+   Dec 03 12:11:16 ubuntu-8gb-nbg1-2 kernel: Out of memory: Killed process 1641832 (python) total-vm:7075036kB, anon-rss:6645864kB, file-rss:2816kB, shmem-rss:0kB, UID:0 pgtables:13436kB oom_score_adj:0
+
+== журнал сборщика: ошибки, сторож памяти, старт (последние 40) ==
+  [   20473 с] шард 13: ошибка соединения: ping/pong timed out
+  [   20478 с] шард 5: ошибка соединения: ping/pong timed out
+  [   20480 с] шард 11: ошибка соединения: Connection to remote host was lost.
+  [   20481 с] шард 9: ошибка соединения: ping/pong timed out
+  [   20483 с] шард 12: ошибка соединения: Connection to remote host was lost.
+  [   20488 с] шард 18: ошибка соединения: ping/pong timed out
+  [   20492 с] шард 6: ошибка соединения: ping/pong timed out
+  [   20492 с] шард 8: ошибка соединения: ping/pong timed out
+  [   20493 с] шард 17: ошибка соединения: ping/pong timed out
+  [   20494 с] шард 0: ошибка соединения: ping/pong timed out
+  [   20504 с] шард 1: ошибка соединения: ping/pong timed out
+  [   20508 с] шард 3: ошибка соединения: ping/pong timed out
+  [   20516 с] сообщений 87,227,261 (+307,719), сделок 8,963,424 (+30,423), книг готово 842/842, тем принято 2526/2526, сбросов 0, обрывов 19, отставание разбора до 48.9 с, замирание до 1.4 с
+  [   20528 с] шард 14: ошибка соединения: ping/pong timed out
+  [   20528 с] шард 16: ошибка соединения: ping/pong timed out
+  [   20528 с] шард 20: ошибка соединения: ping/pong timed out
+  [   20528 с] шард 13: ошибка соединения: ping/pong timed out
+  [   20529 с] шард 19: ошибка соединения: ping/pong timed out
+  [   20535 с] шард 12: ошибка соединения: ping/pong timed out
+  [   20544 с] шард 8: ошибка соединения: ping/pong timed out
+  [   20548 с] шард 6: ошибка соединения: ping/pong timed out
+  [   20549 с] шард 17: ошибка соединения: ping/pong timed out
+  [   20559 с] шард 1: ошибка соединения: ping/pong timed out
+  [   20564 с] шард 3: ошибка соединения: ping/pong timed out
+  [   20576 с] сообщений 87,568,932 (+341,671), сделок 8,993,906 (+30,482), книг готово 842/842, тем принято 2526/2526, сбросов 0, обрывов 11, отставание разбора до 33.4 с, замирание до 1.5 с
+  [   20584 с] шард 16: ошибка соединения: ping/pong timed out
+  [   20584 с] шард 20: ошибка соединения: ping/pong timed out
+  [   20585 с] шард 13: ошибка соединения: ping/pong timed out
+  [   20588 с] шард 7: ошибка соединения: ping/pong timed out
+  [   20588 с] шард 10: ошибка соединения: ping/pong timed out
+  [   20590 с] шард 0: ошибка соединения: ping/pong timed out
+  [   20590 с] шард 12: ошибка соединения: ping/pong timed out
+  [   20596 с] шард 9: ошибка соединения: ping/pong timed out
+  [   20600 с] шард 8: ошибка соединения: ping/pong timed out
+  [   20603 с] шард 6: ошибка соединения: ping/pong timed out
+  [   20603 с] шард 17: ошибка соединения: ping/pong timed out
+  [   20604 с] шард 14: ошибка соединения: ping/pong timed out
+  [   20605 с] шард 19: ошибка соединения: ping/pong timed out
+  [   20614 с] шард 1: ошибка соединения: ping/pong timed out
+  [   20621 с] шард 3: ошибка соединения: ping/pong timed out
+
+сейчас 18:41 UTC; доступно 4052 МБ из 15610
+конец: 2026-12-03T18:41:21Z, код 0
