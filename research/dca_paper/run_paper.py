@@ -138,6 +138,9 @@ def read_cache(path=None, sig=None):
                     if sig != want:
                         return {}, "правила реплея изменились"
                     continue
+                # общие имена полей и короткие строки (03.12): запись кэша
+                # в памяти вдвое легче, словарь тот же (`rules.compact_row`)
+                r = R.compact_row(r)
                 out[(tuple(r["pair"]), r["sym"], round(float(r["at"]), 3))] = r
     except (OSError, ValueError) as e:
         return {}, f"кэш не читается: {e}"

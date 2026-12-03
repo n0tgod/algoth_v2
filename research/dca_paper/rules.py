@@ -18,6 +18,7 @@
 import datetime as dt
 import glob
 import json
+import sys
 import os
 import re
 import time
@@ -1951,6 +1952,30 @@ def journal_key(r):
             int(float(r.get("at") or 0)), r.get("sym"))
 
 
+_INTERN = sys.intern
+_INTERN_LEN = 32
+
+
+def compact_row(d):
+    """Строка журнала с ОБЩИМИ именами полей и короткими строками (03.12).
+
+    `json.loads` на каждой строке заводит свои копии имён полей («at»,
+    «exit_ts», «levels», …) и коротких значений («short», имя линейки,
+    причина выхода): разобранная строка весила 3.7 КБ при 0.65 КБ на
+    диске. Интернирование отдаёт всем строкам одни и те же объекты —
+    1.8 КБ на строку, вдвое меньше; словари те же, читатели не меняются.
+    Вложенные словари (`levels`) — так же."""
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, str):
+            if len(v) <= _INTERN_LEN:
+                v = _INTERN(v)
+        elif isinstance(v, dict):
+            v = compact_row(v)
+        out[_INTERN(k)] = v
+    return out
+
+
 def _parse_part(part, keep=None):
     """Один кусок журнала: строки, их ключи дедупа, число битых и
     разобранных.
@@ -1982,6 +2007,7 @@ def _parse_part(part, keep=None):
                 continue
             if keep is not None and not keep(r):
                 continue
+            r = compact_row(r)
             rows.append(r)
             keys.append(journal_key(r))
     return rows, keys, bad, n
