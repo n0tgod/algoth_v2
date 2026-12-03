@@ -63,3 +63,16 @@ train.log: строк 131238, изменён 12-03 11:37 UTC
   [12-03 11:37:31] память 4310 МБ, пик 8014 (gbm/maeq_4h обучена, строк 2103653)
   [12-03 11:37:50] gbm/maeq_4h: обучена на 2,103,653 строках за 2063 с; топ: eat_bid 0.1954, traded_share 0.1744, beta 0.147; заход за уровень 0.199 при объявленных 0.20
 конец: 2026-12-03T12:12:23Z, код 0
+ВНИМАНИЕ: 2026-12-03T12:12:24Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-short.json (9 МБ)
+публикуется в ветку main:
+ jobs/done/nc83.log                  | 12 +++++++
+ jobs/done/nc84.done                 |  1 +
+ jobs/done/nc84.log                  | 65 +++++++++++++++++++++++++++++++++++++
+ jobs/poke.log                       |  3 ++
+ jobs/queue-state.md                 |  2 +-
+ research/s8_loop/out/day_brake.json |  2 +-
+ 6 files changed, 83 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   684038692..fc1a7b050  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
