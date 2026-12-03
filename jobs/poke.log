@@ -2930,3 +2930,7 @@ Terminated
 == сигнал 1796323270 ==
 [2026-12-03T18:41:13Z] задание nc91 запущено: tools/after_deploy_check.py
 [2026-12-03T18:41:13Z] задание nc92 запущено: tools/collector_restarts.py
+
+== сигнал 1796337950 ==
+[2026-12-03T22:45:52Z] задание nc93 запущено: tools/after_deploy_check.py
+[2026-12-03T22:45:52Z] задание nc94 запущено: tools/collector_restarts.py

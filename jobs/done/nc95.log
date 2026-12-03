@@ -1,0 +1,73 @@
+== задание nc95 ==
+строка: status
+начало: 2026-12-03T22:45:52Z
+--- диск ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       150G   87G   58G  61% /
+/dev/sdb        147G   48G   93G  34% /mnt/HC_Volume_106683528
+--- процессы (возраст с) ---
+1843858   35150 .venv/bin/python research/s8_loop/train.py
+2070007    8424 .venv/bin/python research/b1_book/collect.py --http 8765
+--- убийства ядра по памяти за сутки ---
+6 (подробно: run tools/memtop.py)
+--- обучение S8 ---
+обучение S8: веса от 2026-12-03 20:27 UTC, 2.3 ч назад (каденция 24, тревога с 36 ч); последний цикл 22:14 UTC: весам 1.8 ч при каденции 24
+--- идущие прогоны ---
+2139849 bash -c              nice -n 10 .venv/bin/python research/dca_paper/run_short.py --no-publish                 >> research/dca_paper/out/short.log 2>&1             nice -n 10 .venv/bin/python research/dca_paper/run_pair.py --no-publish                 >> research/dca_paper/out/pair.log 2>&1
+2139859 .venv/bin/python research/dca_paper/run_short.py --no-publish
+--- статус сбора ---
+{"t": 1796337950.9, "uptime_sec": 8421.2, "rss_mb": 3774, "mem_guard": {"drops": 0, "dies": 0, "max_rss_mb": 3859}, "messages": 28192598, "trades": 2577120, "resets": 0, "last_msg_age_sec": 0.0, "snapshots": 2509315, "snapshot_errors": 0, "last_snap_age_sec": 1.0, "snap_pass_sec": 0.247, "net_minute": {"lag_max_s": 24.07, "stall_max_s": 1.45, "drops": 13, "ready": 842, "books": 842, "at": 1796337900.7}, "drops": 2185, "stalls_over_5s": 0, "writes": {"book": 2509315, "trades": 2577116, "raw": 119585, "liq": 463, "metrics": 21892}, "write_age_sec": {"book": 1.0, "trades": 19.0, "raw": 0.1, "liq": 114.9, "metrics": 267.6}, "symbols": {"0GUSDT": {"ready": true, "bid": 0.0983, "ask": 0.0984, "res
+--- живой исполнитель ---
+{
+  "at_ms": 1792064189590,
+  "capital_usd": 300.0,
+  "dry": false,
+  "entries_paused": false,
+  "halted": "часовой цикл молчит 3.0 ч при пределе 3 ч (§5) — позиции без сканера не управляет никто",
+  "lev_errors": null,
+  "limits_off": true,
+  "note": null,
+  "positions": [],
+  "realized_today_usd": 0.0,
+  "realized_total_usd": -21.265818699799986,
+  "rejects_row": 0,
+  "stale_entries_skipped": 79,
+  "tp_errors": null,
+  "wallet": {
+    "balance": 268.11562509,
+    "equity": 264.97302509
+  }
+}
+--- исполнитель Ladder ---
+
+sub_0a1d813d9612bc11: статусу 3590154 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+sub_13a2aa113c4cad59: статусу 2172353 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+sub_3f11698eb30279fa: статусу 4607452 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+sub_b0b417879b985874: статусу 4247153 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+конец: 2026-12-03T22:45:53Z
+ВНИМАНИЕ: 2026-12-03T22:45:55Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (13 МБ) research/dca_paper/out/DCA-paper.json (7 МБ) research/dca_paper/out/DCA-short.json (9 МБ)
+публикуется в ветку main:
+ jobs/done/nc93.done                                |   1 +
+ jobs/done/nc93.log                                 |   4 +
+ jobs/done/nc94.done                                |   1 +
+ jobs/done/nc94.log                                 |   4 +
+ jobs/done/nc95.log                                 |  51 ++++++++
+ jobs/poke.log                                      |   4 +
+ jobs/queue-state.md                                |   2 +-
+ .../out/decisions/decisions-2026-12-03.jsonl       |  21 ++++
+ research/ai_gate/out/latest.json                   |   2 +-
+ research/dca_paper/out/DCA-pair.md                 | 138 ++++++++++-----------
+ research/dca_paper/out/DCA-paper.md                | 104 ++++++++--------
+ .../dca_paper/out/fixed_journal-2026-12-03.jsonl   |   6 +
+ research/dca_paper/out/fixed_pair-2026-12-03.jsonl |  18 +++
+ research/dca_paper/out/journal-2026-12-03.jsonl    |   6 +
+ research/dca_paper/out/pair-2026-12-03.jsonl       |  18 +++
+ research/dca_paper/out/watch/latest.json           |   2 +-
+ research/dca_paper/out/watch/pair.json             |   2 +-
+ research/dca_paper/out/watch/sit.json              |   2 +-
+ research/s8_loop/out/day_brake.json                |   2 +-
+ 19 files changed, 261 insertions(+), 127 deletions(-)
