@@ -70,3 +70,16 @@
 
 сейчас 22:45 UTC; доступно 6950 МБ из 15610
 конец: 2026-12-03T22:45:59Z, код 0
+ВНИМАНИЕ: 2026-12-03T22:46:00Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (13 МБ) research/dca_paper/out/DCA-paper.json (7 МБ) research/dca_paper/out/DCA-short.json (9 МБ)
+публикуется в ветку main:
+ jobs/queue-state.md                    |    2 +-
+ research/ai_gate/out/model_books.log   | 1657 --------------------------------
+ research/ai_gate/out/paths.log         |  599 ------------
+ research/dca_paper/out/DCA-pair.json   |    2 +-
+ research/paper_monthly/out/daily.log   |  462 ---------
+ research/s10_policy/out/tournament.log |  150 ---
+ 6 files changed, 2 insertions(+), 2870 deletions(-)
+ОТКАЗ: файл больше 5 МБ: research/dca_paper/out/DCA-pair.json (13 МБ)
+  Ряды и записи в git не идут — правила .gitignore этапа.
+
+Проверка сохранности данных: docs/DATA-SAFETY.md

@@ -71,3 +71,14 @@ sub_b0b417879b985874: статусу 4247153 с, режим live, позиций
  research/dca_paper/out/watch/sit.json              |   2 +-
  research/s8_loop/out/day_brake.json                |   2 +-
  19 files changed, 261 insertions(+), 127 deletions(-)
+fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+To github.com:n0tgod/algoth_v2.git
+   d37308e88..beafea99d  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
