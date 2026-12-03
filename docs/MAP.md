@@ -4,7 +4,7 @@
 
 Как пользоваться: этот файл отвечает «где что лежит и что делает». Точное место — `docs/MAP-symbols.md` (функции, классы, константы со строками; искать грепом по имени), что закреплено тестами — `docs/MAP-tests.md`. История решений и уроки — `docs/memory/README.md`.
 
-Модулей кода: 719, строк: 277543, каталогов: 90.
+Модулей кода: 721, строк: 277700, каталогов: 90.
 
 
 ## корень — память проекта, идеи, README
@@ -260,9 +260,9 @@
 - `repeat_add.py` · 486 строк — Долив по повторному выбору листа у длинных книг (владелец 03.11: «давай затестим, если усредняться не просто…
 - `repeat_entry.py` · 449 строк — Пропустить первый вход: насколько «ювелирны» второй, третий, четвёртый выбор имени моделью — и что это даёт к…
 - `reserve_rung.py` · 514 строк — Резервный рунг ниже плановой лестницы у длинных книг (спека 14 §Р1).
-- `rules.py` · 2249 строк — Правила бумажных DCA-книг: три депозита, одни правила.
+- `rules.py` · 2275 строк — Правила бумажных DCA-книг: три депозита, одни правила.
 - `run_pair.py` · 596 строк — Общий счёт: длинная книга и короткая на ОДНОМ депозите.
-- `run_paper.py` · 1999 строк — Бумажные DCA-книги: одни правила, три депозита ($1k / $10k / $100k).
+- `run_paper.py` · 2002 строк — Бумажные DCA-книги: одни правила, три депозита ($1k / $10k / $100k).
 - `run_short.py` · 525 строк — Короткие книги на сигнале `h24`: три режима рядом с длинными, хедж.
 - `short_adds.py` · 560 строк — Доливы в прибыльный шорт: заполнить зарезервированные ступени по триггеру.
 - `short_age.py` · 411 строк — Правила общего счёта на ОТДЕЛЬНЫХ коротких книгах: возраст и билет.
@@ -288,7 +288,7 @@
 - `wave.py` · 309 строк — Волна рынка и охрана рынком — ОДНА библиотека для книг и замеров.
 - `wave_guard.py` · 488 строк — Охрана рынком для коротких книг h24: концентрация, состав выходов, депозиты, равенство ядру.
 - `what_if_short.py` · 313 строк — Что было бы с короткими и общими книгами при двух правилах (владелец 25.10: «если поменять эти правила, как п…
-- тесты: `test_account_watch.py` (85), `test_agree_book.py` (201), `test_ai_branch.py` (64), `test_arm_book.py` (163), `test_arm_split.py` (153), `test_backfill_exit_px.py` (80), `test_best.py` (74), `test_boost.py` (174), `test_branches.py` (421), `test_cost_gap.py` (141), `test_costs.py` (500), `test_costs_cache.py` (82), `test_cut.py` (297), `test_day_shares.py` (45), `test_delist_cases.py` (58), `test_entry_filter.py` (60), `test_entry_gate.py` (160), `test_exit_ceiling.py` (105), `test_exit_grid.py` (83), `test_floor_predict.py` (59), `test_fund_check.py` (111), `test_fund_probe.py` (94), `test_guard.py` (238), `test_guard_fill.py` (75), `test_guard_forward.py` (67), `test_journal_cache.py` (120), `test_long_guard.py` (79), `test_names.py` (227), `test_open_days.py` (50), `test_pair.py` (582), `test_pair_age.py` (158), `test_pair_gate.py` (179), `test_paper.py` (3355), `test_path_screen.py` (247), `test_pick_rule.py` (121), `test_repeat_add.py` (82), `test_repeat_entry.py` (234), `test_reserve_rung.py` (139), `test_short.py` (491), `test_short_adds.py` (189), `test_short_age.py` (148), `test_short_floor.py` (125), `test_short_levcap.py` (193), `test_short_levers.py` (225), `test_short_rules_1003.py` (64), `test_short_rung.py` (237), `test_short_rung_axes.py` (143), `test_short_rung_time.py` (144), `test_short_select.py` (143), `test_short_size.py` (66), `test_short_stop.py` (129), `test_short_take.py` (143), `test_short_weeks.py` (230), `test_short_why.py` (158), `test_slip_x3.py` (76), `test_tail_screen.py` (198), `test_wave_full.py` (67), `test_wave_guard.py` (166)
+- тесты: `test_account_watch.py` (85), `test_agree_book.py` (201), `test_ai_branch.py` (64), `test_arm_book.py` (163), `test_arm_split.py` (153), `test_backfill_exit_px.py` (80), `test_best.py` (74), `test_boost.py` (174), `test_branches.py` (421), `test_compact_row.py` (44), `test_cost_gap.py` (141), `test_costs.py` (500), `test_costs_cache.py` (82), `test_cut.py` (297), `test_day_shares.py` (45), `test_delist_cases.py` (58), `test_entry_filter.py` (60), `test_entry_gate.py` (160), `test_exit_ceiling.py` (105), `test_exit_grid.py` (83), `test_floor_predict.py` (59), `test_fund_check.py` (111), `test_fund_probe.py` (94), `test_guard.py` (238), `test_guard_fill.py` (75), `test_guard_forward.py` (67), `test_journal_cache.py` (120), `test_long_guard.py` (79), `test_names.py` (227), `test_open_days.py` (50), `test_pair.py` (582), `test_pair_age.py` (158), `test_pair_gate.py` (179), `test_paper.py` (3355), `test_path_screen.py` (247), `test_pick_rule.py` (121), `test_repeat_add.py` (82), `test_repeat_entry.py` (234), `test_reserve_rung.py` (139), `test_short.py` (491), `test_short_adds.py` (189), `test_short_age.py` (148), `test_short_floor.py` (125), `test_short_levcap.py` (193), `test_short_levers.py` (225), `test_short_rules_1003.py` (64), `test_short_rung.py` (237), `test_short_rung_axes.py` (143), `test_short_rung_time.py` (144), `test_short_select.py` (143), `test_short_size.py` (66), `test_short_stop.py` (129), `test_short_take.py` (143), `test_short_weeks.py` (230), `test_short_why.py` (158), `test_slip_x3.py` (76), `test_tail_screen.py` (198), `test_wave_full.py` (67), `test_wave_guard.py` (166)
 - отчёты в `out/` (66): DCA-agree-book.md, DCA-arm-book-1m.md, DCA-arms-1m.md, DCA-boost-100.md, DCA-cash-fix.md, DCA-cost-gap.md, DCA-costs-1m.md, DCA-costs-pair-check.md, DCA-costs-slip-p90.md, DCA-cut-check.md, DCA-delist-cases.md, DCA-entry-filter.md, DCA-entry-gate.md, DCA-exit-ceiling.md, DCA-exit-grid.md, DCA-floor-predict.md, DCA-fund-check.md, DCA-fund-probe.md, DCA-guard-fill.md, DCA-guard-forward.md, DCA-guard-sweep.md, DCA-inverse-guard.md, DCA-long-guard.md, DCA-names.md, DCA-pair-age-why.md, DCA-pair-age.md, DCA-pair-gate.md, DCA-pair.md, DCA-paper.md, DCA-path-screen.md, DCA-pick-rule.md, DCA-repeat-add.md, DCA-repeat-entry.md, DCA-reserve-rung.md, DCA-short-adds.md, DCA-short-age.md, DCA-short-floor.md, DCA-short-levcap.md, DCA-short-levers-hold.md, DCA-short-levers.md, DCA-short-rung-axes.md, DCA-short-rung-time.md, DCA-short-rung.md, DCA-short-select.md, DCA-short-size.md, DCA-short-stop.md, DCA-short-supply-1m.md, DCA-short-supply.md, DCA-short-take.md, DCA-short-weeks.md, DCA-short-why.md, DCA-short.md, DCA-slip-x3.md, DCA-smoothing-1m.md, DCA-tail-screen.md, DCA-wave-guard-faith.md, DCA-wave-guard.md, NONCRYPTO-cut.md, NONCRYPTO-hold.md, NONCRYPTO-pair.md, NONCRYPTO-window.md, PUMP-brake.md, REGIME-probe.md, WAVE-episodes.md, WHATIF-short-nocap.md, WHATIF-short.md
 
 ## research/f1_carry — F1 — carry на funding: разложение брутто (гипотеза 3)
@@ -779,10 +779,10 @@
 - `summary.py` · 341 строк — S8.1, этап 1: запись стакана → почасовая сводка (спека 08 §3, §9).
 - `synth.py` · 83 строк — Синтетические сводки часов: заложенный сигнал, который цикл обязан найти.
 - `trades.py` · 1844 строк — Сделки модели: выбор + разбор фактом = одна сущность с состоянием.
-- `train.py` · 4204 строк — S8.2: цикл переобучения модели на стакане (спека 08 §5).
+- `train.py` · 4241 строк — S8.2: цикл переобучения модели на стакане (спека 08 §5).
 - `train_effect.py` · 321 строк — Что даёт обучение: качество сигнала по НОМЕРУ обучения.
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
-- тесты: `test_books.py` (263), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_s8.py` (5990), `test_sheet_supply.py` (117), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64)
+- тесты: `test_books.py` (263), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_s8.py` (6016), `test_sheet_supply.py` (117), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64)
 - отчёты в `out/` (12): CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, negdur-restat-remote.md
 
 ## research/s9_sweep — S9 — перебор правил ситуационной книги по журналу листов
@@ -898,7 +898,7 @@
 ## jobs — очередь заданий серверу (файл = задание, done/ = лог)
 
 - документы: `README.md` — Очередь заданий, `queue-state.md` — 
-- заданий `.job`: 1084, логов `done/*.log`: 1086 (в карту не перечисляются — их читают по имени)
+- заданий `.job`: 1085, логов `done/*.log`: 1087 (в карту не перечисляются — их читают по имени)
 
 ## tools — команды сервера, защита коммитов, хуки
 
@@ -938,6 +938,7 @@
 - `collector_restarts.py` · 44 строк — Почему сборщик перезапускается (28.11), только чтение: строки сторожа о сборщике за 3 часа, убийства ядра по…
 - `costs_timing.py` · 43 строк — Сколько стоит контекст издержек и их наложение на строки книги — по частям (спека 17 §0: «свод» 11.7 с на сер…
 - `dca_journal_size.py` · 45 строк — Сколько весят журналы бумажных DCA-книг (28.11), только чтение: куски каждого журнала, МБ на диске, прирост п…
+- `deploy_force_cycle.py` · 21 строк — Деплой с перезапуском цикла обучения S8 даже во время обучения (03.12).
 - `diag_cycle.py` · 302 строк — Почему молчит цикл обучения: хвост журнала и состояние манифеста.
 - `diag_dca.py` · 49 строк — Идёт ли прогон бумажных DCA-книг и докуда дошёл.
 - `diag_disk.py` · 66 строк — Диски и куда на самом деле пишется запись стакана — одним заданием.

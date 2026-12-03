@@ -1352,6 +1352,13 @@
 - L286 `test_lev_cap_sister_registry_and_records_come_from_capped_core()` — Ветвь потолка плеча (владелец 25.10): `aggr_h_c10` в реестре как сестра Gated с правилом `lev_cap` 10, картам…
 - L345 `test_crowd_sister_registry_and_gate_cuts_crowded_shorts_from_re…` — Ветвь гейта толпы (владелец 25.10): `optimal_h_cr47` — сестра Depth · Short с правилом `crowd` 0.474, картами…
 
+## research/dca_paper/test_compact_row.py · 44 строк
+
+Компактная строка журнала (03.12): то же содержимое, общие объекты имён полей и коротких строк у разных строк…
+
+- L10 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L15 `main()`
+
 ## research/dca_paper/test_cost_gap.py · 141 строк
 
 Проверки разложения разрыва издержек: полосы, стыковка строк с записями, тождество цепочки, вес долларами про…
@@ -4362,7 +4369,7 @@
 - L72 `_write_weights(d, models, seq, skip=None)`
 - L82 `test_frozen_refuses_partial_grid_and_writes_full()`
 
-## research/s8_loop/test_s8.py · 5990 строк
+## research/s8_loop/test_s8.py · 6016 строк
 
 Тесты S8.1. Главные — заглядывание (один тест на ВСЕ признаки, правило M1) и правильность пути (MFE/MAE): на…
 
@@ -4464,7 +4471,8 @@
 - L5545 `test_training_runs_on_a_cadence_not_every_hour()` — Обучение ушло из ЧАСОВОГО пути на объявленную каденцию.
 - L5689 `test_day_brake_blocks_entries_not_reviews()` — Сквозной цикл: тормоз закрывает ВХОДЫ часовых книг, не разбор.
 - L5756 `test_agree_echo_book()` — Согласное эхо: у источника остаётся ровно пересечение рук.
-- L5883 `main()`
+- L5883 `test_train_window_keeps_last_days_by_hour_label()` — Окно обучения (03.12): по меткам часов сетки — последние `days` суток, виды без копий, срез одинаков у призна…
+- L5908 `main()`
 
 ## research/s8_loop/test_sheet_supply.py · 117 строк
 
