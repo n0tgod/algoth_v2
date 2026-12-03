@@ -53,3 +53,13 @@ research/dca_paper/out/daily.log (изменён 12-03 18:41):
   фазы: кэш 1.32 с, решения 0.05 с, реплей 66.93 с, хвост и fav 0.02 с, запись кэша 0.75 с, касса 2.13 с, журнал 0.37 с, свод 1.84 с, артефакт 0.48 с, отчёт 0 с; пик RSS 438 МБ
   фазы: кэш 1.23 с, решения 0.04 с, реплей 59.89 с, хвост и fav 0.02 с, запись кэша 0.76 с, касса 1.97 с, журнал 0.56 с, свод 1.7 с, артефакт 0.46 с, отчёт 0 с; пик RSS 438 МБ
 конец: 2026-12-03T18:41:30Z, код 0
+ВНИМАНИЕ: 2026-12-03T18:41:32Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (13 МБ) research/dca_paper/out/DCA-paper.json (7 МБ) research/dca_paper/out/DCA-short.json (9 МБ)
+публикуется в ветку main:
+ jobs/done/nc91.log  | 51 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/done/nc92.log  | 18 ++++++++++++++++++
+ jobs/queue-state.md |  2 +-
+ 3 files changed, 70 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   291f8fb77..ec0642f13  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
