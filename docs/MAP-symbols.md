@@ -10939,6 +10939,12 @@ HTTPS-API приложения Algoth (спека 15 §7, §7a, этап Y0).
 - L81 `tail_lines(path, n)` — Последние `n` строк файла и заметка о его длине.
 - L97 `main(argv=None)`
 
+## tools/pair_mem.py · 13 строк
+
+Где растёт память общего счёта (03.12), только чтение: строки «память» и шаги последнего прогона `run_pair.py…
+
+- L7 `ROOT = os.path.dirname(os.path.dirname(os.path…`
+
 ## tools/probe_cli_models.py · 56 строк
 
 Какие модели принимает CLI НА ЭТОЙ машине.
