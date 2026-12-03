@@ -53,3 +53,16 @@ research/dca_paper/out/daily.log (изменён 12-03 22:36):
   фазы: кэш 0.93 с, решения 0.03 с, реплей 62.72 с, хвост и fav 0.01 с, запись кэша 0.71 с, касса 1.73 с, журнал 0.42 с, свод 1.64 с, артефакт 0.42 с, отчёт 0 с; пик RSS 438 МБ
   фазы: кэш 1.07 с, решения 0.04 с, реплей 65.39 с, хвост и fav 0.01 с, запись кэша 0.51 с, касса 1.34 с, журнал 0.4 с, свод 1.2 с, артефакт 0.32 с, отчёт 0 с; пик RSS 439 МБ
 конец: 2026-12-03T22:46:08Z, код 0
+публикуется в ветку main:
+ docs/MAP.md         |  2 +-
+ jobs/done/nc93.log  | 51 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/done/nc94.log  | 13 +++++++++++++
+ jobs/done/nc95.done |  1 +
+ jobs/done/nc95.log  | 11 +++++++++++
+ jobs/poke.log       |  1 +
+ jobs/queue-state.md |  2 +-
+ 7 files changed, 79 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   beafea99d..f1c7d1d64  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
