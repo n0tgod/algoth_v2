@@ -5880,6 +5880,31 @@ def test_agree_echo_book():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def test_train_window_keeps_last_days_by_hour_label():
+    """Окно обучения (03.12): по меткам часов сетки — последние `days` суток,
+    виды без копий, срез одинаков у признаков, целей, годности и сетки;
+    короткая сетка и 0 — без среза."""
+    import numpy as np
+    import train as T
+    from datetime import datetime, timedelta
+    t0 = datetime(2026, 9, 1)
+    grid = [(t0 + timedelta(hours=h)).strftime("%Y-%m-%d-%H") for h in range(100 * 24)]
+    S, H, F = 3, len(grid), 2
+    x = np.arange(S * H * F, dtype=float).reshape(S, H, F)
+    tg = {"fwd_4h": np.ones((S, H))}
+    el = np.ones((S, H), dtype=bool)
+    xw, tw, ew, gw = T.train_window(x, tg, el, grid, days=60)
+    ok = (len(gw) == 60 * 24 and gw[-1] == grid[-1] and xw.shape == (S, 60 * 24, F)
+          and tw["fwd_4h"].shape == (S, 60 * 24) and ew.shape == (S, 60 * 24)
+          and np.shares_memory(xw, x) and xw[0, 0, 0] == x[0, H - 60 * 24, 0])
+    check("окно обучения: последние 60 суток по меткам, виды без копий", ok,
+          str((len(gw), xw.shape, gw[0])))
+    a = T.train_window(x, tg, el, grid[:10 * 24][:], days=60)
+    check("окно обучения: сетка короче окна — без среза", a[0] is x)
+    b = T.train_window(x, tg, el, grid, days=0)
+    check("окно обучения: 0 суток — без среза", b[0] is x and b[3] is grid)
+
+
 def main():
     print("сводка часа")
     test_summary_censors_bands_by_reach()
@@ -5979,6 +6004,7 @@ def main():
     test_mem_holders_are_named_when_training_is_deferred()
     test_training_runs_on_a_cadence_not_every_hour()
     test_day_brake_blocks_entries_not_reviews()
+    test_train_window_keeps_last_days_by_hour_label()
     print()
     if FAILED:
         print(f"ПАДЕНИЙ: {len(FAILED)} — {', '.join(FAILED)}")

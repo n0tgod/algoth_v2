@@ -33,7 +33,7 @@ import subprocess
 import sys
 import time
 import warnings
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESEARCH = os.path.dirname(HERE)
@@ -541,6 +541,35 @@ def assemble(mats, horizons=None):
     S, H = mats["mid_close"].shape
     x = np.stack([feats[n] for n in names], axis=-1)    # (S, H, F)
     return x, names, targets, elig
+
+
+# Окно истории обучения (решение владельца 03.12, вариант «2»): модели
+# учатся на последних TRAIN_WINDOW_D сутках сетки, а не на всей записи с
+# августа. На 3011 часах (125 суток) проход шёл ≈ 8 ч при пике 8.1 ГБ, и
+# ядро убивало его в конце (03.12: 03:17, 03:36, 03:44, 12:11 UTC; веса
+# стояли 43 ч), а книги ждали каждую попытку. Матрица для книг (скоринг
+# последнего часа) остаётся целой — режется только то, что видит
+# обучение: оценка прежних весов, канарейка, строки голов, границы
+# новизны новых весов. Довод за 60, а не 90: IC по обучениям плоский
+# (+0.03…+0.07, `train_effect.py`) — история сверх двух месяцев качества
+# не копила, а память машины кончилась.
+TRAIN_WINDOW_D = 60
+
+
+def train_window(x, targets, elig, grid, days=None):
+    """Срез сетки часов до последних `days` суток (по часам сетки, а не по
+    номерам: сетка непрерывна, дыра — NaN). → (x, targets, elig, grid) —
+    виды numpy без копий; `days` 0/None-при-0 или сетка короче — без среза."""
+    days = TRAIN_WINDOW_D if days is None else days
+    if not days or not grid:
+        return x, targets, elig, grid
+    last = datetime.strptime(grid[-1], "%Y-%m-%d-%H")
+    cut = (last - timedelta(days=days)).strftime("%Y-%m-%d-%H")
+    j0 = next((j for j, h in enumerate(grid) if h > cut), 0)
+    if j0 <= 0:
+        return x, targets, elig, grid
+    return (x[:, j0:], {k: v[:, j0:] for k, v in targets.items()},
+            elig[:, j0:], grid[j0:])
 
 
 def flatten(x, y, elig):
@@ -3637,7 +3666,10 @@ def cycle(sum_dir, log_, book_root=SM.BOOK_ROOT):
     prev_models, prev_seq, prev_used = load_prev_models(names)
     if prev_models is not None:
         ts = time.time()
-        nov_lo, nov_hi = novelty_bounds(x, elig)
+        # диапазон обучения — по окну, на котором веса учатся (03.12)
+        _xw, _tw, _ew, _gw = train_window(x, targets, elig, grid)
+        nov_lo, nov_hi = novelty_bounds(_xw, _ew)
+        del _xw, _tw, _ew, _gw
         try:
             booked = run_books(
                 prev_models, prev_seq, prev_used, x=x, mats=mats,
@@ -3709,8 +3741,13 @@ def cycle(sum_dir, log_, book_root=SM.BOOK_ROOT):
     if due and prev_used:
         log_(f"переобучаю: {why}")
     log_(mem_line("перед оценкой прежних весов"))
+    # обучение видит только окно истории (03.12); книги выше уже посчитаны
+    # по целой матрице, ниже матрица целиком не нужна
+    xw, tw, ew, gw = train_window(x, targets, elig, grid)
+    log_(f"окно обучения: последние {TRAIN_WINDOW_D} сут — {len(gw)} ч из {len(grid)}"
+         f" (с {gw[0] if gw else '—'})")
 
-    ic_rows += eval_previous(x, targets, elig, grid, log_)
+    ic_rows += eval_previous(xw, tw, ew, gw, log_)
     log_(mem_line("прежние веса оценены"))
 
     # Проверка на течь и наличие главной цели — РАЗНЫЕ вопросы, и
@@ -3718,7 +3755,7 @@ def cycle(sum_dir, log_, book_root=SM.BOOK_ROOT):
     # конвейер отказывался проверяться именно там, где его только что
     # переписали. Канарейка считается на любой годной цели, а нехватка
     # `fwd_4h` — отдельный гейт ниже.
-    cname = canary_target(targets, elig)
+    cname = canary_target(tw, ew)
     spread, nseed, cvals = 0.0, 1, []
     if not cname:
         med = float("nan")
@@ -3734,7 +3771,7 @@ def cycle(sum_dir, log_, book_root=SM.BOOK_ROOT):
         # дало −0.0719 при пороге 0.05, веса не обновились, и отличить
         # течь от шума было нечем.
         med, spread, nseed, cvals = canary_many(
-            x, targets, elig, grid, SEED0 + len(grid), log_, cname,
+            xw, tw, ew, gw, SEED0 + len(grid), log_, cname,
             CANARY_SEEDS)
     # Поля канарейки собираются ОДИН раз и кладутся всюду одинаково.
     # Прежде они перечислялись в каждой ветке своим списком, и ветка
@@ -3770,8 +3807,8 @@ def cycle(sum_dir, log_, book_root=SM.BOOK_ROOT):
     # то есть боевые веса вели бы контур, который ничего не выбирает.
     # Проба этот гейт проходит НАСКВОЗЬ: её дело — показать, что
     # обучение работает, а не притворяться боевой.
-    main_ok = int((elig & np.isfinite(
-        targets["fwd_4h"])).sum()) >= MIN_TARGET_ROWS
+    main_ok = int((ew & np.isfinite(
+        tw["fwd_4h"])).sum()) >= MIN_TARGET_ROWS
     if not main_ok:
         msg = (f"главной цели fwd_4h нет: ей нужна бета, бете — "
                f"{FB.BETA_MIN} ч годной истории на монету, есть около "
@@ -3789,7 +3826,7 @@ def cycle(sum_dir, log_, book_root=SM.BOOK_ROOT):
     os.makedirs(MODEL_DIR, exist_ok=True)
     ts = time.time()
     if nov_lo is None:
-        nov_lo, nov_hi = novelty_bounds(x, elig)
+        nov_lo, nov_hi = novelty_bounds(xw, ew)
     # Номер обучения — просьба владельца: у каждой сделки должно быть
     # видно, КАКИМ обучением она открыта. Возраст весов для этого не
     # годится (он меняется каждую минуту), час обучения — коряво в
@@ -3811,7 +3848,7 @@ def cycle(sum_dir, log_, book_root=SM.BOOK_ROOT):
     for ai, (arm, fit_fn) in enumerate(ARMS):
         for ti, tgt in enumerate(TARGETS):
             col, tau = QUANT_TARGETS.get(tgt, (tgt, None))
-            xs, ys, _ = flatten(x, targets[col], elig)
+            xs, ys, _ = flatten(xw, tw[col], ew)
             if len(ys) < MIN_TARGET_ROWS:
                 log_(f"{arm}/{tgt}: строк {len(ys)} — пропуск")
                 continue
