@@ -41,6 +41,7 @@
 - `journal/2026-09.md` — Сентябрь 2026
 - `journal/2026-10.md` — Октябрь 2026
 - `journal/2026-11.md` — Ноябрь 2026
+- `journal/2026-12.md` — Декабрь 2026
 - `journal/README.md` — Журнал сессий
 - `legal/privacy.md` — Privacy Policy
 - `legal/risk.md` — Risk Disclosure
