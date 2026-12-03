@@ -3697,28 +3697,28 @@ D1 (спека 14) — дешёвый потолок DCA-лестницы: ре�
 - L2250 `merge_best(parts, n=BEST_N)` — Свести лучшие сделки семейств: объём и убыточные — суммой, позиция — один раз (лучшая копия), первые `n`.
 - L2269 `split_rows(rows, hours=AHEAD_H)` — Наблюдение и пересчёт — ДВА списка, и складывать их нельзя.
 
-## research/dca_paper/run_pair.py · 596 строк
+## research/dca_paper/run_pair.py · 601 строк
 
 Общий счёт: длинная книга и короткая на ОДНОМ депозите.
 
 - L47 `HERE = os.path.dirname(os.path.abspath(__file_…`
 - L48 `ROOT = os.path.dirname(os.path.dirname(HERE))`
-- L73 `MEM_LIMIT_MB = 2400` — Предел памяти прогона. На VPS 7.7 ГБ без свопа, и тяжёлый прогон рядом с часовым циклом убивает НЕ СЕБЯ (OOM…
-- L76 `long_recs(cache=None, log=print)` — Позиции длинных книг из кэша реплея `run_paper`, по книгам.
-- L109 `short_recs(cache=None, log=print)` — Позиции коротких книг `h24` из их кэша, по книгам семейства.
-- L138 `pack(longs, shorts, keys=None)` — Решения общей книги: обе стороны в одном списке, с меткой источника.
-- L154 `gate_shorts(shorts, pk, ctx, log=print)` — Короткие решения под гейтом по ставке funding — правило книги.
-- L202 `collisions(rows, ruler)` — Имена, которые общий счёт держит РАЗОМ длинной и короткой.
-- L219 `_side_series(rows, ruler, side)`
-- L223 `link(rows, ruler)` — Связь дневных денег сторон ВНУТРИ общего счёта.
-- L239 `separate(rows_by_book, dep)` — Те же книги на РАЗДЕЛЬНЫХ счетах — для сравнения с общим.
-- L254 `one_sided(book, lk, sk)` — Какой стороны в общем счёте НЕТ. Пусто — обе на месте.
-- L268 `run(log=print, now=None, journal=None, long_cache=None, short_c…`
-- L384 `_p(x, d=2)`
-- L388 `_u(x)`
-- L392 `report(s)`
-- L566 `publish(name)`
-- L571 `main(argv=None)`
+- L78 `MEM_LIMIT_MB = 3200` — Предел памяти прогона. На VPS 7.7 ГБ без свопа, и тяжёлый прогон рядом с часовым циклом убивает НЕ СЕБЯ (OOM…
+- L81 `long_recs(cache=None, log=print)` — Позиции длинных книг из кэша реплея `run_paper`, по книгам.
+- L114 `short_recs(cache=None, log=print)` — Позиции коротких книг `h24` из их кэша, по книгам семейства.
+- L143 `pack(longs, shorts, keys=None)` — Решения общей книги: обе стороны в одном списке, с меткой источника.
+- L159 `gate_shorts(shorts, pk, ctx, log=print)` — Короткие решения под гейтом по ставке funding — правило книги.
+- L207 `collisions(rows, ruler)` — Имена, которые общий счёт держит РАЗОМ длинной и короткой.
+- L224 `_side_series(rows, ruler, side)`
+- L228 `link(rows, ruler)` — Связь дневных денег сторон ВНУТРИ общего счёта.
+- L244 `separate(rows_by_book, dep)` — Те же книги на РАЗДЕЛЬНЫХ счетах — для сравнения с общим.
+- L259 `one_sided(book, lk, sk)` — Какой стороны в общем счёте НЕТ. Пусто — обе на месте.
+- L273 `run(log=print, now=None, journal=None, long_cache=None, short_c…`
+- L389 `_p(x, d=2)`
+- L393 `_u(x)`
+- L397 `report(s)`
+- L571 `publish(name)`
+- L576 `main(argv=None)`
 
 ## research/dca_paper/run_paper.py · 2002 строк
 
