@@ -11175,6 +11175,12 @@ HTTPS-API приложения Algoth (спека 15 §7, §7a, этап Y0).
 - L34 `check(mdir=MODEL_DIR, asks_out=ASKS_OUT, now=None, log=print, a…` — Состояние обучения; при тревоге — строка и просьба (один раз).
 - L63 `main(argv=None, mdir=MODEL_DIR, asks_out=ASKS_OUT)`
 
+## tools/train_tail.py · 25 строк
+
+Хвост журнала цикла S8 и последний итог обучения (03.12), только чтение.
+
+- L8 `ROOT = os.path.dirname(os.path.dirname(os.path…`
+
 ## tools/unstick_publish.py · 77 строк
 
 Разморозить публикацию: вернуть разрезанный журнал к версии git.

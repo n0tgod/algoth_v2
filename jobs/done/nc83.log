@@ -73,3 +73,15 @@ research/dca_paper/out/daily.log (последние 6 значимых):
   фазы: кэш 0.8 с, решения 0.03 с, реплей 1.19 с, хвост и fav 0.02 с, запись кэша 0.94 с, касса 2.02 с, журнал 0.35 с, свод 1.86 с, артефакт 0.2 с, отчёт 0 с; пик RSS 463 МБ
   изменён 12-03 03:55 UTC
 конец: 2026-12-03T12:11:22Z, код 0
+ВНИМАНИЕ: 2026-12-03T12:11:23Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-short.json (9 МБ)
+публикуется в ветку main:
+ jobs/done/nc83.done                 |  1 +
+ jobs/done/nc83.log                  | 75 +++++++++++++++++++++++++++++++++++++
+ jobs/poke.log                       |  3 ++
+ jobs/queue-state.md                 |  2 +-
+ research/s8_loop/out/day_brake.json |  2 +-
+ 5 files changed, 81 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   63aa4bcb5..7aaf474ec  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
