@@ -1242,7 +1242,78 @@
    "decided_at": 1795852802.879963,
    "born_at": 1795856400.0,
    "status": "live"
+  },
+  {
+   "id": "m13",
+   "key": "optimal_h_m13",
+   "kind": "skip",
+   "rule": {
+    "when": [
+     {
+      "field": "book_rules.fav_bp",
+      "op": "<=",
+      "value": 0.0
+     },
+     {
+      "field": "derived.crowd_bybit_shift_24h",
+      "op": "<=",
+      "value": -0.1
+     },
+     {
+      "field": "price_moves_to_decision.1h_pct",
+      "op": ">=",
+      "value": 1.0
+     }
+    ]
+   },
+   "sig": "{\"W\": null, \"kind\": \"skip\", \"when\": [[\"book_rules.fav_bp\", \"<=\", 0.0], [\"derived.crowd_bybit_shift_24h\", \"<=\", -0.1], [\"price_moves_to_decision.1h_pct\", \">=\", 1.0]]}",
+   "why": "Fresh shorts piling in while price keeps rising is squeeze fuel. The squeeze shows up as an early adverse leg that floors leveraged shorts or forces deep drawdowns.",
+   "text": "Skip shorts where the Bybit crowd swung short by at least 10 points in 24h while the last hour is still up at least 1%.",
+   "source": "lessons:8f8cf1272b",
+   "gate": {
+    "n": 1278,
+    "matched": 87,
+    "mean_matched": -0.1224,
+    "mean_rest": 0.0333,
+    "p_random": 0.0
+   },
+   "decided_at": 1796457603.4958866,
+   "born_at": 1796461200.0,
+   "status": "live"
+  },
+  {
+   "id": "m14",
+   "key": "optimal_h_m14",
+   "kind": "skip",
+   "rule": {
+    "when": [
+     {
+      "field": "book_rules.lev",
+      "op": ">=",
+      "value": 10.0
+     },
+     {
+      "field": "derived.name_floor_share",
+      "op": ">=",
+      "value": 0.35
+     }
+    ]
+   },
+   "sig": "{\"W\": null, \"kind\": \"skip\", \"when\": [[\"book_rules.lev\", \">=\", 10.0], [\"derived.name_floor_share\", \">=\", 0.35]]}",
+   "why": "A high floor share marks names whose intraday swings routinely exceed the floor distance. At 10x or more the floor is close, so the same volatility turns into repeated floor exits (APR, JCT).",
+   "text": "Skip high-leverage shorts on names where the book already hit the floor in a large share of past positions.",
+   "source": "lessons:78cbd0fd97",
+   "gate": {
+    "n": 1278,
+    "matched": 83,
+    "mean_matched": -0.1108,
+    "mean_rest": 0.0319,
+    "p_random": 0.0
+   },
+   "decided_at": 1796457603.4958866,
+   "born_at": 1796461200.0,
+   "status": "live"
   }
  ],
- "updated": "2026-12-04T07:25:55Z"
+ "updated": "2026-12-05T08:00:12Z"
 }
