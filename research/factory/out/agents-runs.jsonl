@@ -2382,3 +2382,7 @@
 {"at": 1796522702.872, "role": "scout", "status": "no-auth", "started": 1796522702.0, "ended": 1796522702.873, "dry": false, "note": "авторизации нет ни одним путём: либо claude auth login (подписка), либо ключ в /root/.anthropic/key (права 600)"}
 {"at": 1796523001.967, "role": "scout", "status": "start", "started": 1796523001.0, "ended": 1796523001.967, "dry": false, "pid": 3597405}
 {"at": 1796523002.449, "role": "scout", "status": "no-auth", "started": 1796523001.0, "ended": 1796523002.449, "dry": false, "note": "авторизации нет ни одним путём: либо claude auth login (подписка), либо ключ в /root/.anthropic/key (права 600)"}
+{"at": 1796523302.262, "role": "brief", "status": "start", "started": 1796523302.0, "ended": 1796523302.262, "dry": false, "pid": 3599103}
+{"at": 1796523302.894, "role": "brief", "status": "no-auth", "started": 1796523302.0, "ended": 1796523302.894, "dry": false, "note": "авторизации нет ни одним путём: либо claude auth login (подписка), либо ключ в /root/.anthropic/key (права 600)"}
+{"at": 1796523601.582, "role": "brief", "status": "start", "started": 1796523601.0, "ended": 1796523601.582, "dry": false, "pid": 3600621}
+{"at": 1796523602.013, "role": "brief", "status": "no-auth", "started": 1796523601.0, "ended": 1796523602.013, "dry": false, "note": "авторизации нет ни одним путём: либо claude auth login (подписка), либо ключ в /root/.anthropic/key (права 600)"}
