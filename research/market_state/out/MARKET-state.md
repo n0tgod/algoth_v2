@@ -1,16 +1,16 @@
 # Состояние рынка (спека 19 §3b)
 
-Срез 2026-12-08T02:14:15Z, прогон 850.8 с, строк записано 2249 (из них докачка 0).
+Срез 2026-12-08T03:14:22Z, прогон 860.4 с, строк записано 2229 (из них докачка 0).
 
 | источник | имён получено | из | % |
 |---|---|---|---|
 | bybit | 843 | 843 | 100.0 |
 | binance | 458 | 458 | 100.0 |
-| okx | 480 | 485 | 99.0 |
+| okx | 481 | 486 | 99.0 |
 
-Рынок: fng 7, fng_label Extreme Fear, btc_dom 54.22, mcap_usd 1743504220550, mcap_24h_pct -2.82, insurance_usdt 545352327, stables_usd 280967340220, trending ['TRUMP', 'BTC', 'PENGU', 'QTC', 'CASHCAT', 'STRK', 'ALGO', 'ETH', 'SOL', 'PEARL', 'ICP', 'QRL', 'TAO', 'ZRO', 'XMR']
+Рынок: fng 7, fng_label Extreme Fear, btc_dom 54.13, mcap_usd 1735325295951, mcap_24h_pct -3.89, insurance_usdt 545352801, stables_usd 281082794638, trending ['CASHCAT', 'BTC', 'STRK', 'PENGU', 'NEAR', 'PEARL', 'SOL', 'ALGO', 'XRP', 'QTC', 'AERO', 'SKYAI', 'EIGEN', 'DOT', 'VVV']
 
 Толпа в лонге сильнее всего: NVDAUSDT 0.85, MELANIAUSDT 0.83, EVAAUSDT 0.82, MNTUSDT 0.82, GOOGLUSDT 0.81, INTCUSDT 0.80, XAGUSDT 0.79, MRKUSDT 0.79, XRPUSDT 0.78, MYXUSDT 0.78
-Толпа в шорте сильнее всего: HMSTRUSDT 0.28, POWERUSDT 0.31, SOSOUSDT 0.31, BTWUSDT 0.31, FIGHTUSDT 0.32, ILMNUSDT 0.35, VKTXUSDT 0.35, KODEX200USDT 0.36, ETNUSDT 0.37, KIIUSDT 0.38
+Толпа в шорте сильнее всего: HMSTRUSDT 0.28, FIGHTUSDT 0.31, BTWUSDT 0.32, SOSOUSDT 0.33, POWERUSDT 0.33, ZETAUSDT 0.35, VKTXUSDT 0.36, ETNUSDT 0.36, ANETUSDT 0.36, SNDQUSDT 0.38
 
-Событий за сутки: 9.
+Событий за сутки: 10.
