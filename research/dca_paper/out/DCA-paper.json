@@ -2049,8 +2049,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 30.6496,
-      "mark_frac": -0.061002,
-      "mark_usd": -1.8697,
+      "mark_frac": -0.076725,
+      "mark_usd": -2.3516,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -2072,7 +2072,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -2083,6 +2083,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 30.6496,
+      "mark_frac": 0.013077,
+      "mark_usd": 0.4008,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -2163,9 +2199,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.87,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -1.95,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -4151,8 +4187,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.061002,
-      "mark_usd": -1.9063,
+      "mark_frac": -0.076725,
+      "mark_usd": -2.3977,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -4174,7 +4210,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -4185,6 +4221,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": 0.013077,
+      "mark_usd": 0.4087,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -4265,9 +4337,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.91,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -1.99,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -6793,8 +6865,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 36.8235,
-      "mark_frac": -0.061002,
-      "mark_usd": -2.2463,
+      "mark_frac": -0.076725,
+      "mark_usd": -2.8253,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -6816,7 +6888,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -6827,6 +6899,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 36.6256,
+      "mark_frac": 0.013077,
+      "mark_usd": 0.479,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -6907,9 +7015,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -2.25,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -2.35,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -9435,8 +9543,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.061002,
-      "mark_usd": -1.9063,
+      "mark_frac": -0.076725,
+      "mark_usd": -2.3977,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -9458,7 +9566,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -9469,6 +9577,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": 0.013077,
+      "mark_usd": 0.4087,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -9549,9 +9693,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.91,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -1.99,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -12112,8 +12256,8 @@
       "book": null,
       "lev": 1.084,
       "margin": 34.8158,
-      "mark_frac": 0.052915,
-      "mark_usd": 1.8423,
+      "mark_frac": 0.051576,
+      "mark_usd": 1.7957,
       "entry_px": 0.1306,
       "avg": 0.12954148977228902,
       "depth": 2,
@@ -12130,7 +12274,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -12153,8 +12297,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.8158,
-      "mark_frac": 0.01037,
-      "mark_usd": 0.361,
+      "mark_frac": 0.011458,
+      "mark_usd": 0.3989,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -12166,7 +12310,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -12189,8 +12333,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 34.5387,
-      "mark_frac": -0.061002,
-      "mark_usd": -2.1069,
+      "mark_frac": -0.076725,
+      "mark_usd": -2.65,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -12212,7 +12356,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -12223,6 +12367,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 34.5634,
+      "mark_frac": 0.013077,
+      "mark_usd": 0.452,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -12303,9 +12483,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.1,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": -0.0,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -14866,8 +15046,8 @@
       "book": null,
       "lev": 1.084,
       "margin": 31.25,
-      "mark_frac": 0.052915,
-      "mark_usd": 1.6536,
+      "mark_frac": 0.051576,
+      "mark_usd": 1.6118,
       "entry_px": 0.1306,
       "avg": 0.12954148977228902,
       "depth": 2,
@@ -14884,7 +15064,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -14907,8 +15087,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.01037,
-      "mark_usd": 0.3241,
+      "mark_frac": 0.011458,
+      "mark_usd": 0.358,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -14920,7 +15100,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -14943,8 +15123,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.061002,
-      "mark_usd": -1.9063,
+      "mark_frac": -0.076725,
+      "mark_usd": -2.3977,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -14966,7 +15146,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -14977,6 +15157,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": 0.013077,
+      "mark_usd": 0.4087,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -15057,9 +15273,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.07,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": -0.02,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -17645,8 +17861,8 @@
       "book": null,
       "lev": 1.084,
       "margin": 194.809,
-      "mark_frac": 0.052915,
-      "mark_usd": 10.3083,
+      "mark_frac": 0.051576,
+      "mark_usd": 10.0475,
       "entry_px": 0.1306,
       "avg": 0.12954148977228902,
       "depth": 2,
@@ -17663,7 +17879,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -17686,8 +17902,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 194.809,
-      "mark_frac": 0.01037,
-      "mark_usd": 2.0201,
+      "mark_frac": 0.011458,
+      "mark_usd": 2.232,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -17699,7 +17915,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -17722,8 +17938,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 193.9081,
-      "mark_frac": -0.061002,
-      "mark_usd": -11.8288,
+      "mark_frac": -0.076725,
+      "mark_usd": -14.8776,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -17745,7 +17961,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -17756,6 +17972,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 193.9947,
+      "mark_frac": 0.013077,
+      "mark_usd": 2.5369,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -17836,9 +18088,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.5,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": -0.06,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -20419,8 +20671,8 @@
       "book": null,
       "lev": 1.084,
       "margin": 181.25,
-      "mark_frac": 0.052915,
-      "mark_usd": 9.5909,
+      "mark_frac": 0.051576,
+      "mark_usd": 9.3482,
       "entry_px": 0.1306,
       "avg": 0.12954148977228902,
       "depth": 2,
@@ -20437,7 +20689,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -20460,8 +20712,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.01037,
-      "mark_usd": 1.8795,
+      "mark_frac": 0.011458,
+      "mark_usd": 2.0767,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -20473,7 +20725,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -20496,8 +20748,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 181.25,
-      "mark_frac": -0.061002,
-      "mark_usd": -11.0567,
+      "mark_frac": -0.076725,
+      "mark_usd": -13.9064,
       "entry_px": 0.027798,
       "avg": 0.027305569573915774,
       "depth": 3,
@@ -20519,7 +20771,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -20530,6 +20782,42 @@
        "floor_px": 0.0027305569573915773,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 181.25,
+      "mark_frac": 0.013077,
+      "mark_usd": 2.3702,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.0,
+       "floor_px": 0.008381,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -20610,9 +20898,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.41,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": -0.11,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -22633,8 +22921,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 29.2023,
-      "mark_frac": -0.192926,
-      "mark_usd": -5.6339,
+      "mark_frac": -0.242651,
+      "mark_usd": -7.086,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -22656,7 +22944,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -22667,6 +22955,42 @@
        "floor_px": 0.01759376127230004,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 29.2023,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.224,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996463,
+       "floor_px": 0.019268237129596816,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -22711,9 +23035,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -5.63,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -4.86,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -24784,8 +25108,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -6.0289,
+      "mark_frac": -0.242651,
+      "mark_usd": -7.5828,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -24807,7 +25131,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -24818,6 +25142,42 @@
        "floor_px": 0.017593761272300036,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 31.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.38,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996465,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -24862,9 +25222,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -6.03,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -5.2,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -27390,8 +27750,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 37.064,
-      "mark_frac": -0.192926,
-      "mark_usd": -7.1506,
+      "mark_frac": -0.242651,
+      "mark_usd": -8.9936,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -27413,7 +27773,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -27424,6 +27784,42 @@
        "floor_px": 0.017593761272300036,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 36.865,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.8076,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996468,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -27504,9 +27900,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -7.15,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -6.19,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -30027,8 +30423,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -6.0289,
+      "mark_frac": -0.242651,
+      "mark_usd": -7.5828,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -30050,7 +30446,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -30061,6 +30457,42 @@
        "floor_px": 0.017593761272300036,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 31.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.38,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996465,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -30141,9 +30573,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -6.03,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -5.2,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -32704,8 +33136,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 38.2665,
-      "mark_frac": 0.427927,
-      "mark_usd": 16.3752,
+      "mark_frac": 0.417099,
+      "mark_usd": 15.9609,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -32722,7 +33154,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -32745,8 +33177,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 38.2665,
-      "mark_frac": 0.01037,
-      "mark_usd": 0.3968,
+      "mark_frac": 0.011458,
+      "mark_usd": 0.4384,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -32758,7 +33190,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -32781,8 +33213,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 38.0304,
-      "mark_frac": -0.192926,
-      "mark_usd": -7.3371,
+      "mark_frac": -0.242651,
+      "mark_usd": -9.2281,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -32804,7 +33236,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -32815,6 +33247,42 @@
        "floor_px": 0.017593761272300036,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 38.1028,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.9019,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996447,
+       "floor_px": 0.019268237129596803,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -32895,9 +33363,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 9.43,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 10.07,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -35453,8 +35921,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 31.25,
-      "mark_frac": 0.427927,
-      "mark_usd": 13.3727,
+      "mark_frac": 0.417099,
+      "mark_usd": 13.0344,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -35471,7 +35939,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -35494,8 +35962,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.01037,
-      "mark_usd": 0.3241,
+      "mark_frac": 0.011458,
+      "mark_usd": 0.358,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -35507,7 +35975,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -35530,8 +35998,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -6.0289,
+      "mark_frac": -0.242651,
+      "mark_usd": -7.5828,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -35553,7 +36021,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -35564,6 +36032,42 @@
        "floor_px": 0.017593761272300036,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 31.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.38,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996465,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -35644,9 +36148,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 7.67,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 8.19,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -38212,8 +38716,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 207.7384,
-      "mark_frac": 0.427927,
-      "mark_usd": 88.8969,
+      "mark_frac": 0.417099,
+      "mark_usd": 86.6475,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -38230,7 +38734,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -38253,8 +38757,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 207.7384,
-      "mark_frac": 0.01037,
-      "mark_usd": 2.1542,
+      "mark_frac": 0.011458,
+      "mark_usd": 2.3802,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -38266,7 +38770,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -38289,8 +38793,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 206.9929,
-      "mark_frac": -0.192926,
-      "mark_usd": -39.9344,
+      "mark_frac": -0.242651,
+      "mark_usd": -50.227,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -38312,7 +38816,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -38323,6 +38827,42 @@
        "floor_px": 0.017593761272300036,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 207.2275,
+      "mark_frac": 0.076159,
+      "mark_usd": 15.7822,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.01209693014399646,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -38403,9 +38943,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 51.12,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 54.58,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -40971,8 +41511,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 181.25,
-      "mark_frac": 0.427927,
-      "mark_usd": 77.5618,
+      "mark_frac": 0.417099,
+      "mark_usd": 75.5992,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -40989,7 +41529,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -41012,8 +41552,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.01037,
-      "mark_usd": 1.8795,
+      "mark_frac": 0.011458,
+      "mark_usd": 2.0767,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -41025,7 +41565,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -41048,8 +41588,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 181.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -34.9679,
+      "mark_frac": -0.242651,
+      "mark_usd": -43.9805,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -41071,7 +41611,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -41082,6 +41622,42 @@
        "floor_px": 0.017593761272300036,
        "term_ts": 1796890473.2,
        "depth": 3,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 181.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 13.8038,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996458,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
        "side": "long",
        "floor_frac": 0.1
       },
@@ -41162,9 +41738,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 44.47,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 47.5,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -42435,8 +43011,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 7.6353,
-      "mark_frac": 0.427927,
-      "mark_usd": 3.2674,
+      "mark_frac": 0.417099,
+      "mark_usd": 3.1847,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -42453,7 +43029,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -42476,8 +43052,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 9.1784,
-      "mark_frac": -0.192926,
-      "mark_usd": -1.7707,
+      "mark_frac": -0.242651,
+      "mark_usd": -2.2271,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -42499,7 +43075,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -42514,12 +43090,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 9.5913,
+      "mark_frac": 0.076159,
+      "mark_usd": 0.7305,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996458,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 1.5,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 1.69,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -43780,8 +44392,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 7.8125,
-      "mark_frac": 0.427927,
-      "mark_usd": 3.3432,
+      "mark_frac": 0.417099,
+      "mark_usd": 3.2586,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -43798,7 +44410,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -43821,8 +44433,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 7.8125,
-      "mark_frac": -0.192926,
-      "mark_usd": -1.5072,
+      "mark_frac": -0.242651,
+      "mark_usd": -1.8957,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -43844,7 +44456,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -43859,12 +44471,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 7.8125,
+      "mark_frac": 0.076159,
+      "mark_usd": 0.595,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996465,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 1.84,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 1.96,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -45130,8 +45778,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 10.8301,
-      "mark_frac": 0.427927,
-      "mark_usd": 4.6345,
+      "mark_frac": 0.417099,
+      "mark_usd": 4.5172,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -45148,7 +45796,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -45171,8 +45819,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 11.048,
-      "mark_frac": -0.192926,
-      "mark_usd": -2.1314,
+      "mark_frac": -0.242651,
+      "mark_usd": -2.6808,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -45194,7 +45842,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -45209,12 +45857,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 11.1042,
+      "mark_frac": 0.076159,
+      "mark_usd": 0.8457,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.01209693014399645,
+       "floor_px": 0.019268237129596806,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 2.5,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 2.68,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -46480,8 +47164,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 7.8125,
-      "mark_frac": 0.427927,
-      "mark_usd": 3.3432,
+      "mark_frac": 0.417099,
+      "mark_usd": 3.2586,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -46498,7 +47182,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -46521,8 +47205,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 7.8125,
-      "mark_frac": -0.192926,
-      "mark_usd": -1.5072,
+      "mark_frac": -0.242651,
+      "mark_usd": -1.8957,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -46544,7 +47228,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -46559,12 +47243,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 7.8125,
+      "mark_frac": 0.076159,
+      "mark_usd": 0.595,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996465,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 1.84,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 1.96,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -47835,8 +48555,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 44.8883,
-      "mark_frac": 0.427927,
-      "mark_usd": 19.2089,
+      "mark_frac": 0.417099,
+      "mark_usd": 18.7229,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -47853,7 +48573,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -47876,8 +48596,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 45.2928,
-      "mark_frac": -0.192926,
-      "mark_usd": -8.7382,
+      "mark_frac": -0.242651,
+      "mark_usd": -10.9904,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -47899,7 +48619,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -47914,12 +48634,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 45.3969,
+      "mark_frac": 0.076159,
+      "mark_usd": 3.4574,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996458,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 10.47,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 11.19,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -49190,8 +49946,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 35.0,
-      "mark_frac": 0.427927,
-      "mark_usd": 14.9774,
+      "mark_frac": 0.417099,
+      "mark_usd": 14.5985,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -49208,7 +49964,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -49231,8 +49987,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 35.0,
-      "mark_frac": -0.192926,
-      "mark_usd": -6.7524,
+      "mark_frac": -0.242651,
+      "mark_usd": -8.4928,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -49254,7 +50010,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -49269,12 +50025,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 35.0,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.6656,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996461,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 8.22,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 8.77,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -50545,8 +51337,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 450.8601,
-      "mark_frac": 0.427927,
-      "mark_usd": 192.9352,
+      "mark_frac": 0.417099,
+      "mark_usd": 188.0534,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -50563,7 +51355,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -50586,8 +51378,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 454.9378,
-      "mark_frac": -0.192926,
-      "mark_usd": -87.7694,
+      "mark_frac": -0.242651,
+      "mark_usd": -110.3912,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -50609,7 +51401,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -50624,12 +51416,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 455.9867,
+      "mark_frac": 0.076159,
+      "mark_usd": 34.7274,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.01209693014399646,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 105.17,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 112.39,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -51900,8 +52728,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 351.25,
-      "mark_frac": 0.427927,
-      "mark_usd": 150.3093,
+      "mark_frac": 0.417099,
+      "mark_usd": 146.5061,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -51918,7 +52746,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -51941,8 +52769,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 351.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -67.7653,
+      "mark_frac": -0.242651,
+      "mark_usd": -85.2312,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -51964,7 +52792,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -51979,12 +52807,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 351.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 26.7507,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996447,
+       "floor_px": 0.019268237129596803,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 82.54,
-    "priced": 2,
-    "at": 1796717761.9147582,
+    "mark_usd": 88.03,
+    "priced": 3,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -52795,8 +53659,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 12.5055,
-      "mark_frac": -0.192926,
-      "mark_usd": -2.4126,
+      "mark_frac": -0.242651,
+      "mark_usd": -3.0345,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -52818,7 +53682,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -52833,12 +53697,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 12.5055,
+      "mark_frac": 0.076159,
+      "mark_usd": 0.9524,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996468,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": -2.41,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -2.08,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -53520,7 +54420,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1796717761.9147582,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -54561,8 +55461,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 28.0472,
-      "mark_frac": -0.192926,
-      "mark_usd": -5.411,
+      "mark_frac": -0.242651,
+      "mark_usd": -6.8057,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -54584,7 +55484,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -54599,12 +55499,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 27.8968,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.1246,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996468,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": -5.41,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -4.68,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -55645,8 +56581,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -6.0289,
+      "mark_frac": -0.242651,
+      "mark_usd": -7.5828,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -55668,7 +56604,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -55683,12 +56619,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 31.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.38,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996465,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": -6.03,
-    "priced": 1,
-    "at": 1796717761.9147582,
+    "mark_usd": -5.2,
+    "priced": 2,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -56759,8 +57731,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 31.0726,
-      "mark_frac": 0.427927,
-      "mark_usd": 13.2968,
+      "mark_frac": 0.417099,
+      "mark_usd": 12.9604,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -56777,7 +57749,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -56800,8 +57772,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.0726,
-      "mark_frac": 0.01037,
-      "mark_usd": 0.3222,
+      "mark_frac": 0.011458,
+      "mark_usd": 0.356,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -56813,7 +57785,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -56836,8 +57808,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 30.8893,
-      "mark_frac": -0.192926,
-      "mark_usd": -5.9594,
+      "mark_frac": -0.242651,
+      "mark_usd": -7.4953,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -56859,7 +57831,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -56874,12 +57846,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 30.945,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.3567,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996458,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 7.66,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 8.18,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -57950,8 +58958,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 31.25,
-      "mark_frac": 0.427927,
-      "mark_usd": 13.3727,
+      "mark_frac": 0.417099,
+      "mark_usd": 13.0344,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -57968,7 +58976,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -57991,8 +58999,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.01037,
-      "mark_usd": 0.3241,
+      "mark_frac": 0.011458,
+      "mark_usd": 0.358,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -58004,7 +59012,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -58027,8 +59035,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -6.0289,
+      "mark_frac": -0.242651,
+      "mark_usd": -7.5828,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -58050,7 +59058,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -58065,12 +59073,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 31.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 2.38,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996465,
+       "floor_px": 0.01926823712959682,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 7.67,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 8.19,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   },
@@ -59141,8 +60185,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 180.6635,
-      "mark_frac": 0.427927,
-      "mark_usd": 77.3108,
+      "mark_frac": 0.417099,
+      "mark_usd": 75.3546,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -59159,7 +60203,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -59182,8 +60226,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 180.6635,
-      "mark_frac": 0.01037,
-      "mark_usd": 1.8735,
+      "mark_frac": 0.011458,
+      "mark_usd": 2.07,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -59195,7 +60239,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -59218,8 +60262,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 180.0367,
-      "mark_frac": -0.192926,
-      "mark_usd": -34.7338,
+      "mark_frac": -0.242651,
+      "mark_usd": -43.6861,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -59241,7 +60285,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -59256,12 +60300,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 180.2408,
+      "mark_frac": 0.076159,
+      "mark_usd": 13.7269,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996458,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 44.45,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 47.47,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "compound"
    }
   },
@@ -60332,8 +61412,8 @@
       "book": null,
       "lev": 8.767,
       "margin": 181.25,
-      "mark_frac": 0.427927,
-      "mark_usd": 77.5618,
+      "mark_frac": 0.417099,
+      "mark_usd": 75.5992,
       "entry_px": 0.1306,
       "avg": 0.129541489772289,
       "depth": 2,
@@ -60350,7 +61430,7 @@
        ]
       ],
       "fav_bp": 733.62,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -60373,8 +61453,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.01037,
-      "mark_usd": 1.8795,
+      "mark_frac": 0.011458,
+      "mark_usd": 2.0767,
       "entry_px": 0.1379,
       "avg": 0.1379,
       "depth": 1,
@@ -60386,7 +61466,7 @@
        ]
       ],
       "fav_bp": 439.99,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718600.0,
       "sched_end": 1796735474.3,
       "cut_why": null,
       "book_end": null,
@@ -60409,8 +61489,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 181.25,
-      "mark_frac": -0.192926,
-      "mark_usd": -34.9679,
+      "mark_frac": -0.242651,
+      "mark_usd": -43.9805,
       "entry_px": 0.027798,
       "avg": 0.02730556957391577,
       "depth": 3,
@@ -60432,7 +61512,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796717700.0,
+      "last_ts": 1796718540.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -60447,12 +61527,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "ZETAUSDT",
+      "at": 1796717675.2,
+      "side": "long",
+      "book": null,
+      "lev": 5.824,
+      "margin": 181.25,
+      "mark_frac": 0.076159,
+      "mark_usd": 13.8038,
+      "entry_px": 0.08381,
+      "avg": 0.08381,
+      "depth": 1,
+      "fills": [
+       [
+        1796717700.0,
+        0.08381,
+        0.2
+       ]
+      ],
+      "fav_bp": 2274.76,
+      "last_ts": 1796718600.0,
+      "sched_end": 1796976875.2,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.08381,
+       "take_px": 0.12193952712,
+       "liq_px": 0.012096930143996458,
+       "floor_px": 0.019268237129596813,
+       "term_ts": 1796976875.2,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 44.47,
-    "priced": 3,
-    "at": 1796717761.9147582,
+    "mark_usd": 47.5,
+    "priced": 4,
+    "at": 1796718609.3727074,
     "sizing": "fixed"
    }
   }
@@ -72535,9 +73651,9 @@
    ]
   }
  },
- "positions": 7855,
- "replayed": 17,
- "skipped": 1,
+ "positions": 7856,
+ "replayed": 18,
+ "skipped": 0,
  "window": {
   "from": "2026-08-08 18:07",
   "to": "2026-12-08 08:14",
@@ -72550,11 +73666,11 @@
  "cells": {
   "safe:100": {
    "sizing": "compound",
-   "taken": 108,
+   "taken": 109,
    "no_cash": 1967,
    "too_small": 27,
-   "take_share": 0.0514,
-   "final": -0.0379,
+   "take_share": 0.0518,
+   "final": -0.0387,
    "max_dd": -0.2884,
    "day_median": -0.00194,
    "day_worst": -0.0782,
@@ -82146,23 +83262,23 @@
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
-   "fp": "16c42bc2eed7",
-   "pnl_taken": -0.0467,
-   "names": 89,
+   "fp": "acb3ce89c71d",
+   "pnl_taken": -0.0494,
+   "names": 90,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.7,
-   "final_wo_top": -0.165,
+   "final_wo_top": -0.1658,
    "top_trade": 12.87,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 2
   },
   "safe:100:fixed": {
    "sizing": "fixed",
-   "taken": 97,
+   "taken": 98,
    "no_cash": 1975,
    "too_small": 30,
-   "take_share": 0.0461,
-   "final": -0.0662,
+   "take_share": 0.0466,
+   "final": -0.0671,
    "max_dd": -0.2685,
    "day_median": -0.00169,
    "day_worst": -0.0697,
@@ -91524,23 +92640,23 @@
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
-   "fp": "870b5c5edc26",
-   "pnl_taken": -0.2119,
-   "names": 80,
+   "fp": "35ae0d81697a",
+   "pnl_taken": -0.2146,
+   "names": 81,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": -0.1754,
+   "final_wo_top": -0.1762,
    "top_trade": 10.22,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 2
   },
   "safe:1000": {
    "sizing": "compound",
-   "taken": 578,
+   "taken": 579,
    "no_cash": 1500,
    "too_small": 24,
-   "take_share": 0.275,
-   "final": 0.1698,
+   "take_share": 0.2753,
+   "final": 0.1697,
    "max_dd": -0.1113,
    "day_median": -3e-05,
    "day_worst": -0.0429,
@@ -101077,23 +102193,23 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "98056dedb1dd",
-   "pnl_taken": 5.1612,
+   "fp": "84729e28c481",
+   "pnl_taken": 5.1585,
    "names": 312,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.84,
-   "final_wo_top": 0.1569,
+   "final_wo_top": 0.1568,
    "top_trade": 12.12,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 2
   },
   "safe:1000:fixed": {
    "sizing": "fixed",
-   "taken": 610,
+   "taken": 611,
    "no_cash": 1462,
    "too_small": 30,
-   "take_share": 0.2902,
-   "final": 0.1765,
+   "take_share": 0.2905,
+   "final": 0.1764,
    "max_dd": -0.1115,
    "day_median": -4e-05,
    "day_worst": -0.0423,
@@ -110605,22 +111721,22 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "80ccb1ace116",
-   "pnl_taken": 5.647,
+   "fp": "6d27ff1ee7b9",
+   "pnl_taken": 5.6444,
    "names": 316,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": 0.1656,
+   "final_wo_top": 0.1655,
    "top_trade": 10.22,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 2
   },
   "safe:10000": {
    "sizing": "compound",
-   "taken": 1961,
+   "taken": 1962,
    "no_cash": 117,
    "too_small": 24,
-   "take_share": 0.9329,
+   "take_share": 0.933,
    "final": 0.106,
    "max_dd": -0.0475,
    "day_median": 1e-05,
@@ -119753,19 +120869,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "ea540f13ce35",
-   "pnl_taken": 32.9168,
+   "fp": "2adb4a96c8ac",
+   "pnl_taken": 32.9139,
    "names": 487,
    "top_sym": "SKLUSDT",
    "top_pnl": 14.6,
    "final_wo_top": 0.1046,
    "top_trade": 11.34,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "safe:10000:fixed": {
    "sizing": "fixed",
-   "taken": 1954,
+   "taken": 1955,
    "no_cash": 118,
    "too_small": 30,
    "take_share": 0.9296,
@@ -128921,19 +130037,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "ff96ccc6be5a",
-   "pnl_taken": 32.8126,
+   "fp": "2c6b0098d0e0",
+   "pnl_taken": 32.8097,
    "names": 487,
    "top_sym": "SKLUSDT",
    "top_pnl": 13.8,
-   "final_wo_top": 0.1012,
+   "final_wo_top": 0.1011,
    "top_trade": 10.22,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "safe:100000": {
    "sizing": "compound",
-   "taken": 2098,
+   "taken": 2099,
    "no_cash": 0,
    "too_small": 4,
    "take_share": 0.9981,
@@ -128941,7 +130057,7 @@
    "max_dd": -0.0288,
    "day_median": 1e-05,
    "day_worst": -0.0165,
-   "day_green": 0.534,
+   "day_green": 0.525,
    "days": 118,
    "open_mean": 31.6,
    "open_median": 5.0,
@@ -138139,19 +139255,19 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "c8060f90329f",
-   "pnl_taken": 38.0647,
+   "fp": "3d03914f25ae",
+   "pnl_taken": 38.0618,
    "names": 506,
    "top_sym": "IRYSUSDT",
    "top_pnl": 83.99,
    "final_wo_top": 0.0695,
    "top_trade": 63.56,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "safe:100000:fixed": {
    "sizing": "fixed",
-   "taken": 2097,
+   "taken": 2098,
    "no_cash": 0,
    "too_small": 5,
    "take_share": 0.9976,
@@ -138159,7 +139275,7 @@
    "max_dd": -0.0275,
    "day_median": 1e-05,
    "day_worst": -0.0153,
-   "day_green": 0.534,
+   "day_green": 0.525,
    "days": 118,
    "open_mean": 31.5,
    "open_median": 5.0,
@@ -147352,24 +148468,24 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "f974aa539b0d",
-   "pnl_taken": 38.0691,
+   "fp": "e9d12211d39a",
+   "pnl_taken": 38.0662,
    "names": 506,
    "top_sym": "SKLUSDT",
    "top_pnl": 80.06,
    "final_wo_top": 0.0682,
    "top_trade": 59.28,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "optimal:100": {
    "sizing": "compound",
-   "taken": 109,
+   "taken": 110,
    "no_cash": 1983,
    "too_small": 24,
-   "take_share": 0.0515,
-   "final": -0.1219,
-   "max_dd": -0.8199,
+   "take_share": 0.052,
+   "final": -0.1141,
+   "max_dd": -0.8184,
    "day_median": -0.00308,
    "day_worst": -1.1985,
    "day_green": 0.436,
@@ -156395,24 +157511,24 @@
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
-   "fp": "dd35bf0297a3",
-   "pnl_taken": 1.7938,
-   "names": 91,
+   "fp": "a9455f7c3eee",
+   "pnl_taken": 1.8202,
+   "names": 92,
    "top_sym": "RLCUSDT",
    "top_pnl": 199.85,
-   "final_wo_top": -2.1204,
+   "final_wo_top": -2.1127,
    "top_trade": 188.38,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 1
   },
   "optimal:100:fixed": {
    "sizing": "fixed",
-   "taken": 136,
+   "taken": 137,
    "no_cash": 1954,
    "too_small": 26,
-   "take_share": 0.0643,
-   "final": 0.2925,
-   "max_dd": -0.5889,
+   "take_share": 0.0647,
+   "final": 0.3007,
+   "max_dd": -0.5862,
    "day_median": -0.00107,
    "day_worst": -0.4396,
    "day_green": 0.474,
@@ -164838,23 +165954,23 @@
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
-   "fp": "09ddf4e5a007",
-   "pnl_taken": 0.9359,
-   "names": 111,
+   "fp": "345692510224",
+   "pnl_taken": 0.9624,
+   "names": 112,
    "top_sym": "BRUSDT",
    "top_pnl": 124.25,
-   "final_wo_top": -0.95,
+   "final_wo_top": -0.9418,
    "top_trade": 112.04,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 1
   },
   "optimal:1000": {
    "sizing": "compound",
-   "taken": 587,
+   "taken": 588,
    "no_cash": 1507,
    "too_small": 22,
-   "take_share": 0.2774,
-   "final": 0.1725,
+   "take_share": 0.2778,
+   "final": 0.1735,
    "max_dd": -0.3297,
    "day_median": -0.00033,
    "day_worst": -0.1447,
@@ -173856,23 +174972,23 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "134089ba4ceb",
-   "pnl_taken": 6.1886,
+   "fp": "aec109fe0149",
+   "pnl_taken": 6.215,
    "names": 313,
    "top_sym": "BRUSDT",
    "top_pnl": 105.63,
-   "final_wo_top": 0.0669,
+   "final_wo_top": 0.0679,
    "top_trade": 128.01,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 2
   },
   "optimal:1000:fixed": {
    "sizing": "fixed",
-   "taken": 636,
+   "taken": 637,
    "no_cash": 1454,
    "too_small": 26,
-   "take_share": 0.3006,
-   "final": 0.2461,
+   "take_share": 0.3009,
+   "final": 0.2469,
    "max_dd": -0.3031,
    "day_median": -0.0002,
    "day_worst": -0.1164,
@@ -182834,23 +183950,23 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "01297d6e9f05",
-   "pnl_taken": 7.8748,
+   "fp": "5dd18591b968",
+   "pnl_taken": 7.9013,
    "names": 324,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
-   "final_wo_top": 0.1531,
+   "final_wo_top": 0.1539,
    "top_trade": 112.04,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 2
   },
   "optimal:10000": {
    "sizing": "compound",
-   "taken": 1979,
+   "taken": 1980,
    "no_cash": 117,
    "too_small": 20,
    "take_share": 0.9353,
-   "final": 0.2202,
+   "final": 0.2203,
    "max_dd": -0.1205,
    "day_median": 0.0,
    "day_worst": -0.0363,
@@ -191512,23 +192628,23 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "ede18f3486ed",
-   "pnl_taken": 66.3485,
+   "fp": "f4865938f9eb",
+   "pnl_taken": 66.3652,
    "names": 488,
    "top_sym": "BRUSDT",
    "top_pnl": 112.63,
    "final_wo_top": 0.209,
    "top_trade": 135.77,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "optimal:10000:fixed": {
    "sizing": "fixed",
-   "taken": 1971,
+   "taken": 1972,
    "no_cash": 119,
    "too_small": 26,
    "take_share": 0.9315,
-   "final": 0.2066,
+   "final": 0.2067,
    "max_dd": -0.1054,
    "day_median": 0.0,
    "day_worst": -0.0311,
@@ -200185,23 +201301,23 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "e5966e8ce174",
-   "pnl_taken": 66.1177,
+   "fp": "3bec9796d149",
+   "pnl_taken": 66.1343,
    "names": 488,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
-   "final_wo_top": 0.1973,
+   "final_wo_top": 0.1974,
    "top_trade": 112.04,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "optimal:100000": {
    "sizing": "compound",
-   "taken": 2113,
+   "taken": 2114,
    "no_cash": 0,
    "too_small": 3,
    "take_share": 0.9986,
-   "final": 0.1438,
+   "final": 0.1439,
    "max_dd": -0.0727,
    "day_median": 0.0,
    "day_worst": -0.02,
@@ -208933,19 +210049,19 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "9e1031fc674a",
-   "pnl_taken": 76.4125,
+   "fp": "dcbe964f7c87",
+   "pnl_taken": 76.4292,
    "names": 506,
    "top_sym": "BRUSDT",
    "top_pnl": 614.25,
    "final_wo_top": 0.1377,
    "top_trade": 740.27,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "optimal:100000:fixed": {
    "sizing": "fixed",
-   "taken": 2113,
+   "taken": 2114,
    "no_cash": 0,
    "too_small": 3,
    "take_share": 0.9986,
@@ -217681,23 +218797,23 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "9e1031fc674a",
-   "pnl_taken": 76.4125,
+   "fp": "dcbe964f7c87",
+   "pnl_taken": 76.4292,
    "names": 506,
    "top_sym": "BRUSDT",
    "top_pnl": 539.4,
    "final_wo_top": 0.1331,
    "top_trade": 649.85,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 2
   },
   "aggr:100": {
    "sizing": "compound",
-   "taken": 139,
+   "taken": 140,
    "no_cash": 546,
    "too_small": 0,
-   "take_share": 0.2029,
-   "final": 0.2427,
+   "take_share": 0.2041,
+   "final": 0.2446,
    "max_dd": -0.5414,
    "day_median": -0.00023,
    "day_worst": -0.2597,
@@ -220469,23 +221585,23 @@
    "slots": 16,
    "ticket": null,
    "share_by_source": true,
-   "fp": "a7d33a318869",
-   "pnl_taken": 5.6971,
-   "names": 120,
+   "fp": "63ecf90dcf65",
+   "pnl_taken": 5.7127,
+   "names": 121,
    "top_sym": "APRUSDT",
    "top_pnl": 25.14,
-   "final_wo_top": -0.0087,
+   "final_wo_top": -0.0068,
    "top_trade": 25.14,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "aggr:100:fixed": {
    "sizing": "fixed",
-   "taken": 142,
+   "taken": 143,
    "no_cash": 543,
    "too_small": 0,
-   "take_share": 0.2073,
-   "final": 0.4532,
+   "take_share": 0.2085,
+   "final": 0.4544,
    "max_dd": -0.5076,
    "day_median": -0.00019,
    "day_worst": -0.2193,
@@ -223227,23 +224343,23 @@
    "slots": 16,
    "ticket": null,
    "share_by_source": true,
-   "fp": "6c183a09d88e",
-   "pnl_taken": 5.801,
-   "names": 122,
+   "fp": "efd9683d4edb",
+   "pnl_taken": 5.8166,
+   "names": 123,
    "top_sym": "APRUSDT",
    "top_pnl": 22.57,
-   "final_wo_top": 0.2275,
+   "final_wo_top": 0.2287,
    "top_trade": 22.57,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "aggr:1000": {
    "sizing": "compound",
-   "taken": 482,
+   "taken": 483,
    "no_cash": 203,
    "too_small": 0,
-   "take_share": 0.7036,
-   "final": 0.4238,
+   "take_share": 0.7041,
+   "final": 0.424,
    "max_dd": -0.2027,
    "day_median": -3e-05,
    "day_worst": -0.0837,
@@ -225960,23 +227076,23 @@
    "slots": 160,
    "ticket": null,
    "share_by_source": true,
-   "fp": "48ed65af840d",
-   "pnl_taken": 49.1783,
+   "fp": "c4404556f483",
+   "pnl_taken": 49.1939,
    "names": 271,
    "top_sym": "APRUSDT",
    "top_pnl": 31.53,
-   "final_wo_top": 0.3923,
+   "final_wo_top": 0.3925,
    "top_trade": 31.53,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "aggr:1000:fixed": {
    "sizing": "fixed",
-   "taken": 501,
+   "taken": 502,
    "no_cash": 184,
    "too_small": 0,
-   "take_share": 0.7314,
-   "final": 0.376,
+   "take_share": 0.7318,
+   "final": 0.3761,
    "max_dd": -0.1807,
    "day_median": -2e-05,
    "day_worst": -0.0662,
@@ -228693,23 +229809,23 @@
    "slots": 160,
    "ticket": null,
    "share_by_source": true,
-   "fp": "a8b195457734",
-   "pnl_taken": 48.1251,
+   "fp": "0cd7edc74479",
+   "pnl_taken": 48.1407,
    "names": 277,
    "top_sym": "APRUSDT",
    "top_pnl": 22.57,
-   "final_wo_top": 0.3534,
+   "final_wo_top": 0.3535,
    "top_trade": 22.57,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "aggr:10000": {
    "sizing": "compound",
-   "taken": 685,
+   "taken": 686,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2981,
+   "final": 0.2982,
    "max_dd": -0.1337,
    "day_median": -1e-05,
    "day_worst": -0.0406,
@@ -231431,23 +232547,23 @@
    "slots": 357,
    "ticket": null,
    "share_by_source": true,
-   "fp": "88987ef3d95c",
-   "pnl_taken": 79.6888,
+   "fp": "3813b41443a0",
+   "pnl_taken": 79.7044,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 130.12,
-   "final_wo_top": 0.2851,
+   "final_wo_top": 0.2852,
    "top_trade": 130.12,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "aggr:10000:fixed": {
    "sizing": "fixed",
-   "taken": 685,
+   "taken": 686,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2789,
+   "final": 0.279,
    "max_dd": -0.1111,
    "day_median": -1e-05,
    "day_worst": -0.0325,
@@ -234169,23 +235285,23 @@
    "slots": 357,
    "ticket": null,
    "share_by_source": true,
-   "fp": "88987ef3d95c",
-   "pnl_taken": 79.6888,
+   "fp": "3813b41443a0",
+   "pnl_taken": 79.7044,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 101.12,
-   "final_wo_top": 0.2688,
+   "final_wo_top": 0.2689,
    "top_trade": 101.12,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "aggr:100000": {
    "sizing": "compound",
-   "taken": 685,
+   "taken": 686,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2992,
+   "final": 0.2993,
    "max_dd": -0.1341,
    "day_median": -1e-05,
    "day_worst": -0.0407,
@@ -236907,23 +238023,23 @@
    "slots": 355,
    "ticket": null,
    "share_by_source": true,
-   "fp": "88987ef3d95c",
-   "pnl_taken": 79.6888,
+   "fp": "3813b41443a0",
+   "pnl_taken": 79.7044,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 1306.93,
    "final_wo_top": 0.2862,
    "top_trade": 1306.93,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "aggr:100000:fixed": {
    "sizing": "fixed",
-   "taken": 685,
+   "taken": 686,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2799,
+   "final": 0.28,
    "max_dd": -0.1114,
    "day_median": -1e-05,
    "day_worst": -0.0326,
@@ -239645,23 +240761,23 @@
    "slots": 355,
    "ticket": null,
    "share_by_source": true,
-   "fp": "88987ef3d95c",
-   "pnl_taken": 79.6888,
+   "fp": "3813b41443a0",
+   "pnl_taken": 79.7044,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 1014.78,
    "final_wo_top": 0.2698,
    "top_trade": 1014.78,
-   "open_n": 2,
+   "open_n": 3,
    "cut_n": 0
   },
   "optimal_ai:100": {
    "sizing": "compound",
-   "taken": 36,
+   "taken": 37,
    "no_cash": 130,
    "too_small": 322,
-   "take_share": 0.0738,
-   "final": -0.6239,
+   "take_share": 0.0757,
+   "final": -0.6206,
    "max_dd": -0.77,
    "day_median": -0.00784,
    "day_worst": -0.4283,
@@ -243088,22 +244204,22 @@
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
-   "fp": "75300a5eb8e2",
-   "pnl_taken": -2.5893,
-   "names": 30,
+   "fp": "a740acce08e2",
+   "pnl_taken": -2.5629,
+   "names": 31,
    "top_sym": "IRYSUSDT",
    "top_pnl": 49.88,
-   "final_wo_top": -1.1228,
+   "final_wo_top": -1.1195,
    "top_trade": 38.18,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 0
   },
   "optimal_ai:100:fixed": {
    "sizing": "fixed",
    "taken": 24,
-   "no_cash": 460,
+   "no_cash": 461,
    "too_small": 4,
-   "take_share": 0.0492,
+   "take_share": 0.0491,
    "final": -0.8254,
    "max_dd": -0.8763,
    "day_median": -0.00848,
@@ -245973,11 +247089,11 @@
   },
   "optimal_ai:1000": {
    "sizing": "compound",
-   "taken": 177,
+   "taken": 178,
    "no_cash": 304,
    "too_small": 7,
-   "take_share": 0.3627,
-   "final": -0.1127,
+   "take_share": 0.364,
+   "final": -0.112,
    "max_dd": -0.1801,
    "day_median": -0.00102,
    "day_worst": -0.0401,
@@ -249669,23 +250785,23 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "e05f47b9c224",
-   "pnl_taken": -3.7086,
-   "names": 132,
+   "fp": "a7b465b88d14",
+   "pnl_taken": -3.6821,
+   "names": 133,
    "top_sym": "IRYSUSDT",
    "top_pnl": 44.39,
-   "final_wo_top": -0.1571,
+   "final_wo_top": -0.1564,
    "top_trade": 36.38,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 0
   },
   "optimal_ai:1000:fixed": {
    "sizing": "fixed",
-   "taken": 171,
+   "taken": 172,
    "no_cash": 313,
    "too_small": 4,
-   "take_share": 0.3504,
-   "final": -0.1129,
+   "take_share": 0.3517,
+   "final": -0.1121,
    "max_dd": -0.181,
    "day_median": -0.00104,
    "day_worst": -0.0404,
@@ -253362,23 +254478,23 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "eef2517d2ce1",
-   "pnl_taken": -3.6123,
-   "names": 128,
+   "fp": "2478669c04a9",
+   "pnl_taken": -3.5858,
+   "names": 129,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.56,
-   "final_wo_top": -0.1564,
+   "final_wo_top": -0.1556,
    "top_trade": 36.18,
-   "open_n": 1,
+   "open_n": 2,
    "cut_n": 0
   },
   "optimal_ai:10000": {
    "sizing": "compound",
-   "taken": 483,
+   "taken": 484,
    "no_cash": 0,
    "too_small": 5,
    "take_share": 0.9898,
-   "final": -0.009,
+   "final": -0.0089,
    "max_dd": -0.0483,
    "day_median": -0.0001,
    "day_worst": -0.0292,
@@ -256760,19 +257876,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "64485e2b195d",
-   "pnl_taken": -2.8925,
+   "fp": "13309d68b4d8",
+   "pnl_taken": -2.8758,
    "names": 346,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.66,
-   "final_wo_top": -0.0134,
+   "final_wo_top": -0.0133,
    "top_trade": 36.2,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:10000:fixed": {
    "sizing": "fixed",
-   "taken": 484,
+   "taken": 485,
    "no_cash": 0,
    "too_small": 4,
    "take_share": 0.9918,
@@ -260158,19 +261274,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "64d0a731cf25",
-   "pnl_taken": -2.9135,
+   "fp": "8f524b4af6a9",
+   "pnl_taken": -2.8968,
    "names": 346,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.57,
-   "final_wo_top": -0.0135,
+   "final_wo_top": -0.0134,
    "top_trade": 36.18,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:100000": {
    "sizing": "compound",
-   "taken": 488,
+   "taken": 489,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
@@ -263556,19 +264672,19 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "81ed6c2a70c6",
-   "pnl_taken": -2.8347,
+   "fp": "e068883ca87b",
+   "pnl_taken": -2.818,
    "names": 349,
    "top_sym": "IRYSUSDT",
    "top_pnl": 253.01,
-   "final_wo_top": -0.0077,
+   "final_wo_top": -0.0076,
    "top_trade": 209.9,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:100000:fixed": {
    "sizing": "fixed",
-   "taken": 488,
+   "taken": 489,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
@@ -266954,21 +268070,21 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "81ed6c2a70c6",
-   "pnl_taken": -2.8347,
+   "fp": "e068883ca87b",
+   "pnl_taken": -2.818,
    "names": 349,
    "top_sym": "IRYSUSDT",
    "top_pnl": 252.73,
-   "final_wo_top": -0.0077,
+   "final_wo_top": -0.0076,
    "top_trade": 209.83,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   }
  },
  "one_name": {
   "safe": {
-   "positions": 7855,
-   "kept": 2102,
+   "positions": 7856,
+   "kept": 2103,
    "skipped_repeats": 5753,
    "parts": null,
    "min_lev": null,
@@ -266986,8 +268102,8 @@
    "lev_median": 1.44
   },
   "optimal": {
-   "positions": 7855,
-   "kept": 2116,
+   "positions": 7856,
+   "kept": 2117,
    "skipped_repeats": 5739,
    "parts": null,
    "min_lev": null,
@@ -267005,8 +268121,8 @@
    "lev_median": 1.91
   },
   "aggr": {
-   "positions": 7855,
-   "kept": 685,
+   "positions": 7856,
+   "kept": 686,
    "skipped_repeats": 1386,
    "parts": null,
    "min_lev": 4.0,
@@ -267024,8 +268140,8 @@
    "lev_median": 8.49
   },
   "optimal_ai": {
-   "positions": 974,
-   "kept": 488,
+   "positions": 975,
+   "kept": 489,
    "skipped_repeats": 486,
    "parts": null,
    "min_lev": null,
@@ -267045,10 +268161,10 @@
  },
  "states": {
   "closed": 2,
-  "open": 26,
+  "open": 28,
   "cut": 6
  },
- "data_end": 1796717700.0,
+ "data_end": 1796718600.0,
  "live": {
   "safe:100": {
    "positions": [
@@ -267059,8 +268175,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 30.6496,
-     "mark_frac": -0.061002,
-     "mark_usd": -1.8697,
+     "mark_frac": -0.076725,
+     "mark_usd": -2.3516,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -267082,7 +268198,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -267093,6 +268209,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 30.6496,
+     "mark_frac": 0.013077,
+     "mark_usd": 0.4008,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -267173,9 +268325,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.87,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -1.95,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "safe:100:fixed": {
@@ -267187,8 +268339,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.061002,
-     "mark_usd": -1.9063,
+     "mark_frac": -0.076725,
+     "mark_usd": -2.3977,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -267210,7 +268362,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -267221,6 +268373,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": 0.013077,
+     "mark_usd": 0.4087,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -267301,9 +268489,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.91,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -1.99,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "safe:1000": {
@@ -267315,8 +268503,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 36.8235,
-     "mark_frac": -0.061002,
-     "mark_usd": -2.2463,
+     "mark_frac": -0.076725,
+     "mark_usd": -2.8253,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -267338,7 +268526,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -267349,6 +268537,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 36.6256,
+     "mark_frac": 0.013077,
+     "mark_usd": 0.479,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -267429,9 +268653,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -2.25,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -2.35,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "safe:1000:fixed": {
@@ -267443,8 +268667,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.061002,
-     "mark_usd": -1.9063,
+     "mark_frac": -0.076725,
+     "mark_usd": -2.3977,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -267466,7 +268690,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -267477,6 +268701,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": 0.013077,
+     "mark_usd": 0.4087,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -267557,9 +268817,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.91,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -1.99,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "safe:10000": {
@@ -267571,8 +268831,8 @@
      "book": null,
      "lev": 1.084,
      "margin": 34.8158,
-     "mark_frac": 0.052915,
-     "mark_usd": 1.8423,
+     "mark_frac": 0.051576,
+     "mark_usd": 1.7957,
      "entry_px": 0.1306,
      "avg": 0.12954148977228902,
      "depth": 2,
@@ -267589,7 +268849,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -267612,8 +268872,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.8158,
-     "mark_frac": 0.01037,
-     "mark_usd": 0.361,
+     "mark_frac": 0.011458,
+     "mark_usd": 0.3989,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -267625,7 +268885,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -267648,8 +268908,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 34.5387,
-     "mark_frac": -0.061002,
-     "mark_usd": -2.1069,
+     "mark_frac": -0.076725,
+     "mark_usd": -2.65,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -267671,7 +268931,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -267682,6 +268942,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 34.5634,
+     "mark_frac": 0.013077,
+     "mark_usd": 0.452,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -267762,9 +269058,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.1,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": -0.0,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "safe:10000:fixed": {
@@ -267776,8 +269072,8 @@
      "book": null,
      "lev": 1.084,
      "margin": 31.25,
-     "mark_frac": 0.052915,
-     "mark_usd": 1.6536,
+     "mark_frac": 0.051576,
+     "mark_usd": 1.6118,
      "entry_px": 0.1306,
      "avg": 0.12954148977228902,
      "depth": 2,
@@ -267794,7 +269090,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -267817,8 +269113,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.01037,
-     "mark_usd": 0.3241,
+     "mark_frac": 0.011458,
+     "mark_usd": 0.358,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -267830,7 +269126,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -267853,8 +269149,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.061002,
-     "mark_usd": -1.9063,
+     "mark_frac": -0.076725,
+     "mark_usd": -2.3977,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -267876,7 +269172,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -267887,6 +269183,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": 0.013077,
+     "mark_usd": 0.4087,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -267967,9 +269299,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.07,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": -0.02,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "safe:100000": {
@@ -267981,8 +269313,8 @@
      "book": null,
      "lev": 1.084,
      "margin": 194.809,
-     "mark_frac": 0.052915,
-     "mark_usd": 10.3083,
+     "mark_frac": 0.051576,
+     "mark_usd": 10.0475,
      "entry_px": 0.1306,
      "avg": 0.12954148977228902,
      "depth": 2,
@@ -267999,7 +269331,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -268022,8 +269354,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 194.809,
-     "mark_frac": 0.01037,
-     "mark_usd": 2.0201,
+     "mark_frac": 0.011458,
+     "mark_usd": 2.232,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -268035,7 +269367,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -268058,8 +269390,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 193.9081,
-     "mark_frac": -0.061002,
-     "mark_usd": -11.8288,
+     "mark_frac": -0.076725,
+     "mark_usd": -14.8776,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -268081,7 +269413,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -268092,6 +269424,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 193.9947,
+     "mark_frac": 0.013077,
+     "mark_usd": 2.5369,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -268172,9 +269540,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.5,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": -0.06,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "safe:100000:fixed": {
@@ -268186,8 +269554,8 @@
      "book": null,
      "lev": 1.084,
      "margin": 181.25,
-     "mark_frac": 0.052915,
-     "mark_usd": 9.5909,
+     "mark_frac": 0.051576,
+     "mark_usd": 9.3482,
      "entry_px": 0.1306,
      "avg": 0.12954148977228902,
      "depth": 2,
@@ -268204,7 +269572,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -268227,8 +269595,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.01037,
-     "mark_usd": 1.8795,
+     "mark_frac": 0.011458,
+     "mark_usd": 2.0767,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -268240,7 +269608,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -268263,8 +269631,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 181.25,
-     "mark_frac": -0.061002,
-     "mark_usd": -11.0567,
+     "mark_frac": -0.076725,
+     "mark_usd": -13.9064,
      "entry_px": 0.027798,
      "avg": 0.027305569573915774,
      "depth": 3,
@@ -268286,7 +269654,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -268297,6 +269665,42 @@
       "floor_px": 0.0027305569573915773,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 181.25,
+     "mark_frac": 0.013077,
+     "mark_usd": 2.3702,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.0,
+      "floor_px": 0.008381,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -268377,9 +269781,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.41,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": -0.11,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal:100": {
@@ -268391,8 +269795,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 29.2023,
-     "mark_frac": -0.192926,
-     "mark_usd": -5.6339,
+     "mark_frac": -0.242651,
+     "mark_usd": -7.086,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -268414,7 +269818,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -268425,6 +269829,42 @@
       "floor_px": 0.01759376127230004,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 29.2023,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.224,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996463,
+      "floor_px": 0.019268237129596816,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -268469,9 +269909,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -5.63,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -4.86,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal:100:fixed": {
@@ -268483,8 +269923,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -6.0289,
+     "mark_frac": -0.242651,
+     "mark_usd": -7.5828,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -268506,7 +269946,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -268517,6 +269957,42 @@
       "floor_px": 0.017593761272300036,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 31.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.38,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996465,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -268561,9 +270037,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -6.03,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -5.2,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal:1000": {
@@ -268575,8 +270051,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 37.064,
-     "mark_frac": -0.192926,
-     "mark_usd": -7.1506,
+     "mark_frac": -0.242651,
+     "mark_usd": -8.9936,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -268598,7 +270074,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -268609,6 +270085,42 @@
       "floor_px": 0.017593761272300036,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 36.865,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.8076,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996468,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -268689,9 +270201,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -7.15,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -6.19,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal:1000:fixed": {
@@ -268703,8 +270215,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -6.0289,
+     "mark_frac": -0.242651,
+     "mark_usd": -7.5828,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -268726,7 +270238,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -268737,6 +270249,42 @@
       "floor_px": 0.017593761272300036,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 31.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.38,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996465,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -268817,9 +270365,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -6.03,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -5.2,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal:10000": {
@@ -268831,8 +270379,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 38.2665,
-     "mark_frac": 0.427927,
-     "mark_usd": 16.3752,
+     "mark_frac": 0.417099,
+     "mark_usd": 15.9609,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -268849,7 +270397,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -268872,8 +270420,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 38.2665,
-     "mark_frac": 0.01037,
-     "mark_usd": 0.3968,
+     "mark_frac": 0.011458,
+     "mark_usd": 0.4384,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -268885,7 +270433,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -268908,8 +270456,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 38.0304,
-     "mark_frac": -0.192926,
-     "mark_usd": -7.3371,
+     "mark_frac": -0.242651,
+     "mark_usd": -9.2281,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -268931,7 +270479,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -268942,6 +270490,42 @@
       "floor_px": 0.017593761272300036,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 38.1028,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.9019,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996447,
+      "floor_px": 0.019268237129596803,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -269022,9 +270606,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 9.43,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 10.07,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal:10000:fixed": {
@@ -269036,8 +270620,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 31.25,
-     "mark_frac": 0.427927,
-     "mark_usd": 13.3727,
+     "mark_frac": 0.417099,
+     "mark_usd": 13.0344,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -269054,7 +270638,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269077,8 +270661,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.01037,
-     "mark_usd": 0.3241,
+     "mark_frac": 0.011458,
+     "mark_usd": 0.358,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -269090,7 +270674,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269113,8 +270697,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -6.0289,
+     "mark_frac": -0.242651,
+     "mark_usd": -7.5828,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -269136,7 +270720,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269147,6 +270731,42 @@
       "floor_px": 0.017593761272300036,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 31.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.38,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996465,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -269227,9 +270847,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 7.67,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 8.19,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal:100000": {
@@ -269241,8 +270861,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 207.7384,
-     "mark_frac": 0.427927,
-     "mark_usd": 88.8969,
+     "mark_frac": 0.417099,
+     "mark_usd": 86.6475,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -269259,7 +270879,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269282,8 +270902,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 207.7384,
-     "mark_frac": 0.01037,
-     "mark_usd": 2.1542,
+     "mark_frac": 0.011458,
+     "mark_usd": 2.3802,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -269295,7 +270915,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269318,8 +270938,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 206.9929,
-     "mark_frac": -0.192926,
-     "mark_usd": -39.9344,
+     "mark_frac": -0.242651,
+     "mark_usd": -50.227,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -269341,7 +270961,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269352,6 +270972,42 @@
       "floor_px": 0.017593761272300036,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 207.2275,
+     "mark_frac": 0.076159,
+     "mark_usd": 15.7822,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.01209693014399646,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -269432,9 +271088,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 51.12,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 54.58,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal:100000:fixed": {
@@ -269446,8 +271102,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 181.25,
-     "mark_frac": 0.427927,
-     "mark_usd": 77.5618,
+     "mark_frac": 0.417099,
+     "mark_usd": 75.5992,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -269464,7 +271120,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269487,8 +271143,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.01037,
-     "mark_usd": 1.8795,
+     "mark_frac": 0.011458,
+     "mark_usd": 2.0767,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -269500,7 +271156,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269523,8 +271179,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 181.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -34.9679,
+     "mark_frac": -0.242651,
+     "mark_usd": -43.9805,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -269546,7 +271202,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269557,6 +271213,42 @@
       "floor_px": 0.017593761272300036,
       "term_ts": 1796890473.2,
       "depth": 3,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 181.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 13.8038,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996458,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
       "side": "long",
       "floor_frac": 0.1
      },
@@ -269637,9 +271329,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 44.47,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 47.5,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "aggr:100": {
@@ -269651,8 +271343,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 7.6353,
-     "mark_frac": 0.427927,
-     "mark_usd": 3.2674,
+     "mark_frac": 0.417099,
+     "mark_usd": 3.1847,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -269669,7 +271361,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269692,8 +271384,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 9.1784,
-     "mark_frac": -0.192926,
-     "mark_usd": -1.7707,
+     "mark_frac": -0.242651,
+     "mark_usd": -2.2271,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -269715,7 +271407,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269730,12 +271422,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 9.5913,
+     "mark_frac": 0.076159,
+     "mark_usd": 0.7305,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996458,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 1.5,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 1.69,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "aggr:100:fixed": {
@@ -269747,8 +271475,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 7.8125,
-     "mark_frac": 0.427927,
-     "mark_usd": 3.3432,
+     "mark_frac": 0.417099,
+     "mark_usd": 3.2586,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -269765,7 +271493,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269788,8 +271516,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 7.8125,
-     "mark_frac": -0.192926,
-     "mark_usd": -1.5072,
+     "mark_frac": -0.242651,
+     "mark_usd": -1.8957,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -269811,7 +271539,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269826,12 +271554,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 7.8125,
+     "mark_frac": 0.076159,
+     "mark_usd": 0.595,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996465,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 1.84,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 1.96,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "aggr:1000": {
@@ -269843,8 +271607,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 10.8301,
-     "mark_frac": 0.427927,
-     "mark_usd": 4.6345,
+     "mark_frac": 0.417099,
+     "mark_usd": 4.5172,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -269861,7 +271625,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269884,8 +271648,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 11.048,
-     "mark_frac": -0.192926,
-     "mark_usd": -2.1314,
+     "mark_frac": -0.242651,
+     "mark_usd": -2.6808,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -269907,7 +271671,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269922,12 +271686,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 11.1042,
+     "mark_frac": 0.076159,
+     "mark_usd": 0.8457,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.01209693014399645,
+      "floor_px": 0.019268237129596806,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 2.5,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 2.68,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "aggr:1000:fixed": {
@@ -269939,8 +271739,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 7.8125,
-     "mark_frac": 0.427927,
-     "mark_usd": 3.3432,
+     "mark_frac": 0.417099,
+     "mark_usd": 3.2586,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -269957,7 +271757,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -269980,8 +271780,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 7.8125,
-     "mark_frac": -0.192926,
-     "mark_usd": -1.5072,
+     "mark_frac": -0.242651,
+     "mark_usd": -1.8957,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270003,7 +271803,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270018,12 +271818,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 7.8125,
+     "mark_frac": 0.076159,
+     "mark_usd": 0.595,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996465,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 1.84,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 1.96,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "aggr:10000": {
@@ -270035,8 +271871,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 44.8883,
-     "mark_frac": 0.427927,
-     "mark_usd": 19.2089,
+     "mark_frac": 0.417099,
+     "mark_usd": 18.7229,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -270053,7 +271889,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270076,8 +271912,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 45.2928,
-     "mark_frac": -0.192926,
-     "mark_usd": -8.7382,
+     "mark_frac": -0.242651,
+     "mark_usd": -10.9904,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270099,7 +271935,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270114,12 +271950,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 45.3969,
+     "mark_frac": 0.076159,
+     "mark_usd": 3.4574,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996458,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 10.47,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 11.19,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "aggr:10000:fixed": {
@@ -270131,8 +272003,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 35.0,
-     "mark_frac": 0.427927,
-     "mark_usd": 14.9774,
+     "mark_frac": 0.417099,
+     "mark_usd": 14.5985,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -270149,7 +272021,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270172,8 +272044,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 35.0,
-     "mark_frac": -0.192926,
-     "mark_usd": -6.7524,
+     "mark_frac": -0.242651,
+     "mark_usd": -8.4928,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270195,7 +272067,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270210,12 +272082,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 35.0,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.6656,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996461,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 8.22,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 8.77,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "aggr:100000": {
@@ -270227,8 +272135,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 450.8601,
-     "mark_frac": 0.427927,
-     "mark_usd": 192.9352,
+     "mark_frac": 0.417099,
+     "mark_usd": 188.0534,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -270245,7 +272153,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270268,8 +272176,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 454.9378,
-     "mark_frac": -0.192926,
-     "mark_usd": -87.7694,
+     "mark_frac": -0.242651,
+     "mark_usd": -110.3912,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270291,7 +272199,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270306,12 +272214,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 455.9867,
+     "mark_frac": 0.076159,
+     "mark_usd": 34.7274,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.01209693014399646,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 105.17,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 112.39,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "aggr:100000:fixed": {
@@ -270323,8 +272267,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 351.25,
-     "mark_frac": 0.427927,
-     "mark_usd": 150.3093,
+     "mark_frac": 0.417099,
+     "mark_usd": 146.5061,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -270341,7 +272285,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270364,8 +272308,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 351.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -67.7653,
+     "mark_frac": -0.242651,
+     "mark_usd": -85.2312,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270387,7 +272331,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270402,12 +272346,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 351.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 26.7507,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996447,
+      "floor_px": 0.019268237129596803,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 82.54,
-   "priced": 2,
-   "at": 1796717761.9147582,
+   "mark_usd": 88.03,
+   "priced": 3,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal_ai:100": {
@@ -270419,8 +272399,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 12.5055,
-     "mark_frac": -0.192926,
-     "mark_usd": -2.4126,
+     "mark_frac": -0.242651,
+     "mark_usd": -3.0345,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270442,7 +272422,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270457,12 +272437,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 12.5055,
+     "mark_frac": 0.076159,
+     "mark_usd": 0.9524,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996468,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": -2.41,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -2.08,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal_ai:100:fixed": {
@@ -270470,7 +272486,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1796717761.9147582,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal_ai:1000": {
@@ -270482,8 +272498,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 28.0472,
-     "mark_frac": -0.192926,
-     "mark_usd": -5.411,
+     "mark_frac": -0.242651,
+     "mark_usd": -6.8057,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270505,7 +272521,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270520,12 +272536,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 27.8968,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.1246,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996468,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": -5.41,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -4.68,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal_ai:1000:fixed": {
@@ -270537,8 +272589,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -6.0289,
+     "mark_frac": -0.242651,
+     "mark_usd": -7.5828,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270560,7 +272612,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270575,12 +272627,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 31.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.38,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996465,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": -6.03,
-   "priced": 1,
-   "at": 1796717761.9147582,
+   "mark_usd": -5.2,
+   "priced": 2,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal_ai:10000": {
@@ -270592,8 +272680,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 31.0726,
-     "mark_frac": 0.427927,
-     "mark_usd": 13.2968,
+     "mark_frac": 0.417099,
+     "mark_usd": 12.9604,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -270610,7 +272698,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270633,8 +272721,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.0726,
-     "mark_frac": 0.01037,
-     "mark_usd": 0.3222,
+     "mark_frac": 0.011458,
+     "mark_usd": 0.356,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -270646,7 +272734,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270669,8 +272757,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 30.8893,
-     "mark_frac": -0.192926,
-     "mark_usd": -5.9594,
+     "mark_frac": -0.242651,
+     "mark_usd": -7.4953,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270692,7 +272780,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270707,12 +272795,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 30.945,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.3567,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996458,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 7.66,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 8.18,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal_ai:10000:fixed": {
@@ -270724,8 +272848,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 31.25,
-     "mark_frac": 0.427927,
-     "mark_usd": 13.3727,
+     "mark_frac": 0.417099,
+     "mark_usd": 13.0344,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -270742,7 +272866,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270765,8 +272889,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.01037,
-     "mark_usd": 0.3241,
+     "mark_frac": 0.011458,
+     "mark_usd": 0.358,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -270778,7 +272902,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270801,8 +272925,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -6.0289,
+     "mark_frac": -0.242651,
+     "mark_usd": -7.5828,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270824,7 +272948,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270839,12 +272963,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 31.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 2.38,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996465,
+      "floor_px": 0.01926823712959682,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 7.67,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 8.19,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   },
   "optimal_ai:100000": {
@@ -270856,8 +273016,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 180.6635,
-     "mark_frac": 0.427927,
-     "mark_usd": 77.3108,
+     "mark_frac": 0.417099,
+     "mark_usd": 75.3546,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -270874,7 +273034,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270897,8 +273057,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 180.6635,
-     "mark_frac": 0.01037,
-     "mark_usd": 1.8735,
+     "mark_frac": 0.011458,
+     "mark_usd": 2.07,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -270910,7 +273070,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -270933,8 +273093,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 180.0367,
-     "mark_frac": -0.192926,
-     "mark_usd": -34.7338,
+     "mark_frac": -0.242651,
+     "mark_usd": -43.6861,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -270956,7 +273116,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270971,12 +273131,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 180.2408,
+     "mark_frac": 0.076159,
+     "mark_usd": 13.7269,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996458,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 44.45,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 47.47,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "compound"
   },
   "optimal_ai:100000:fixed": {
@@ -270988,8 +273184,8 @@
      "book": null,
      "lev": 8.767,
      "margin": 181.25,
-     "mark_frac": 0.427927,
-     "mark_usd": 77.5618,
+     "mark_frac": 0.417099,
+     "mark_usd": 75.5992,
      "entry_px": 0.1306,
      "avg": 0.129541489772289,
      "depth": 2,
@@ -271006,7 +273202,7 @@
       ]
      ],
      "fav_bp": 733.62,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -271029,8 +273225,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.01037,
-     "mark_usd": 1.8795,
+     "mark_frac": 0.011458,
+     "mark_usd": 2.0767,
      "entry_px": 0.1379,
      "avg": 0.1379,
      "depth": 1,
@@ -271042,7 +273238,7 @@
       ]
      ],
      "fav_bp": 439.99,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718600.0,
      "sched_end": 1796735474.3,
      "cut_why": null,
      "book_end": null,
@@ -271065,8 +273261,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 181.25,
-     "mark_frac": -0.192926,
-     "mark_usd": -34.9679,
+     "mark_frac": -0.242651,
+     "mark_usd": -43.9805,
      "entry_px": 0.027798,
      "avg": 0.02730556957391577,
      "depth": 3,
@@ -271088,7 +273284,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796717700.0,
+     "last_ts": 1796718540.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271103,12 +273299,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "side": "long",
+     "book": null,
+     "lev": 5.824,
+     "margin": 181.25,
+     "mark_frac": 0.076159,
+     "mark_usd": 13.8038,
+     "entry_px": 0.08381,
+     "avg": 0.08381,
+     "depth": 1,
+     "fills": [
+      [
+       1796717700.0,
+       0.08381,
+       0.2
+      ]
+     ],
+     "fav_bp": 2274.76,
+     "last_ts": 1796718600.0,
+     "sched_end": 1796976875.2,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.08381,
+      "take_px": 0.12193952712,
+      "liq_px": 0.012096930143996458,
+      "floor_px": 0.019268237129596813,
+      "term_ts": 1796976875.2,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 44.47,
-   "priced": 3,
-   "at": 1796717761.9147582,
+   "mark_usd": 47.5,
+   "priced": 4,
+   "at": 1796718609.3727074,
    "sizing": "fixed"
   }
  },
@@ -271116,16 +273348,16 @@
   "optimal_ai": {
    "why": null,
    "cut": 1,
-   "unjudged": 1,
+   "unjudged": 2,
    "closes": 3,
    "start": 1792368000.0
   }
  },
  "tail": {
-  "syms": 10,
-  "minutes": 36,
-  "dry": 5,
-  "span_med_h": 4.97,
+  "syms": 6,
+  "minutes": 25,
+  "dry": 9,
+  "span_med_h": 5.72,
   "zero_vol_tape": 0,
   "remote": {
    "fetched": 0,
@@ -271138,7 +273370,7 @@
    "cache_gb": 1.889
   },
   "entry_dropped": 0,
-  "marked": 21,
+  "marked": 14,
   "cut_why": {
    "книга есть, но не в окне этой позиции": 2,
    "книга кончилась раньше планового конца": 4
@@ -271146,664 +273378,636 @@
   "closed_tail": 1753,
   "closed_all": 25409
  },
- "computed_at": "2026-12-08 08:16",
+ "computed_at": "2026-12-08 08:30",
  "watch": {
-  "at": 1796717765.5050373,
-  "prev_at": 1796717411.79594,
+  "at": 1796718614.0979471,
+  "prev_at": 1796718311.5389724,
   "cells": 32,
   "findings": [],
   "n": 0,
   "day": {
    "n": 400,
    "by_kind": {
-    "open_late": 322,
-    "open_vanished": 37,
-    "closed_unseen": 41
+    "open_late": 215,
+    "closed_unseen": 178,
+    "open_vanished": 7
    },
    "items": [
     {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g2:10000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g2:100000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g2:100000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g6:1000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g6:1000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g6:10000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g6:10000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g6:100000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_safe_g6:100000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g0:1000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g0:1000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g2:10000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g2:10000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g6:1000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g6:1000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g6:10000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g6:10000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:100",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:100:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:1000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:1000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:10000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:10000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:100000",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
+     "family": "pair",
+     "cell": "pair_aggr_g0:100000:fixed",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:100",
      "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:100:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:1000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g2:1000",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:1000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g2:1000:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:10000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g2:10000",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:10000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g2:10000:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:100000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100000",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g2:100000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100000:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:100",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:100:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:1000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:1000",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:1000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:1000:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:10000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:10000",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:10000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:10000:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:100000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "pos": "ZETAUSDT:1796717675",
+     "sym": "ZETAUSDT",
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100000",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_aggr_g6:100000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100000:fixed",
-     "kind": "open_late",
-     "pos": "APEUSDT:1796713200",
-     "sym": "APEUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: APEUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100:fixed",
-     "kind": "closed_unseen",
-     "pos": "ZETAUSDT:1796713200",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796713200.0,
-     "usd": -14.6424,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: ZETAUSDT (-14.64 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100:fixed",
-     "kind": "open_vanished",
-     "pos": "ZETAUSDT:1796709600",
-     "sym": "ZETAUSDT",
-     "at": 1796709600.0,
-     "mark_usd": -4.5176,
-     "text": "открытая исчезла без закрытия: ZETAUSDT (вход 12-08 06:00 UTC, отметка была -4.5176)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_optimal_ai:100:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100:fixed",
-     "kind": "open_late",
-     "pos": "WLDUSDT:1796713200",
-     "sym": "WLDUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: WLDUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000",
-     "kind": "closed_unseen",
-     "pos": "ZETAUSDT:1796713200",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796713200.0,
-     "usd": -21.3143,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: ZETAUSDT (-21.31 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000",
-     "kind": "open_vanished",
-     "pos": "ZETAUSDT:1796709600",
-     "sym": "ZETAUSDT",
-     "at": 1796709600.0,
-     "mark_usd": -6.447,
-     "text": "открытая исчезла без закрытия: ZETAUSDT (вход 12-08 06:00 UTC, отметка была -6.447)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_optimal_ai:1000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000",
-     "kind": "open_late",
-     "pos": "WLDUSDT:1796713200",
-     "sym": "WLDUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: WLDUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000:fixed",
-     "kind": "closed_unseen",
-     "pos": "ZETAUSDT:1796713200",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796713200.0,
-     "usd": -14.6424,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: ZETAUSDT (-14.64 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000:fixed",
-     "kind": "open_vanished",
-     "pos": "ZETAUSDT:1796709600",
-     "sym": "ZETAUSDT",
-     "at": 1796709600.0,
-     "mark_usd": -4.5176,
-     "text": "открытая исчезла без закрытия: ZETAUSDT (вход 12-08 06:00 UTC, отметка была -4.5176)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_optimal_ai:1000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000:fixed",
-     "kind": "open_late",
-     "pos": "WLDUSDT:1796713200",
-     "sym": "WLDUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: WLDUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000",
-     "kind": "closed_unseen",
-     "pos": "ZETAUSDT:1796713200",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796713200.0,
-     "usd": -35.9863,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: ZETAUSDT (-35.99 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000",
-     "kind": "open_vanished",
-     "pos": "ZETAUSDT:1796709600",
-     "sym": "ZETAUSDT",
-     "at": 1796709600.0,
-     "mark_usd": -11.0546,
-     "text": "открытая исчезла без закрытия: ZETAUSDT (вход 12-08 06:00 UTC, отметка была -11.0546)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_optimal_ai:10000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000",
-     "kind": "open_late",
-     "pos": "WLDUSDT:1796713200",
-     "sym": "WLDUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: WLDUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000:fixed",
-     "kind": "closed_unseen",
-     "pos": "ZETAUSDT:1796713200",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796713200.0,
-     "usd": -32.506,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: ZETAUSDT (-32.51 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000:fixed",
-     "kind": "open_vanished",
-     "pos": "ZETAUSDT:1796709600",
-     "sym": "ZETAUSDT",
-     "at": 1796709600.0,
-     "mark_usd": -10.0291,
-     "text": "открытая исчезла без закрытия: ZETAUSDT (вход 12-08 06:00 UTC, отметка была -10.0291)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_optimal_ai:10000:fixed",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000:fixed",
-     "kind": "open_late",
-     "pos": "WLDUSDT:1796713200",
-     "sym": "WLDUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: WLDUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000",
-     "kind": "closed_unseen",
-     "pos": "ZETAUSDT:1796713200",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796713200.0,
-     "usd": -361.659,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: ZETAUSDT (-361.66 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000",
-     "kind": "open_vanished",
-     "pos": "ZETAUSDT:1796709600",
-     "sym": "ZETAUSDT",
-     "at": 1796709600.0,
-     "mark_usd": -111.097,
-     "text": "открытая исчезла без закрытия: ZETAUSDT (вход 12-08 06:00 UTC, отметка была -111.097)"
-    },
-    {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_optimal_ai:100000",
      "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000",
-     "kind": "open_late",
-     "pos": "WLDUSDT:1796713200",
-     "sym": "WLDUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: WLDUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000:fixed",
-     "kind": "closed_unseen",
-     "pos": "ZETAUSDT:1796713200",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796713200.0,
-     "usd": -325.353,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: ZETAUSDT (-325.35 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1796714519.36341,
+     "t": 1796718366.791475,
      "family": "pair",
      "cell": "pair_optimal_ai:100000:fixed",
-     "kind": "open_vanished",
-     "pos": "ZETAUSDT:1796709600",
+     "kind": "open_late",
+     "pos": "ZETAUSDT:1796717675",
      "sym": "ZETAUSDT",
-     "at": 1796709600.0,
-     "mark_usd": -100.3813,
-     "text": "открытая исчезла без закрытия: ZETAUSDT (вход 12-08 06:00 UTC, отметка была -100.3813)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796714519.36341,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000:fixed",
-     "kind": "open_late",
-     "pos": "WLDUSDT:1796713200",
-     "sym": "WLDUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: WLDUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796715670.0171854,
-     "family": "h24",
-     "cell": "optimal_h_m13:100",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796713200",
-     "sym": "NMRUSDT",
-     "at": 1796713200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-08 07:00 UTC, прошлый прогон её не показывал)"
+     "at": 1796717675.2,
+     "text": "открытая появилась задним числом: ZETAUSDT (вход 12-08 08:14 UTC, прошлый прогон её не показывал)"
     }
    ]
   }
  },
- "secs": 63.1,
+ "secs": 11.6,
  "timing": {
-  "кэш": 1.19,
-  "решения": 53.04,
-  "реплей": 4.18,
+  "кэш": 1.23,
+  "решения": 0.04,
+  "реплей": 4.4,
   "хвост и fav": 0.01,
-  "запись кэша": 0.77,
-  "касса": 1.89,
-  "журнал": 0.45,
-  "свод": 1.52
+  "запись кэша": 0.88,
+  "касса": 2.47,
+  "журнал": 0.37,
+  "свод": 2.16
  },
- "peak_rss_mb": 3347,
+ "peak_rss_mb": 477,
  "rules": {
   "RULES": 7,
   "TICKET": 25.0,
