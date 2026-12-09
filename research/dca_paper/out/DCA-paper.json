@@ -1271,8 +1271,8 @@
      ],
      [
       "2026-12-09",
-      -3.23,
-      -0.03292
+      -3.59,
+      -0.03657
      ]
     ],
     "open_dd_at": 1793098800
@@ -2054,8 +2054,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 30.6496,
-      "mark_frac": -0.070691,
-      "mark_usd": -2.1666,
+      "mark_frac": -0.067243,
+      "mark_usd": -2.061,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -2082,7 +2082,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -2105,8 +2105,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 30.6496,
-      "mark_frac": -0.045603,
-      "mark_usd": -1.3977,
+      "mark_frac": -0.056461,
+      "mark_usd": -1.7305,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -2118,7 +2118,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -2209,9 +2209,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.56,
+    "mark_usd": -3.79,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -3449,8 +3449,8 @@
      ],
      [
       "2026-12-09",
-      -3.29,
-      -0.03455
+      -3.66,
+      -0.03838
      ]
     ],
     "open_dd_at": 1786464000
@@ -4202,8 +4202,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.070691,
-      "mark_usd": -2.2091,
+      "mark_frac": -0.067243,
+      "mark_usd": -2.1014,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -4230,7 +4230,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -4253,8 +4253,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.045603,
-      "mark_usd": -1.4251,
+      "mark_frac": -0.056461,
+      "mark_usd": -1.7644,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -4266,7 +4266,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -4357,9 +4357,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.63,
+    "mark_usd": -3.87,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -5867,8 +5867,8 @@
      ],
      [
       "2026-12-09",
-      -3.87,
-      -0.0033
+      -4.3,
+      -0.00367
      ]
     ],
     "open_dd_at": 1787461200
@@ -6890,8 +6890,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 36.8235,
-      "mark_frac": -0.070691,
-      "mark_usd": -2.6031,
+      "mark_frac": -0.067243,
+      "mark_usd": -2.4761,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -6918,7 +6918,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -6941,8 +6941,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 36.6256,
-      "mark_frac": -0.045603,
-      "mark_usd": -1.6702,
+      "mark_frac": -0.056461,
+      "mark_usd": -2.0679,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -6954,7 +6954,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -7045,9 +7045,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -4.27,
+    "mark_usd": -4.54,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -8555,8 +8555,8 @@
      ],
      [
       "2026-12-09",
-      -3.29,
-      -0.00279
+      -3.66,
+      -0.0031
      ]
     ],
     "open_dd_at": 1787461200
@@ -9578,8 +9578,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.070691,
-      "mark_usd": -2.2091,
+      "mark_frac": -0.067243,
+      "mark_usd": -2.1014,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -9606,7 +9606,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -9629,8 +9629,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.045603,
-      "mark_usd": -1.4251,
+      "mark_frac": -0.056461,
+      "mark_usd": -1.7644,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -9642,7 +9642,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -9733,9 +9733,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.63,
+    "mark_usd": -3.87,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -9751,7 +9751,7 @@
    "all": {
     "n": 1958,
     "days": 93,
-    "usd": 1006.86,
+    "usd": 1007.11,
     "final": 0.1007,
     "max_dd": -0.01,
     "max_dd_usd": -111.55,
@@ -9766,9 +9766,9 @@
     "hold_med_h": 31.8,
     "bite": 36.6,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": 993.92,
+    "usd_wo_top": 994.16,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 64.04,
+    "usd_wo_top3d": 64.28,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0043,
     "max_dd_wo_top3d": -0.011,
@@ -10697,10 +10697,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 14.08,
+      "usd": 14.32,
       "n": 23,
       "bt": 0,
-      "long": 14.08,
+      "long": 14.32,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -11263,8 +11263,8 @@
      ],
      [
       "2026-12-09",
-      -3.64,
-      -0.00033
+      -4.04,
+      -0.00037
      ]
     ],
     "open_dd_at": 1787461200
@@ -11272,8 +11272,8 @@
    "forward": {
     "n": 413,
     "days": 23,
-    "usd": -48.72,
-    "final": -0.0049,
+    "usd": -48.47,
+    "final": -0.0048,
     "max_dd": -0.0111,
     "max_dd_usd": -111.55,
     "day_median": 6e-05,
@@ -11287,7 +11287,7 @@
     "hold_med_h": 72.0,
     "bite": 33.6,
     "top_sym": "AKEUSDT",
-    "usd_wo_top": -60.38,
+    "usd_wo_top": -60.13,
     "top_day": "2026-11-23",
     "usd_wo_top3d": -109.78,
     "worst_day": "2026-12-06",
@@ -11518,10 +11518,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 14.08,
+      "usd": 14.32,
       "n": 23,
       "bt": 0,
-      "long": 14.08,
+      "long": 14.32,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -12269,12 +12269,12 @@
     "n": 1958,
     "applied": 1958,
     "not_measured": 0,
-    "no_funding": 15,
+    "no_funding": 0,
     "fee_usd": 46.38,
     "slip_usd": 15.74,
-    "fund_usd": 6.04,
+    "fund_usd": 6.28,
     "gross_usd": 1062.94,
-    "net_usd": 1006.86,
+    "net_usd": 1007.11,
     "fee_bp": 4.8,
     "fee_mean_bp": 7.2,
     "fee_worst_bp": 1.7,
@@ -12284,7 +12284,7 @@
     "fund_bp": -1.0,
     "fund_mean_bp": 0.8,
     "fund_worst_bp": -46.8,
-    "cost_usd": 56.08
+    "cost_usd": 55.84
    },
    "n_forward": 413,
    "n_restored": 1545,
@@ -12306,8 +12306,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 34.5387,
-      "mark_frac": -0.070691,
-      "mark_usd": -2.4416,
+      "mark_frac": -0.067243,
+      "mark_usd": -2.3225,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -12334,7 +12334,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -12357,8 +12357,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.5634,
-      "mark_frac": -0.045603,
-      "mark_usd": -1.5762,
+      "mark_frac": -0.056461,
+      "mark_usd": -1.9515,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -12370,7 +12370,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -12461,9 +12461,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -4.02,
+    "mark_usd": -4.27,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -12479,7 +12479,7 @@
    "all": {
     "n": 1951,
     "days": 93,
-    "usd": 973.86,
+    "usd": 974.08,
     "final": 0.0974,
     "max_dd": -0.0091,
     "max_dd_usd": -100.48,
@@ -12494,9 +12494,9 @@
     "hold_med_h": 31.7,
     "bite": 36.6,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": 962.18,
+    "usd_wo_top": 962.4,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 52.43,
+    "usd_wo_top3d": 52.64,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0043,
     "max_dd_wo_top3d": -0.0099,
@@ -13425,10 +13425,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 11.63,
+      "usd": 11.85,
       "n": 22,
       "bt": 0,
-      "long": 11.63,
+      "long": 11.85,
       "short": null,
       "n_long": 22,
       "n_short": 0
@@ -13991,8 +13991,8 @@
      ],
      [
       "2026-12-09",
-      -3.29,
-      -0.0003
+      -3.66,
+      -0.00033
      ]
     ],
     "open_dd_at": 1787461200
@@ -14000,7 +14000,7 @@
    "forward": {
     "n": 411,
     "days": 23,
-    "usd": -45.41,
+    "usd": -45.19,
     "final": -0.0045,
     "max_dd": -0.01,
     "max_dd_usd": -100.48,
@@ -14015,9 +14015,9 @@
     "hold_med_h": 72.0,
     "bite": 33.5,
     "top_sym": "AKEUSDT",
-    "usd_wo_top": -55.91,
+    "usd_wo_top": -55.7,
     "top_day": "2026-11-23",
-    "usd_wo_top3d": -99.74,
+    "usd_wo_top3d": -99.52,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.002,
     "max_dd_wo_top3d": -0.0103,
@@ -14246,10 +14246,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 11.63,
+      "usd": 11.85,
       "n": 22,
       "bt": 0,
-      "long": 11.63,
+      "long": 11.85,
       "short": null,
       "n_long": 22,
       "n_short": 0
@@ -14997,12 +14997,12 @@
     "n": 1951,
     "applied": 1951,
     "not_measured": 0,
-    "no_funding": 14,
+    "no_funding": 0,
     "fee_usd": 44.04,
     "slip_usd": 14.79,
-    "fund_usd": 4.95,
+    "fund_usd": 5.16,
     "gross_usd": 1027.75,
-    "net_usd": 973.86,
+    "net_usd": 974.08,
     "fee_bp": 4.8,
     "fee_mean_bp": 7.2,
     "fee_worst_bp": 1.7,
@@ -15012,7 +15012,7 @@
     "fund_bp": -1.0,
     "fund_mean_bp": 0.8,
     "fund_worst_bp": -46.8,
-    "cost_usd": 53.88
+    "cost_usd": 53.67
    },
    "n_forward": 411,
    "n_restored": 1540,
@@ -15034,8 +15034,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.070691,
-      "mark_usd": -2.2091,
+      "mark_frac": -0.067243,
+      "mark_usd": -2.1014,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -15062,7 +15062,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -15085,8 +15085,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.045603,
-      "mark_usd": -1.4251,
+      "mark_frac": -0.056461,
+      "mark_usd": -1.7644,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -15098,7 +15098,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -15189,9 +15189,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.63,
+    "mark_usd": -3.87,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -15207,7 +15207,7 @@
    "all": {
     "n": 2095,
     "days": 94,
-    "usd": 6687.2,
+    "usd": 6688.57,
     "final": 0.0669,
     "max_dd": -0.0058,
     "max_dd_usd": -625.1,
@@ -15222,9 +15222,9 @@
     "hold_med_h": 29.2,
     "bite": 38.6,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": 6599.19,
+    "usd_wo_top": 6600.57,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 280.13,
+    "usd_wo_top3d": 281.51,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0025,
     "max_dd_wo_top3d": -0.0062,
@@ -16163,10 +16163,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 82.18,
+      "usd": 83.56,
       "n": 24,
       "bt": 0,
-      "long": 82.18,
+      "long": 83.56,
       "short": null,
       "n_long": 24,
       "n_short": 0
@@ -16734,8 +16734,8 @@
      ],
      [
       "2026-12-09",
-      -20.43,
-      -0.00019
+      -22.7,
+      -0.00021
      ]
     ],
     "open_dd_at": 1787461200
@@ -16743,7 +16743,7 @@
    "forward": {
     "n": 415,
     "days": 23,
-    "usd": -267.27,
+    "usd": -265.89,
     "final": -0.0027,
     "max_dd": -0.0062,
     "max_dd_usd": -625.1,
@@ -16758,7 +16758,7 @@
     "hold_med_h": 72.0,
     "bite": 33.5,
     "top_sym": "AKEUSDT",
-    "usd_wo_top": -332.61,
+    "usd_wo_top": -331.23,
     "top_day": "2026-11-23",
     "usd_wo_top3d": -615.25,
     "worst_day": "2026-12-06",
@@ -16989,10 +16989,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 82.18,
+      "usd": 83.56,
       "n": 24,
       "bt": 0,
-      "long": 82.18,
+      "long": 83.56,
       "short": null,
       "n_long": 24,
       "n_short": 0
@@ -17750,22 +17750,22 @@
     "n": 2095,
     "applied": 2095,
     "not_measured": 0,
-    "no_funding": 16,
+    "no_funding": 0,
     "fee_usd": 292.05,
     "slip_usd": 94.59,
-    "fund_usd": 27.3,
+    "fund_usd": 28.68,
     "gross_usd": 7046.52,
-    "net_usd": 6687.2,
+    "net_usd": 6688.57,
     "fee_bp": 5.0,
     "fee_mean_bp": 7.5,
     "fee_worst_bp": 1.7,
     "slip_bp": 1.8,
     "slip_mean_bp": 2.4,
     "slip_worst_bp": 0.9,
-    "fund_bp": -1.1,
+    "fund_bp": -1.0,
     "fund_mean_bp": 0.6,
     "fund_worst_bp": -46.8,
-    "cost_usd": 359.34
+    "cost_usd": 357.96
    },
    "n_forward": 415,
    "n_restored": 1680,
@@ -17787,8 +17787,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 193.9081,
-      "mark_frac": -0.070691,
-      "mark_usd": -13.7075,
+      "mark_frac": -0.067243,
+      "mark_usd": -13.039,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -17815,7 +17815,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -17838,8 +17838,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 193.9947,
-      "mark_frac": -0.045603,
-      "mark_usd": -8.8468,
+      "mark_frac": -0.056461,
+      "mark_usd": -10.9531,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -17851,7 +17851,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -17942,9 +17942,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -22.55,
+    "mark_usd": -23.99,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -17960,7 +17960,7 @@
    "all": {
     "n": 2094,
     "days": 94,
-    "usd": 6563.01,
+    "usd": 6564.3,
     "final": 0.0656,
     "max_dd": -0.0054,
     "max_dd_usd": -582.8,
@@ -17975,9 +17975,9 @@
     "hold_med_h": 29.1,
     "bite": 38.6,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": 6479.86,
+    "usd_wo_top": 6481.14,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 245.25,
+    "usd_wo_top3d": 246.53,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0025,
     "max_dd_wo_top3d": -0.0058,
@@ -18916,10 +18916,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 76.46,
+      "usd": 77.74,
       "n": 24,
       "bt": 0,
-      "long": 76.46,
+      "long": 77.74,
       "short": null,
       "n_long": 24,
       "n_short": 0
@@ -19482,8 +19482,8 @@
      ],
      [
       "2026-12-09",
-      -19.1,
-      -0.00018
+      -21.21,
+      -0.0002
      ]
     ],
     "open_dd_at": 1787461200
@@ -19491,7 +19491,7 @@
    "forward": {
     "n": 415,
     "days": 23,
-    "usd": -249.39,
+    "usd": -248.11,
     "final": -0.0025,
     "max_dd": -0.0058,
     "max_dd_usd": -582.8,
@@ -19506,7 +19506,7 @@
     "hold_med_h": 72.0,
     "bite": 33.5,
     "top_sym": "AKEUSDT",
-    "usd_wo_top": -310.33,
+    "usd_wo_top": -309.05,
     "top_day": "2026-11-23",
     "usd_wo_top3d": -573.74,
     "worst_day": "2026-12-06",
@@ -19737,10 +19737,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 76.46,
+      "usd": 77.74,
       "n": 24,
       "bt": 0,
-      "long": 76.46,
+      "long": 77.74,
       "short": null,
       "n_long": 24,
       "n_short": 0
@@ -20498,22 +20498,22 @@
     "n": 2094,
     "applied": 2094,
     "not_measured": 0,
-    "no_funding": 16,
+    "no_funding": 0,
     "fee_usd": 282.93,
     "slip_usd": 90.91,
-    "fund_usd": 23.14,
+    "fund_usd": 24.42,
     "gross_usd": 6913.71,
-    "net_usd": 6563.01,
+    "net_usd": 6564.3,
     "fee_bp": 5.0,
     "fee_mean_bp": 7.5,
     "fee_worst_bp": 1.7,
     "slip_bp": 1.8,
     "slip_mean_bp": 2.4,
     "slip_worst_bp": 0.9,
-    "fund_bp": -1.1,
+    "fund_bp": -1.0,
     "fund_mean_bp": 0.6,
     "fund_worst_bp": -46.8,
-    "cost_usd": 350.7
+    "cost_usd": 349.42
    },
    "n_forward": 415,
    "n_restored": 1679,
@@ -20535,8 +20535,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 181.25,
-      "mark_frac": -0.070691,
-      "mark_usd": -12.8127,
+      "mark_frac": -0.067243,
+      "mark_usd": -12.1879,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -20563,7 +20563,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -20586,8 +20586,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": -0.045603,
-      "mark_usd": -8.2656,
+      "mark_frac": -0.056461,
+      "mark_usd": -10.2336,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -20599,7 +20599,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -20690,9 +20690,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -21.08,
+    "mark_usd": -22.42,
     "priced": 2,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -21955,8 +21955,8 @@
      ],
      [
       "2026-12-09",
-      -6.27,
-      -0.09168
+      -6.51,
+      -0.09523
      ]
     ],
     "open_dd_at": 1791846000
@@ -22701,7 +22701,7 @@
     "n": 110,
     "applied": 110,
     "not_measured": 0,
-    "no_funding": 1,
+    "no_funding": 0,
     "fee_usd": 9.86,
     "slip_usd": 3.52,
     "fund_usd": 52.82,
@@ -22714,7 +22714,7 @@
     "slip_mean_bp": 5.6,
     "slip_worst_bp": 0.9,
     "fund_bp": -0.6,
-    "fund_mean_bp": 97.9,
+    "fund_mean_bp": 97.0,
     "fund_worst_bp": -46.8,
     "cost_usd": -39.44
    },
@@ -22738,8 +22738,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 29.2023,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.5287,
+      "mark_frac": -0.212665,
+      "mark_usd": -6.2103,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -22766,7 +22766,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -22821,9 +22821,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -6.53,
+    "mark_usd": -6.21,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -24096,8 +24096,8 @@
      ],
      [
       "2026-12-09",
-      -6.71,
-      -0.06186
+      -6.97,
+      -0.06425
      ]
     ],
     "open_dd_at": 1787457600
@@ -24882,7 +24882,7 @@
     "n": 138,
     "applied": 138,
     "not_measured": 0,
-    "no_funding": 1,
+    "no_funding": 0,
     "fee_usd": 7.72,
     "slip_usd": 2.6,
     "fund_usd": 36.94,
@@ -24895,7 +24895,7 @@
     "slip_mean_bp": 6.0,
     "slip_worst_bp": 0.9,
     "fund_bp": -0.4,
-    "fund_mean_bp": 86.3,
+    "fund_mean_bp": 85.7,
     "fund_worst_bp": -46.8,
     "cost_usd": -26.62
    },
@@ -24919,8 +24919,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.9865,
+      "mark_frac": -0.212665,
+      "mark_usd": -6.6458,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -24947,7 +24947,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -25002,9 +25002,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -6.99,
+    "mark_usd": -6.65,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -26512,8 +26512,8 @@
      ],
      [
       "2026-12-09",
-      -7.96,
-      -0.00693
+      -8.26,
+      -0.0072
      ]
     ],
     "open_dd_at": 1787457600
@@ -27518,7 +27518,7 @@
     "n": 588,
     "applied": 588,
     "not_measured": 0,
-    "no_funding": 1,
+    "no_funding": 0,
     "fee_usd": 29.9,
     "slip_usd": 10.58,
     "fund_usd": 63.98,
@@ -27531,7 +27531,7 @@
     "slip_mean_bp": 5.0,
     "slip_worst_bp": 0.9,
     "fund_bp": -0.8,
-    "fund_mean_bp": 29.7,
+    "fund_mean_bp": 29.6,
     "fund_worst_bp": -92.4,
     "cost_usd": -23.5
    },
@@ -27555,8 +27555,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 37.064,
-      "mark_frac": -0.223568,
-      "mark_usd": -8.2863,
+      "mark_frac": -0.212665,
+      "mark_usd": -7.8822,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -27583,7 +27583,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -27674,9 +27674,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -8.29,
+    "mark_usd": -7.88,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -29179,8 +29179,8 @@
      ],
      [
       "2026-12-09",
-      -6.71,
-      -0.00547
+      -6.97,
+      -0.00569
      ]
     ],
     "open_dd_at": 1787457600
@@ -30185,7 +30185,7 @@
     "n": 637,
     "applied": 637,
     "not_measured": 0,
-    "no_funding": 1,
+    "no_funding": 0,
     "fee_usd": 28.13,
     "slip_usd": 9.83,
     "fund_usd": 53.6,
@@ -30198,7 +30198,7 @@
     "slip_mean_bp": 4.9,
     "slip_worst_bp": 0.9,
     "fund_bp": -0.8,
-    "fund_mean_bp": 27.0,
+    "fund_mean_bp": 26.9,
     "fund_worst_bp": -92.4,
     "cost_usd": -15.64
    },
@@ -30222,8 +30222,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.9865,
+      "mark_frac": -0.212665,
+      "mark_usd": -6.6458,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -30250,7 +30250,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -30341,9 +30341,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -6.99,
+    "mark_usd": -6.65,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -30359,8 +30359,8 @@
    "all": {
     "n": 1980,
     "days": 93,
-    "usd": 2011.59,
-    "final": 0.2012,
+    "usd": 2011.45,
+    "final": 0.2011,
     "max_dd": -0.0173,
     "max_dd_usd": -210.84,
     "day_median": 2e-05,
@@ -30374,9 +30374,9 @@
     "hold_med_h": 30.2,
     "bite": 21.2,
     "top_sym": "BRUSDT",
-    "usd_wo_top": 1900.64,
+    "usd_wo_top": 1900.5,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 72.09,
+    "usd_wo_top3d": 71.96,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0113,
     "max_dd_wo_top3d": -0.0206,
@@ -31305,10 +31305,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 9.79,
+      "usd": 9.65,
       "n": 24,
       "bt": 0,
-      "long": 9.79,
+      "long": 9.65,
       "short": null,
       "n_long": 24,
       "n_short": 0
@@ -31861,8 +31861,8 @@
      ],
      [
       "2026-12-09",
-      -8.16,
-      -0.00067
+      -8.48,
+      -0.0007
      ]
     ],
     "open_dd_at": 1787457600.0
@@ -31870,7 +31870,7 @@
    "forward": {
     "n": 414,
     "days": 23,
-    "usd": -114.63,
+    "usd": -114.76,
     "final": -0.0115,
     "max_dd": -0.015,
     "max_dd_usd": -150.79,
@@ -31883,11 +31883,11 @@
     "win": 0.553,
     "hold_h": 56.9,
     "hold_med_h": 72.0,
-    "bite": 15.4,
+    "bite": 15.6,
     "top_sym": "B2USDT",
-    "usd_wo_top": -133.3,
+    "usd_wo_top": -133.44,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -210.01,
+    "usd_wo_top3d": -210.15,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0048,
     "max_dd_wo_top3d": -0.0216,
@@ -32116,10 +32116,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 9.79,
+      "usd": 9.65,
       "n": 24,
       "bt": 0,
-      "long": 9.79,
+      "long": 9.65,
       "short": null,
       "n_long": 24,
       "n_short": 0
@@ -32877,12 +32877,12 @@
     "n": 1980,
     "applied": 1980,
     "not_measured": 0,
-    "no_funding": 16,
+    "no_funding": 0,
     "fee_usd": 106.02,
     "slip_usd": 34.15,
-    "fund_usd": 50.0,
+    "fund_usd": 49.86,
     "gross_usd": 2101.76,
-    "net_usd": 2011.59,
+    "net_usd": 2011.45,
     "fee_bp": 7.5,
     "fee_mean_bp": 15.5,
     "fee_worst_bp": 1.8,
@@ -32890,9 +32890,9 @@
     "slip_mean_bp": 4.9,
     "slip_worst_bp": 0.9,
     "fund_bp": -1.5,
-    "fund_mean_bp": 6.4,
-    "fund_worst_bp": -106.1,
-    "cost_usd": 90.17
+    "fund_mean_bp": 6.3,
+    "fund_worst_bp": -136.2,
+    "cost_usd": 90.31
    },
    "n_forward": 414,
    "n_restored": 1566,
@@ -32914,8 +32914,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 38.0304,
-      "mark_frac": -0.223568,
-      "mark_usd": -8.5024,
+      "mark_frac": -0.212665,
+      "mark_usd": -8.0877,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -32942,7 +32942,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -33033,9 +33033,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -8.5,
+    "mark_usd": -8.09,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -33051,7 +33051,7 @@
    "all": {
     "n": 1972,
     "days": 93,
-    "usd": 1897.2,
+    "usd": 1897.09,
     "final": 0.1897,
     "max_dd": -0.0143,
     "max_dd_usd": -172.75,
@@ -33066,9 +33066,9 @@
     "hold_med_h": 29.9,
     "bite": 21.3,
     "top_sym": "BRUSDT",
-    "usd_wo_top": 1805.2,
+    "usd_wo_top": 1805.08,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 40.92,
+    "usd_wo_top3d": 40.8,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0094,
     "max_dd_wo_top3d": -0.017,
@@ -33997,10 +33997,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 6.83,
+      "usd": 6.72,
       "n": 23,
       "bt": 0,
-      "long": 6.83,
+      "long": 6.72,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -34548,8 +34548,8 @@
      ],
      [
       "2026-12-09",
-      -6.71,
-      -0.00056
+      -6.97,
+      -0.00058
      ]
     ],
     "open_dd_at": 1787457600.0
@@ -34557,7 +34557,7 @@
    "forward": {
     "n": 412,
     "days": 23,
-    "usd": -95.51,
+    "usd": -95.62,
     "final": -0.0096,
     "max_dd": -0.0123,
     "max_dd_usd": -123.88,
@@ -34572,9 +34572,9 @@
     "hold_med_h": 72.0,
     "bite": 16.6,
     "top_sym": "B2USDT",
-    "usd_wo_top": -110.76,
+    "usd_wo_top": -110.87,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -173.2,
+    "usd_wo_top3d": -173.32,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0039,
     "max_dd_wo_top3d": -0.0177,
@@ -34803,10 +34803,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 6.83,
+      "usd": 6.72,
       "n": 23,
       "bt": 0,
-      "long": 6.83,
+      "long": 6.72,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -35564,12 +35564,12 @@
     "n": 1972,
     "applied": 1972,
     "not_measured": 0,
-    "no_funding": 15,
+    "no_funding": 0,
     "fee_usd": 95.47,
     "slip_usd": 30.32,
-    "fund_usd": 39.24,
+    "fund_usd": 39.12,
     "gross_usd": 1983.75,
-    "net_usd": 1897.2,
+    "net_usd": 1897.09,
     "fee_bp": 7.5,
     "fee_mean_bp": 15.5,
     "fee_worst_bp": 1.8,
@@ -35577,9 +35577,9 @@
     "slip_mean_bp": 4.9,
     "slip_worst_bp": 0.9,
     "fund_bp": -1.5,
-    "fund_mean_bp": 6.4,
-    "fund_worst_bp": -106.1,
-    "cost_usd": 86.55
+    "fund_mean_bp": 6.3,
+    "fund_worst_bp": -136.2,
+    "cost_usd": 86.67
    },
    "n_forward": 412,
    "n_restored": 1560,
@@ -35601,8 +35601,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.9865,
+      "mark_frac": -0.212665,
+      "mark_usd": -6.6458,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -35629,7 +35629,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -35720,9 +35720,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -6.99,
+    "mark_usd": -6.65,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -35738,7 +35738,7 @@
    "all": {
     "n": 2114,
     "days": 93,
-    "usd": 13246.41,
+    "usd": 13245.68,
     "final": 0.1325,
     "max_dd": -0.01,
     "max_dd_usd": -1142.22,
@@ -35753,9 +35753,9 @@
     "hold_med_h": 27.2,
     "bite": 21.2,
     "top_sym": "BRUSDT",
-    "usd_wo_top": 12640.24,
+    "usd_wo_top": 12639.52,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 264.1,
+    "usd_wo_top3d": 263.38,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0066,
     "max_dd_wo_top3d": -0.0113,
@@ -36684,10 +36684,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 56.32,
+      "usd": 55.59,
       "n": 25,
       "bt": 0,
-      "long": 56.32,
+      "long": 55.59,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -37245,8 +37245,8 @@
      ],
      [
       "2026-12-09",
-      -44.43,
-      -0.00039
+      -46.15,
+      -0.0004
      ]
     ],
     "open_dd_at": 1787457600.0
@@ -37254,7 +37254,7 @@
    "forward": {
     "n": 416,
     "days": 23,
-    "usd": -617.19,
+    "usd": -617.92,
     "final": -0.0062,
     "max_dd": -0.0082,
     "max_dd_usd": -818.14,
@@ -37267,11 +37267,11 @@
     "win": 0.555,
     "hold_h": 56.8,
     "hold_med_h": 72.0,
-    "bite": 14.5,
+    "bite": 14.7,
     "top_sym": "B2USDT",
-    "usd_wo_top": -718.56,
+    "usd_wo_top": -719.28,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -1135.9,
+    "usd_wo_top3d": -1136.62,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0026,
     "max_dd_wo_top3d": -0.0117,
@@ -37500,10 +37500,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 56.32,
+      "usd": 55.59,
       "n": 25,
       "bt": 0,
-      "long": 56.32,
+      "long": 55.59,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -38261,12 +38261,12 @@
     "n": 2114,
     "applied": 2114,
     "not_measured": 0,
-    "no_funding": 17,
+    "no_funding": 0,
     "fee_usd": 648.46,
     "slip_usd": 200.28,
-    "fund_usd": 258.4,
+    "fund_usd": 257.68,
     "gross_usd": 13836.74,
-    "net_usd": 13246.41,
+    "net_usd": 13245.68,
     "fee_bp": 7.7,
     "fee_mean_bp": 15.9,
     "fee_worst_bp": 1.8,
@@ -38275,8 +38275,8 @@
     "slip_worst_bp": 0.9,
     "fund_bp": -1.6,
     "fund_mean_bp": 5.7,
-    "fund_worst_bp": -106.1,
-    "cost_usd": 590.34
+    "fund_worst_bp": -136.2,
+    "cost_usd": 591.06
    },
    "n_forward": 416,
    "n_restored": 1698,
@@ -38298,8 +38298,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 206.9929,
-      "mark_frac": -0.223568,
-      "mark_usd": -46.2769,
+      "mark_frac": -0.212665,
+      "mark_usd": -44.0201,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -38326,7 +38326,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -38417,9 +38417,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -46.28,
+    "mark_usd": -44.02,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -38435,7 +38435,7 @@
    "all": {
     "n": 2114,
     "days": 93,
-    "usd": 12796.67,
+    "usd": 12796.04,
     "final": 0.128,
     "max_dd": -0.0088,
     "max_dd_usd": -997.0,
@@ -38450,9 +38450,9 @@
     "hold_med_h": 27.2,
     "bite": 21.3,
     "top_sym": "BRUSDT",
-    "usd_wo_top": 12263.05,
+    "usd_wo_top": 12262.42,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 145.92,
+    "usd_wo_top3d": 145.29,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0058,
     "max_dd_wo_top3d": -0.0099,
@@ -39381,10 +39381,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 48.62,
+      "usd": 47.99,
       "n": 25,
       "bt": 0,
-      "long": 48.62,
+      "long": 47.99,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -39942,8 +39942,8 @@
      ],
      [
       "2026-12-09",
-      -38.9,
-      -0.00034
+      -40.41,
+      -0.00036
      ]
     ],
     "open_dd_at": 1787457600.0
@@ -39951,7 +39951,7 @@
    "forward": {
     "n": 416,
     "days": 23,
-    "usd": -539.97,
+    "usd": -540.6,
     "final": -0.0054,
     "max_dd": -0.0072,
     "max_dd_usd": -715.43,
@@ -39964,11 +39964,11 @@
     "win": 0.555,
     "hold_h": 56.8,
     "hold_med_h": 72.0,
-    "bite": 14.7,
+    "bite": 14.9,
     "top_sym": "B2USDT",
-    "usd_wo_top": -628.41,
+    "usd_wo_top": -629.04,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -992.93,
+    "usd_wo_top3d": -993.56,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0023,
     "max_dd_wo_top3d": -0.0102,
@@ -40197,10 +40197,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 48.62,
+      "usd": 47.99,
       "n": 25,
       "bt": 0,
-      "long": 48.62,
+      "long": 47.99,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -40958,12 +40958,12 @@
     "n": 2114,
     "applied": 2114,
     "not_measured": 0,
-    "no_funding": 17,
+    "no_funding": 0,
     "fee_usd": 607.43,
     "slip_usd": 185.44,
-    "fund_usd": 217.84,
+    "fund_usd": 217.21,
     "gross_usd": 13371.7,
-    "net_usd": 12796.67,
+    "net_usd": 12796.04,
     "fee_bp": 7.7,
     "fee_mean_bp": 15.9,
     "fee_worst_bp": 1.8,
@@ -40972,8 +40972,8 @@
     "slip_worst_bp": 0.9,
     "fund_bp": -1.6,
     "fund_mean_bp": 5.7,
-    "fund_worst_bp": -106.1,
-    "cost_usd": 575.03
+    "fund_worst_bp": -136.2,
+    "cost_usd": 575.66
    },
    "n_forward": 416,
    "n_restored": 1698,
@@ -40995,8 +40995,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 181.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -40.5216,
+      "mark_frac": -0.212665,
+      "mark_usd": -38.5455,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -41023,7 +41023,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -41114,9 +41114,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -40.52,
+    "mark_usd": -38.55,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -41132,12 +41132,12 @@
    "all": {
     "n": 140,
     "days": 44,
-    "usd": 16.03,
-    "final": 0.1603,
+    "usd": 15.93,
+    "final": 0.1593,
     "max_dd": -0.3068,
     "max_dd_usd": -42.89,
-    "day_median": -0.0047,
-    "day_median_usd": -0.54,
+    "day_median": -0.00515,
+    "day_median_usd": -0.59,
     "day_worst": -0.1312,
     "day_worst_usd": -16.18,
     "day_worst_d": "2026-09-15",
@@ -41147,9 +41147,9 @@
     "hold_med_h": 15.7,
     "bite": 3.5,
     "top_sym": "APRUSDT",
-    "usd_wo_top": -7.28,
+    "usd_wo_top": -7.39,
     "top_day": "2026-10-27",
-    "usd_wo_top3d": -54.53,
+    "usd_wo_top3d": -54.64,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.275,
     "max_dd_wo_top3d": -0.7521,
@@ -41588,10 +41588,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 0.21,
+      "usd": 0.11,
       "n": 4,
       "bt": 0,
-      "long": 0.21,
+      "long": 0.11,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -41844,8 +41844,8 @@
      ],
      [
       "2026-12-09",
-      -1.97,
-      -0.01671
+      -2.05,
+      -0.01735
      ]
     ],
     "open_dd_at": 1787457600
@@ -41853,12 +41853,12 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -12.21,
-    "final": -0.1221,
+    "usd": -12.31,
+    "final": -0.1231,
     "max_dd": -0.2567,
     "max_dd_usd": -31.35,
-    "day_median": 0.00257,
-    "day_median_usd": 0.21,
+    "day_median": 0.00197,
+    "day_median_usd": 0.16,
     "day_worst": -0.1236,
     "day_worst_usd": -9.68,
     "day_worst_d": "2026-11-29",
@@ -41868,9 +41868,9 @@
     "hold_med_h": 24.6,
     "bite": 2.7,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -17.79,
+    "usd_wo_top": -17.9,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -32.83,
+    "usd_wo_top3d": -32.93,
     "worst_day": "2026-11-03",
     "max_dd_wo_worst": -0.1961,
     "max_dd_wo_top3d": -0.3154,
@@ -41989,10 +41989,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 0.21,
+      "usd": 0.11,
       "n": 4,
       "bt": 0,
-      "long": 0.21,
+      "long": 0.11,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -42360,12 +42360,12 @@
     "n": 140,
     "applied": 140,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 6.31,
     "slip_usd": 1.85,
-    "fund_usd": 13.77,
+    "fund_usd": 13.67,
     "gross_usd": 10.42,
-    "net_usd": 16.03,
+    "net_usd": 15.93,
     "fee_bp": 43.0,
     "fee_mean_bp": 53.9,
     "fee_worst_bp": 11.1,
@@ -42373,9 +42373,9 @@
     "slip_mean_bp": 15.5,
     "slip_worst_bp": 3.6,
     "fund_bp": -2.4,
-    "fund_mean_bp": 110.2,
-    "fund_worst_bp": -78.0,
-    "cost_usd": -5.61
+    "fund_mean_bp": 107.7,
+    "fund_worst_bp": -136.2,
+    "cost_usd": -5.51
    },
    "n_forward": 26,
    "n_restored": 114,
@@ -42397,8 +42397,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 9.1784,
-      "mark_frac": -0.223568,
-      "mark_usd": -2.052,
+      "mark_frac": -0.212665,
+      "mark_usd": -1.9519,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -42425,7 +42425,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -42443,9 +42443,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -2.05,
+    "mark_usd": -1.95,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -42461,8 +42461,8 @@
    "all": {
     "n": 143,
     "days": 44,
-    "usd": 37.49,
-    "final": 0.3749,
+    "usd": 37.38,
+    "final": 0.3738,
     "max_dd": -0.2265,
     "max_dd_usd": -34.11,
     "day_median": 0.00249,
@@ -42476,9 +42476,9 @@
     "hold_med_h": 15.6,
     "bite": 2.8,
     "top_sym": "APRUSDT",
-    "usd_wo_top": 15.08,
+    "usd_wo_top": 14.97,
     "top_day": "2026-10-27",
-    "usd_wo_top3d": -32.43,
+    "usd_wo_top3d": -32.53,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.208,
     "max_dd_wo_top3d": -0.5719,
@@ -42917,10 +42917,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 1.7,
+      "usd": 1.6,
       "n": 4,
       "bt": 0,
-      "long": 1.7,
+      "long": 1.6,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -43163,8 +43163,8 @@
      ],
      [
       "2026-12-09",
-      -1.68,
-      -0.01196
+      -1.74,
+      -0.01242
      ]
     ],
     "open_dd_at": 1787461200
@@ -43172,8 +43172,8 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -5.74,
-    "final": -0.0574,
+    "usd": -5.84,
+    "final": -0.0584,
     "max_dd": -0.2183,
     "max_dd_usd": -26.72,
     "day_median": 0.00378,
@@ -43187,9 +43187,9 @@
     "hold_med_h": 24.6,
     "bite": 2.4,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -11.46,
+    "usd_wo_top": -11.56,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -26.04,
+    "usd_wo_top3d": -26.14,
     "worst_day": "2026-11-29",
     "max_dd_wo_worst": -0.1248,
     "max_dd_wo_top3d": -0.2699,
@@ -43308,10 +43308,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 1.7,
+      "usd": 1.6,
       "n": 4,
       "bt": 0,
-      "long": 1.7,
+      "long": 1.6,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -43679,12 +43679,12 @@
     "n": 143,
     "applied": 143,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 6.09,
     "slip_usd": 1.8,
-    "fund_usd": 11.78,
+    "fund_usd": 11.68,
     "gross_usd": 33.59,
-    "net_usd": 37.49,
+    "net_usd": 37.38,
     "fee_bp": 44.2,
     "fee_mean_bp": 54.5,
     "fee_worst_bp": 11.1,
@@ -43692,9 +43692,9 @@
     "slip_mean_bp": 16.1,
     "slip_worst_bp": 3.6,
     "fund_bp": -2.5,
-    "fund_mean_bp": 107.0,
-    "fund_worst_bp": -78.0,
-    "cost_usd": -3.89
+    "fund_mean_bp": 104.5,
+    "fund_worst_bp": -136.2,
+    "cost_usd": -3.79
    },
    "n_forward": 26,
    "n_restored": 117,
@@ -43716,8 +43716,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 7.8125,
-      "mark_frac": -0.223568,
-      "mark_usd": -1.7466,
+      "mark_frac": -0.212665,
+      "mark_usd": -1.6614,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -43744,7 +43744,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -43762,9 +43762,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.75,
+    "mark_usd": -1.66,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -43780,8 +43780,8 @@
    "all": {
     "n": 483,
     "days": 44,
-    "usd": 395.67,
-    "final": 0.3957,
+    "usd": 395.52,
+    "final": 0.3955,
     "max_dd": -0.0342,
     "max_dd_usd": -48.44,
     "day_median": 0.00047,
@@ -43795,9 +43795,9 @@
     "hold_med_h": 15.1,
     "bite": 2.8,
     "top_sym": "APRUSDT",
-    "usd_wo_top": 364.57,
+    "usd_wo_top": 364.43,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 17.68,
+    "usd_wo_top3d": 17.54,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.0338,
     "max_dd_wo_top3d": -0.0467,
@@ -44236,10 +44236,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 2.16,
+      "usd": 2.01,
       "n": 4,
       "bt": 0,
-      "long": 2.16,
+      "long": 2.01,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -44487,8 +44487,8 @@
      ],
      [
       "2026-12-09",
-      -2.37,
-      -0.00167
+      -2.46,
+      -0.00174
      ]
     ],
     "open_dd_at": 1787457600
@@ -44496,8 +44496,8 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -8.78,
-    "final": -0.0088,
+    "usd": -8.93,
+    "final": -0.0089,
     "max_dd": -0.0291,
     "max_dd_usd": -37.68,
     "day_median": 0.00045,
@@ -44511,9 +44511,9 @@
     "hold_med_h": 24.6,
     "bite": 2.4,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -16.71,
+    "usd_wo_top": -16.86,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -37.02,
+    "usd_wo_top3d": -37.17,
     "worst_day": "2026-11-29",
     "max_dd_wo_worst": -0.0167,
     "max_dd_wo_top3d": -0.0359,
@@ -44632,10 +44632,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 2.16,
+      "usd": 2.01,
       "n": 4,
       "bt": 0,
-      "long": 2.16,
+      "long": 2.01,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -45003,12 +45003,12 @@
     "n": 483,
     "applied": 483,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 19.7,
     "slip_usd": 5.92,
-    "fund_usd": 14.04,
+    "fund_usd": 13.9,
     "gross_usd": 407.25,
-    "net_usd": 395.67,
+    "net_usd": 395.52,
     "fee_bp": 34.4,
     "fee_mean_bp": 43.4,
     "fee_worst_bp": 11.1,
@@ -45016,9 +45016,9 @@
     "slip_mean_bp": 12.8,
     "slip_worst_bp": 3.6,
     "fund_bp": -3.8,
-    "fund_mean_bp": 25.6,
+    "fund_mean_bp": 25.2,
     "fund_worst_bp": -383.5,
-    "cost_usd": 11.58
+    "cost_usd": 11.72
    },
    "n_forward": 26,
    "n_restored": 457,
@@ -45040,8 +45040,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 11.048,
-      "mark_frac": -0.223568,
-      "mark_usd": -2.47,
+      "mark_frac": -0.212665,
+      "mark_usd": -2.3495,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -45068,7 +45068,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -45086,9 +45086,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -2.47,
+    "mark_usd": -2.35,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -45104,8 +45104,8 @@
    "all": {
     "n": 502,
     "days": 44,
-    "usd": 351.25,
-    "final": 0.3513,
+    "usd": 351.15,
+    "final": 0.3511,
     "max_dd": -0.025,
     "max_dd_usd": -34.11,
     "day_median": 0.00042,
@@ -45119,9 +45119,9 @@
     "hold_med_h": 15.2,
     "bite": 3.1,
     "top_sym": "APRUSDT",
-    "usd_wo_top": 328.85,
+    "usd_wo_top": 328.74,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": -2.9,
+    "usd_wo_top3d": -3.0,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.0248,
     "max_dd_wo_top3d": -0.0338,
@@ -45560,10 +45560,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 1.7,
+      "usd": 1.6,
       "n": 4,
       "bt": 0,
-      "long": 1.7,
+      "long": 1.6,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -45811,8 +45811,8 @@
      ],
      [
       "2026-12-09",
-      -1.68,
-      -0.00122
+      -1.74,
+      -0.00127
      ]
     ],
     "open_dd_at": 1787457600
@@ -45820,8 +45820,8 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -5.74,
-    "final": -0.0057,
+    "usd": -5.84,
+    "final": -0.0058,
     "max_dd": -0.0206,
     "max_dd_usd": -26.72,
     "day_median": 0.00032,
@@ -45835,9 +45835,9 @@
     "hold_med_h": 24.6,
     "bite": 2.4,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -11.46,
+    "usd_wo_top": -11.56,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -26.04,
+    "usd_wo_top3d": -26.14,
     "worst_day": "2026-11-29",
     "max_dd_wo_worst": -0.0118,
     "max_dd_wo_top3d": -0.0255,
@@ -45956,10 +45956,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 1.7,
+      "usd": 1.6,
       "n": 4,
       "bt": 0,
-      "long": 1.7,
+      "long": 1.6,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -46327,12 +46327,12 @@
     "n": 502,
     "applied": 502,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 17.25,
     "slip_usd": 5.07,
-    "fund_usd": 9.33,
+    "fund_usd": 9.23,
     "gross_usd": 364.25,
-    "net_usd": 351.26,
+    "net_usd": 351.15,
     "fee_bp": 34.4,
     "fee_mean_bp": 44.0,
     "fee_worst_bp": 11.1,
@@ -46340,9 +46340,9 @@
     "slip_mean_bp": 12.9,
     "slip_worst_bp": 3.6,
     "fund_bp": -3.8,
-    "fund_mean_bp": 23.9,
+    "fund_mean_bp": 23.5,
     "fund_worst_bp": -383.5,
-    "cost_usd": 12.99
+    "cost_usd": 13.09
    },
    "n_forward": 26,
    "n_restored": 476,
@@ -46364,8 +46364,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 7.8125,
-      "mark_frac": -0.223568,
-      "mark_usd": -1.7466,
+      "mark_frac": -0.212665,
+      "mark_usd": -1.6614,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -46392,7 +46392,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -46410,9 +46410,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.75,
+    "mark_usd": -1.66,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -46428,8 +46428,8 @@
    "all": {
     "n": 686,
     "days": 44,
-    "usd": 2806.7,
-    "final": 0.2807,
+    "usd": 2806.08,
+    "final": 0.2806,
     "max_dd": -0.0154,
     "max_dd_usd": -198.11,
     "day_median": 0.00014,
@@ -46443,9 +46443,9 @@
     "hold_med_h": 15.4,
     "bite": 2.8,
     "top_sym": "APRUSDT",
-    "usd_wo_top": 2677.92,
+    "usd_wo_top": 2677.31,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 35.01,
+    "usd_wo_top3d": 34.4,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.0153,
     "max_dd_wo_top3d": -0.0196,
@@ -46884,10 +46884,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 9.41,
+      "usd": 8.8,
       "n": 4,
       "bt": 0,
-      "long": 9.41,
+      "long": 8.8,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -47140,8 +47140,8 @@
      ],
      [
       "2026-12-09",
-      -9.72,
-      -0.00075
+      -10.1,
+      -0.00078
      ]
     ],
     "open_dd_at": 1787457600
@@ -47149,8 +47149,8 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -34.49,
-    "final": -0.0034,
+    "usd": -35.11,
+    "final": -0.0035,
     "max_dd": -0.0119,
     "max_dd_usd": -154.69,
     "day_median": 0.00018,
@@ -47164,9 +47164,9 @@
     "hold_med_h": 24.6,
     "bite": 2.4,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -67.34,
+    "usd_wo_top": -67.95,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -151.31,
+    "usd_wo_top3d": -151.92,
     "worst_day": "2026-11-29",
     "max_dd_wo_worst": -0.0068,
     "max_dd_wo_top3d": -0.0147,
@@ -47285,10 +47285,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 9.41,
+      "usd": 8.8,
       "n": 4,
       "bt": 0,
-      "long": 9.41,
+      "long": 8.8,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -47656,12 +47656,12 @@
     "n": 686,
     "applied": 686,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 120.29,
     "slip_usd": 33.02,
-    "fund_usd": 47.03,
+    "fund_usd": 46.41,
     "gross_usd": 2912.99,
-    "net_usd": 2806.7,
+    "net_usd": 2806.08,
     "fee_bp": 35.7,
     "fee_mean_bp": 44.3,
     "fee_worst_bp": 10.9,
@@ -47669,9 +47669,9 @@
     "slip_mean_bp": 12.0,
     "slip_worst_bp": 3.6,
     "fund_bp": -4.4,
-    "fund_mean_bp": 14.1,
+    "fund_mean_bp": 13.9,
     "fund_worst_bp": -383.5,
-    "cost_usd": 106.28
+    "cost_usd": 106.9
    },
    "n_forward": 26,
    "n_restored": 660,
@@ -47693,8 +47693,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 45.2928,
-      "mark_frac": -0.223568,
-      "mark_usd": -10.126,
+      "mark_frac": -0.212665,
+      "mark_usd": -9.6322,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -47721,7 +47721,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -47739,9 +47739,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -10.13,
+    "mark_usd": -9.63,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -47757,7 +47757,7 @@
    "all": {
     "n": 686,
     "days": 44,
-    "usd": 2635.21,
+    "usd": 2634.73,
     "final": 0.2635,
     "max_dd": -0.012,
     "max_dd_usd": -152.81,
@@ -47772,9 +47772,9 @@
     "hold_med_h": 15.4,
     "bite": 2.8,
     "top_sym": "APRUSDT",
-    "usd_wo_top": 2534.84,
+    "usd_wo_top": 2534.36,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 3.86,
+    "usd_wo_top3d": 3.38,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.012,
     "max_dd_wo_top3d": -0.0152,
@@ -48213,10 +48213,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 7.63,
+      "usd": 7.16,
       "n": 4,
       "bt": 0,
-      "long": 7.63,
+      "long": 7.16,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -48469,8 +48469,8 @@
      ],
      [
       "2026-12-09",
-      -7.51,
-      -0.00059
+      -7.8,
+      -0.00061
      ]
     ],
     "open_dd_at": 1787457600
@@ -48478,7 +48478,7 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -25.71,
+    "usd": -26.18,
     "final": -0.0026,
     "max_dd": -0.0092,
     "max_dd_usd": -119.7,
@@ -48493,9 +48493,9 @@
     "hold_med_h": 24.6,
     "bite": 2.4,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -51.32,
+    "usd_wo_top": -51.8,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -116.64,
+    "usd_wo_top3d": -117.12,
     "worst_day": "2026-11-29",
     "max_dd_wo_worst": -0.0053,
     "max_dd_wo_top3d": -0.0114,
@@ -48614,10 +48614,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 7.63,
+      "usd": 7.16,
       "n": 4,
       "bt": 0,
-      "long": 7.63,
+      "long": 7.16,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -48985,12 +48985,12 @@
     "n": 686,
     "applied": 686,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 106.46,
     "slip_usd": 28.69,
-    "fund_usd": 33.81,
+    "fund_usd": 33.34,
     "gross_usd": 2736.55,
-    "net_usd": 2635.21,
+    "net_usd": 2634.73,
     "fee_bp": 35.7,
     "fee_mean_bp": 44.3,
     "fee_worst_bp": 10.9,
@@ -48998,9 +48998,9 @@
     "slip_mean_bp": 12.0,
     "slip_worst_bp": 3.6,
     "fund_bp": -4.4,
-    "fund_mean_bp": 14.1,
+    "fund_mean_bp": 13.9,
     "fund_worst_bp": -383.5,
-    "cost_usd": 101.34
+    "cost_usd": 101.81
    },
    "n_forward": 26,
    "n_restored": 660,
@@ -49022,8 +49022,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 35.0,
-      "mark_frac": -0.223568,
-      "mark_usd": -7.8249,
+      "mark_frac": -0.212665,
+      "mark_usd": -7.4433,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -49050,7 +49050,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -49068,9 +49068,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -7.82,
+    "mark_usd": -7.44,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -49086,7 +49086,7 @@
    "all": {
     "n": 686,
     "days": 44,
-    "usd": 28173.39,
+    "usd": 28167.25,
     "final": 0.2817,
     "max_dd": -0.0154,
     "max_dd_usd": -1989.87,
@@ -49101,9 +49101,9 @@
     "hold_med_h": 15.4,
     "bite": 2.8,
     "top_sym": "APRUSDT",
-    "usd_wo_top": 26879.96,
+    "usd_wo_top": 26873.82,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 352.48,
+    "usd_wo_top3d": 346.33,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.0153,
     "max_dd_wo_top3d": -0.0197,
@@ -49542,10 +49542,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 94.55,
+      "usd": 88.4,
       "n": 4,
       "bt": 0,
-      "long": 94.55,
+      "long": 88.4,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -49798,8 +49798,8 @@
      ],
      [
       "2026-12-09",
-      -97.65,
-      -0.00075
+      -101.43,
+      -0.00078
      ]
     ],
     "open_dd_at": 1787457600
@@ -49807,7 +49807,7 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -346.52,
+    "usd": -352.66,
     "final": -0.0035,
     "max_dd": -0.0119,
     "max_dd_usd": -1553.72,
@@ -49822,9 +49822,9 @@
     "hold_med_h": 24.6,
     "bite": 2.4,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -676.43,
+    "usd_wo_top": -682.57,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -1519.8,
+    "usd_wo_top3d": -1525.94,
     "worst_day": "2026-11-29",
     "max_dd_wo_worst": -0.0068,
     "max_dd_wo_top3d": -0.0148,
@@ -49943,10 +49943,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 94.55,
+      "usd": 88.4,
       "n": 4,
       "bt": 0,
-      "long": 94.55,
+      "long": 88.4,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -50314,12 +50314,12 @@
     "n": 686,
     "applied": 686,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 1207.73,
     "slip_usd": 331.57,
-    "fund_usd": 472.44,
+    "fund_usd": 466.3,
     "gross_usd": 29240.25,
-    "net_usd": 28173.39,
+    "net_usd": 28167.25,
     "fee_bp": 35.7,
     "fee_mean_bp": 44.3,
     "fee_worst_bp": 10.9,
@@ -50327,9 +50327,9 @@
     "slip_mean_bp": 12.0,
     "slip_worst_bp": 3.6,
     "fund_bp": -4.4,
-    "fund_mean_bp": 14.1,
+    "fund_mean_bp": 13.9,
     "fund_worst_bp": -383.5,
-    "cost_usd": 1066.86
+    "cost_usd": 1073.0
    },
    "n_forward": 26,
    "n_restored": 660,
@@ -50351,8 +50351,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 454.9378,
-      "mark_frac": -0.223568,
-      "mark_usd": -101.7094,
+      "mark_frac": -0.212665,
+      "mark_usd": -96.7492,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -50379,7 +50379,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -50397,9 +50397,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -101.71,
+    "mark_usd": -96.75,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -50415,8 +50415,8 @@
    "all": {
     "n": 686,
     "days": 44,
-    "usd": 26446.23,
-    "final": 0.2645,
+    "usd": 26441.44,
+    "final": 0.2644,
     "max_dd": -0.0121,
     "max_dd_usd": -1533.57,
     "day_median": 0.00011,
@@ -50430,9 +50430,9 @@
     "hold_med_h": 15.4,
     "bite": 2.8,
     "top_sym": "APRUSDT",
-    "usd_wo_top": 25438.91,
+    "usd_wo_top": 25434.12,
     "top_day": "2026-08-21",
-    "usd_wo_top3d": 38.71,
+    "usd_wo_top3d": 33.92,
     "worst_day": "2026-09-15",
     "max_dd_wo_worst": -0.012,
     "max_dd_wo_top3d": -0.0152,
@@ -50871,10 +50871,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 76.62,
+      "usd": 71.84,
       "n": 4,
       "bt": 0,
-      "long": 76.62,
+      "long": 71.84,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -51127,8 +51127,8 @@
      ],
      [
       "2026-12-09",
-      -75.39,
-      -0.00059
+      -78.31,
+      -0.00061
      ]
     ],
     "open_dd_at": 1787457600
@@ -51136,7 +51136,7 @@
    "forward": {
     "n": 26,
     "days": 12,
-    "usd": -257.99,
+    "usd": -262.78,
     "final": -0.0026,
     "max_dd": -0.0092,
     "max_dd_usd": -1201.25,
@@ -51151,9 +51151,9 @@
     "hold_med_h": 24.6,
     "bite": 2.4,
     "top_sym": "TWTUSDT",
-    "usd_wo_top": -515.02,
+    "usd_wo_top": -519.8,
     "top_day": "2026-12-06",
-    "usd_wo_top3d": -1170.6,
+    "usd_wo_top3d": -1175.39,
     "worst_day": "2026-11-29",
     "max_dd_wo_worst": -0.0053,
     "max_dd_wo_top3d": -0.0114,
@@ -51272,10 +51272,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 76.62,
+      "usd": 71.84,
       "n": 4,
       "bt": 0,
-      "long": 76.62,
+      "long": 71.84,
       "short": null,
       "n_long": 4,
       "n_short": 0
@@ -51643,12 +51643,12 @@
     "n": 686,
     "applied": 686,
     "not_measured": 0,
-    "no_funding": 2,
+    "no_funding": 0,
     "fee_usd": 1068.43,
     "slip_usd": 287.95,
-    "fund_usd": 339.34,
+    "fund_usd": 334.56,
     "gross_usd": 27463.26,
-    "net_usd": 26446.23,
+    "net_usd": 26441.44,
     "fee_bp": 35.7,
     "fee_mean_bp": 44.3,
     "fee_worst_bp": 10.9,
@@ -51656,9 +51656,9 @@
     "slip_mean_bp": 12.0,
     "slip_worst_bp": 3.6,
     "fund_bp": -4.4,
-    "fund_mean_bp": 14.1,
+    "fund_mean_bp": 13.9,
     "fund_worst_bp": -383.5,
-    "cost_usd": 1017.04
+    "cost_usd": 1021.82
    },
    "n_forward": 26,
    "n_restored": 660,
@@ -51680,8 +51680,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 351.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -78.5281,
+      "mark_frac": -0.212665,
+      "mark_usd": -74.6984,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -51708,7 +51708,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -51726,9 +51726,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -78.53,
+    "mark_usd": -74.7,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -52221,8 +52221,8 @@
      ],
      [
       "2026-12-09",
-      -2.68,
-      -0.09168
+      -2.79,
+      -0.09523
      ]
     ],
     "open_dd_at": 1795917600
@@ -52527,7 +52527,7 @@
     "n": 36,
     "applied": 36,
     "not_measured": 0,
-    "no_funding": 1,
+    "no_funding": 0,
     "fee_usd": 2.2,
     "slip_usd": 0.77,
     "fund_usd": 6.61,
@@ -52539,8 +52539,8 @@
     "slip_bp": 2.1,
     "slip_mean_bp": 8.7,
     "slip_worst_bp": 0.9,
-    "fund_bp": -0.5,
-    "fund_mean_bp": 68.0,
+    "fund_bp": -0.3,
+    "fund_mean_bp": 66.1,
     "fund_worst_bp": -27.2,
     "cost_usd": -3.64
    },
@@ -52564,8 +52564,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 12.5055,
-      "mark_frac": -0.223568,
-      "mark_usd": -2.7958,
+      "mark_frac": -0.212665,
+      "mark_usd": -2.6595,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -52592,7 +52592,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -52610,9 +52610,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -2.8,
+    "mark_usd": -2.66,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -53294,7 +53294,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -53897,8 +53897,8 @@
      ],
      [
       "2026-12-09",
-      -6.02,
-      -0.00693
+      -6.25,
+      -0.0072
      ]
     ],
     "open_dd_at": 1796472000
@@ -54323,7 +54323,7 @@
     "n": 177,
     "applied": 177,
     "not_measured": 0,
-    "no_funding": 1,
+    "no_funding": 0,
     "fee_usd": 5.79,
     "slip_usd": 2.16,
     "fund_usd": 9.97,
@@ -54336,7 +54336,7 @@
     "slip_mean_bp": 4.1,
     "slip_worst_bp": 0.9,
     "fund_bp": 0.0,
-    "fund_mean_bp": 18.8,
+    "fund_mean_bp": 18.7,
     "fund_worst_bp": -46.2,
     "cost_usd": -2.02
    },
@@ -54360,8 +54360,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 28.0472,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.2704,
+      "mark_frac": -0.212665,
+      "mark_usd": -5.9646,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -54388,7 +54388,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -54406,9 +54406,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -6.27,
+    "mark_usd": -5.96,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -55011,8 +55011,8 @@
      ],
      [
       "2026-12-09",
-      -6.71,
-      -0.00774
+      -6.97,
+      -0.00804
      ]
     ],
     "open_dd_at": 1796472000
@@ -55437,7 +55437,7 @@
     "n": 171,
     "applied": 171,
     "not_measured": 0,
-    "no_funding": 1,
+    "no_funding": 0,
     "fee_usd": 5.96,
     "slip_usd": 2.24,
     "fund_usd": 9.93,
@@ -55450,7 +55450,7 @@
     "slip_mean_bp": 4.2,
     "slip_worst_bp": 0.9,
     "fund_bp": 0.0,
-    "fund_mean_bp": 18.7,
+    "fund_mean_bp": 18.6,
     "fund_worst_bp": -46.2,
     "cost_usd": -1.73
    },
@@ -55474,8 +55474,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.9865,
+      "mark_frac": -0.212665,
+      "mark_usd": -6.6458,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -55502,7 +55502,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -55520,9 +55520,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -6.99,
+    "mark_usd": -6.65,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -55538,8 +55538,8 @@
    "all": {
     "n": 483,
     "days": 35,
-    "usd": -114.46,
-    "final": -0.0114,
+    "usd": -114.58,
+    "final": -0.0115,
     "max_dd": -0.0172,
     "max_dd_usd": -172.62,
     "day_median": 1e-05,
@@ -55553,9 +55553,9 @@
     "hold_med_h": 72.0,
     "bite": 15.5,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": -158.63,
+    "usd_wo_top": -158.74,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -191.61,
+    "usd_wo_top3d": -191.72,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0115,
     "max_dd_wo_top3d": -0.0249,
@@ -55904,10 +55904,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 6.94,
+      "usd": 6.83,
       "n": 23,
       "bt": 0,
-      "long": 6.94,
+      "long": 6.83,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -56130,8 +56130,8 @@
      ],
      [
       "2026-12-09",
-      -6.63,
-      -0.00067
+      -6.89,
+      -0.0007
      ]
     ],
     "open_dd_at": 1796472000
@@ -56139,7 +56139,7 @@
    "forward": {
     "n": 411,
     "days": 24,
-    "usd": -95.21,
+    "usd": -95.32,
     "final": -0.0095,
     "max_dd": -0.012,
     "max_dd_usd": -123.56,
@@ -56154,9 +56154,9 @@
     "hold_med_h": 72.0,
     "bite": 16.2,
     "top_sym": "B2USDT",
-    "usd_wo_top": -110.37,
+    "usd_wo_top": -110.48,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -172.35,
+    "usd_wo_top3d": -172.46,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0041,
     "max_dd_wo_top3d": -0.0176,
@@ -56395,10 +56395,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 6.94,
+      "usd": 6.83,
       "n": 23,
       "bt": 0,
-      "long": 6.94,
+      "long": 6.83,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -56566,22 +56566,22 @@
     "n": 483,
     "applied": 483,
     "not_measured": 0,
-    "no_funding": 15,
+    "no_funding": 0,
     "fee_usd": 11.89,
     "slip_usd": 4.32,
-    "fund_usd": 11.44,
+    "fund_usd": 11.33,
     "gross_usd": -109.69,
-    "net_usd": -114.46,
+    "net_usd": -114.58,
     "fee_bp": 2.3,
     "fee_mean_bp": 7.9,
     "fee_worst_bp": 1.9,
     "slip_bp": 1.7,
     "slip_mean_bp": 2.9,
     "slip_worst_bp": 0.9,
-    "fund_bp": -0.3,
-    "fund_mean_bp": 7.8,
-    "fund_worst_bp": -46.2,
-    "cost_usd": 4.77
+    "fund_bp": -0.2,
+    "fund_mean_bp": 7.5,
+    "fund_worst_bp": -136.2,
+    "cost_usd": 4.88
    },
    "n_forward": 411,
    "n_restored": 72,
@@ -56603,8 +56603,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 30.8893,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.9059,
+      "mark_frac": -0.212665,
+      "mark_usd": -6.5691,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -56631,7 +56631,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -56649,9 +56649,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -6.91,
+    "mark_usd": -6.57,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -56667,7 +56667,7 @@
    "all": {
     "n": 484,
     "days": 35,
-    "usd": -115.82,
+    "usd": -115.93,
     "final": -0.0116,
     "max_dd": -0.0174,
     "max_dd_usd": -174.08,
@@ -56682,9 +56682,9 @@
     "hold_med_h": 72.0,
     "bite": 15.6,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": -159.9,
+    "usd_wo_top": -160.01,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -193.51,
+    "usd_wo_top3d": -193.62,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0115,
     "max_dd_wo_top3d": -0.0251,
@@ -57033,10 +57033,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 6.83,
+      "usd": 6.72,
       "n": 23,
       "bt": 0,
-      "long": 6.83,
+      "long": 6.72,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -57259,8 +57259,8 @@
      ],
      [
       "2026-12-09",
-      -6.71,
-      -0.00068
+      -6.97,
+      -0.0007
      ]
     ],
     "open_dd_at": 1796472000
@@ -57268,7 +57268,7 @@
    "forward": {
     "n": 412,
     "days": 24,
-    "usd": -96.7,
+    "usd": -96.81,
     "final": -0.0097,
     "max_dd": -0.0121,
     "max_dd_usd": -125.07,
@@ -57283,9 +57283,9 @@
     "hold_med_h": 72.0,
     "bite": 16.3,
     "top_sym": "B2USDT",
-    "usd_wo_top": -111.95,
+    "usd_wo_top": -112.06,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -174.39,
+    "usd_wo_top3d": -174.51,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0041,
     "max_dd_wo_top3d": -0.0178,
@@ -57524,10 +57524,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 6.83,
+      "usd": 6.72,
       "n": 23,
       "bt": 0,
-      "long": 6.83,
+      "long": 6.72,
       "short": null,
       "n_long": 23,
       "n_short": 0
@@ -57695,22 +57695,22 @@
     "n": 484,
     "applied": 484,
     "not_measured": 0,
-    "no_funding": 15,
+    "no_funding": 0,
     "fee_usd": 11.97,
     "slip_usd": 4.36,
-    "fund_usd": 11.48,
+    "fund_usd": 11.37,
     "gross_usd": -110.97,
-    "net_usd": -115.82,
+    "net_usd": -115.93,
     "fee_bp": 2.3,
     "fee_mean_bp": 7.9,
     "fee_worst_bp": 1.9,
     "slip_bp": 1.7,
     "slip_mean_bp": 2.9,
     "slip_worst_bp": 0.9,
-    "fund_bp": -0.3,
-    "fund_mean_bp": 7.8,
-    "fund_worst_bp": -46.2,
-    "cost_usd": 4.85
+    "fund_bp": -0.2,
+    "fund_mean_bp": 7.5,
+    "fund_worst_bp": -136.2,
+    "cost_usd": 4.96
    },
    "n_forward": 412,
    "n_restored": 72,
@@ -57732,8 +57732,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -6.9865,
+      "mark_frac": -0.212665,
+      "mark_usd": -6.6458,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -57760,7 +57760,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -57778,9 +57778,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -6.99,
+    "mark_usd": -6.65,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   },
@@ -57796,7 +57796,7 @@
    "all": {
     "n": 488,
     "days": 35,
-    "usd": -655.53,
+    "usd": -656.16,
     "final": -0.0066,
     "max_dd": -0.01,
     "max_dd_usd": -1002.1,
@@ -57809,11 +57809,11 @@
     "win": 0.551,
     "hold_h": 56.7,
     "hold_med_h": 72.0,
-    "bite": 14.6,
+    "bite": 14.7,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": -911.51,
+    "usd_wo_top": -912.14,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -1106.65,
+    "usd_wo_top3d": -1107.27,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0066,
     "max_dd_wo_top3d": -0.0145,
@@ -58162,10 +58162,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 48.96,
+      "usd": 48.33,
       "n": 25,
       "bt": 0,
-      "long": 48.96,
+      "long": 48.33,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -58388,8 +58388,8 @@
      ],
      [
       "2026-12-09",
-      -38.64,
-      -0.00039
+      -40.14,
+      -0.0004
      ]
     ],
     "open_dd_at": 1796472000
@@ -58397,7 +58397,7 @@
    "forward": {
     "n": 416,
     "days": 24,
-    "usd": -544.18,
+    "usd": -544.81,
     "final": -0.0054,
     "max_dd": -0.007,
     "max_dd_usd": -717.66,
@@ -58412,9 +58412,9 @@
     "hold_med_h": 72.0,
     "bite": 15.0,
     "top_sym": "B2USDT",
-    "usd_wo_top": -632.33,
+    "usd_wo_top": -632.96,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -995.29,
+    "usd_wo_top3d": -995.92,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0024,
     "max_dd_wo_top3d": -0.0103,
@@ -58653,10 +58653,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 48.96,
+      "usd": 48.33,
       "n": 25,
       "bt": 0,
-      "long": 48.96,
+      "long": 48.33,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -58824,12 +58824,12 @@
     "n": 488,
     "applied": 488,
     "not_measured": 0,
-    "no_funding": 17,
+    "no_funding": 0,
     "fee_usd": 69.41,
     "slip_usd": 25.3,
-    "fund_usd": 66.45,
+    "fund_usd": 65.83,
     "gross_usd": -627.28,
-    "net_usd": -655.53,
+    "net_usd": -656.16,
     "fee_bp": 2.3,
     "fee_mean_bp": 7.9,
     "fee_worst_bp": 1.9,
@@ -58837,9 +58837,9 @@
     "slip_mean_bp": 2.9,
     "slip_worst_bp": 0.9,
     "fund_bp": -0.2,
-    "fund_mean_bp": 7.8,
-    "fund_worst_bp": -46.2,
-    "cost_usd": 28.26
+    "fund_mean_bp": 7.5,
+    "fund_worst_bp": -136.2,
+    "cost_usd": 28.88
    },
    "n_forward": 416,
    "n_restored": 72,
@@ -58861,8 +58861,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 180.0367,
-      "mark_frac": -0.223568,
-      "mark_usd": -40.2504,
+      "mark_frac": -0.212665,
+      "mark_usd": -38.2874,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -58889,7 +58889,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -58907,9 +58907,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -40.25,
+    "mark_usd": -38.29,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "compound"
    }
   },
@@ -58925,7 +58925,7 @@
    "all": {
     "n": 488,
     "days": 35,
-    "usd": -657.76,
+    "usd": -658.39,
     "final": -0.0066,
     "max_dd": -0.01,
     "max_dd_usd": -1004.71,
@@ -58938,11 +58938,11 @@
     "win": 0.551,
     "hold_h": 56.7,
     "hold_med_h": 72.0,
-    "bite": 14.7,
+    "bite": 14.8,
     "top_sym": "IRYSUSDT",
-    "usd_wo_top": -913.46,
+    "usd_wo_top": -914.09,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -1110.72,
+    "usd_wo_top3d": -1111.35,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0067,
     "max_dd_wo_top3d": -0.0146,
@@ -59291,10 +59291,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 48.62,
+      "usd": 47.99,
       "n": 25,
       "bt": 0,
-      "long": 48.62,
+      "long": 47.99,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -59517,8 +59517,8 @@
      ],
      [
       "2026-12-09",
-      -38.9,
-      -0.00039
+      -40.41,
+      -0.00041
      ]
     ],
     "open_dd_at": 1796472000
@@ -59526,7 +59526,7 @@
    "forward": {
     "n": 416,
     "days": 24,
-    "usd": -546.87,
+    "usd": -547.5,
     "final": -0.0055,
     "max_dd": -0.007,
     "max_dd_usd": -720.42,
@@ -59541,9 +59541,9 @@
     "hold_med_h": 72.0,
     "bite": 15.0,
     "top_sym": "B2USDT",
-    "usd_wo_top": -635.32,
+    "usd_wo_top": -635.94,
     "top_day": "2026-12-05",
-    "usd_wo_top3d": -999.83,
+    "usd_wo_top3d": -1000.46,
     "worst_day": "2026-12-06",
     "max_dd_wo_worst": -0.0024,
     "max_dd_wo_top3d": -0.0103,
@@ -59782,10 +59782,10 @@
      },
      {
       "d": "2026-12-08",
-      "usd": 48.62,
+      "usd": 47.99,
       "n": 25,
       "bt": 0,
-      "long": 48.62,
+      "long": 47.99,
       "short": null,
       "n_long": 25,
       "n_short": 0
@@ -59953,12 +59953,12 @@
     "n": 488,
     "applied": 488,
     "not_measured": 0,
-    "no_funding": 17,
+    "no_funding": 0,
     "fee_usd": 69.61,
     "slip_usd": 25.38,
-    "fund_usd": 66.59,
+    "fund_usd": 65.96,
     "gross_usd": -629.35,
-    "net_usd": -657.76,
+    "net_usd": -658.39,
     "fee_bp": 2.3,
     "fee_mean_bp": 7.9,
     "fee_worst_bp": 1.9,
@@ -59966,9 +59966,9 @@
     "slip_mean_bp": 2.9,
     "slip_worst_bp": 0.9,
     "fund_bp": -0.2,
-    "fund_mean_bp": 7.8,
-    "fund_worst_bp": -46.2,
-    "cost_usd": 28.4
+    "fund_mean_bp": 7.5,
+    "fund_worst_bp": -136.2,
+    "cost_usd": 29.03
    },
    "n_forward": 416,
    "n_restored": 72,
@@ -59990,8 +59990,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 181.25,
-      "mark_frac": -0.223568,
-      "mark_usd": -40.5216,
+      "mark_frac": -0.212665,
+      "mark_usd": -38.5455,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -60018,7 +60018,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796788500.0,
+      "last_ts": 1796789100.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -60036,9 +60036,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -40.52,
+    "mark_usd": -38.55,
     "priced": 1,
-    "at": 1796788516.9141288,
+    "at": 1796789168.5370438,
     "sizing": "fixed"
    }
   }
@@ -60084,16 +60084,16 @@
   ],
   "applied": 25499,
   "no_fills": 0,
-  "no_funding": 213,
+  "no_funding": 0,
   "fee_usd": 4958.16,
   "slip_usd": 1464.66,
-  "fund_usd": 2006.85,
-  "n_funding_rows": 25286,
+  "fund_usd": 1994.42,
+  "n_funding_rows": 25499,
   "taker_fallback": 283,
-  "cost_usd": 4415.97,
+  "cost_usd": 4428.41,
   "cover": 1.0,
   "error": null,
-  "n_funding": 1163
+  "n_funding": 1167
  },
  "best": {
   "100": {
@@ -60588,9 +60588,9 @@
      "exit_ts": 1796735460.0,
      "lev": 8.767,
      "margin": 7.6353,
-     "usd": 3.35,
+     "usd": 3.25,
      "usd_gross": 3.4,
-     "ret": 0.4389,
+     "ret": 0.4253,
      "exit": "срок",
      "bt": false,
      "tail": false
@@ -64037,21 +64037,6 @@
      "tail": false
     },
     {
-     "book": "aggr",
-     "sym": "CTUSDT",
-     "side": "long",
-     "at": 1796476274.3,
-     "exit_ts": 1796735460.0,
-     "lev": 8.767,
-     "margin": 10.8301,
-     "usd": 4.75,
-     "usd_gross": 4.83,
-     "ret": 0.4389,
-     "exit": "срок",
-     "bt": false,
-     "tail": false
-    },
-    {
      "book": "optimal",
      "sym": "KERNELUSDT",
      "side": "long",
@@ -64079,6 +64064,21 @@
      "ret": 0.4375,
      "exit": "тейк",
      "bt": true,
+     "tail": false
+    },
+    {
+     "book": "aggr",
+     "sym": "CTUSDT",
+     "side": "long",
+     "at": 1796476274.3,
+     "exit_ts": 1796735460.0,
+     "lev": 8.767,
+     "margin": 10.8301,
+     "usd": 4.61,
+     "usd_gross": 4.83,
+     "ret": 0.4253,
+     "exit": "срок",
+     "bt": false,
      "tail": false
     },
     {
@@ -66534,21 +66534,6 @@
     },
     {
      "book": "aggr",
-     "sym": "CTUSDT",
-     "side": "long",
-     "at": 1796476274.3,
-     "exit_ts": 1796735460.0,
-     "lev": 8.767,
-     "margin": 44.8883,
-     "usd": 19.7,
-     "usd_gross": 20.0,
-     "ret": 0.4389,
-     "exit": "срок",
-     "bt": false,
-     "tail": false
-    },
-    {
-     "book": "aggr",
      "sym": "SKLUSDT",
      "side": "long",
      "at": 1787372947.0,
@@ -66560,6 +66545,21 @@
      "ret": 0.4375,
      "exit": "тейк",
      "bt": true,
+     "tail": false
+    },
+    {
+     "book": "aggr",
+     "sym": "CTUSDT",
+     "side": "long",
+     "at": 1796476274.3,
+     "exit_ts": 1796735460.0,
+     "lev": 8.767,
+     "margin": 44.8883,
+     "usd": 19.09,
+     "usd_gross": 20.0,
+     "ret": 0.4253,
+     "exit": "срок",
+     "bt": false,
      "tail": false
     },
     {
@@ -69510,21 +69510,6 @@
     },
     {
      "book": "aggr",
-     "sym": "CTUSDT",
-     "side": "long",
-     "at": 1796476274.3,
-     "exit_ts": 1796735460.0,
-     "lev": 8.767,
-     "margin": 450.8601,
-     "usd": 197.89,
-     "usd_gross": 200.87,
-     "ret": 0.4389,
-     "exit": "срок",
-     "bt": false,
-     "tail": false
-    },
-    {
-     "book": "aggr",
      "sym": "SKLUSDT",
      "side": "long",
      "at": 1787372947.0,
@@ -69536,6 +69521,21 @@
      "ret": 0.4375,
      "exit": "тейк",
      "bt": true,
+     "tail": false
+    },
+    {
+     "book": "aggr",
+     "sym": "CTUSDT",
+     "side": "long",
+     "at": 1796476274.3,
+     "exit_ts": 1796735460.0,
+     "lev": 8.767,
+     "margin": 450.8601,
+     "usd": 191.75,
+     "usd_gross": 200.87,
+     "ret": 0.4253,
+     "exit": "срок",
+     "bt": false,
      "tail": false
     },
     {
@@ -72140,7 +72140,7 @@
    "no_cash": 1967,
    "too_small": 27,
    "take_share": 0.0518,
-   "final": -0.0549,
+   "final": -0.0571,
    "max_dd": -0.2964,
    "day_median": -0.00195,
    "day_worst": -0.0782,
@@ -81822,17 +81822,22 @@
      1796781600,
      -3.11,
      -0.03172
+    ],
+    [
+     1796785200,
+     -3.59,
+     -0.03657
     ]
    ],
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
    "fp": "acb3ce89c71d",
-   "pnl_taken": -0.102,
+   "pnl_taken": -0.1094,
    "names": 90,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.7,
-   "final_wo_top": -0.1819,
+   "final_wo_top": -0.1842,
    "top_trade": 12.87,
    "open_n": 2,
    "cut_n": 2
@@ -81843,7 +81848,7 @@
    "no_cash": 1975,
    "too_small": 30,
    "take_share": 0.0466,
-   "final": -0.0835,
+   "final": -0.0858,
    "max_dd": -0.2775,
    "day_median": -0.00177,
    "day_worst": -0.0697,
@@ -91295,17 +91300,22 @@
      1796781600,
      -3.17,
      -0.03329
+    ],
+    [
+     1796785200,
+     -3.66,
+     -0.03838
     ]
    ],
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
    "fp": "35ae0d81697a",
-   "pnl_taken": -0.2672,
+   "pnl_taken": -0.2746,
    "names": 81,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": -0.1927,
+   "final_wo_top": -0.195,
    "top_trade": 10.22,
    "open_n": 2,
    "cut_n": 2
@@ -91316,7 +91326,7 @@
    "no_cash": 1500,
    "too_small": 24,
    "take_share": 0.2753,
-   "final": 0.1677,
+   "final": 0.1675,
    "max_dd": -0.1113,
    "day_median": -8e-05,
    "day_worst": -0.0429,
@@ -100943,17 +100953,22 @@
      1796781600,
      -3.73,
      -0.00318
+    ],
+    [
+     1796785200,
+     -4.3,
+     -0.00367
     ]
    ],
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
    "fp": "84729e28c481",
-   "pnl_taken": 5.1059,
+   "pnl_taken": 5.0985,
    "names": 312,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.84,
-   "final_wo_top": 0.1549,
+   "final_wo_top": 0.1546,
    "top_trade": 12.12,
    "open_n": 2,
    "cut_n": 2
@@ -100964,7 +100979,7 @@
    "no_cash": 1462,
    "too_small": 30,
    "take_share": 0.2905,
-   "final": 0.1747,
+   "final": 0.1745,
    "max_dd": -0.1115,
    "day_median": -7e-05,
    "day_worst": -0.0423,
@@ -110566,17 +110581,22 @@
      1796781600,
      -3.17,
      -0.00269
+    ],
+    [
+     1796785200,
+     -3.66,
+     -0.0031
     ]
    ],
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
    "fp": "6d27ff1ee7b9",
-   "pnl_taken": 5.5917,
+   "pnl_taken": 5.5843,
    "names": 316,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": 0.1638,
+   "final_wo_top": 0.1636,
    "top_trade": 10.22,
    "open_n": 2,
    "cut_n": 2
@@ -110587,7 +110607,7 @@
    "no_cash": 117,
    "too_small": 24,
    "take_share": 0.933,
-   "final": 0.1059,
+   "final": 0.1058,
    "max_dd": -0.0475,
    "day_median": 0.0,
    "day_worst": -0.0294,
@@ -119799,13 +119819,18 @@
      1796781600,
      -3.51,
      -0.00032
+    ],
+    [
+     1796785200,
+     -4.04,
+     -0.00037
     ]
    ],
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
    "fp": "2adb4a96c8ac",
-   "pnl_taken": 32.865,
+   "pnl_taken": 32.8576,
    "names": 487,
    "top_sym": "SKLUSDT",
    "top_pnl": 14.6,
@@ -129052,13 +129077,18 @@
      1796781600,
      -3.17,
      -0.00029
+    ],
+    [
+     1796785200,
+     -3.66,
+     -0.00033
     ]
    ],
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
    "fp": "2c6b0098d0e0",
-   "pnl_taken": 32.7608,
+   "pnl_taken": 32.7534,
    "names": 487,
    "top_sym": "SKLUSDT",
    "top_pnl": 13.8,
@@ -129079,7 +129109,7 @@
    "day_worst": -0.0165,
    "day_green": 0.521,
    "days": 119,
-   "open_mean": 31.4,
+   "open_mean": 31.3,
    "open_median": 5.0,
    "open_max": 444,
    "open_dd": -2861.54,
@@ -138355,13 +138385,18 @@
      1796781600,
      -19.69,
      -0.00018
+    ],
+    [
+     1796785200,
+     -22.7,
+     -0.00021
     ]
    ],
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
    "fp": "3d03914f25ae",
-   "pnl_taken": 38.0129,
+   "pnl_taken": 38.0055,
    "names": 506,
    "top_sym": "IRYSUSDT",
    "top_pnl": 83.99,
@@ -147653,13 +147688,18 @@
      1796781600,
      -18.4,
      -0.00017
+    ],
+    [
+     1796785200,
+     -21.21,
+     -0.0002
     ]
    ],
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
    "fp": "e9d12211d39a",
-   "pnl_taken": 38.0173,
+   "pnl_taken": 38.0099,
    "names": 506,
    "top_sym": "SKLUSDT",
    "top_pnl": 80.06,
@@ -147674,7 +147714,7 @@
    "no_cash": 1983,
    "too_small": 24,
    "take_share": 0.052,
-   "final": -0.3816,
+   "final": -0.3784,
    "max_dd": -0.8786,
    "day_median": -0.00323,
    "day_worst": -1.1985,
@@ -156791,17 +156831,22 @@
      1796781600,
      -6.27,
      -0.09168
+    ],
+    [
+     1796785200,
+     -6.51,
+     -0.09523
     ]
    ],
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
    "fp": "a9455f7c3eee",
-   "pnl_taken": 0.9044,
+   "pnl_taken": 0.9153,
    "names": 92,
    "top_sym": "RLCUSDT",
    "top_pnl": 199.85,
-   "final_wo_top": -2.3801,
+   "final_wo_top": -2.3769,
    "top_trade": 188.38,
    "open_n": 1,
    "cut_n": 1
@@ -156812,7 +156857,7 @@
    "no_cash": 1954,
    "too_small": 26,
    "take_share": 0.0647,
-   "final": 0.0145,
+   "final": 0.018,
    "max_dd": -0.6862,
    "day_median": -0.00125,
    "day_worst": -0.4396,
@@ -165329,17 +165374,22 @@
      1796781600,
      -6.71,
      -0.06186
+    ],
+    [
+     1796785200,
+     -6.97,
+     -0.06425
     ]
    ],
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
    "fp": "345692510224",
-   "pnl_taken": 0.0466,
+   "pnl_taken": 0.0575,
    "names": 112,
    "top_sym": "BRUSDT",
    "top_pnl": 124.25,
-   "final_wo_top": -1.228,
+   "final_wo_top": -1.2245,
    "top_trade": 112.04,
    "open_n": 1,
    "cut_n": 1
@@ -165350,7 +165400,7 @@
    "no_cash": 1507,
    "too_small": 22,
    "take_share": 0.2778,
-   "final": 0.1397,
+   "final": 0.1401,
    "max_dd": -0.3297,
    "day_median": -0.00034,
    "day_worst": -0.1447,
@@ -174442,17 +174492,22 @@
      1796781600,
      -7.96,
      -0.00693
+    ],
+    [
+     1796785200,
+     -8.26,
+     -0.0072
     ]
    ],
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
    "fp": "aec109fe0149",
-   "pnl_taken": 5.2992,
+   "pnl_taken": 5.3101,
    "names": 313,
    "top_sym": "BRUSDT",
    "top_pnl": 105.63,
-   "final_wo_top": 0.0341,
+   "final_wo_top": 0.0345,
    "top_trade": 128.01,
    "open_n": 1,
    "cut_n": 2
@@ -174463,7 +174518,7 @@
    "no_cash": 1454,
    "too_small": 26,
    "take_share": 0.3009,
-   "final": 0.2183,
+   "final": 0.2186,
    "max_dd": -0.3031,
    "day_median": -0.00024,
    "day_worst": -0.1164,
@@ -183515,17 +183570,22 @@
      1796781600,
      -6.71,
      -0.00547
+    ],
+    [
+     1796785200,
+     -6.97,
+     -0.00569
     ]
    ],
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
    "fp": "5dd18591b968",
-   "pnl_taken": 6.9854,
+   "pnl_taken": 6.9963,
    "names": 324,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
-   "final_wo_top": 0.1253,
+   "final_wo_top": 0.1256,
    "top_trade": 112.04,
    "open_n": 1,
    "cut_n": 2
@@ -183536,7 +183596,7 @@
    "no_cash": 117,
    "too_small": 20,
    "take_share": 0.9353,
-   "final": 0.2169,
+   "final": 0.217,
    "max_dd": -0.1205,
    "day_median": -2e-05,
    "day_worst": -0.0363,
@@ -192263,13 +192323,18 @@
      1796781600,
      -8.16,
      -0.00067
+    ],
+    [
+     1796785200,
+     -8.48,
+     -0.0007
     ]
    ],
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
    "fp": "f4865938f9eb",
-   "pnl_taken": 65.478,
+   "pnl_taken": 65.489,
    "names": 488,
    "top_sym": "BRUSDT",
    "top_pnl": 112.63,
@@ -201006,13 +201071,18 @@
      1796781600,
      -6.71,
      -0.00056
+    ],
+    [
+     1796785200,
+     -6.97,
+     -0.00058
     ]
    ],
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
    "fp": "3bec9796d149",
-   "pnl_taken": 65.2472,
+   "pnl_taken": 65.2581,
    "names": 488,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
@@ -201027,7 +201097,7 @@
    "no_cash": 0,
    "too_small": 3,
    "take_share": 0.9986,
-   "final": 0.142,
+   "final": 0.1421,
    "max_dd": -0.0727,
    "day_median": -1e-05,
    "day_worst": -0.02,
@@ -209824,13 +209894,18 @@
      1796781600,
      -44.43,
      -0.00039
+    ],
+    [
+     1796785200,
+     -46.15,
+     -0.0004
     ]
    ],
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
    "fp": "dcbe964f7c87",
-   "pnl_taken": 75.542,
+   "pnl_taken": 75.5529,
    "names": 506,
    "top_sym": "BRUSDT",
    "top_pnl": 614.25,
@@ -218642,13 +218717,18 @@
      1796781600,
      -38.9,
      -0.00034
+    ],
+    [
+     1796785200,
+     -40.41,
+     -0.00036
     ]
    ],
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
    "fp": "dcbe964f7c87",
-   "pnl_taken": 75.542,
+   "pnl_taken": 75.5529,
    "names": 506,
    "top_sym": "BRUSDT",
    "top_pnl": 539.4,
@@ -218663,7 +218743,7 @@
    "no_cash": 546,
    "too_small": 0,
    "take_share": 0.2041,
-   "final": 0.1588,
+   "final": 0.1598,
    "max_dd": -0.5414,
    "day_median": -0.00381,
    "day_worst": -0.2597,
@@ -221500,17 +221580,22 @@
      1796781600,
      -1.97,
      -0.01671
+    ],
+    [
+     1796785200,
+     -2.05,
+     -0.01735
     ]
    ],
    "slots": 16,
    "ticket": null,
    "share_by_source": true,
    "fp": "63ecf90dcf65",
-   "pnl_taken": 4.8253,
+   "pnl_taken": 4.8362,
    "names": 121,
    "top_sym": "APRUSDT",
    "top_pnl": 25.14,
-   "final_wo_top": -0.0926,
+   "final_wo_top": -0.0916,
    "top_trade": 25.14,
    "open_n": 1,
    "cut_n": 0
@@ -221521,7 +221606,7 @@
    "no_cash": 543,
    "too_small": 0,
    "take_share": 0.2085,
-   "final": 0.3851,
+   "final": 0.3859,
    "max_dd": -0.5076,
    "day_median": -0.00287,
    "day_worst": -0.2193,
@@ -224328,17 +224413,22 @@
      1796781600,
      -1.68,
      -0.01196
+    ],
+    [
+     1796785200,
+     -1.74,
+     -0.01242
     ]
    ],
    "slots": 16,
    "ticket": null,
    "share_by_source": true,
    "fp": "efd9683d4edb",
-   "pnl_taken": 4.9292,
+   "pnl_taken": 4.9401,
    "names": 123,
    "top_sym": "APRUSDT",
    "top_pnl": 22.57,
-   "final_wo_top": 0.1594,
+   "final_wo_top": 0.1602,
    "top_trade": 22.57,
    "open_n": 1,
    "cut_n": 0
@@ -224349,7 +224439,7 @@
    "no_cash": 203,
    "too_small": 0,
    "take_share": 0.7041,
-   "final": 0.4142,
+   "final": 0.4143,
    "max_dd": -0.2027,
    "day_median": -0.00041,
    "day_worst": -0.0837,
@@ -227131,17 +227221,22 @@
      1796781600,
      -2.37,
      -0.00167
+    ],
+    [
+     1796785200,
+     -2.46,
+     -0.00174
     ]
    ],
    "slots": 160,
    "ticket": null,
    "share_by_source": true,
    "fp": "c4404556f483",
-   "pnl_taken": 48.3065,
+   "pnl_taken": 48.3174,
    "names": 271,
    "top_sym": "APRUSDT",
    "top_pnl": 31.53,
-   "final_wo_top": 0.3826,
+   "final_wo_top": 0.3827,
    "top_trade": 31.53,
    "open_n": 1,
    "cut_n": 0
@@ -227152,7 +227247,7 @@
    "no_cash": 184,
    "too_small": 0,
    "take_share": 0.7318,
-   "final": 0.3692,
+   "final": 0.3693,
    "max_dd": -0.1807,
    "day_median": -0.00029,
    "day_worst": -0.0662,
@@ -229934,17 +230029,22 @@
      1796781600,
      -1.68,
      -0.00122
+    ],
+    [
+     1796785200,
+     -1.74,
+     -0.00127
     ]
    ],
    "slots": 160,
    "ticket": null,
    "share_by_source": true,
    "fp": "0cd7edc74479",
-   "pnl_taken": 47.2533,
+   "pnl_taken": 47.2642,
    "names": 277,
    "top_sym": "APRUSDT",
    "top_pnl": 22.57,
-   "final_wo_top": 0.3466,
+   "final_wo_top": 0.3467,
    "top_trade": 22.57,
    "open_n": 1,
    "cut_n": 0
@@ -229955,7 +230055,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2941,
+   "final": 0.2942,
    "max_dd": -0.1337,
    "day_median": -0.00017,
    "day_worst": -0.0406,
@@ -232742,17 +232842,22 @@
      1796781600,
      -9.72,
      -0.00075
+    ],
+    [
+     1796785200,
+     -10.1,
+     -0.00078
     ]
    ],
    "slots": 357,
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 78.817,
+   "pnl_taken": 78.8279,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 130.12,
-   "final_wo_top": 0.2811,
+   "final_wo_top": 0.2812,
    "top_trade": 130.12,
    "open_n": 1,
    "cut_n": 0
@@ -235550,17 +235655,22 @@
      1796781600,
      -7.51,
      -0.00059
+    ],
+    [
+     1796785200,
+     -7.8,
+     -0.00061
     ]
    ],
    "slots": 357,
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 78.817,
+   "pnl_taken": 78.8279,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 101.12,
-   "final_wo_top": 0.2657,
+   "final_wo_top": 0.2658,
    "top_trade": 101.12,
    "open_n": 1,
    "cut_n": 0
@@ -238358,13 +238468,18 @@
      1796781600,
      -97.65,
      -0.00075
+    ],
+    [
+     1796785200,
+     -101.43,
+     -0.00078
     ]
    ],
    "slots": 355,
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 78.817,
+   "pnl_taken": 78.8279,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 1306.93,
@@ -238379,7 +238494,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2768,
+   "final": 0.2769,
    "max_dd": -0.1114,
    "day_median": -0.00013,
    "day_worst": -0.0326,
@@ -241166,13 +241281,18 @@
      1796781600,
      -75.39,
      -0.00059
+    ],
+    [
+     1796785200,
+     -78.31,
+     -0.00061
     ]
    ],
    "slots": 355,
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 78.817,
+   "pnl_taken": 78.8279,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 1014.78,
@@ -241187,9 +241307,9 @@
    "no_cash": 130,
    "too_small": 322,
    "take_share": 0.0757,
-   "final": -0.7352,
+   "final": -0.7338,
    "max_dd": -0.8375,
-   "day_median": -0.00811,
+   "day_median": -0.00758,
    "day_worst": -0.4283,
    "day_green": 0.311,
    "days": 45,
@@ -244704,17 +244824,22 @@
      1796781600,
      -2.68,
      -0.09168
+    ],
+    [
+     1796785200,
+     -2.79,
+     -0.09523
     ]
    ],
    "slots": 4,
    "ticket": null,
    "share_by_source": true,
    "fp": "a740acce08e2",
-   "pnl_taken": -3.4787,
+   "pnl_taken": -3.4678,
    "names": 31,
    "top_sym": "IRYSUSDT",
    "top_pnl": 49.88,
-   "final_wo_top": -1.234,
+   "final_wo_top": -1.2327,
    "top_trade": 38.18,
    "open_n": 1,
    "cut_n": 0
@@ -247598,7 +247723,7 @@
    "no_cash": 304,
    "too_small": 7,
    "take_share": 0.364,
-   "final": -0.1375,
+   "final": -0.1372,
    "max_dd": -0.1877,
    "day_median": -0.00115,
    "day_worst": -0.0401,
@@ -251380,17 +251505,22 @@
      1796781600,
      -6.02,
      -0.00693
+    ],
+    [
+     1796785200,
+     -6.25,
+     -0.0072
     ]
    ],
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
    "fp": "a7b465b88d14",
-   "pnl_taken": -4.598,
+   "pnl_taken": -4.5871,
    "names": 133,
    "top_sym": "IRYSUSDT",
    "top_pnl": 44.39,
-   "final_wo_top": -0.1819,
+   "final_wo_top": -0.1816,
    "top_trade": 36.38,
    "open_n": 1,
    "cut_n": 0
@@ -251401,7 +251531,7 @@
    "no_cash": 313,
    "too_small": 4,
    "take_share": 0.3517,
-   "final": -0.1407,
+   "final": -0.1403,
    "max_dd": -0.1921,
    "day_median": -0.00115,
    "day_worst": -0.0404,
@@ -255168,17 +255298,22 @@
      1796781600,
      -6.71,
      -0.00774
+    ],
+    [
+     1796785200,
+     -6.97,
+     -0.00804
     ]
    ],
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
    "fp": "2478669c04a9",
-   "pnl_taken": -4.5017,
+   "pnl_taken": -4.4908,
    "names": 129,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.56,
-   "final_wo_top": -0.1842,
+   "final_wo_top": -0.1839,
    "top_trade": 36.18,
    "open_n": 1,
    "cut_n": 0
@@ -258636,17 +258771,22 @@
      1796781600,
      -6.63,
      -0.00067
+    ],
+    [
+     1796785200,
+     -6.89,
+     -0.0007
     ]
    ],
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
    "fp": "13309d68b4d8",
-   "pnl_taken": -3.763,
+   "pnl_taken": -3.7521,
    "names": 346,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.66,
-   "final_wo_top": -0.0161,
+   "final_wo_top": -0.016,
    "top_trade": 36.2,
    "open_n": 1,
    "cut_n": 0
@@ -258663,7 +258803,7 @@
    "day_worst": -0.0296,
    "day_green": 0.413,
    "days": 46,
-   "open_mean": 27.7,
+   "open_mean": 27.6,
    "open_median": 5.0,
    "open_max": 262,
    "open_dd": -373.87,
@@ -262104,17 +262244,22 @@
      1796781600,
      -6.71,
      -0.00068
+    ],
+    [
+     1796785200,
+     -6.97,
+     -0.0007
     ]
    ],
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
    "fp": "8f524b4af6a9",
-   "pnl_taken": -3.784,
+   "pnl_taken": -3.7731,
    "names": 346,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.57,
-   "final_wo_top": -0.0162,
+   "final_wo_top": -0.0161,
    "top_trade": 36.18,
    "open_n": 1,
    "cut_n": 0
@@ -265572,13 +265717,18 @@
      1796781600,
      -38.64,
      -0.00039
+    ],
+    [
+     1796785200,
+     -40.14,
+     -0.0004
     ]
    ],
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
    "fp": "e068883ca87b",
-   "pnl_taken": -3.7052,
+   "pnl_taken": -3.6943,
    "names": 349,
    "top_sym": "IRYSUSDT",
    "top_pnl": 253.01,
@@ -269040,13 +269190,18 @@
      1796781600,
      -38.9,
      -0.00039
+    ],
+    [
+     1796785200,
+     -40.41,
+     -0.00041
     ]
    ],
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
    "fp": "e068883ca87b",
-   "pnl_taken": -3.7052,
+   "pnl_taken": -3.6943,
    "names": 349,
    "top_sym": "IRYSUSDT",
    "top_pnl": 252.73,
@@ -269139,7 +269294,7 @@
   "open": 3,
   "cut": 6
  },
- "data_end": 1796788500.0,
+ "data_end": 1796789100.0,
  "live": {
   "safe:100": {
    "positions": [
@@ -269150,8 +269305,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 30.6496,
-     "mark_frac": -0.070691,
-     "mark_usd": -2.1666,
+     "mark_frac": -0.067243,
+     "mark_usd": -2.061,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -269178,7 +269333,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269201,8 +269356,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 30.6496,
-     "mark_frac": -0.045603,
-     "mark_usd": -1.3977,
+     "mark_frac": -0.056461,
+     "mark_usd": -1.7305,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -269214,7 +269369,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -269305,9 +269460,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.56,
+   "mark_usd": -3.79,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "safe:100:fixed": {
@@ -269319,8 +269474,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.070691,
-     "mark_usd": -2.2091,
+     "mark_frac": -0.067243,
+     "mark_usd": -2.1014,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -269347,7 +269502,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269370,8 +269525,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.045603,
-     "mark_usd": -1.4251,
+     "mark_frac": -0.056461,
+     "mark_usd": -1.7644,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -269383,7 +269538,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -269474,9 +269629,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.63,
+   "mark_usd": -3.87,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "safe:1000": {
@@ -269488,8 +269643,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 36.8235,
-     "mark_frac": -0.070691,
-     "mark_usd": -2.6031,
+     "mark_frac": -0.067243,
+     "mark_usd": -2.4761,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -269516,7 +269671,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269539,8 +269694,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 36.6256,
-     "mark_frac": -0.045603,
-     "mark_usd": -1.6702,
+     "mark_frac": -0.056461,
+     "mark_usd": -2.0679,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -269552,7 +269707,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -269643,9 +269798,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -4.27,
+   "mark_usd": -4.54,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "safe:1000:fixed": {
@@ -269657,8 +269812,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.070691,
-     "mark_usd": -2.2091,
+     "mark_frac": -0.067243,
+     "mark_usd": -2.1014,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -269685,7 +269840,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269708,8 +269863,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.045603,
-     "mark_usd": -1.4251,
+     "mark_frac": -0.056461,
+     "mark_usd": -1.7644,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -269721,7 +269876,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -269812,9 +269967,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.63,
+   "mark_usd": -3.87,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "safe:10000": {
@@ -269826,8 +269981,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 34.5387,
-     "mark_frac": -0.070691,
-     "mark_usd": -2.4416,
+     "mark_frac": -0.067243,
+     "mark_usd": -2.3225,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -269854,7 +270009,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -269877,8 +270032,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.5634,
-     "mark_frac": -0.045603,
-     "mark_usd": -1.5762,
+     "mark_frac": -0.056461,
+     "mark_usd": -1.9515,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -269890,7 +270045,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -269981,9 +270136,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -4.02,
+   "mark_usd": -4.27,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "safe:10000:fixed": {
@@ -269995,8 +270150,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.070691,
-     "mark_usd": -2.2091,
+     "mark_frac": -0.067243,
+     "mark_usd": -2.1014,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270023,7 +270178,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270046,8 +270201,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.045603,
-     "mark_usd": -1.4251,
+     "mark_frac": -0.056461,
+     "mark_usd": -1.7644,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270059,7 +270214,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270150,9 +270305,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.63,
+   "mark_usd": -3.87,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "safe:100000": {
@@ -270164,8 +270319,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 193.9081,
-     "mark_frac": -0.070691,
-     "mark_usd": -13.7075,
+     "mark_frac": -0.067243,
+     "mark_usd": -13.039,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270192,7 +270347,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270215,8 +270370,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 193.9947,
-     "mark_frac": -0.045603,
-     "mark_usd": -8.8468,
+     "mark_frac": -0.056461,
+     "mark_usd": -10.9531,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270228,7 +270383,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270319,9 +270474,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -22.55,
+   "mark_usd": -23.99,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "safe:100000:fixed": {
@@ -270333,8 +270488,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 181.25,
-     "mark_frac": -0.070691,
-     "mark_usd": -12.8127,
+     "mark_frac": -0.067243,
+     "mark_usd": -12.1879,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270361,7 +270516,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270384,8 +270539,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": -0.045603,
-     "mark_usd": -8.2656,
+     "mark_frac": -0.056461,
+     "mark_usd": -10.2336,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270397,7 +270552,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270488,9 +270643,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -21.08,
+   "mark_usd": -22.42,
    "priced": 2,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal:100": {
@@ -270502,8 +270657,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 29.2023,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.5287,
+     "mark_frac": -0.212665,
+     "mark_usd": -6.2103,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -270530,7 +270685,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270585,9 +270740,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -6.53,
+   "mark_usd": -6.21,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal:100:fixed": {
@@ -270599,8 +270754,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.9865,
+     "mark_frac": -0.212665,
+     "mark_usd": -6.6458,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -270627,7 +270782,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270682,9 +270837,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -6.99,
+   "mark_usd": -6.65,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal:1000": {
@@ -270696,8 +270851,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 37.064,
-     "mark_frac": -0.223568,
-     "mark_usd": -8.2863,
+     "mark_frac": -0.212665,
+     "mark_usd": -7.8822,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -270724,7 +270879,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270815,9 +270970,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -8.29,
+   "mark_usd": -7.88,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal:1000:fixed": {
@@ -270829,8 +270984,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.9865,
+     "mark_frac": -0.212665,
+     "mark_usd": -6.6458,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -270857,7 +271012,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270948,9 +271103,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -6.99,
+   "mark_usd": -6.65,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal:10000": {
@@ -270962,8 +271117,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 38.0304,
-     "mark_frac": -0.223568,
-     "mark_usd": -8.5024,
+     "mark_frac": -0.212665,
+     "mark_usd": -8.0877,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -270990,7 +271145,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271081,9 +271236,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -8.5,
+   "mark_usd": -8.09,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal:10000:fixed": {
@@ -271095,8 +271250,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.9865,
+     "mark_frac": -0.212665,
+     "mark_usd": -6.6458,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271123,7 +271278,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271214,9 +271369,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -6.99,
+   "mark_usd": -6.65,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal:100000": {
@@ -271228,8 +271383,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 206.9929,
-     "mark_frac": -0.223568,
-     "mark_usd": -46.2769,
+     "mark_frac": -0.212665,
+     "mark_usd": -44.0201,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271256,7 +271411,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271347,9 +271502,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -46.28,
+   "mark_usd": -44.02,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal:100000:fixed": {
@@ -271361,8 +271516,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 181.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -40.5216,
+     "mark_frac": -0.212665,
+     "mark_usd": -38.5455,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271389,7 +271544,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271480,9 +271635,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -40.52,
+   "mark_usd": -38.55,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "aggr:100": {
@@ -271494,8 +271649,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 9.1784,
-     "mark_frac": -0.223568,
-     "mark_usd": -2.052,
+     "mark_frac": -0.212665,
+     "mark_usd": -1.9519,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271522,7 +271677,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271540,9 +271695,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -2.05,
+   "mark_usd": -1.95,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "aggr:100:fixed": {
@@ -271554,8 +271709,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 7.8125,
-     "mark_frac": -0.223568,
-     "mark_usd": -1.7466,
+     "mark_frac": -0.212665,
+     "mark_usd": -1.6614,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271582,7 +271737,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271600,9 +271755,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.75,
+   "mark_usd": -1.66,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "aggr:1000": {
@@ -271614,8 +271769,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 11.048,
-     "mark_frac": -0.223568,
-     "mark_usd": -2.47,
+     "mark_frac": -0.212665,
+     "mark_usd": -2.3495,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271642,7 +271797,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271660,9 +271815,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -2.47,
+   "mark_usd": -2.35,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "aggr:1000:fixed": {
@@ -271674,8 +271829,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 7.8125,
-     "mark_frac": -0.223568,
-     "mark_usd": -1.7466,
+     "mark_frac": -0.212665,
+     "mark_usd": -1.6614,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271702,7 +271857,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271720,9 +271875,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.75,
+   "mark_usd": -1.66,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "aggr:10000": {
@@ -271734,8 +271889,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 45.2928,
-     "mark_frac": -0.223568,
-     "mark_usd": -10.126,
+     "mark_frac": -0.212665,
+     "mark_usd": -9.6322,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271762,7 +271917,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271780,9 +271935,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -10.13,
+   "mark_usd": -9.63,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "aggr:10000:fixed": {
@@ -271794,8 +271949,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 35.0,
-     "mark_frac": -0.223568,
-     "mark_usd": -7.8249,
+     "mark_frac": -0.212665,
+     "mark_usd": -7.4433,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271822,7 +271977,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271840,9 +271995,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -7.82,
+   "mark_usd": -7.44,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "aggr:100000": {
@@ -271854,8 +272009,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 454.9378,
-     "mark_frac": -0.223568,
-     "mark_usd": -101.7094,
+     "mark_frac": -0.212665,
+     "mark_usd": -96.7492,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271882,7 +272037,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271900,9 +272055,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -101.71,
+   "mark_usd": -96.75,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "aggr:100000:fixed": {
@@ -271914,8 +272069,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 351.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -78.5281,
+     "mark_frac": -0.212665,
+     "mark_usd": -74.6984,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271942,7 +272097,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271960,9 +272115,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -78.53,
+   "mark_usd": -74.7,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal_ai:100": {
@@ -271974,8 +272129,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 12.5055,
-     "mark_frac": -0.223568,
-     "mark_usd": -2.7958,
+     "mark_frac": -0.212665,
+     "mark_usd": -2.6595,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272002,7 +272157,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272020,9 +272175,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -2.8,
+   "mark_usd": -2.66,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal_ai:100:fixed": {
@@ -272030,7 +272185,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal_ai:1000": {
@@ -272042,8 +272197,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 28.0472,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.2704,
+     "mark_frac": -0.212665,
+     "mark_usd": -5.9646,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272070,7 +272225,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272088,9 +272243,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -6.27,
+   "mark_usd": -5.96,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal_ai:1000:fixed": {
@@ -272102,8 +272257,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.9865,
+     "mark_frac": -0.212665,
+     "mark_usd": -6.6458,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272130,7 +272285,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272148,9 +272303,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -6.99,
+   "mark_usd": -6.65,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal_ai:10000": {
@@ -272162,8 +272317,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 30.8893,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.9059,
+     "mark_frac": -0.212665,
+     "mark_usd": -6.5691,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272190,7 +272345,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272208,9 +272363,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -6.91,
+   "mark_usd": -6.57,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal_ai:10000:fixed": {
@@ -272222,8 +272377,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -6.9865,
+     "mark_frac": -0.212665,
+     "mark_usd": -6.6458,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272250,7 +272405,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272268,9 +272423,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -6.99,
+   "mark_usd": -6.65,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   },
   "optimal_ai:100000": {
@@ -272282,8 +272437,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 180.0367,
-     "mark_frac": -0.223568,
-     "mark_usd": -40.2504,
+     "mark_frac": -0.212665,
+     "mark_usd": -38.2874,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272310,7 +272465,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272328,9 +272483,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -40.25,
+   "mark_usd": -38.29,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "compound"
   },
   "optimal_ai:100000:fixed": {
@@ -272342,8 +272497,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 181.25,
-     "mark_frac": -0.223568,
-     "mark_usd": -40.5216,
+     "mark_frac": -0.212665,
+     "mark_usd": -38.5455,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272370,7 +272525,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796788500.0,
+     "last_ts": 1796789100.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272388,9 +272543,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -40.52,
+   "mark_usd": -38.55,
    "priced": 1,
-   "at": 1796788516.9141288,
+   "at": 1796789168.5370438,
    "sizing": "fixed"
   }
  },
@@ -272428,738 +272583,719 @@
   "closed_tail": 1765,
   "closed_all": 25464
  },
- "computed_at": "2026-12-09 03:55",
+ "computed_at": "2026-12-09 04:06",
  "watch": {
-  "at": 1796788521.0848875,
-  "prev_at": 1796788214.0018682,
+  "at": 1796789173.0937297,
+  "prev_at": 1796788521.0848875,
   "cells": 32,
-  "findings": [],
-  "n": 0,
+  "findings": [
+   {
+    "t": 1796789173.0937297,
+    "family": "sit",
+    "cell": "aggr:100",
+    "kind": "recount",
+    "gap_usd": -0.1,
+    "new_closed": 0,
+    "d_usd": -0.1,
+    "d_n": 0,
+    "text": "итог изменился на -0.10 $, новые закрытые дают +0.00 $: пересчёт истории на -0.10 $ (закрытых 140 → 140)"
+   },
+   {
+    "t": 1796789173.0937297,
+    "family": "sit",
+    "cell": "aggr:100:fixed",
+    "kind": "recount",
+    "gap_usd": -0.11,
+    "new_closed": 0,
+    "d_usd": -0.11,
+    "d_n": 0,
+    "text": "итог изменился на -0.11 $, новые закрытые дают +0.00 $: пересчёт истории на -0.11 $ (закрытых 143 → 143)"
+   }
+  ],
+  "n": 2,
   "day": {
    "n": 400,
    "by_kind": {
-    "open_vanished": 200,
-    "open_late": 105,
-    "closed_unseen": 95
+    "open_late": 46,
+    "closed_unseen": 53,
+    "recount": 301
    },
    "items": [
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
-     "cell": "pair_aggr:10000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
+     "cell": "pair_safe_g6:10000",
+     "kind": "recount",
+     "gap_usd": -17.94,
+     "new_closed": 1,
+     "d_usd": -7.67,
+     "d_n": 1,
+     "text": "итог изменился на -7.67 $, новые закрытые дают +10.27 $: пересчёт истории на -17.94 $ (закрытых 3847 → 3848)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
-     "cell": "pair_aggr:100000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -696.6896,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-696.69 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "cell": "pair_safe_g6:10000:fixed",
+     "kind": "recount",
+     "gap_usd": -11.8,
+     "new_closed": 1,
+     "d_usd": -5.03,
+     "d_n": 1,
+     "text": "итог изменился на -5.03 $, новые закрытые дают +6.77 $: пересчёт истории на -11.80 $ (закрытых 4005 → 4006)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
-     "cell": "pair_aggr:100000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
+     "cell": "pair_safe_g6:100000",
+     "kind": "recount",
+     "gap_usd": -177.44,
+     "new_closed": 1,
+     "d_usd": -76.7,
+     "d_n": 1,
+     "text": "итог изменился на -76.70 $, новые закрытые дают +100.74 $: пересчёт истории на -177.44 $ (закрытых 4164 → 4165)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
-     "cell": "pair_aggr:100000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -335.1601,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-335.16 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "cell": "pair_safe_g6:100000:fixed",
+     "kind": "recount",
+     "gap_usd": -119.01,
+     "new_closed": 1,
+     "d_usd": -51.29,
+     "d_n": 1,
+     "text": "итог изменился на -51.29 $, новые закрытые дают +67.72 $: пересчёт истории на -119.01 $ (закрытых 4203 → 4204)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
-     "cell": "pair_aggr:100000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
+     "cell": "pair_optimal_g0:1000",
+     "kind": "recount",
+     "gap_usd": -61.92,
+     "new_closed": 1,
+     "d_usd": -41.07,
+     "d_n": 1,
+     "text": "итог изменился на -41.07 $, новые закрытые дают +20.85 $: пересчёт истории на -61.92 $ (закрытых 2537 → 2538)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g0:1000:fixed",
+     "kind": "recount",
+     "gap_usd": -12.65,
+     "new_closed": 1,
+     "d_usd": -8.42,
+     "d_n": 1,
+     "text": "итог изменился на -8.42 $, новые закрытые дают +4.23 $: пересчёт истории на -12.65 $ (закрытых 2853 → 2854)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000",
+     "kind": "recount",
+     "gap_usd": -46.47,
+     "new_closed": 1,
+     "d_usd": -31.08,
+     "d_n": 1,
+     "text": "итог изменился на -31.08 $, новые закрытые дают +15.39 $: пересчёт истории на -46.47 $ (закрытых 4135 → 4136)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000:fixed",
+     "kind": "recount",
+     "gap_usd": -28.54,
+     "new_closed": 1,
+     "d_usd": -19.15,
+     "d_n": 1,
+     "text": "итог изменился на -19.15 $, новые закрытые дают +9.39 $: пересчёт истории на -28.54 $ (закрытых 4213 → 4214)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000",
+     "kind": "recount",
+     "gap_usd": -446.46,
+     "new_closed": 1,
+     "d_usd": -298.45,
+     "d_n": 1,
+     "text": "итог изменился на -298.45 $, новые закрытые дают +148.01 $: пересчёт истории на -446.46 $ (закрытых 4383 → 4384)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000:fixed",
+     "kind": "recount",
+     "gap_usd": -285.14,
+     "new_closed": 1,
+     "d_usd": -191.16,
+     "d_n": 1,
+     "text": "итог изменился на -191.16 $, новые закрытые дают +93.98 $: пересчёт истории на -285.14 $ (закрытых 4383 → 4384)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100",
+     "kind": "recount",
+     "gap_usd": -199.94,
+     "new_closed": 0,
+     "d_usd": -199.94,
+     "d_n": 0,
+     "text": "итог изменился на -199.94 $, новые закрытые дают +0.00 $: пересчёт истории на -199.94 $ (закрытых 549 → 549)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100:fixed",
+     "kind": "recount",
+     "gap_usd": -15.94,
+     "new_closed": 1,
+     "d_usd": -11.71,
+     "d_n": 1,
+     "text": "итог изменился на -11.71 $, новые закрытые дают +4.23 $: пересчёт истории на -15.94 $ (закрытых 2016 → 2017)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000",
+     "kind": "recount",
+     "gap_usd": -72.73,
+     "new_closed": 1,
+     "d_usd": -53.98,
+     "d_n": 1,
+     "text": "итог изменился на -53.98 $, новые закрытые дают +18.75 $: пересчёт истории на -72.73 $ (закрытых 2774 → 2775)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000:fixed",
+     "kind": "recount",
+     "gap_usd": -15.89,
+     "new_closed": 1,
+     "d_usd": -11.66,
+     "d_n": 1,
+     "text": "итог изменился на -11.66 $, новые закрытые дают +4.23 $: пересчёт истории на -15.89 $ (закрытых 3092 → 3093)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:10000",
+     "kind": "recount",
+     "gap_usd": -59.69,
+     "new_closed": 1,
+     "d_usd": -44.07,
+     "d_n": 1,
+     "text": "итог изменился на -44.07 $, новые закрытые дают +15.62 $: пересчёт истории на -59.69 $ (закрытых 4411 → 4412)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:10000:fixed",
+     "kind": "recount",
+     "gap_usd": -35.73,
+     "new_closed": 1,
+     "d_usd": -26.34,
+     "d_n": 1,
+     "text": "итог изменился на -26.34 $, новые закрытые дают +9.39 $: пересчёт истории на -35.73 $ (закрытых 4469 → 4470)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100000",
+     "kind": "recount",
+     "gap_usd": -565.67,
+     "new_closed": 1,
+     "d_usd": -417.54,
+     "d_n": 1,
+     "text": "итог изменился на -417.54 $, новые закрытые дают +148.13 $: пересчёт истории на -565.67 $ (закрытых 4609 → 4610)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100000:fixed",
+     "kind": "recount",
+     "gap_usd": -357.14,
+     "new_closed": 1,
+     "d_usd": -263.16,
+     "d_n": 1,
+     "text": "итог изменился на -263.16 $, новые закрытые дают +93.98 $: пересчёт истории на -357.14 $ (закрытых 4609 → 4610)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100",
+     "kind": "recount",
+     "gap_usd": -4.93,
+     "new_closed": 0,
+     "d_usd": -4.93,
+     "d_n": 0,
+     "text": "итог изменился на -4.93 $, новые закрытые дают +0.00 $: пересчёт истории на -4.93 $ (закрытых 451 → 451)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100:fixed",
+     "kind": "recount",
+     "gap_usd": -13.4,
+     "new_closed": 1,
+     "d_usd": -9.17,
+     "d_n": 1,
+     "text": "итог изменился на -9.17 $, новые закрытые дают +4.23 $: пересчёт истории на -13.40 $ (закрытых 1647 → 1648)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:1000",
+     "kind": "recount",
+     "gap_usd": -60.48,
+     "new_closed": 1,
+     "d_usd": -41.14,
+     "d_n": 1,
+     "text": "итог изменился на -41.14 $, новые закрытые дают +19.34 $: пересчёт истории на -60.48 $ (закрытых 2555 → 2556)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:1000:fixed",
+     "kind": "recount",
+     "gap_usd": -13.35,
+     "new_closed": 1,
+     "d_usd": -9.12,
+     "d_n": 1,
+     "text": "итог изменился на -9.12 $, новые закрытые дают +4.23 $: пересчёт истории на -13.35 $ (закрытых 2884 → 2885)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:10000",
+     "kind": "recount",
+     "gap_usd": -48.95,
+     "new_closed": 1,
+     "d_usd": -33.58,
+     "d_n": 1,
+     "text": "итог изменился на -33.58 $, новые закрытые дают +15.37 $: пересчёт истории на -48.95 $ (закрытых 4189 → 4190)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:10000:fixed",
+     "kind": "recount",
+     "gap_usd": -30.05,
+     "new_closed": 1,
+     "d_usd": -20.66,
+     "d_n": 1,
+     "text": "итог изменился на -20.66 $, новые закрытые дают +9.39 $: пересчёт истории на -30.05 $ (закрытых 4254 → 4255)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100000",
+     "kind": "recount",
+     "gap_usd": -465.83,
+     "new_closed": 1,
+     "d_usd": -319.42,
+     "d_n": 1,
+     "text": "итог изменился на -319.42 $, новые закрытые дают +146.41 $: пересчёт истории на -465.83 $ (закрытых 4413 → 4414)"
+    },
+    {
+     "t": 1796788999.5699773,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100000:fixed",
+     "kind": "recount",
+     "gap_usd": -300.31,
+     "new_closed": 1,
+     "d_usd": -206.33,
+     "d_n": 1,
+     "text": "итог изменился на -206.33 $, новые закрытые дают +93.98 $: пересчёт истории на -300.31 $ (закрытых 4413 → 4414)"
+    },
+    {
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:100",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -47.4913,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-47.49 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -58.92,
+     "new_closed": 1,
+     "d_usd": -40.29,
+     "d_n": 1,
+     "text": "итог изменился на -40.29 $, новые закрытые дают +18.63 $: пересчёт истории на -58.92 $ (закрытых 1782 → 1783)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:100:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -3.1429,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-3.14 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -4.97,
+     "new_closed": 1,
+     "d_usd": -3.91,
+     "d_n": 1,
+     "text": "итог изменился на -3.91 $, новые закрытые дают +1.06 $: пересчёт истории на -4.97 $ (закрытых 2044 → 2045)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:1000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -6.9654,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-6.97 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -11.08,
+     "new_closed": 1,
+     "d_usd": -8.7,
+     "d_n": 1,
+     "text": "итог изменился на -8.70 $, новые закрытые дают +2.38 $: пересчёт истории на -11.08 $ (закрытых 2350 → 2351)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:1000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:1000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -3.2686,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-3.27 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -5.16,
+     "new_closed": 1,
+     "d_usd": -4.06,
+     "d_n": 1,
+     "text": "итог изменился на -4.06 $, новые закрытые дают +1.10 $: пересчёт истории на -5.16 $ (закрытых 2391 → 2392)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:1000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:10000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -67.3117,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-67.31 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -106.12,
+     "new_closed": 1,
+     "d_usd": -83.16,
+     "d_n": 1,
+     "text": "итог изменился на -83.16 $, новые закрытые дают +22.96 $: пересчёт истории на -106.12 $ (закрытых 2579 → 2580)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:10000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:10000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -33.4406,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-33.44 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -52.18,
+     "new_closed": 1,
+     "d_usd": -40.93,
+     "d_n": 1,
+     "text": "итог изменился на -40.93 $, новые закрытые дают +11.25 $: пересчёт истории на -52.18 $ (закрытых 2579 → 2580)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:10000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:100000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -675.8561,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-675.86 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -1065.54,
+     "new_closed": 1,
+     "d_usd": -835.02,
+     "d_n": 1,
+     "text": "итог изменился на -835.02 $, новые закрытые дают +230.52 $: пересчёт истории на -1065.54 $ (закрытых 2579 → 2580)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g0:100000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -335.1601,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-335.16 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -522.97,
+     "new_closed": 1,
+     "d_usd": -410.21,
+     "d_n": 1,
+     "text": "итог изменился на -410.21 $, новые закрытые дают +112.76 $: пересчёт истории на -522.97 $ (закрытых 2579 → 2580)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:100",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -49.1747,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-49.17 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -84.72,
+     "new_closed": 1,
+     "d_usd": -65.61,
+     "d_n": 1,
+     "text": "итог изменился на -65.61 $, новые закрытые дают +19.11 $: пересчёт истории на -84.72 $ (закрытых 1928 → 1929)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:100:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -3.1429,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-3.14 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -5.79,
+     "new_closed": 1,
+     "d_usd": -4.73,
+     "d_n": 1,
+     "text": "итог изменился на -4.73 $, новые закрытые дают +1.06 $: пересчёт истории на -5.79 $ (закрытых 2195 → 2196)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:1000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -6.8551,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-6.86 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -12.84,
+     "new_closed": 1,
+     "d_usd": -10.5,
+     "d_n": 1,
+     "text": "итог изменился на -10.50 $, новые закрытые дают +2.34 $: пересчёт истории на -12.84 $ (закрытых 2493 → 2494)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g2:1000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:1000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -3.2686,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-3.27 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -6.01,
+     "new_closed": 1,
+     "d_usd": -4.91,
+     "d_n": 1,
+     "text": "итог изменился на -4.91 $, новые закрытые дают +1.10 $: пересчёт истории на -6.01 $ (закрытых 2538 → 2539)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g2:1000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:10000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -65.3606,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-65.36 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -121.55,
+     "new_closed": 1,
+     "d_usd": -99.26,
+     "d_n": 1,
+     "text": "итог изменился на -99.26 $, новые закрытые дают +22.29 $: пересчёт истории на -121.55 $ (закрытых 2712 → 2713)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g2:10000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:10000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -33.4406,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-33.44 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -60.93,
+     "new_closed": 1,
+     "d_usd": -49.68,
+     "d_n": 1,
+     "text": "итог изменился на -49.68 $, новые закрытые дают +11.25 $: пересчёт истории на -60.93 $ (закрытых 2712 → 2713)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g2:10000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:100000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -656.2289,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-656.23 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -1220.41,
+     "new_closed": 1,
+     "d_usd": -996.64,
+     "d_n": 1,
+     "text": "итог изменился на -996.64 $, новые закрытые дают +223.77 $: пересчёт истории на -1220.41 $ (закрытых 2712 → 2713)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g2:100000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -335.1601,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-335.16 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -610.71,
+     "new_closed": 1,
+     "d_usd": -497.95,
+     "d_n": 1,
+     "text": "итог изменился на -497.95 $, новые закрытые дают +112.76 $: пересчёт истории на -610.71 $ (закрытых 2712 → 2713)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:100",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -57.5046,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-57.50 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -90.44,
+     "new_closed": 1,
+     "d_usd": -69.15,
+     "d_n": 1,
+     "text": "итог изменился на -69.15 $, новые закрытые дают +21.29 $: пересчёт истории на -90.44 $ (закрытых 1798 → 1799)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:100:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -3.1429,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-3.14 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -5.14,
+     "new_closed": 1,
+     "d_usd": -4.08,
+     "d_n": 1,
+     "text": "итог изменился на -4.08 $, новые закрытые дают +1.06 $: пересчёт истории на -5.14 $ (закрытых 2073 → 2074)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:1000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -6.9682,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-6.97 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -11.48,
+     "new_closed": 1,
+     "d_usd": -9.1,
+     "d_n": 1,
+     "text": "итог изменился на -9.10 $, новые закрытые дают +2.38 $: пересчёт истории на -11.48 $ (закрытых 2368 → 2369)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:1000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:1000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -3.2686,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-3.27 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -5.33,
+     "new_closed": 1,
+     "d_usd": -4.23,
+     "d_n": 1,
+     "text": "итог изменился на -4.23 $, новые закрытые дают +1.10 $: пересчёт истории на -5.33 $ (закрытых 2415 → 2416)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:1000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:10000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -66.6784,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-66.68 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -108.78,
+     "new_closed": 1,
+     "d_usd": -86.06,
+     "d_n": 1,
+     "text": "итог изменился на -86.06 $, новые закрытые дают +22.72 $: пересчёт истории на -108.78 $ (закрытых 2592 → 2593)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:10000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:10000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -33.4406,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-33.44 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -53.98,
+     "new_closed": 1,
+     "d_usd": -42.73,
+     "d_n": 1,
+     "text": "итог изменился на -42.73 $, новые закрытые дают +11.25 $: пересчёт истории на -53.98 $ (закрытых 2592 → 2593)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:10000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:100000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -669.4873,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-669.49 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -1092.29,
+     "new_closed": 1,
+     "d_usd": -864.15,
+     "d_n": 1,
+     "text": "итог изменился на -864.15 $, новые закрытые дают +228.14 $: пересчёт истории на -1092.29 $ (закрытых 2592 → 2593)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100000",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_aggr_g6:100000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -335.1601,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-335.16 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -541.01,
+     "new_closed": 1,
+     "d_usd": -428.25,
+     "d_n": 1,
+     "text": "итог изменился на -428.25 $, новые закрытые дают +112.76 $: пересчёт истории на -541.01 $ (закрытых 2592 → 2593)"
     },
     {
-     "t": 1796787754.6704,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100000:fixed",
-     "kind": "open_late",
-     "pos": "NMRUSDT:1796785200",
-     "sym": "NMRUSDT",
-     "at": 1796785200.0,
-     "text": "открытая появилась задним числом: NMRUSDT (вход 12-09 03:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:100",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -32.8765,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-32.88 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -6.17,
+     "new_closed": 0,
+     "d_usd": -6.17,
+     "d_n": 0,
+     "text": "итог изменился на -6.17 $, новые закрытые дают +0.00 $: пересчёт истории на -6.17 $ (закрытых 196 → 196)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:100:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -12.5717,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-12.57 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -6.23,
+     "new_closed": 1,
+     "d_usd": -2.0,
+     "d_n": 1,
+     "text": "итог изменился на -2.00 $, новые закрытые дают +4.23 $: пересчёт истории на -6.23 $ (закрытых 363 → 364)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:1000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -17.7755,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-17.78 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -29.9,
+     "new_closed": 1,
+     "d_usd": -23.72,
+     "d_n": 1,
+     "text": "итог изменился на -23.72 $, новые закрытые дают +6.18 $: пересчёт истории на -29.90 $ (закрытых 1019 → 1020)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:1000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -12.5717,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-12.57 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -20.56,
+     "new_closed": 1,
+     "d_usd": -16.33,
+     "d_n": 1,
+     "text": "итог изменился на -16.33 $, новые закрытые дают +4.23 $: пересчёт истории на -20.56 $ (закрытых 1043 → 1044)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:10000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -30.8581,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-30.86 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -50.94,
+     "new_closed": 1,
+     "d_usd": -40.54,
+     "d_n": 1,
+     "text": "итог изменился на -40.54 $, новые закрытые дают +10.40 $: пересчёт истории на -50.94 $ (закрытых 1438 → 1439)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:10000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -27.909,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-27.91 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -46.05,
+     "new_closed": 1,
+     "d_usd": -36.66,
+     "d_n": 1,
+     "text": "итог изменился на -36.66 $, новые закрытые дают +9.39 $: пересчёт истории на -46.05 $ (закрытых 1434 → 1435)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:100000",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -310.2697,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-310.27 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -511.68,
+     "new_closed": 1,
+     "d_usd": -407.12,
+     "d_n": 1,
+     "text": "итог изменился на -407.12 $, новые закрытые дают +104.56 $: пересчёт истории на -511.68 $ (закрытых 1445 → 1446)"
     },
     {
-     "t": 1796787754.6704,
+     "t": 1796788999.5699773,
      "family": "pair",
      "cell": "pair_optimal_ai:100000:fixed",
-     "kind": "closed_unseen",
-     "pos": "EDENUSDT:1796785200",
-     "sym": "EDENUSDT",
-     "at": 1796785200.0,
-     "usd": -279.342,
-     "why": "вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик",
-     "why_code": "unseen",
-     "text": "закрылась, не побывав открытой: EDENUSDT (-279.34 $) — вход был до прошлого прогона, а в открытых её не было: в тот прогон её не взяла касса или не видел сборщик"
+     "kind": "recount",
+     "gap_usd": -460.44,
+     "new_closed": 1,
+     "d_usd": -366.46,
+     "d_n": 1,
+     "text": "итог изменился на -366.46 $, новые закрытые дают +93.98 $: пересчёт истории на -460.44 $ (закрытых 1445 → 1446)"
+    },
+    {
+     "t": 1796789173.0937297,
+     "family": "sit",
+     "cell": "aggr:100",
+     "kind": "recount",
+     "gap_usd": -0.1,
+     "new_closed": 0,
+     "d_usd": -0.1,
+     "d_n": 0,
+     "text": "итог изменился на -0.10 $, новые закрытые дают +0.00 $: пересчёт истории на -0.10 $ (закрытых 140 → 140)"
+    },
+    {
+     "t": 1796789173.0937297,
+     "family": "sit",
+     "cell": "aggr:100:fixed",
+     "kind": "recount",
+     "gap_usd": -0.11,
+     "new_closed": 0,
+     "d_usd": -0.11,
+     "d_n": 0,
+     "text": "итог изменился на -0.11 $, новые закрытые дают +0.00 $: пересчёт истории на -0.11 $ (закрытых 143 → 143)"
     }
    ]
   }
  },
- "secs": 18.6,
+ "secs": 69.9,
  "timing": {
-  "кэш": 1.32,
-  "решения": 0.05,
-  "реплей": 11.93,
-  "хвост и fav": 0.01,
-  "запись кэша": 0.74,
-  "касса": 2.05,
-  "журнал": 0.57,
-  "свод": 1.89
+  "кэш": 1.11,
+  "решения": 61.14,
+  "реплей": 1.91,
+  "хвост и fav": 0.02,
+  "запись кэша": 0.82,
+  "касса": 1.66,
+  "журнал": 0.74,
+  "свод": 2.49
  },
- "peak_rss_mb": 479,
+ "peak_rss_mb": 3368,
  "rules": {
   "RULES": 7,
   "TICKET": 25.0,
