@@ -2054,8 +2054,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 30.6496,
-      "mark_frac": -0.010869,
-      "mark_usd": -0.3331,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.114,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -2082,7 +2082,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -2105,8 +2105,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 30.6496,
-      "mark_frac": -0.116144,
-      "mark_usd": -3.5598,
+      "mark_frac": -0.123016,
+      "mark_usd": -3.7704,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -2118,7 +2118,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -2209,9 +2209,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.89,
+    "mark_usd": -3.88,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -4202,8 +4202,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.010869,
-      "mark_usd": -0.3397,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.1162,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -4230,7 +4230,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -4253,8 +4253,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.116144,
-      "mark_usd": -3.6295,
+      "mark_frac": -0.123016,
+      "mark_usd": -3.8443,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -4266,7 +4266,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -4357,9 +4357,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.97,
+    "mark_usd": -3.96,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -6890,8 +6890,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 36.8235,
-      "mark_frac": -0.010869,
-      "mark_usd": -0.4002,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.137,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -6918,7 +6918,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -6941,8 +6941,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 36.6256,
-      "mark_frac": -0.116144,
-      "mark_usd": -4.2538,
+      "mark_frac": -0.123016,
+      "mark_usd": -4.5056,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -6954,7 +6954,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -7045,9 +7045,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -4.65,
+    "mark_usd": -4.64,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -9578,8 +9578,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.010869,
-      "mark_usd": -0.3397,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.1162,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -9606,7 +9606,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -9629,8 +9629,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.116144,
-      "mark_usd": -3.6295,
+      "mark_frac": -0.123016,
+      "mark_usd": -3.8443,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -9642,7 +9642,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -9733,9 +9733,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.97,
+    "mark_usd": -3.96,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -12306,8 +12306,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 34.5387,
-      "mark_frac": -0.010869,
-      "mark_usd": -0.3754,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.1285,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -12334,7 +12334,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -12357,8 +12357,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.5634,
-      "mark_frac": -0.116144,
-      "mark_usd": -4.0143,
+      "mark_frac": -0.123016,
+      "mark_usd": -4.2519,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -12370,7 +12370,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -12461,9 +12461,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -4.39,
+    "mark_usd": -4.38,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -15034,8 +15034,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 31.25,
-      "mark_frac": -0.010869,
-      "mark_usd": -0.3397,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.1162,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -15062,7 +15062,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -15085,8 +15085,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.116144,
-      "mark_usd": -3.6295,
+      "mark_frac": -0.123016,
+      "mark_usd": -3.8443,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -15098,7 +15098,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -15189,9 +15189,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -3.97,
+    "mark_usd": -3.96,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -17787,8 +17787,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 193.9081,
-      "mark_frac": -0.010869,
-      "mark_usd": -2.1076,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.7212,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -17815,7 +17815,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -17838,8 +17838,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 193.9947,
-      "mark_frac": -0.116144,
-      "mark_usd": -22.5313,
+      "mark_frac": -0.123016,
+      "mark_usd": -23.8645,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -17851,7 +17851,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -17942,9 +17942,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -24.64,
+    "mark_usd": -24.59,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -20535,8 +20535,8 @@
       "book": null,
       "lev": 1.294,
       "margin": 181.25,
-      "mark_frac": -0.010869,
-      "mark_usd": -1.97,
+      "mark_frac": -0.00372,
+      "mark_usd": -0.6742,
       "entry_px": 0.027798,
       "avg": 0.026422443759439508,
       "depth": 4,
@@ -20563,7 +20563,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -20586,8 +20586,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": -0.116144,
-      "mark_usd": -21.051,
+      "mark_frac": -0.123016,
+      "mark_usd": -22.2967,
       "entry_px": 0.08381,
       "avg": 0.08381,
       "depth": 1,
@@ -20599,7 +20599,7 @@
        ]
       ],
       "fav_bp": 2274.76,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796976875.2,
       "cut_why": null,
       "book_end": null,
@@ -20690,9 +20690,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -23.02,
+    "mark_usd": -22.97,
     "priced": 2,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -22738,8 +22738,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 29.2023,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.0038,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3435,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -22766,7 +22766,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -22821,9 +22821,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.0,
+    "mark_usd": -0.34,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -24919,8 +24919,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.0742,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3676,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -24947,7 +24947,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -25002,9 +25002,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.07,
+    "mark_usd": -0.37,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -27555,8 +27555,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 37.064,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.2741,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.436,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -27583,7 +27583,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -27674,9 +27674,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.27,
+    "mark_usd": -0.44,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -30222,8 +30222,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.0742,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3676,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -30250,7 +30250,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -30341,9 +30341,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.07,
+    "mark_usd": -0.37,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -32914,8 +32914,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 38.0304,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.3073,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.4474,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -32942,7 +32942,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -33033,9 +33033,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.31,
+    "mark_usd": -0.45,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -35601,8 +35601,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.0742,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3676,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -35629,7 +35629,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -35720,9 +35720,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.07,
+    "mark_usd": -0.37,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -38298,8 +38298,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 206.9929,
-      "mark_frac": -0.034375,
-      "mark_usd": -7.1153,
+      "mark_frac": -0.011763,
+      "mark_usd": -2.4349,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -38326,7 +38326,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -38417,9 +38417,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -7.12,
+    "mark_usd": -2.43,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -40995,8 +40995,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 181.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -6.2304,
+      "mark_frac": -0.011763,
+      "mark_usd": -2.1321,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -41023,7 +41023,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -41114,9 +41114,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -6.23,
+    "mark_usd": -2.13,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -42397,8 +42397,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 9.1784,
-      "mark_frac": -0.034375,
-      "mark_usd": -0.3155,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.108,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -42425,7 +42425,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -42443,9 +42443,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -0.32,
+    "mark_usd": -0.11,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -43716,8 +43716,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 7.8125,
-      "mark_frac": -0.034375,
-      "mark_usd": -0.2686,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.0919,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -43744,7 +43744,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -43762,9 +43762,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -0.27,
+    "mark_usd": -0.09,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -45040,8 +45040,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 11.048,
-      "mark_frac": -0.034375,
-      "mark_usd": -0.3798,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.13,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -45068,7 +45068,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -45086,9 +45086,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -0.38,
+    "mark_usd": -0.13,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -46364,8 +46364,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 7.8125,
-      "mark_frac": -0.034375,
-      "mark_usd": -0.2686,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.0919,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -46392,7 +46392,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -46410,9 +46410,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -0.27,
+    "mark_usd": -0.09,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -47693,8 +47693,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 45.2928,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.5569,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.5328,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -47721,7 +47721,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -47739,9 +47739,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.56,
+    "mark_usd": -0.53,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -49022,8 +49022,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 35.0,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.2031,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.4117,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -49050,7 +49050,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -49068,9 +49068,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.2,
+    "mark_usd": -0.41,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -50351,8 +50351,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 454.9378,
-      "mark_frac": -0.034375,
-      "mark_usd": -15.6384,
+      "mark_frac": -0.011763,
+      "mark_usd": -5.3516,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -50379,7 +50379,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -50397,9 +50397,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -15.64,
+    "mark_usd": -5.35,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -51680,8 +51680,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 351.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -12.0742,
+      "mark_frac": -0.011763,
+      "mark_usd": -4.1319,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -51708,7 +51708,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -51726,9 +51726,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -12.07,
+    "mark_usd": -4.13,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -52564,8 +52564,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 12.5055,
-      "mark_frac": -0.034375,
-      "mark_usd": -0.4299,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.1471,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -52592,7 +52592,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -52610,9 +52610,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -0.43,
+    "mark_usd": -0.15,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -53294,7 +53294,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -54360,8 +54360,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 28.0472,
-      "mark_frac": -0.034375,
-      "mark_usd": -0.9641,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3299,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -54388,7 +54388,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -54406,9 +54406,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -0.96,
+    "mark_usd": -0.33,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -55474,8 +55474,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.0742,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3676,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -55502,7 +55502,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -55520,9 +55520,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.07,
+    "mark_usd": -0.37,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -56603,8 +56603,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 30.8893,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.0618,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3634,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -56631,7 +56631,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -56649,9 +56649,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.06,
+    "mark_usd": -0.36,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -57732,8 +57732,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 31.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -1.0742,
+      "mark_frac": -0.011763,
+      "mark_usd": -0.3676,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -57760,7 +57760,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -57778,9 +57778,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.07,
+    "mark_usd": -0.37,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   },
@@ -58861,8 +58861,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 180.0367,
-      "mark_frac": -0.034375,
-      "mark_usd": -6.1887,
+      "mark_frac": -0.011763,
+      "mark_usd": -2.1178,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -58889,7 +58889,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -58907,9 +58907,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -6.19,
+    "mark_usd": -2.12,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "compound"
    }
   },
@@ -59990,8 +59990,8 @@
       "book": null,
       "lev": 4.092,
       "margin": 181.25,
-      "mark_frac": -0.034375,
-      "mark_usd": -6.2304,
+      "mark_frac": -0.011763,
+      "mark_usd": -2.1321,
       "entry_px": 0.027798,
       "avg": 0.026422443759439505,
       "depth": 4,
@@ -60018,7 +60018,7 @@
        ]
       ],
       "fav_bp": 1912.48,
-      "last_ts": 1796810940.0,
+      "last_ts": 1796812200.0,
       "sched_end": 1796890473.2,
       "cut_why": null,
       "book_end": null,
@@ -60036,9 +60036,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -6.23,
+    "mark_usd": -2.13,
     "priced": 1,
-    "at": 1796811010.507388,
+    "at": 1796812207.7077053,
     "sizing": "fixed"
    }
   }
@@ -81863,11 +81863,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "acb3ce89c71d",
-   "pnl_taken": -0.1127,
+   "pnl_taken": -0.1125,
    "names": 90,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.7,
-   "final_wo_top": -0.1852,
+   "final_wo_top": -0.1851,
    "top_trade": 12.87,
    "open_n": 2,
    "cut_n": 2
@@ -81878,7 +81878,7 @@
    "no_cash": 1975,
    "too_small": 30,
    "take_share": 0.0466,
-   "final": -0.0869,
+   "final": -0.0868,
    "max_dd": -0.2802,
    "day_median": -0.00177,
    "day_worst": -0.0697,
@@ -91371,11 +91371,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "35ae0d81697a",
-   "pnl_taken": -0.278,
+   "pnl_taken": -0.2777,
    "names": 81,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": -0.196,
+   "final_wo_top": -0.1959,
    "top_trade": 10.22,
    "open_n": 2,
    "cut_n": 2
@@ -101054,7 +101054,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "84729e28c481",
-   "pnl_taken": 5.0952,
+   "pnl_taken": 5.0954,
    "names": 312,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.84,
@@ -110712,7 +110712,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "6d27ff1ee7b9",
-   "pnl_taken": 5.581,
+   "pnl_taken": 5.5813,
    "names": 316,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
@@ -119980,7 +119980,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "2adb4a96c8ac",
-   "pnl_taken": 32.8543,
+   "pnl_taken": 32.8545,
    "names": 487,
    "top_sym": "SKLUSDT",
    "top_pnl": 14.6,
@@ -129268,7 +129268,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "2c6b0098d0e0",
-   "pnl_taken": 32.7501,
+   "pnl_taken": 32.7503,
    "names": 487,
    "top_sym": "SKLUSDT",
    "top_pnl": 13.8,
@@ -138606,7 +138606,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "3d03914f25ae",
-   "pnl_taken": 38.0022,
+   "pnl_taken": 38.0025,
    "names": 506,
    "top_sym": "IRYSUSDT",
    "top_pnl": 83.99,
@@ -147939,7 +147939,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "e9d12211d39a",
-   "pnl_taken": 38.0066,
+   "pnl_taken": 38.0069,
    "names": 506,
    "top_sym": "SKLUSDT",
    "top_pnl": 80.06,
@@ -147954,7 +147954,7 @@
    "no_cash": 1983,
    "too_small": 24,
    "take_share": 0.052,
-   "final": -0.3263,
+   "final": -0.3197,
    "max_dd": -0.8786,
    "day_median": -0.00289,
    "day_worst": -1.1985,
@@ -157107,11 +157107,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "a9455f7c3eee",
-   "pnl_taken": 1.0936,
+   "pnl_taken": 1.1162,
    "names": 92,
    "top_sym": "RLCUSDT",
    "top_pnl": 199.85,
-   "final_wo_top": -2.3249,
+   "final_wo_top": -2.3183,
    "top_trade": 188.38,
    "open_n": 1,
    "cut_n": 1
@@ -157122,7 +157122,7 @@
    "no_cash": 1954,
    "too_small": 26,
    "take_share": 0.0647,
-   "final": 0.0737,
+   "final": 0.0807,
    "max_dd": -0.6862,
    "day_median": -0.00088,
    "day_worst": -0.4396,
@@ -165675,11 +165675,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "345692510224",
-   "pnl_taken": 0.2357,
+   "pnl_taken": 0.2584,
    "names": 112,
    "top_sym": "BRUSDT",
    "top_pnl": 124.25,
-   "final_wo_top": -1.1688,
+   "final_wo_top": -1.1618,
    "top_trade": 112.04,
    "open_n": 1,
    "cut_n": 1
@@ -165690,7 +165690,7 @@
    "no_cash": 1507,
    "too_small": 22,
    "take_share": 0.2778,
-   "final": 0.1467,
+   "final": 0.1476,
    "max_dd": -0.3297,
    "day_median": -0.00026,
    "day_worst": -0.1447,
@@ -174818,11 +174818,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "aec109fe0149",
-   "pnl_taken": 5.4884,
+   "pnl_taken": 5.511,
    "names": 313,
    "top_sym": "BRUSDT",
    "top_pnl": 105.63,
-   "final_wo_top": 0.0411,
+   "final_wo_top": 0.042,
    "top_trade": 128.01,
    "open_n": 1,
    "cut_n": 2
@@ -174833,7 +174833,7 @@
    "no_cash": 1454,
    "too_small": 26,
    "take_share": 0.3009,
-   "final": 0.2242,
+   "final": 0.2249,
    "max_dd": -0.3031,
    "day_median": -0.00018,
    "day_worst": -0.1164,
@@ -183921,11 +183921,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "5dd18591b968",
-   "pnl_taken": 7.1746,
+   "pnl_taken": 7.1972,
    "names": 324,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
-   "final_wo_top": 0.1312,
+   "final_wo_top": 0.1319,
    "top_trade": 112.04,
    "open_n": 1,
    "cut_n": 2
@@ -183936,7 +183936,7 @@
    "no_cash": 117,
    "too_small": 20,
    "take_share": 0.9353,
-   "final": 0.2176,
+   "final": 0.2177,
    "max_dd": -0.1205,
    "day_median": -0.0,
    "day_worst": -0.0363,
@@ -192699,11 +192699,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "f4865938f9eb",
-   "pnl_taken": 65.6672,
+   "pnl_taken": 65.6899,
    "names": 488,
    "top_sym": "BRUSDT",
    "top_pnl": 112.63,
-   "final_wo_top": 0.2064,
+   "final_wo_top": 0.2065,
    "top_trade": 135.77,
    "open_n": 1,
    "cut_n": 2
@@ -192714,7 +192714,7 @@
    "no_cash": 119,
    "too_small": 26,
    "take_share": 0.9315,
-   "final": 0.2045,
+   "final": 0.2046,
    "max_dd": -0.1054,
    "day_median": -0.0,
    "day_worst": -0.0311,
@@ -201472,11 +201472,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "3bec9796d149",
-   "pnl_taken": 65.4364,
+   "pnl_taken": 65.459,
    "names": 488,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
-   "final_wo_top": 0.1952,
+   "final_wo_top": 0.1953,
    "top_trade": 112.04,
    "open_n": 1,
    "cut_n": 2
@@ -201487,7 +201487,7 @@
    "no_cash": 0,
    "too_small": 3,
    "take_share": 0.9986,
-   "final": 0.1424,
+   "final": 0.1425,
    "max_dd": -0.0727,
    "day_median": -0.0,
    "day_worst": -0.02,
@@ -210320,7 +210320,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "dcbe964f7c87",
-   "pnl_taken": 75.7312,
+   "pnl_taken": 75.7538,
    "names": 506,
    "top_sym": "BRUSDT",
    "top_pnl": 614.25,
@@ -219168,7 +219168,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "dcbe964f7c87",
-   "pnl_taken": 75.7312,
+   "pnl_taken": 75.7538,
    "names": 506,
    "top_sym": "BRUSDT",
    "top_pnl": 539.4,
@@ -219183,7 +219183,7 @@
    "no_cash": 546,
    "too_small": 0,
    "take_share": 0.2041,
-   "final": 0.1762,
+   "final": 0.1783,
    "max_dd": -0.5414,
    "day_median": -0.00156,
    "day_worst": -0.2597,
@@ -222056,11 +222056,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "63ecf90dcf65",
-   "pnl_taken": 5.0145,
+   "pnl_taken": 5.0371,
    "names": 121,
    "top_sym": "APRUSDT",
    "top_pnl": 25.14,
-   "final_wo_top": -0.0752,
+   "final_wo_top": -0.0731,
    "top_trade": 25.14,
    "open_n": 1,
    "cut_n": 0
@@ -222071,7 +222071,7 @@
    "no_cash": 543,
    "too_small": 0,
    "take_share": 0.2085,
-   "final": 0.3999,
+   "final": 0.4016,
    "max_dd": -0.5076,
    "day_median": -0.00115,
    "day_worst": -0.2193,
@@ -224914,11 +224914,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "efd9683d4edb",
-   "pnl_taken": 5.1184,
+   "pnl_taken": 5.141,
    "names": 123,
    "top_sym": "APRUSDT",
    "top_pnl": 22.57,
-   "final_wo_top": 0.1742,
+   "final_wo_top": 0.1759,
    "top_trade": 22.57,
    "open_n": 1,
    "cut_n": 0
@@ -224929,7 +224929,7 @@
    "no_cash": 203,
    "too_small": 0,
    "take_share": 0.7041,
-   "final": 0.4162,
+   "final": 0.4165,
    "max_dd": -0.2027,
    "day_median": -0.00016,
    "day_worst": -0.0837,
@@ -227747,11 +227747,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "c4404556f483",
-   "pnl_taken": 48.4957,
+   "pnl_taken": 48.5183,
    "names": 271,
    "top_sym": "APRUSDT",
    "top_pnl": 31.53,
-   "final_wo_top": 0.3847,
+   "final_wo_top": 0.385,
    "top_trade": 31.53,
    "open_n": 1,
    "cut_n": 0
@@ -227762,7 +227762,7 @@
    "no_cash": 184,
    "too_small": 0,
    "take_share": 0.7318,
-   "final": 0.3706,
+   "final": 0.3708,
    "max_dd": -0.1807,
    "day_median": -0.00012,
    "day_worst": -0.0662,
@@ -230580,11 +230580,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "0cd7edc74479",
-   "pnl_taken": 47.4425,
+   "pnl_taken": 47.4651,
    "names": 277,
    "top_sym": "APRUSDT",
    "top_pnl": 22.57,
-   "final_wo_top": 0.3481,
+   "final_wo_top": 0.3483,
    "top_trade": 22.57,
    "open_n": 1,
    "cut_n": 0
@@ -230595,7 +230595,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.295,
+   "final": 0.2951,
    "max_dd": -0.1337,
    "day_median": -7e-05,
    "day_worst": -0.0406,
@@ -233418,11 +233418,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 79.0062,
+   "pnl_taken": 79.0288,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 130.12,
-   "final_wo_top": 0.282,
+   "final_wo_top": 0.2821,
    "top_trade": 130.12,
    "open_n": 1,
    "cut_n": 0
@@ -233433,7 +233433,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2765,
+   "final": 0.2766,
    "max_dd": -0.1111,
    "day_median": -5e-05,
    "day_worst": -0.0325,
@@ -236256,11 +236256,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 79.0062,
+   "pnl_taken": 79.0288,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 101.12,
-   "final_wo_top": 0.2664,
+   "final_wo_top": 0.2665,
    "top_trade": 101.12,
    "open_n": 1,
    "cut_n": 0
@@ -236271,7 +236271,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2961,
+   "final": 0.2962,
    "max_dd": -0.1341,
    "day_median": -7e-05,
    "day_worst": -0.0407,
@@ -239094,11 +239094,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 79.0062,
+   "pnl_taken": 79.0288,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 1306.93,
-   "final_wo_top": 0.283,
+   "final_wo_top": 0.2832,
    "top_trade": 1306.93,
    "open_n": 1,
    "cut_n": 0
@@ -239109,7 +239109,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": 0.2775,
+   "final": 0.2776,
    "max_dd": -0.1114,
    "day_median": -5e-05,
    "day_worst": -0.0326,
@@ -241932,7 +241932,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "3813b41443a0",
-   "pnl_taken": 79.0062,
+   "pnl_taken": 79.0288,
    "names": 345,
    "top_sym": "APRUSDT",
    "top_pnl": 1014.78,
@@ -241947,7 +241947,7 @@
    "no_cash": 130,
    "too_small": 322,
    "take_share": 0.0757,
-   "final": -0.7115,
+   "final": -0.7087,
    "max_dd": -0.8375,
    "day_median": -0.00758,
    "day_worst": -0.4283,
@@ -245500,11 +245500,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "a740acce08e2",
-   "pnl_taken": -3.2895,
+   "pnl_taken": -3.2669,
    "names": 31,
    "top_sym": "IRYSUSDT",
    "top_pnl": 49.88,
-   "final_wo_top": -1.2104,
+   "final_wo_top": -1.2075,
    "top_trade": 38.18,
    "open_n": 1,
    "cut_n": 0
@@ -248388,7 +248388,7 @@
    "no_cash": 304,
    "too_small": 7,
    "take_share": 0.364,
-   "final": -0.1322,
+   "final": -0.1316,
    "max_dd": -0.1877,
    "day_median": -0.00098,
    "day_worst": -0.0401,
@@ -252206,11 +252206,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "a7b465b88d14",
-   "pnl_taken": -4.4088,
+   "pnl_taken": -4.3862,
    "names": 133,
    "top_sym": "IRYSUSDT",
    "top_pnl": 44.39,
-   "final_wo_top": -0.1766,
+   "final_wo_top": -0.176,
    "top_trade": 36.38,
    "open_n": 1,
    "cut_n": 0
@@ -252221,7 +252221,7 @@
    "no_cash": 313,
    "too_small": 4,
    "take_share": 0.3517,
-   "final": -0.1348,
+   "final": -0.1341,
    "max_dd": -0.1921,
    "day_median": -0.00103,
    "day_worst": -0.0404,
@@ -256024,11 +256024,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "2478669c04a9",
-   "pnl_taken": -4.3125,
+   "pnl_taken": -4.2899,
    "names": 129,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.56,
-   "final_wo_top": -0.1783,
+   "final_wo_top": -0.1776,
    "top_trade": 36.18,
    "open_n": 1,
    "cut_n": 0
@@ -256039,7 +256039,7 @@
    "no_cash": 0,
    "too_small": 5,
    "take_share": 0.9898,
-   "final": -0.0111,
+   "final": -0.011,
    "max_dd": -0.0483,
    "day_median": -0.0001,
    "day_worst": -0.0292,
@@ -259522,11 +259522,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "13309d68b4d8",
-   "pnl_taken": -3.5738,
+   "pnl_taken": -3.5512,
    "names": 346,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.66,
-   "final_wo_top": -0.0155,
+   "final_wo_top": -0.0154,
    "top_trade": 36.2,
    "open_n": 1,
    "cut_n": 0
@@ -263020,11 +263020,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "8f524b4af6a9",
-   "pnl_taken": -3.5948,
+   "pnl_taken": -3.5722,
    "names": 346,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.57,
-   "final_wo_top": -0.0156,
+   "final_wo_top": -0.0155,
    "top_trade": 36.18,
    "open_n": 1,
    "cut_n": 0
@@ -263035,7 +263035,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": -0.0064,
+   "final": -0.0063,
    "max_dd": -0.0282,
    "day_median": -6e-05,
    "day_worst": -0.0171,
@@ -266518,11 +266518,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "e068883ca87b",
-   "pnl_taken": -3.516,
+   "pnl_taken": -3.4934,
    "names": 349,
    "top_sym": "IRYSUSDT",
    "top_pnl": 253.01,
-   "final_wo_top": -0.0089,
+   "final_wo_top": -0.0088,
    "top_trade": 209.9,
    "open_n": 1,
    "cut_n": 0
@@ -266533,7 +266533,7 @@
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
-   "final": -0.0064,
+   "final": -0.0063,
    "max_dd": -0.0283,
    "day_median": -6e-05,
    "day_worst": -0.0171,
@@ -270016,7 +270016,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "e068883ca87b",
-   "pnl_taken": -3.516,
+   "pnl_taken": -3.4934,
    "names": 349,
    "top_sym": "IRYSUSDT",
    "top_pnl": 252.73,
@@ -270109,7 +270109,7 @@
   "open": 3,
   "cut": 6
  },
- "data_end": 1796810940.0,
+ "data_end": 1796812200.0,
  "live": {
   "safe:100": {
    "positions": [
@@ -270120,8 +270120,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 30.6496,
-     "mark_frac": -0.010869,
-     "mark_usd": -0.3331,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.114,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270148,7 +270148,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270171,8 +270171,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 30.6496,
-     "mark_frac": -0.116144,
-     "mark_usd": -3.5598,
+     "mark_frac": -0.123016,
+     "mark_usd": -3.7704,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270184,7 +270184,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270275,9 +270275,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.89,
+   "mark_usd": -3.88,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "safe:100:fixed": {
@@ -270289,8 +270289,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.010869,
-     "mark_usd": -0.3397,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.1162,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270317,7 +270317,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270340,8 +270340,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.116144,
-     "mark_usd": -3.6295,
+     "mark_frac": -0.123016,
+     "mark_usd": -3.8443,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270353,7 +270353,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270444,9 +270444,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.97,
+   "mark_usd": -3.96,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "safe:1000": {
@@ -270458,8 +270458,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 36.8235,
-     "mark_frac": -0.010869,
-     "mark_usd": -0.4002,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.137,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270486,7 +270486,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270509,8 +270509,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 36.6256,
-     "mark_frac": -0.116144,
-     "mark_usd": -4.2538,
+     "mark_frac": -0.123016,
+     "mark_usd": -4.5056,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270522,7 +270522,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270613,9 +270613,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -4.65,
+   "mark_usd": -4.64,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "safe:1000:fixed": {
@@ -270627,8 +270627,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.010869,
-     "mark_usd": -0.3397,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.1162,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270655,7 +270655,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270678,8 +270678,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.116144,
-     "mark_usd": -3.6295,
+     "mark_frac": -0.123016,
+     "mark_usd": -3.8443,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270691,7 +270691,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270782,9 +270782,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.97,
+   "mark_usd": -3.96,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "safe:10000": {
@@ -270796,8 +270796,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 34.5387,
-     "mark_frac": -0.010869,
-     "mark_usd": -0.3754,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.1285,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270824,7 +270824,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -270847,8 +270847,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.5634,
-     "mark_frac": -0.116144,
-     "mark_usd": -4.0143,
+     "mark_frac": -0.123016,
+     "mark_usd": -4.2519,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -270860,7 +270860,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -270951,9 +270951,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -4.39,
+   "mark_usd": -4.38,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "safe:10000:fixed": {
@@ -270965,8 +270965,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 31.25,
-     "mark_frac": -0.010869,
-     "mark_usd": -0.3397,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.1162,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -270993,7 +270993,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271016,8 +271016,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.116144,
-     "mark_usd": -3.6295,
+     "mark_frac": -0.123016,
+     "mark_usd": -3.8443,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -271029,7 +271029,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -271120,9 +271120,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -3.97,
+   "mark_usd": -3.96,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "safe:100000": {
@@ -271134,8 +271134,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 193.9081,
-     "mark_frac": -0.010869,
-     "mark_usd": -2.1076,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.7212,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -271162,7 +271162,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271185,8 +271185,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 193.9947,
-     "mark_frac": -0.116144,
-     "mark_usd": -22.5313,
+     "mark_frac": -0.123016,
+     "mark_usd": -23.8645,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -271198,7 +271198,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -271289,9 +271289,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -24.64,
+   "mark_usd": -24.59,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "safe:100000:fixed": {
@@ -271303,8 +271303,8 @@
      "book": null,
      "lev": 1.294,
      "margin": 181.25,
-     "mark_frac": -0.010869,
-     "mark_usd": -1.97,
+     "mark_frac": -0.00372,
+     "mark_usd": -0.6742,
      "entry_px": 0.027798,
      "avg": 0.026422443759439508,
      "depth": 4,
@@ -271331,7 +271331,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271354,8 +271354,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": -0.116144,
-     "mark_usd": -21.051,
+     "mark_frac": -0.123016,
+     "mark_usd": -22.2967,
      "entry_px": 0.08381,
      "avg": 0.08381,
      "depth": 1,
@@ -271367,7 +271367,7 @@
       ]
      ],
      "fav_bp": 2274.76,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796976875.2,
      "cut_why": null,
      "book_end": null,
@@ -271458,9 +271458,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -23.02,
+   "mark_usd": -22.97,
    "priced": 2,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal:100": {
@@ -271472,8 +271472,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 29.2023,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.0038,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3435,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271500,7 +271500,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271555,9 +271555,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.0,
+   "mark_usd": -0.34,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal:100:fixed": {
@@ -271569,8 +271569,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.0742,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3676,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271597,7 +271597,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271652,9 +271652,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.07,
+   "mark_usd": -0.37,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal:1000": {
@@ -271666,8 +271666,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 37.064,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.2741,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.436,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271694,7 +271694,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271785,9 +271785,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.27,
+   "mark_usd": -0.44,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal:1000:fixed": {
@@ -271799,8 +271799,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.0742,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3676,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271827,7 +271827,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -271918,9 +271918,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.07,
+   "mark_usd": -0.37,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal:10000": {
@@ -271932,8 +271932,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 38.0304,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.3073,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.4474,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -271960,7 +271960,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272051,9 +272051,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.31,
+   "mark_usd": -0.45,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal:10000:fixed": {
@@ -272065,8 +272065,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.0742,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3676,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272093,7 +272093,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272184,9 +272184,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.07,
+   "mark_usd": -0.37,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal:100000": {
@@ -272198,8 +272198,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 206.9929,
-     "mark_frac": -0.034375,
-     "mark_usd": -7.1153,
+     "mark_frac": -0.011763,
+     "mark_usd": -2.4349,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272226,7 +272226,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272317,9 +272317,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -7.12,
+   "mark_usd": -2.43,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal:100000:fixed": {
@@ -272331,8 +272331,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 181.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -6.2304,
+     "mark_frac": -0.011763,
+     "mark_usd": -2.1321,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272359,7 +272359,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272450,9 +272450,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -6.23,
+   "mark_usd": -2.13,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "aggr:100": {
@@ -272464,8 +272464,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 9.1784,
-     "mark_frac": -0.034375,
-     "mark_usd": -0.3155,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.108,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272492,7 +272492,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272510,9 +272510,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -0.32,
+   "mark_usd": -0.11,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "aggr:100:fixed": {
@@ -272524,8 +272524,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 7.8125,
-     "mark_frac": -0.034375,
-     "mark_usd": -0.2686,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.0919,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272552,7 +272552,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272570,9 +272570,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -0.27,
+   "mark_usd": -0.09,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "aggr:1000": {
@@ -272584,8 +272584,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 11.048,
-     "mark_frac": -0.034375,
-     "mark_usd": -0.3798,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.13,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272612,7 +272612,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272630,9 +272630,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -0.38,
+   "mark_usd": -0.13,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "aggr:1000:fixed": {
@@ -272644,8 +272644,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 7.8125,
-     "mark_frac": -0.034375,
-     "mark_usd": -0.2686,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.0919,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272672,7 +272672,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272690,9 +272690,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -0.27,
+   "mark_usd": -0.09,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "aggr:10000": {
@@ -272704,8 +272704,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 45.2928,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.5569,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.5328,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272732,7 +272732,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272750,9 +272750,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.56,
+   "mark_usd": -0.53,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "aggr:10000:fixed": {
@@ -272764,8 +272764,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 35.0,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.2031,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.4117,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272792,7 +272792,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272810,9 +272810,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.2,
+   "mark_usd": -0.41,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "aggr:100000": {
@@ -272824,8 +272824,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 454.9378,
-     "mark_frac": -0.034375,
-     "mark_usd": -15.6384,
+     "mark_frac": -0.011763,
+     "mark_usd": -5.3516,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272852,7 +272852,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272870,9 +272870,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -15.64,
+   "mark_usd": -5.35,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "aggr:100000:fixed": {
@@ -272884,8 +272884,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 351.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -12.0742,
+     "mark_frac": -0.011763,
+     "mark_usd": -4.1319,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272912,7 +272912,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272930,9 +272930,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -12.07,
+   "mark_usd": -4.13,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal_ai:100": {
@@ -272944,8 +272944,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 12.5055,
-     "mark_frac": -0.034375,
-     "mark_usd": -0.4299,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.1471,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -272972,7 +272972,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -272990,9 +272990,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -0.43,
+   "mark_usd": -0.15,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal_ai:100:fixed": {
@@ -273000,7 +273000,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal_ai:1000": {
@@ -273012,8 +273012,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 28.0472,
-     "mark_frac": -0.034375,
-     "mark_usd": -0.9641,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3299,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -273040,7 +273040,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -273058,9 +273058,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -0.96,
+   "mark_usd": -0.33,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal_ai:1000:fixed": {
@@ -273072,8 +273072,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.0742,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3676,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -273100,7 +273100,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -273118,9 +273118,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.07,
+   "mark_usd": -0.37,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal_ai:10000": {
@@ -273132,8 +273132,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 30.8893,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.0618,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3634,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -273160,7 +273160,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -273178,9 +273178,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.06,
+   "mark_usd": -0.36,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal_ai:10000:fixed": {
@@ -273192,8 +273192,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 31.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -1.0742,
+     "mark_frac": -0.011763,
+     "mark_usd": -0.3676,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -273220,7 +273220,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -273238,9 +273238,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.07,
+   "mark_usd": -0.37,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   },
   "optimal_ai:100000": {
@@ -273252,8 +273252,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 180.0367,
-     "mark_frac": -0.034375,
-     "mark_usd": -6.1887,
+     "mark_frac": -0.011763,
+     "mark_usd": -2.1178,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -273280,7 +273280,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -273298,9 +273298,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -6.19,
+   "mark_usd": -2.12,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "compound"
   },
   "optimal_ai:100000:fixed": {
@@ -273312,8 +273312,8 @@
      "book": null,
      "lev": 4.092,
      "margin": 181.25,
-     "mark_frac": -0.034375,
-     "mark_usd": -6.2304,
+     "mark_frac": -0.011763,
+     "mark_usd": -2.1321,
      "entry_px": 0.027798,
      "avg": 0.026422443759439505,
      "depth": 4,
@@ -273340,7 +273340,7 @@
       ]
      ],
      "fav_bp": 1912.48,
-     "last_ts": 1796810940.0,
+     "last_ts": 1796812200.0,
      "sched_end": 1796890473.2,
      "cut_why": null,
      "book_end": null,
@@ -273358,9 +273358,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -6.23,
+   "mark_usd": -2.13,
    "priced": 1,
-   "at": 1796811010.507388,
+   "at": 1796812207.7077053,
    "sizing": "fixed"
   }
  },
@@ -273374,10 +273374,10 @@
   }
  },
  "tail": {
-  "syms": 2,
-  "minutes": 6,
-  "dry": 2,
-  "span_med_h": 25.32,
+  "syms": 3,
+  "minutes": 7,
+  "dry": 1,
+  "span_med_h": 21.76,
   "zero_vol_tape": 0,
   "remote": {
    "fetched": 0,
@@ -273390,7 +273390,7 @@
    "cache_gb": 1.89
   },
   "entry_dropped": 0,
-  "marked": 4,
+  "marked": 6,
   "cut_why": {
    "книга есть, но не в окне этой позиции": 2,
    "книга кончилась раньше планового конца": 4
@@ -273398,10 +273398,10 @@
   "closed_tail": 1765,
   "closed_all": 25464
  },
- "computed_at": "2026-12-09 10:10",
+ "computed_at": "2026-12-09 10:30",
  "watch": {
-  "at": 1796811015.7882113,
-  "prev_at": 1796810713.1634438,
+  "at": 1796812212.7977498,
+  "prev_at": 1796811914.022007,
   "cells": 32,
   "findings": [],
   "n": 0,
@@ -274092,18 +274092,18 @@
    ]
   }
  },
- "secs": 12.9,
+ "secs": 10.3,
  "timing": {
-  "кэш": 1.97,
-  "решения": 0.07,
-  "реплей": 4.05,
-  "хвост и fav": 0.01,
+  "кэш": 1.38,
+  "решения": 0.05,
+  "реплей": 2.38,
+  "хвост и fav": 0.02,
   "запись кэша": 1.03,
-  "касса": 2.73,
+  "касса": 2.53,
   "журнал": 0.65,
-  "свод": 2.42
+  "свод": 2.23
  },
- "peak_rss_mb": 478,
+ "peak_rss_mb": 479,
  "rules": {
   "RULES": 7,
   "TICKET": 25.0,
