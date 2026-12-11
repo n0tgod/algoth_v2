@@ -942,9 +942,101 @@
    "why": "An activity burst in which buyers do not dominate marks the end of a buying burst and the start of distribution, so entering after it gives a lower adverse excursion.",
    "exit": "s0:t3:book",
    "proposed_at": "2026-12-04T07:01:01Z"
+  },
+  {
+   "when": [
+    {
+     "field": "px_1h",
+     "op": "<=",
+     "value": -0.01
+    },
+    {
+     "field": "buy_share",
+     "op": "<=",
+     "value": 0.48
+    },
+    {
+     "field": "btc_1h",
+     "op": "<=",
+     "value": 0.001
+    }
+   ],
+   "W": 4,
+   "why": "Wait for the first hour where the coin is already rolling over (down >1% in the hour), sellers dominate the tape and BTC is not bouncing. Entering into confirmed downside momentum, rather than into a bounce, should shrink the early adverse excursion of winners so a 3% stop survives.",
+   "exit": "s3:t3:eq",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "since_signal",
+     "op": ">=",
+     "value": 0.02
+    },
+    {
+     "field": "oi_1h",
+     "op": "<=",
+     "value": -0.01
+    },
+    {
+     "field": "buy_share",
+     "op": "<=",
+     "value": 0.5
+    }
+   ],
+   "W": 6,
+   "why": "The price squeezed up after the signal, but open interest is now falling and buying has faded. The squeeze has spent its shorts, so the short enters at a better price after the adverse move has happened, leaving less room against the position.",
+   "exit": "s3:t3:eq",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "crowd_bybit_shift",
+     "op": ">=",
+     "value": 0.02
+    },
+    {
+     "field": "px_1h",
+     "op": "<=",
+     "value": 0.0
+    },
+    {
+     "field": "spread_bp",
+     "op": "<=",
+     "value": 8.0
+    }
+   ],
+   "W": 5,
+   "why": "The crowd is rotating toward longs while the price stalls, in a liquid book. These late longs become fuel for a decline, and the tight spread limits wicks against the position.",
+   "exit": "s5:t3:book",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "burst_ratio",
+     "op": ">=",
+     "value": 2.0
+    },
+    {
+     "field": "px_1h",
+     "op": ">=",
+     "value": 0.015
+    },
+    {
+     "field": "oi_1h",
+     "op": "<=",
+     "value": 0.0
+    }
+   ],
+   "W": 4,
+   "why": "A burst of buying pushed the price up, but open interest did not grow, so this is short covering rather than new longs. Exhaustion is likely, and entering at the top of the burst gives a small subsequent adverse excursion.",
+   "exit": "s3:t3:eq",
+   "proposed_at": "2026-12-11T07:00:57Z"
   }
  ],
- "updated": "2026-12-04T07:01:01Z",
+ "updated": "2026-12-11T07:00:57Z",
  "exit_rules": [
   {
    "when": [
@@ -1425,6 +1517,81 @@
    "exit": "s3:t2:eq",
    "why": "In a strong BTC downtrend the shorts work fast, and on floor-prone coins a 3% equal-risk stop limits the tail losses.",
    "proposed_at": "2026-12-04T07:01:01Z"
+  },
+  {
+   "when": [
+    {
+     "field": "trades_ratio",
+     "op": ">=",
+     "value": 1.73
+    }
+   ],
+   "exit": "s1:t3:eq",
+   "why": "High trade activity at the signal means the move resolves quickly in one direction. Winners rarely go against the position, so a 1% stop at equal risk cuts losers early while the 3x take captures the follow-through. The gain held in both halves.",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "btc_dom",
+     "op": ">=",
+     "value": 58.05
+    },
+    {
+     "field": "btc_dom",
+     "op": "<=",
+     "value": 59.23
+    }
+   ],
+   "exit": "s2:t3:eq",
+   "why": "In the mid band of BTC dominance, alts trend cleanly without regime shocks. A 2% stop at equal risk held in both halves.",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "oi_24h",
+     "op": ">=",
+     "value": 0.77
+    }
+   ],
+   "exit": "s2:t2:eq",
+   "why": "Open interest has swollen over 24h with new positions that are prone to unwinding. Dumps follow fast, so a short stop rarely triggers on winners.",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "funding",
+     "op": ">=",
+     "value": 5e-05
+    }
+   ],
+   "exit": "s2:t3:eq",
+   "why": "Positive funding means longs are paying and crowded. The short is paid to wait and the long-liquidation cascade favours a large take with a tight stop.",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "name_floor_share",
+     "op": ">=",
+     "value": 0.282
+    },
+    {
+     "field": "spread_bp",
+     "op": ">=",
+     "value": 7.0
+    },
+    {
+     "field": "trades_ratio",
+     "op": ">=",
+     "value": 1.0
+    }
+   ],
+   "exit": "s3:t3:eq",
+   "why": "This coin often hits the book's floor, and the book is thin. Capping the loss with a 3% stop at equal risk limits the damage, and the active-tape condition favours quick resolution.",
+   "proposed_at": "2026-12-11T07:00:57Z"
   }
  ],
  "close_rules": [
@@ -1698,6 +1865,50 @@
    "H": 10,
    "why": "A strong BTC turn up plus a burst of buying, with the position already 4% against, means market beta is overwhelming the signal.",
    "proposed_at": "2026-12-04T07:01:01Z"
+  },
+  {
+   "when": [
+    {
+     "field": "oi_1h",
+     "op": ">=",
+     "value": 0.04
+    },
+    {
+     "field": "btc_1h",
+     "op": ">=",
+     "value": 0.004
+    },
+    {
+     "field": "crowd_bybit_shift",
+     "op": "<=",
+     "value": -0.08
+    }
+   ],
+   "H": 4,
+   "why": "New open interest is building while BTC turns up and the crowd shifts short. That is fresh squeeze fuel that breaks the short thesis, so close early. This is a tightened version of the prior rule, which was positive in both halves.",
+   "proposed_at": "2026-12-11T07:00:57Z"
+  },
+  {
+   "when": [
+    {
+     "field": "name_floor_share",
+     "op": ">=",
+     "value": 0.3
+    },
+    {
+     "field": "btc_1h",
+     "op": ">=",
+     "value": 0.005
+    },
+    {
+     "field": "buy_share",
+     "op": ">=",
+     "value": 0.58
+    }
+   ],
+   "H": 3,
+   "why": "On a floor-prone coin, a BTC up-hour combined with aggressive buying early in the trade usually precedes a stop-out. Exit before the floor is hit.",
+   "proposed_at": "2026-12-11T07:00:57Z"
   }
  ]
 }

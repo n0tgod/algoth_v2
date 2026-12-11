@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "accepted": [
   {
    "text": "Skip shorts into a pump that is still accelerating: 4h move at least +10% and the last hour still up at least 1%.",
@@ -22,37 +22,37 @@
    "id": "fbc0224a71",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 72,
-     "mean_matched": -0.1545,
-     "mean_rest": 0.0321,
+     "n": 817,
+     "matched": 85,
+     "mean_matched": -0.1053,
+     "mean_rest": 0.0445,
      "p_random": 0.0,
-     "floors_matched": 28,
-     "rejected_matched": 13
+     "floors_matched": 29,
+     "rejected_matched": 14
     },
     "second": {
-     "n": 639,
-     "matched": 62,
-     "mean_matched": -0.1786,
-     "mean_rest": 0.0572,
+     "n": 817,
+     "matched": 71,
+     "mean_matched": -0.2409,
+     "mean_rest": 0.0279,
      "p_random": 0.0,
-     "floors_matched": 19,
-     "rejected_matched": 21
+     "floors_matched": 27,
+     "rejected_matched": 30
     },
     "all": {
-     "n": 1278,
-     "matched": 134,
-     "mean_matched": -0.1657,
-     "mean_rest": 0.0447,
+     "n": 1634,
+     "matched": 156,
+     "mean_matched": -0.167,
+     "mean_rest": 0.0361,
      "p_random": 0.0,
-     "floors_matched": 47,
-     "rejected_matched": 34
+     "floors_matched": 56,
+     "rejected_matched": 44
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-28T07:00:03Z"
   },
   {
@@ -76,37 +76,37 @@
    "id": "78cbd0fd97",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 57,
-     "mean_matched": -0.1815,
-     "mean_rest": 0.0299,
-     "p_random": 0.0,
-     "floors_matched": 41,
-     "rejected_matched": 14
+     "n": 817,
+     "matched": 61,
+     "mean_matched": -0.0839,
+     "mean_rest": 0.038,
+     "p_random": 0.003,
+     "floors_matched": 42,
+     "rejected_matched": 16
     },
     "second": {
-     "n": 639,
-     "matched": 26,
-     "mean_matched": 0.0443,
-     "mean_rest": 0.0339,
-     "p_random": 0.603,
-     "floors_matched": 13,
-     "rejected_matched": 17
+     "n": 817,
+     "matched": 36,
+     "mean_matched": -0.1225,
+     "mean_rest": 0.0104,
+     "p_random": 0.005,
+     "floors_matched": 23,
+     "rejected_matched": 19
     },
     "all": {
-     "n": 1278,
-     "matched": 83,
-     "mean_matched": -0.1108,
-     "mean_rest": 0.0319,
+     "n": 1634,
+     "matched": 97,
+     "mean_matched": -0.0982,
+     "mean_rest": 0.024,
      "p_random": 0.0,
-     "floors_matched": 54,
-     "rejected_matched": 31
+     "floors_matched": 65,
+     "rejected_matched": 35
     },
-    "passed": false,
-    "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "passed": true,
+    "why": null,
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-28T07:00:03Z"
   },
   {
@@ -130,37 +130,37 @@
    "id": "3f7e6fa534",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 70,
-     "mean_matched": -0.1318,
-     "mean_rest": 0.0286,
-     "p_random": 0.0,
-     "floors_matched": 48,
-     "rejected_matched": 20
+     "n": 817,
+     "matched": 80,
+     "mean_matched": -0.0384,
+     "mean_rest": 0.0362,
+     "p_random": 0.022,
+     "floors_matched": 50,
+     "rejected_matched": 27
     },
     "second": {
-     "n": 639,
-     "matched": 59,
-     "mean_matched": 0.0071,
-     "mean_rest": 0.0371,
-     "p_random": 0.287,
-     "floors_matched": 35,
-     "rejected_matched": 31
+     "n": 817,
+     "matched": 85,
+     "mean_matched": -0.0943,
+     "mean_rest": 0.0161,
+     "p_random": 0.005,
+     "floors_matched": 60,
+     "rejected_matched": 37
     },
     "all": {
-     "n": 1278,
-     "matched": 129,
-     "mean_matched": -0.0683,
-     "mean_rest": 0.0329,
+     "n": 1634,
+     "matched": 165,
+     "mean_matched": -0.0672,
+     "mean_rest": 0.0262,
      "p_random": 0.0,
-     "floors_matched": 83,
-     "rejected_matched": 51
+     "floors_matched": 110,
+     "rejected_matched": 64
     },
-    "passed": false,
-    "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "passed": true,
+    "why": null,
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-28T07:00:03Z"
   },
   {
@@ -184,37 +184,37 @@
    "id": "200eead5fb",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 31,
-     "mean_matched": -0.1462,
-     "mean_rest": 0.0191,
+     "n": 817,
+     "matched": 36,
+     "mean_matched": -0.1274,
+     "mean_rest": 0.0361,
      "p_random": 0.0,
      "floors_matched": 11,
-     "rejected_matched": 14
-    },
-    "second": {
-     "n": 639,
-     "matched": 33,
-     "mean_matched": -0.2773,
-     "mean_rest": 0.0513,
-     "p_random": 0.0,
-     "floors_matched": 13,
      "rejected_matched": 16
     },
-    "all": {
-     "n": 1278,
-     "matched": 64,
-     "mean_matched": -0.2138,
-     "mean_rest": 0.0351,
+    "second": {
+     "n": 817,
+     "matched": 42,
+     "mean_matched": -0.3265,
+     "mean_rest": 0.0225,
      "p_random": 0.0,
-     "floors_matched": 24,
-     "rejected_matched": 30
+     "floors_matched": 22,
+     "rejected_matched": 26
+    },
+    "all": {
+     "n": 1634,
+     "matched": 78,
+     "mean_matched": -0.2346,
+     "mean_rest": 0.0293,
+     "p_random": 0.0,
+     "floors_matched": 33,
+     "rejected_matched": 42
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-28T07:00:03Z"
   },
   {
@@ -243,37 +243,37 @@
    "id": "1067933818",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 56,
-     "mean_matched": -0.1463,
-     "mean_rest": 0.0262,
+     "n": 817,
+     "matched": 65,
+     "mean_matched": -0.0954,
+     "mean_rest": 0.0397,
      "p_random": 0.0,
      "floors_matched": 22,
-     "rejected_matched": 15
+     "rejected_matched": 16
     },
     "second": {
-     "n": 639,
-     "matched": 50,
-     "mean_matched": -0.1848,
-     "mean_rest": 0.0529,
+     "n": 817,
+     "matched": 63,
+     "mean_matched": -0.2658,
+     "mean_rest": 0.0272,
      "p_random": 0.0,
-     "floors_matched": 18,
-     "rejected_matched": 14
+     "floors_matched": 30,
+     "rejected_matched": 24
     },
     "all": {
-     "n": 1278,
-     "matched": 106,
-     "mean_matched": -0.1645,
-     "mean_rest": 0.0396,
+     "n": 1634,
+     "matched": 128,
+     "mean_matched": -0.1793,
+     "mean_rest": 0.0334,
      "p_random": 0.0,
-     "floors_matched": 40,
-     "rejected_matched": 29
+     "floors_matched": 52,
+     "rejected_matched": 40
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-28T07:00:03Z"
   },
   {
@@ -302,37 +302,37 @@
    "id": "d306ec7026",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 37,
-     "mean_matched": -0.2364,
-     "mean_rest": 0.0263,
+     "n": 817,
+     "matched": 40,
+     "mean_matched": -0.1807,
+     "mean_rest": 0.0397,
      "p_random": 0.0,
      "floors_matched": 30,
-     "rejected_matched": 15
+     "rejected_matched": 18
     },
     "second": {
-     "n": 639,
-     "matched": 26,
-     "mean_matched": -0.1406,
-     "mean_rest": 0.0417,
+     "n": 817,
+     "matched": 33,
+     "mean_matched": -0.1435,
+     "mean_rest": 0.0108,
      "p_random": 0.0,
-     "floors_matched": 15,
-     "rejected_matched": 19
+     "floors_matched": 22,
+     "rejected_matched": 21
     },
     "all": {
-     "n": 1278,
-     "matched": 63,
-     "mean_matched": -0.1969,
-     "mean_rest": 0.0341,
+     "n": 1634,
+     "matched": 73,
+     "mean_matched": -0.1639,
+     "mean_rest": 0.0252,
      "p_random": 0.0,
-     "floors_matched": 45,
-     "rejected_matched": 34
+     "floors_matched": 52,
+     "rejected_matched": 39
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-28T07:00:03Z"
   },
   {
@@ -361,37 +361,37 @@
    "id": "d540ee82fa",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 38,
-     "mean_matched": -0.1942,
-     "mean_rest": 0.024,
-     "p_random": 0.0,
-     "floors_matched": 28,
-     "rejected_matched": 9
+     "n": 817,
+     "matched": 47,
+     "mean_matched": -0.0415,
+     "mean_rest": 0.0332,
+     "p_random": 0.06,
+     "floors_matched": 30,
+     "rejected_matched": 15
     },
     "second": {
-     "n": 639,
-     "matched": 41,
-     "mean_matched": -0.1202,
-     "mean_rest": 0.0449,
+     "n": 817,
+     "matched": 52,
+     "mean_matched": -0.317,
+     "mean_rest": 0.0264,
      "p_random": 0.0,
-     "floors_matched": 26,
-     "rejected_matched": 24
+     "floors_matched": 41,
+     "rejected_matched": 28
     },
     "all": {
-     "n": 1278,
-     "matched": 79,
-     "mean_matched": -0.1558,
-     "mean_rest": 0.0344,
+     "n": 1634,
+     "matched": 99,
+     "mean_matched": -0.1862,
+     "mean_rest": 0.0298,
      "p_random": 0.0,
-     "floors_matched": 54,
-     "rejected_matched": 33
+     "floors_matched": 71,
+     "rejected_matched": 43
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-28T07:00:03Z"
   },
   {
@@ -415,37 +415,37 @@
    "id": "08538ebbcd",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 59,
-     "mean_matched": -0.0927,
-     "mean_rest": 0.0216,
-     "p_random": 0.0,
-     "floors_matched": 40,
+     "n": 817,
+     "matched": 69,
+     "mean_matched": -0.0022,
+     "mean_rest": 0.0318,
+     "p_random": 0.215,
+     "floors_matched": 44,
      "rejected_matched": 11
     },
     "second": {
-     "n": 639,
-     "matched": 54,
-     "mean_matched": -0.0318,
-     "mean_rest": 0.0404,
-     "p_random": 0.062,
-     "floors_matched": 31,
-     "rejected_matched": 17
+     "n": 817,
+     "matched": 71,
+     "mean_matched": -0.1946,
+     "mean_rest": 0.0235,
+     "p_random": 0.0,
+     "floors_matched": 49,
+     "rejected_matched": 26
     },
     "all": {
-     "n": 1278,
-     "matched": 113,
-     "mean_matched": -0.0636,
-     "mean_rest": 0.031,
-     "p_random": 0.005,
-     "floors_matched": 71,
-     "rejected_matched": 28
+     "n": 1634,
+     "matched": 140,
+     "mean_matched": -0.0998,
+     "mean_rest": 0.0277,
+     "p_random": 0.0,
+     "floors_matched": 93,
+     "rejected_matched": 37
     },
-    "passed": true,
-    "why": null,
-    "split_at": "2026-11-09 08:00"
+    "passed": false,
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-29T20:00:30Z"
   },
   {
@@ -474,37 +474,37 @@
    "id": "4247864f8a",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 34,
-     "mean_matched": -0.2219,
-     "mean_rest": 0.0242,
+     "n": 817,
+     "matched": 37,
+     "mean_matched": -0.1581,
+     "mean_rest": 0.0378,
      "p_random": 0.0,
-     "floors_matched": 26,
+     "floors_matched": 27,
      "rejected_matched": 5
     },
     "second": {
-     "n": 639,
-     "matched": 24,
-     "mean_matched": -0.4549,
-     "mean_rest": 0.0534,
+     "n": 817,
+     "matched": 33,
+     "mean_matched": -0.5172,
+     "mean_rest": 0.0265,
      "p_random": 0.0,
-     "floors_matched": 18,
-     "rejected_matched": 11
+     "floors_matched": 28,
+     "rejected_matched": 16
     },
     "all": {
-     "n": 1278,
-     "matched": 58,
-     "mean_matched": -0.3183,
-     "mean_rest": 0.0389,
+     "n": 1634,
+     "matched": 70,
+     "mean_matched": -0.3274,
+     "mean_rest": 0.0321,
      "p_random": 0.0,
-     "floors_matched": 44,
-     "rejected_matched": 16
+     "floors_matched": 55,
+     "rejected_matched": 21
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-29T20:00:30Z"
   },
   {
@@ -533,37 +533,37 @@
    "id": "52543df59f",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 27,
-     "mean_matched": -0.3854,
-     "mean_rest": 0.0286,
+     "n": 817,
+     "matched": 30,
+     "mean_matched": -0.2623,
+     "mean_rest": 0.04,
      "p_random": 0.0,
-     "floors_matched": 23,
+     "floors_matched": 24,
      "rejected_matched": 7
     },
     "second": {
-     "n": 639,
-     "matched": 28,
-     "mean_matched": -0.4185,
-     "mean_rest": 0.055,
+     "n": 817,
+     "matched": 40,
+     "mean_matched": -0.52,
+     "mean_rest": 0.0316,
      "p_random": 0.0,
-     "floors_matched": 22,
-     "rejected_matched": 13
+     "floors_matched": 36,
+     "rejected_matched": 21
     },
     "all": {
-     "n": 1278,
-     "matched": 55,
-     "mean_matched": -0.4022,
-     "mean_rest": 0.0418,
+     "n": 1634,
+     "matched": 70,
+     "mean_matched": -0.4095,
+     "mean_rest": 0.0358,
      "p_random": 0.0,
-     "floors_matched": 45,
-     "rejected_matched": 20
+     "floors_matched": 60,
+     "rejected_matched": 28
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-10-29T20:00:30Z"
   },
   {
@@ -592,37 +592,37 @@
    "id": "cacba4eb33",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 14,
-     "mean_matched": 0.1823,
-     "mean_rest": 0.0072,
-     "p_random": 0.05,
+     "n": 817,
+     "matched": 29,
+     "mean_matched": 0.2791,
+     "mean_rest": 0.0197,
+     "p_random": 0.005,
      "floors_matched": 2,
-     "rejected_matched": 12
+     "rejected_matched": 25
     },
     "second": {
-     "n": 639,
-     "matched": 49,
-     "mean_matched": 0.0825,
-     "mean_rest": 0.0303,
-     "p_random": 0.155,
+     "n": 817,
+     "matched": 35,
+     "mean_matched": 0.0145,
+     "mean_rest": 0.0041,
+     "p_random": 0.438,
      "floors_matched": 12,
-     "rejected_matched": 44
+     "rejected_matched": 31
     },
     "all": {
-     "n": 1278,
-     "matched": 63,
-     "mean_matched": 0.1047,
-     "mean_rest": 0.0184,
-     "p_random": 0.03,
+     "n": 1634,
+     "matched": 64,
+     "mean_matched": 0.1344,
+     "mean_rest": 0.0119,
+     "p_random": 0.0,
      "floors_matched": 14,
      "rejected_matched": 56
     },
     "passed": false,
     "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-11-20T07:00:02Z"
   },
   {
@@ -651,37 +651,37 @@
    "id": "efd10a7e98",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 31,
-     "mean_matched": -0.3175,
-     "mean_rest": 0.0278,
+     "n": 817,
+     "matched": 39,
+     "mean_matched": -0.1799,
+     "mean_rest": 0.0394,
      "p_random": 0.0,
-     "floors_matched": 24,
-     "rejected_matched": 6
+     "floors_matched": 27,
+     "rejected_matched": 8
     },
     "second": {
-     "n": 639,
-     "matched": 35,
-     "mean_matched": -0.3225,
-     "mean_rest": 0.055,
+     "n": 817,
+     "matched": 44,
+     "mean_matched": -0.4645,
+     "mean_rest": 0.0313,
      "p_random": 0.0,
-     "floors_matched": 24,
-     "rejected_matched": 15
+     "floors_matched": 37,
+     "rejected_matched": 22
     },
     "all": {
-     "n": 1278,
-     "matched": 66,
-     "mean_matched": -0.3202,
-     "mean_rest": 0.0413,
+     "n": 1634,
+     "matched": 83,
+     "mean_matched": -0.3308,
+     "mean_rest": 0.0353,
      "p_random": 0.0,
-     "floors_matched": 48,
-     "rejected_matched": 21
+     "floors_matched": 64,
+     "rejected_matched": 30
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-11-27T07:00:02Z"
   },
   {
@@ -710,37 +710,37 @@
    "id": "602fd138ac",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 13,
-     "mean_matched": -0.269,
-     "mean_rest": 0.0169,
-     "p_random": 0.0,
+     "n": 817,
+     "matched": 17,
+     "mean_matched": -0.0754,
+     "mean_rest": 0.0311,
+     "p_random": 0.083,
      "floors_matched": 11,
-     "rejected_matched": 6
+     "rejected_matched": 10
     },
     "second": {
-     "n": 639,
-     "matched": 16,
-     "mean_matched": -0.331,
-     "mean_rest": 0.0437,
+     "n": 817,
+     "matched": 20,
+     "mean_matched": -0.5471,
+     "mean_rest": 0.0184,
      "p_random": 0.0,
-     "floors_matched": 7,
-     "rejected_matched": 14
+     "floors_matched": 15,
+     "rejected_matched": 18
     },
     "all": {
-     "n": 1278,
-     "matched": 29,
-     "mean_matched": -0.3032,
-     "mean_rest": 0.0302,
+     "n": 1634,
+     "matched": 37,
+     "mean_matched": -0.3304,
+     "mean_rest": 0.0248,
      "p_random": 0.0,
-     "floors_matched": 18,
-     "rejected_matched": 20
+     "floors_matched": 26,
+     "rejected_matched": 28
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-12-04T07:00:02Z"
   },
   {
@@ -759,37 +759,37 @@
    "id": "acf266a231",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 11,
-     "mean_matched": -0.2311,
-     "mean_rest": 0.0153,
-     "p_random": 0.0,
+     "n": 817,
+     "matched": 16,
+     "mean_matched": -0.1654,
+     "mean_rest": 0.0328,
+     "p_random": 0.003,
      "floors_matched": 6,
      "rejected_matched": 4
     },
     "second": {
-     "n": 639,
-     "matched": 23,
-     "mean_matched": -0.3158,
-     "mean_rest": 0.0474,
+     "n": 817,
+     "matched": 20,
+     "mean_matched": -0.4006,
+     "mean_rest": 0.0147,
      "p_random": 0.0,
-     "floors_matched": 11,
-     "rejected_matched": 7
+     "floors_matched": 13,
+     "rejected_matched": 8
     },
     "all": {
-     "n": 1278,
-     "matched": 34,
-     "mean_matched": -0.2884,
-     "mean_rest": 0.0312,
+     "n": 1634,
+     "matched": 36,
+     "mean_matched": -0.2961,
+     "mean_rest": 0.0238,
      "p_random": 0.0,
-     "floors_matched": 17,
-     "rejected_matched": 11
+     "floors_matched": 19,
+     "rejected_matched": 12
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-12-04T07:00:02Z"
   },
   {
@@ -813,37 +813,37 @@
    "id": "e699b1e703",
    "test": {
     "first": {
-     "n": 639,
+     "n": 817,
      "matched": 8,
      "mean_matched": -0.2139,
-     "mean_rest": 0.0139,
-     "p_random": 0.015,
+     "mean_rest": 0.0313,
+     "p_random": 0.005,
      "floors_matched": 3,
      "rejected_matched": 4
     },
     "second": {
-     "n": 639,
+     "n": 817,
      "matched": 25,
      "mean_matched": -0.4251,
-     "mean_rest": 0.053,
+     "mean_rest": 0.0181,
      "p_random": 0.0,
      "floors_matched": 13,
      "rejected_matched": 24
     },
     "all": {
-     "n": 1278,
+     "n": 1634,
      "matched": 33,
      "mean_matched": -0.3739,
-     "mean_rest": 0.0332,
+     "mean_rest": 0.0248,
      "p_random": 0.0,
      "floors_matched": 16,
      "rejected_matched": 28
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-12-04T07:00:02Z"
   },
   {
@@ -872,38 +872,269 @@
    "id": "e2b81a30ab",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 11,
-     "mean_matched": -0.2908,
-     "mean_rest": 0.0163,
+     "n": 817,
+     "matched": 12,
+     "mean_matched": -0.2825,
+     "mean_rest": 0.0336,
      "p_random": 0.0,
      "floors_matched": 7,
      "rejected_matched": 6
     },
     "second": {
-     "n": 639,
-     "matched": 18,
-     "mean_matched": -0.4675,
-     "mean_rest": 0.0488,
+     "n": 817,
+     "matched": 25,
+     "mean_matched": -0.4095,
+     "mean_rest": 0.0176,
      "p_random": 0.0,
-     "floors_matched": 10,
-     "rejected_matched": 12
+     "floors_matched": 15,
+     "rejected_matched": 17
     },
     "all": {
-     "n": 1278,
-     "matched": 29,
-     "mean_matched": -0.4005,
-     "mean_rest": 0.0325,
+     "n": 1634,
+     "matched": 37,
+     "mean_matched": -0.3683,
+     "mean_rest": 0.0257,
      "p_random": 0.0,
-     "floors_matched": 17,
-     "rejected_matched": 18
+     "floors_matched": 22,
+     "rejected_matched": 23
     },
     "passed": true,
     "why": null,
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z",
+   "tested_at": "2026-12-11T07:00:02Z",
    "accepted_at": "2026-12-04T07:00:02Z"
+  },
+  {
+   "text": "Take shorts on names up 20% or more in 24h when Binance global retail has already swung heavily short (long share 0.40 or below) and the last 4h is no longer racing (4h move at most +8%).",
+   "when": [
+    {
+     "field": "crowd_positioning.bn_global.now",
+     "op": "<=",
+     "value": 0.4
+    },
+    {
+     "field": "price_moves_to_decision.24h_pct",
+     "op": ">=",
+     "value": 20.0
+    },
+    {
+     "field": "price_moves_to_decision.4h_pct",
+     "op": "<=",
+     "value": 8.0
+    }
+   ],
+   "do": "take",
+   "why": "After a big pump, retail piling into shorts on Binance usually means late, weak shorts at an exhausted top rather than squeeze fuel, as long as the 4h move has stalled. The squeezes that hurt the book came when the 4h move was still exploding (+30% to +270%), and this rule excludes those.",
+   "proposed_at": "2026-11-13T07:00:02Z",
+   "status": "accepted",
+   "id": "823c4a8cad",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 38,
+     "mean_matched": 0.1059,
+     "mean_rest": 0.0252,
+     "p_random": 0.095,
+     "floors_matched": 9,
+     "rejected_matched": 36
+    },
+    "second": {
+     "n": 817,
+     "matched": 25,
+     "mean_matched": 0.1703,
+     "mean_rest": -0.0007,
+     "p_random": 0.013,
+     "floors_matched": 10,
+     "rejected_matched": 21
+    },
+    "all": {
+     "n": 1634,
+     "matched": 63,
+     "mean_matched": 0.1314,
+     "mean_rest": 0.0121,
+     "p_random": 0.007,
+     "floors_matched": 19,
+     "rejected_matched": 57
+    },
+    "passed": true,
+    "why": null,
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z",
+   "accepted_at": "2026-12-11T07:00:02Z"
+  },
+  {
+   "text": "Skip longs on names already up 5% or more in 24h; the book's long side works as a dip-buy, not as a chase.",
+   "when": [
+    {
+     "field": "book_rules.fav_bp",
+     "op": ">=",
+     "value": 0.0
+    },
+    {
+     "field": "price_moves_to_decision.24h_pct",
+     "op": ">=",
+     "value": 5.0
+    }
+   ],
+   "do": "skip",
+   "why": "Long entries in this book win by mean reversion after selloffs, as in the capitulation longs. A long on a name that has already risen gives up that edge and is exposed to the post-pump fade, as on KAVA. This broadens the proposed 8% version, which tested well (p 0.007), to cover more entries with th",
+   "proposed_at": "2026-11-27T07:00:02Z",
+   "status": "accepted",
+   "id": "7051f438cf",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 25,
+     "mean_matched": -0.1064,
+     "mean_rest": 0.0332,
+     "p_random": 0.013,
+     "floors_matched": 5,
+     "rejected_matched": 0
+    },
+    "second": {
+     "n": 817,
+     "matched": 9,
+     "mean_matched": -0.1967,
+     "mean_rest": 0.0068,
+     "p_random": 0.022,
+     "floors_matched": 2,
+     "rejected_matched": 0
+    },
+    "all": {
+     "n": 1634,
+     "matched": 34,
+     "mean_matched": -0.1303,
+     "mean_rest": 0.0199,
+     "p_random": 0.005,
+     "floors_matched": 7,
+     "rejected_matched": 0
+    },
+    "passed": true,
+    "why": null,
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z",
+   "accepted_at": "2026-12-11T07:00:02Z"
+  },
+  {
+   "text": "Skip shorts at any leverage on names up 50% or more in 24h when the Bybit crowd is already heavily short (0.36 or below) and the last hour is not falling.",
+   "when": [
+    {
+     "field": "price_moves_to_decision.24h_pct",
+     "op": ">=",
+     "value": 50.0
+    },
+    {
+     "field": "crowd_positioning.bybit.now",
+     "op": "<=",
+     "value": 0.36
+    },
+    {
+     "field": "price_moves_to_decision.1h_pct",
+     "op": ">=",
+     "value": 0.0
+    }
+   ],
+   "do": "skip",
+   "why": "A parabolic runner with a collapsed long share and live upward momentum keeps squeezing shorts. At low leverage the 24h hold then absorbs the whole squeeze instead of a floor hit.",
+   "proposed_at": "2026-12-11T07:00:02Z",
+   "status": "accepted",
+   "id": "524f6d9433",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 26,
+     "mean_matched": -0.09,
+     "mean_rest": 0.0328,
+     "p_random": 0.033,
+     "floors_matched": 9,
+     "rejected_matched": 21
+    },
+    "second": {
+     "n": 817,
+     "matched": 34,
+     "mean_matched": -0.3969,
+     "mean_rest": 0.022,
+     "p_random": 0.0,
+     "floors_matched": 18,
+     "rejected_matched": 30
+    },
+    "all": {
+     "n": 1634,
+     "matched": 60,
+     "mean_matched": -0.2639,
+     "mean_rest": 0.0274,
+     "p_random": 0.0,
+     "floors_matched": 27,
+     "rejected_matched": 51
+    },
+    "passed": true,
+    "why": null,
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z",
+   "accepted_at": "2026-12-11T07:00:02Z"
+  },
+  {
+   "text": "Skip shorts at any leverage while the 4h move is +25% or more and the last hour is still not falling.",
+   "when": [
+    {
+     "field": "book_rules.fav_bp",
+     "op": "<=",
+     "value": 0.0
+    },
+    {
+     "field": "price_moves_to_decision.4h_pct",
+     "op": ">=",
+     "value": 25.0
+    },
+    {
+     "field": "price_moves_to_decision.1h_pct",
+     "op": ">=",
+     "value": 0.0
+    }
+   ],
+   "do": "skip",
+   "why": "A vertical 4h move that is still rising on the hour has realised volatility far beyond any floor distance. Fading it before the first down hour gets run over.",
+   "proposed_at": "2026-12-11T07:00:02Z",
+   "status": "accepted",
+   "id": "54c9e07c3f",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 31,
+     "mean_matched": -0.145,
+     "mean_rest": 0.0358,
+     "p_random": 0.0,
+     "floors_matched": 15,
+     "rejected_matched": 7
+    },
+    "second": {
+     "n": 817,
+     "matched": 43,
+     "mean_matched": -0.3326,
+     "mean_rest": 0.0233,
+     "p_random": 0.0,
+     "floors_matched": 21,
+     "rejected_matched": 21
+    },
+    "all": {
+     "n": 1634,
+     "matched": 74,
+     "mean_matched": -0.254,
+     "mean_rest": 0.0296,
+     "p_random": 0.0,
+     "floors_matched": 36,
+     "rejected_matched": 28
+    },
+    "passed": true,
+    "why": null,
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z",
+   "accepted_at": "2026-12-11T07:00:02Z"
   }
  ],
  "proposed": [
@@ -928,37 +1159,37 @@
    "id": "047ce777b8",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 38,
-     "mean_matched": -0.004,
-     "mean_rest": 0.012,
-     "p_random": 0.36,
+     "n": 817,
+     "matched": 45,
+     "mean_matched": 0.0131,
+     "mean_rest": 0.0298,
+     "p_random": 0.37,
      "floors_matched": 11,
-     "rejected_matched": 18
+     "rejected_matched": 20
     },
     "second": {
-     "n": 639,
-     "matched": 36,
-     "mean_matched": -0.0564,
-     "mean_rest": 0.0397,
-     "p_random": 0.04,
-     "floors_matched": 11,
-     "rejected_matched": 27
+     "n": 817,
+     "matched": 49,
+     "mean_matched": -0.186,
+     "mean_rest": 0.0167,
+     "p_random": 0.0,
+     "floors_matched": 23,
+     "rejected_matched": 39
     },
     "all": {
-     "n": 1278,
-     "matched": 74,
-     "mean_matched": -0.0295,
-     "mean_rest": 0.0259,
-     "p_random": 0.072,
-     "floors_matched": 22,
-     "rejected_matched": 45
+     "n": 1634,
+     "matched": 94,
+     "mean_matched": -0.0907,
+     "mean_rest": 0.0233,
+     "p_random": 0.0,
+     "floors_matched": 34,
+     "rejected_matched": 59
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Skip shorts where the Bybit crowd swung short by at least 10 points in 24h while the last hour is still up at least 1%.",
@@ -986,37 +1217,37 @@
    "id": "8f8cf1272b",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 45,
-     "mean_matched": -0.018,
-     "mean_rest": 0.0133,
-     "p_random": 0.26,
+     "n": 817,
+     "matched": 51,
+     "mean_matched": 0.0074,
+     "mean_rest": 0.0303,
+     "p_random": 0.318,
      "floors_matched": 9,
-     "rejected_matched": 21
+     "rejected_matched": 26
     },
     "second": {
-     "n": 639,
-     "matched": 42,
-     "mean_matched": -0.2342,
-     "mean_rest": 0.0532,
+     "n": 817,
+     "matched": 51,
+     "mean_matched": -0.3059,
+     "mean_rest": 0.0252,
      "p_random": 0.0,
-     "floors_matched": 15,
-     "rejected_matched": 30
+     "floors_matched": 25,
+     "rejected_matched": 37
     },
     "all": {
-     "n": 1278,
-     "matched": 87,
-     "mean_matched": -0.1224,
-     "mean_rest": 0.0333,
+     "n": 1634,
+     "matched": 102,
+     "mean_matched": -0.1492,
+     "mean_rest": 0.0278,
      "p_random": 0.0,
-     "floors_matched": 24,
-     "rejected_matched": 51
+     "floors_matched": 34,
+     "rejected_matched": 63
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts on names up 30% or more in 24h when the 4h move is already flat or negative, so the pump is rolling over.",
@@ -1044,37 +1275,37 @@
    "id": "fc944b9b78",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 22,
-     "mean_matched": 0.0246,
-     "mean_rest": 0.0106,
-     "p_random": 0.412,
-     "floors_matched": 6,
-     "rejected_matched": 13
+     "n": 817,
+     "matched": 30,
+     "mean_matched": 0.0456,
+     "mean_rest": 0.0283,
+     "p_random": 0.4,
+     "floors_matched": 7,
+     "rejected_matched": 20
     },
     "second": {
-     "n": 639,
-     "matched": 25,
-     "mean_matched": 0.2423,
-     "mean_rest": 0.0258,
-     "p_random": 0.003,
-     "floors_matched": 5,
-     "rejected_matched": 19
+     "n": 817,
+     "matched": 24,
+     "mean_matched": 0.2856,
+     "mean_rest": -0.0039,
+     "p_random": 0.0,
+     "floors_matched": 7,
+     "rejected_matched": 13
     },
     "all": {
-     "n": 1278,
-     "matched": 47,
-     "mean_matched": 0.1404,
-     "mean_rest": 0.0182,
-     "p_random": 0.015,
-     "floors_matched": 11,
-     "rejected_matched": 32
+     "n": 1634,
+     "matched": 54,
+     "mean_matched": 0.1523,
+     "mean_rest": 0.0121,
+     "p_random": 0.0,
+     "floors_matched": 14,
+     "rejected_matched": 33
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts at 10x or less when the Bybit crowd swung short by 18 points or more in 24h but the 4h move is below +5%.",
@@ -1102,37 +1333,37 @@
    "id": "b2f2762762",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 26,
-     "mean_matched": 0.102,
-     "mean_rest": 0.0072,
-     "p_random": 0.068,
+     "n": 817,
+     "matched": 32,
+     "mean_matched": 0.0982,
+     "mean_rest": 0.0261,
+     "p_random": 0.145,
      "floors_matched": 0,
-     "rejected_matched": 16
+     "rejected_matched": 21
     },
     "second": {
-     "n": 639,
-     "matched": 22,
-     "mean_matched": 0.0977,
-     "mean_rest": 0.032,
-     "p_random": 0.17,
-     "floors_matched": 2,
-     "rejected_matched": 12
+     "n": 817,
+     "matched": 17,
+     "mean_matched": 0.0708,
+     "mean_rest": 0.0032,
+     "p_random": 0.182,
+     "floors_matched": 3,
+     "rejected_matched": 7
     },
     "all": {
-     "n": 1278,
-     "matched": 48,
-     "mean_matched": 0.1,
-     "mean_rest": 0.0197,
-     "p_random": 0.077,
-     "floors_matched": 2,
+     "n": 1634,
+     "matched": 49,
+     "mean_matched": 0.0887,
+     "mean_rest": 0.0145,
+     "p_random": 0.055,
+     "floors_matched": 3,
      "rejected_matched": 28
     },
     "passed": false,
-    "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Skip longs on names already up 8% or more in 24h; the book should not chase a pump from the long side.",
@@ -1155,37 +1386,37 @@
    "id": "6b119d1803",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 22,
-     "mean_matched": -0.1505,
-     "mean_rest": 0.0168,
-     "p_random": 0.005,
+     "n": 817,
+     "matched": 24,
+     "mean_matched": -0.1095,
+     "mean_rest": 0.0331,
+     "p_random": 0.015,
      "floors_matched": 5,
      "rejected_matched": 0
     },
     "second": {
-     "n": 639,
-     "matched": 6,
-     "mean_matched": -0.0587,
-     "mean_rest": 0.0352,
-     "p_random": 0.247,
-     "floors_matched": 1,
+     "n": 817,
+     "matched": 7,
+     "mean_matched": -0.2505,
+     "mean_rest": 0.0068,
+     "p_random": 0.01,
+     "floors_matched": 2,
      "rejected_matched": 0
     },
     "all": {
-     "n": 1278,
-     "matched": 28,
-     "mean_matched": -0.1308,
-     "mean_rest": 0.0261,
+     "n": 1634,
+     "matched": 31,
+     "mean_matched": -0.1413,
+     "mean_rest": 0.0198,
      "p_random": 0.003,
-     "floors_matched": 6,
+     "floors_matched": 7,
      "rejected_matched": 0
     },
     "passed": false,
     "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Skip longs at 5x or more when the name is up in the last 24h.",
@@ -1213,37 +1444,37 @@
    "id": "dc21bf081d",
    "test": {
     "first": {
-     "n": 639,
+     "n": 817,
      "matched": 5,
      "mean_matched": -0.7381,
-     "mean_rest": 0.017,
+     "mean_rest": 0.0336,
      "p_random": 0.0,
      "floors_matched": 3,
      "rejected_matched": 0
     },
     "second": {
-     "n": 639,
-     "matched": 4,
-     "mean_matched": -0.1022,
-     "mean_rest": 0.0351,
-     "p_random": 0.182,
-     "floors_matched": 0,
+     "n": 817,
+     "matched": 6,
+     "mean_matched": -0.1937,
+     "mean_rest": 0.006,
+     "p_random": 0.035,
+     "floors_matched": 1,
      "rejected_matched": 0
     },
     "all": {
-     "n": 1278,
-     "matched": 9,
-     "mean_matched": -0.4555,
-     "mean_rest": 0.0261,
+     "n": 1634,
+     "matched": 11,
+     "mean_matched": -0.4411,
+     "mean_rest": 0.0198,
      "p_random": 0.0,
-     "floors_matched": 3,
+     "floors_matched": 4,
      "rejected_matched": 0
     },
     "passed": false,
-    "why": "подходящих 9 < 20",
-    "split_at": "2026-11-09 08:00"
+    "why": "подходящих 11 < 20",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts at 10x or less when the Bybit crowd has collapsed to heavily short (long share 0.32 or below) after swinging short by 12 points or more in 24h.",
@@ -1271,37 +1502,37 @@
    "id": "a27e80e27f",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 21,
-     "mean_matched": 0.1206,
-     "mean_rest": 0.0073,
-     "p_random": 0.07,
+     "n": 817,
+     "matched": 22,
+     "mean_matched": 0.1234,
+     "mean_rest": 0.0263,
+     "p_random": 0.105,
      "floors_matched": 0,
-     "rejected_matched": 20
+     "rejected_matched": 21
     },
     "second": {
-     "n": 639,
-     "matched": 11,
-     "mean_matched": -0.0043,
-     "mean_rest": 0.035,
-     "p_random": 0.6,
+     "n": 817,
+     "matched": 12,
+     "mean_matched": -0.0309,
+     "mean_rest": 0.0051,
+     "p_random": 0.625,
      "floors_matched": 1,
-     "rejected_matched": 9
+     "rejected_matched": 10
     },
     "all": {
-     "n": 1278,
-     "matched": 32,
-     "mean_matched": 0.0777,
-     "mean_rest": 0.0213,
-     "p_random": 0.182,
+     "n": 1634,
+     "matched": 34,
+     "mean_matched": 0.0689,
+     "mean_rest": 0.0156,
+     "p_random": 0.172,
      "floors_matched": 1,
-     "rejected_matched": 29
+     "rejected_matched": 31
     },
     "passed": false,
-    "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts at 10x or less when both Bybit and Binance global crowds swung sharply short (Bybit shift of 18 points or more, Binance global long share 0.42 or below).",
@@ -1329,95 +1560,37 @@
    "id": "6fb6474570",
    "test": {
     "first": {
-     "n": 639,
+     "n": 817,
      "matched": 19,
      "mean_matched": 0.1468,
-     "mean_rest": 0.0069,
-     "p_random": 0.05,
+     "mean_rest": 0.0261,
+     "p_random": 0.085,
      "floors_matched": 0,
      "rejected_matched": 19
     },
     "second": {
-     "n": 639,
-     "matched": 18,
-     "mean_matched": 0.0865,
-     "mean_rest": 0.0328,
-     "p_random": 0.22,
-     "floors_matched": 2,
-     "rejected_matched": 15
+     "n": 817,
+     "matched": 24,
+     "mean_matched": 0.0166,
+     "mean_rest": 0.0042,
+     "p_random": 0.405,
+     "floors_matched": 3,
+     "rejected_matched": 20
     },
     "all": {
-     "n": 1278,
-     "matched": 37,
-     "mean_matched": 0.1175,
-     "mean_rest": 0.0198,
-     "p_random": 0.06,
-     "floors_matched": 2,
-     "rejected_matched": 34
+     "n": 1634,
+     "matched": 43,
+     "mean_matched": 0.0741,
+     "mean_rest": 0.0152,
+     "p_random": 0.115,
+     "floors_matched": 3,
+     "rejected_matched": 39
     },
     "passed": false,
     "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
-  },
-  {
-   "text": "Take shorts on names up 20% or more in 24h when Binance global retail has already swung heavily short (long share 0.40 or below) and the last 4h is no longer racing (4h move at most +8%).",
-   "when": [
-    {
-     "field": "crowd_positioning.bn_global.now",
-     "op": "<=",
-     "value": 0.4
-    },
-    {
-     "field": "price_moves_to_decision.24h_pct",
-     "op": ">=",
-     "value": 20.0
-    },
-    {
-     "field": "price_moves_to_decision.4h_pct",
-     "op": "<=",
-     "value": 8.0
-    }
-   ],
-   "do": "take",
-   "why": "After a big pump, retail piling into shorts on Binance usually means late, weak shorts at an exhausted top rather than squeeze fuel, as long as the 4h move has stalled. The squeezes that hurt the book came when the 4h move was still exploding (+30% to +270%), and this rule excludes those.",
-   "proposed_at": "2026-11-13T07:00:02Z",
-   "status": "proposed",
-   "id": "823c4a8cad",
-   "test": {
-    "first": {
-     "n": 639,
-     "matched": 24,
-     "mean_matched": -0.0666,
-     "mean_rest": 0.0141,
-     "p_random": 0.902,
-     "floors_matched": 9,
-     "rejected_matched": 23
-    },
-    "second": {
-     "n": 639,
-     "matched": 33,
-     "mean_matched": 0.2765,
-     "mean_rest": 0.0211,
-     "p_random": 0.0,
-     "floors_matched": 7,
-     "rejected_matched": 30
-    },
-    "all": {
-     "n": 1278,
-     "matched": 57,
-     "mean_matched": 0.1321,
-     "mean_rest": 0.0176,
-     "p_random": 0.007,
-     "floors_matched": 16,
-     "rejected_matched": 53
-    },
-    "passed": false,
-    "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
-   },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts when both Bybit and Binance global retail are heavily short (Bybit long share 0.34 or below, Binance global 0.40 or below) and the last hour is not spiking (1h move at most +3%).",
@@ -1445,37 +1618,37 @@
    "id": "14a4466fde",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 42,
-     "mean_matched": 0.0146,
-     "mean_rest": 0.0108,
-     "p_random": 0.463,
+     "n": 817,
+     "matched": 56,
+     "mean_matched": 0.1113,
+     "mean_rest": 0.0229,
+     "p_random": 0.035,
      "floors_matched": 15,
-     "rejected_matched": 26
+     "rejected_matched": 39
     },
     "second": {
-     "n": 639,
-     "matched": 34,
-     "mean_matched": 0.1423,
-     "mean_rest": 0.0282,
-     "p_random": 0.04,
-     "floors_matched": 5,
-     "rejected_matched": 31
+     "n": 817,
+     "matched": 28,
+     "mean_matched": -0.099,
+     "mean_rest": 0.0082,
+     "p_random": 0.97,
+     "floors_matched": 9,
+     "rejected_matched": 22
     },
     "all": {
-     "n": 1278,
-     "matched": 76,
-     "mean_matched": 0.0717,
-     "mean_rest": 0.0196,
-     "p_random": 0.125,
-     "floors_matched": 20,
-     "rejected_matched": 57
+     "n": 1634,
+     "matched": 84,
+     "mean_matched": 0.0412,
+     "mean_rest": 0.0154,
+     "p_random": 0.263,
+     "floors_matched": 24,
+     "rejected_matched": 61
     },
     "passed": false,
-    "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "why": "вторая половина не держит",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts when the Bybit crowd swung short by 7 points or more in 24h to a long share of 0.34 or below, while the 4h move is at most +8%.",
@@ -1503,37 +1676,37 @@
    "id": "784b92c166",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 32,
-     "mean_matched": -0.0821,
-     "mean_rest": 0.016,
-     "p_random": 0.955,
+     "n": 817,
+     "matched": 46,
+     "mean_matched": 0.0651,
+     "mean_rest": 0.0268,
+     "p_random": 0.25,
      "floors_matched": 11,
-     "rejected_matched": 26
+     "rejected_matched": 39
     },
     "second": {
-     "n": 639,
-     "matched": 29,
-     "mean_matched": 0.1242,
-     "mean_rest": 0.03,
-     "p_random": 0.092,
-     "floors_matched": 6,
-     "rejected_matched": 22
+     "n": 817,
+     "matched": 21,
+     "mean_matched": -0.1973,
+     "mean_rest": 0.0099,
+     "p_random": 1.0,
+     "floors_matched": 11,
+     "rejected_matched": 14
     },
     "all": {
-     "n": 1278,
-     "matched": 61,
-     "mean_matched": 0.016,
-     "mean_rest": 0.023,
-     "p_random": 0.562,
-     "floors_matched": 17,
-     "rejected_matched": 48
+     "n": 1634,
+     "matched": 67,
+     "mean_matched": -0.0172,
+     "mean_rest": 0.0182,
+     "p_random": 0.807,
+     "floors_matched": 22,
+     "rejected_matched": 53
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts when both Bybit and Binance global retail are heavily short (Bybit long share 0.34 or below, Binance global 0.40 or below) and the 4h move is at most +8%, so the pump is not still running.",
@@ -1561,37 +1734,37 @@
    "id": "44b0b3964c",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 35,
-     "mean_matched": -0.025,
-     "mean_rest": 0.0131,
-     "p_random": 0.782,
+     "n": 817,
+     "matched": 49,
+     "mean_matched": 0.0969,
+     "mean_rest": 0.0246,
+     "p_random": 0.087,
      "floors_matched": 12,
-     "rejected_matched": 25
+     "rejected_matched": 38
     },
     "second": {
-     "n": 639,
-     "matched": 29,
-     "mean_matched": 0.109,
-     "mean_rest": 0.0307,
-     "p_random": 0.13,
-     "floors_matched": 6,
-     "rejected_matched": 25
+     "n": 817,
+     "matched": 23,
+     "mean_matched": -0.1594,
+     "mean_rest": 0.0093,
+     "p_random": 0.998,
+     "floors_matched": 9,
+     "rejected_matched": 16
     },
     "all": {
-     "n": 1278,
-     "matched": 64,
-     "mean_matched": 0.0357,
-     "mean_rest": 0.022,
-     "p_random": 0.39,
-     "floors_matched": 18,
-     "rejected_matched": 50
+     "n": 1634,
+     "matched": 72,
+     "mean_matched": 0.015,
+     "mean_rest": 0.0168,
+     "p_random": 0.487,
+     "floors_matched": 21,
+     "rejected_matched": 54
     },
     "passed": false,
-    "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "why": "вторая половина не держит",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Skip shorts on names already down 30% or more over 7 days when the last 4h is bouncing (flat or up).",
@@ -1619,37 +1792,37 @@
    "id": "a06d99c6f5",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 36,
-     "mean_matched": 0.0345,
-     "mean_rest": 0.0097,
-     "p_random": 0.652,
-     "floors_matched": 8,
+     "n": 817,
+     "matched": 39,
+     "mean_matched": 0.0206,
+     "mean_rest": 0.0293,
+     "p_random": 0.422,
+     "floors_matched": 9,
      "rejected_matched": 3
     },
     "second": {
-     "n": 639,
-     "matched": 15,
-     "mean_matched": 0.0032,
-     "mean_rest": 0.035,
-     "p_random": 0.37,
-     "floors_matched": 4,
+     "n": 817,
+     "matched": 19,
+     "mean_matched": 0.0111,
+     "mean_rest": 0.0044,
+     "p_random": 0.562,
+     "floors_matched": 3,
      "rejected_matched": 0
     },
     "all": {
-     "n": 1278,
-     "matched": 51,
-     "mean_matched": 0.0253,
-     "mean_rest": 0.0226,
-     "p_random": 0.547,
+     "n": 1634,
+     "matched": 58,
+     "mean_matched": 0.0175,
+     "mean_rest": 0.0167,
+     "p_random": 0.497,
      "floors_matched": 12,
      "rejected_matched": 3
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts when retail on both Bybit and Binance global is heavily short (Bybit long share 0.34 or below, Binance global 0.40 or below) on a name already up 15% or more in 24h.",
@@ -1677,37 +1850,37 @@
    "id": "2a7f03ad0c",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 41,
-     "mean_matched": -0.0272,
-     "mean_rest": 0.0137,
-     "p_random": 0.795,
+     "n": 817,
+     "matched": 56,
+     "mean_matched": 0.0791,
+     "mean_rest": 0.0252,
+     "p_random": 0.133,
      "floors_matched": 16,
-     "rejected_matched": 33
+     "rejected_matched": 46
     },
     "second": {
-     "n": 639,
-     "matched": 44,
-     "mean_matched": -0.0346,
-     "mean_rest": 0.0394,
-     "p_random": 0.938,
-     "floors_matched": 12,
-     "rejected_matched": 39
+     "n": 817,
+     "matched": 43,
+     "mean_matched": -0.2783,
+     "mean_rest": 0.0203,
+     "p_random": 1.0,
+     "floors_matched": 22,
+     "rejected_matched": 37
     },
     "all": {
-     "n": 1278,
-     "matched": 85,
-     "mean_matched": -0.031,
-     "mean_rest": 0.0265,
-     "p_random": 0.943,
-     "floors_matched": 28,
-     "rejected_matched": 72
+     "n": 1634,
+     "matched": 99,
+     "mean_matched": -0.0761,
+     "mean_rest": 0.0227,
+     "p_random": 1.0,
+     "floors_matched": 38,
+     "rejected_matched": 83
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts at 20x or less when Binance global retail is heavily short (0.40 or below) while Binance top traders still lean long (0.55 or above), whatever the 24h move.",
@@ -1735,90 +1908,37 @@
    "id": "63b5ea0532",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 38,
-     "mean_matched": 0.152,
-     "mean_rest": 0.0021,
-     "p_random": 0.007,
+     "n": 817,
+     "matched": 46,
+     "mean_matched": 0.1419,
+     "mean_rest": 0.0222,
+     "p_random": 0.028,
      "floors_matched": 1,
-     "rejected_matched": 12
+     "rejected_matched": 18
     },
     "second": {
-     "n": 639,
-     "matched": 45,
-     "mean_matched": 0.0338,
-     "mean_rest": 0.0343,
-     "p_random": 0.507,
-     "floors_matched": 5,
-     "rejected_matched": 30
+     "n": 817,
+     "matched": 51,
+     "mean_matched": -0.0068,
+     "mean_rest": 0.0053,
+     "p_random": 0.52,
+     "floors_matched": 6,
+     "rejected_matched": 25
     },
     "all": {
-     "n": 1278,
-     "matched": 83,
-     "mean_matched": 0.088,
-     "mean_rest": 0.0181,
-     "p_random": 0.043,
-     "floors_matched": 6,
-     "rejected_matched": 42
+     "n": 1634,
+     "matched": 97,
+     "mean_matched": 0.0637,
+     "mean_rest": 0.0138,
+     "p_random": 0.083,
+     "floors_matched": 7,
+     "rejected_matched": 43
     },
     "passed": false,
     "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
-  },
-  {
-   "text": "Skip longs on names already up 5% or more in 24h; the book's long side works as a dip-buy, not as a chase.",
-   "when": [
-    {
-     "field": "book_rules.fav_bp",
-     "op": ">=",
-     "value": 0.0
-    },
-    {
-     "field": "price_moves_to_decision.24h_pct",
-     "op": ">=",
-     "value": 5.0
-    }
-   ],
-   "do": "skip",
-   "why": "Long entries in this book win by mean reversion after selloffs, as in the capitulation longs. A long on a name that has already risen gives up that edge and is exposed to the post-pump fade, as on KAVA. This broadens the proposed 8% version, which tested well (p 0.007), to cover more entries with th",
-   "proposed_at": "2026-11-27T07:00:02Z",
-   "status": "proposed",
-   "id": "7051f438cf",
-   "test": {
-    "first": {
-     "n": 639,
-     "matched": 23,
-     "mean_matched": -0.1453,
-     "mean_rest": 0.0169,
-     "p_random": 0.0,
-     "floors_matched": 5,
-     "rejected_matched": 0
-    },
-    "second": {
-     "n": 639,
-     "matched": 8,
-     "mean_matched": -0.0462,
-     "mean_rest": 0.0353,
-     "p_random": 0.217,
-     "floors_matched": 1,
-     "rejected_matched": 0
-    },
-    "all": {
-     "n": 1278,
-     "matched": 31,
-     "mean_matched": -0.1198,
-     "mean_rest": 0.0262,
-     "p_random": 0.003,
-     "floors_matched": 6,
-     "rejected_matched": 0
-    },
-    "passed": false,
-    "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
-   },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts on names up 20% or more in 24h once the pump is rolling over: 4h move at -4% or lower and the last hour not rising.",
@@ -1846,37 +1966,37 @@
    "id": "c9d6ca7ab5",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 16,
-     "mean_matched": -0.0032,
-     "mean_rest": 0.0114,
-     "p_random": 0.59,
+     "n": 817,
+     "matched": 21,
+     "mean_matched": 0.0266,
+     "mean_rest": 0.029,
+     "p_random": 0.472,
+     "floors_matched": 5,
+     "rejected_matched": 9
+    },
+    "second": {
+     "n": 817,
+     "matched": 19,
+     "mean_matched": 0.3338,
+     "mean_rest": -0.0033,
+     "p_random": 0.0,
      "floors_matched": 4,
      "rejected_matched": 5
     },
-    "second": {
-     "n": 639,
-     "matched": 18,
-     "mean_matched": 0.2157,
-     "mean_rest": 0.029,
-     "p_random": 0.035,
-     "floors_matched": 3,
-     "rejected_matched": 9
-    },
     "all": {
-     "n": 1278,
-     "matched": 34,
-     "mean_matched": 0.1127,
-     "mean_rest": 0.0202,
-     "p_random": 0.062,
-     "floors_matched": 7,
+     "n": 1634,
+     "matched": 40,
+     "mean_matched": 0.1725,
+     "mean_rest": 0.0128,
+     "p_random": 0.005,
+     "floors_matched": 9,
      "rejected_matched": 14
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Take shorts on names up 20% or more in 24h when the last hour is already falling and Binance top traders still lean long (0.50 or above).",
@@ -1904,37 +2024,37 @@
    "id": "7bfb872721",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 54,
-     "mean_matched": 0.0346,
-     "mean_rest": 0.0089,
-     "p_random": 0.302,
-     "floors_matched": 15,
-     "rejected_matched": 13
+     "n": 817,
+     "matched": 65,
+     "mean_matched": 0.0365,
+     "mean_rest": 0.0283,
+     "p_random": 0.435,
+     "floors_matched": 16,
+     "rejected_matched": 18
     },
     "second": {
-     "n": 639,
-     "matched": 51,
-     "mean_matched": 0.3084,
-     "mean_rest": 0.0105,
+     "n": 817,
+     "matched": 62,
+     "mean_matched": 0.29,
+     "mean_rest": -0.0189,
      "p_random": 0.0,
-     "floors_matched": 5,
-     "rejected_matched": 20
+     "floors_matched": 10,
+     "rejected_matched": 22
     },
     "all": {
-     "n": 1278,
-     "matched": 105,
-     "mean_matched": 0.1676,
-     "mean_rest": 0.0097,
+     "n": 1634,
+     "matched": 127,
+     "mean_matched": 0.1602,
+     "mean_rest": 0.0046,
      "p_random": 0.0,
-     "floors_matched": 20,
-     "rejected_matched": 33
+     "floors_matched": 26,
+     "rejected_matched": 40
     },
     "passed": false,
     "why": "первая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Skip 20x+ shorts on names up 25% or more in the last 4h.",
@@ -1957,37 +2077,37 @@
    "id": "68726f8f50",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 18,
-     "mean_matched": -0.2589,
-     "mean_rest": 0.0189,
-     "p_random": 0.0,
+     "n": 817,
+     "matched": 20,
+     "mean_matched": 0.0395,
+     "mean_rest": 0.0287,
+     "p_random": 0.578,
      "floors_matched": 14,
      "rejected_matched": 6
     },
     "second": {
-     "n": 639,
-     "matched": 23,
-     "mean_matched": -0.0119,
-     "mean_rest": 0.036,
-     "p_random": 0.287,
-     "floors_matched": 13,
-     "rejected_matched": 11
+     "n": 817,
+     "matched": 29,
+     "mean_matched": -0.3244,
+     "mean_rest": 0.0167,
+     "p_random": 0.0,
+     "floors_matched": 21,
+     "rejected_matched": 15
     },
     "all": {
-     "n": 1278,
-     "matched": 41,
-     "mean_matched": -0.1203,
-     "mean_rest": 0.0274,
+     "n": 1634,
+     "matched": 49,
+     "mean_matched": -0.1759,
+     "mean_rest": 0.0227,
      "p_random": 0.0,
-     "floors_matched": 27,
-     "rejected_matched": 17
+     "floors_matched": 35,
+     "rejected_matched": 21
     },
     "passed": false,
-    "why": "вторая половина не держит",
-    "split_at": "2026-11-09 08:00"
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
   },
   {
    "text": "Skip longs when the name is up 10% or more over the last 4h; the long side should buy dips, not chase spikes.",
@@ -2010,40 +2130,272 @@
    "id": "2546ff09fa",
    "test": {
     "first": {
-     "n": 639,
-     "matched": 13,
-     "mean_matched": 0.006,
-     "mean_rest": 0.0112,
-     "p_random": 0.453,
+     "n": 817,
+     "matched": 15,
+     "mean_matched": 0.0507,
+     "mean_rest": 0.0285,
+     "p_random": 0.637,
      "floors_matched": 4,
      "rejected_matched": 0
     },
     "second": {
-     "n": 639,
-     "matched": 5,
-     "mean_matched": -0.0974,
-     "mean_rest": 0.0353,
-     "p_random": 0.138,
-     "floors_matched": 1,
+     "n": 817,
+     "matched": 4,
+     "mean_matched": -0.5073,
+     "mean_rest": 0.0071,
+     "p_random": 0.003,
+     "floors_matched": 2,
      "rejected_matched": 0
     },
     "all": {
-     "n": 1278,
-     "matched": 18,
-     "mean_matched": -0.0228,
-     "mean_rest": 0.0233,
-     "p_random": 0.29,
-     "floors_matched": 5,
+     "n": 1634,
+     "matched": 19,
+     "mean_matched": -0.0668,
+     "mean_rest": 0.0177,
+     "p_random": 0.152,
+     "floors_matched": 6,
      "rejected_matched": 0
     },
     "passed": false,
-    "why": "подходящих 18 < 20",
-    "split_at": "2026-11-09 08:00"
+    "why": "подходящих 19 < 20",
+    "split_at": "2026-11-16 02:00"
    },
-   "tested_at": "2026-12-04T07:00:02Z"
+   "tested_at": "2026-12-11T07:00:02Z"
+  },
+  {
+   "text": "Take shorts on names up 20% or more in 24h once the last hour is already down at least 1% and Binance top traders still lean long (0.50 or above), even if retail is crowded short.",
+   "when": [
+    {
+     "field": "price_moves_to_decision.24h_pct",
+     "op": ">=",
+     "value": 20.0
+    },
+    {
+     "field": "price_moves_to_decision.1h_pct",
+     "op": "<=",
+     "value": -1.0
+    },
+    {
+     "field": "crowd_positioning.bn_top.now",
+     "op": ">=",
+     "value": 0.5
+    }
+   ],
+   "do": "take",
+   "why": "A pump that is already falling on the hour while top accounts are still long has fuel to unwind. Retail shorts piling in late do not stop the fade once momentum has turned.",
+   "proposed_at": "2026-12-11T07:00:02Z",
+   "status": "proposed",
+   "id": "cbac983308",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 49,
+     "mean_matched": 0.0134,
+     "mean_rest": 0.0299,
+     "p_random": 0.64,
+     "floors_matched": 15,
+     "rejected_matched": 13
+    },
+    "second": {
+     "n": 817,
+     "matched": 51,
+     "mean_matched": 0.3305,
+     "mean_rest": -0.0171,
+     "p_random": 0.0,
+     "floors_matched": 10,
+     "rejected_matched": 17
+    },
+    "all": {
+     "n": 1634,
+     "matched": 100,
+     "mean_matched": 0.1751,
+     "mean_rest": 0.0064,
+     "p_random": 0.0,
+     "floors_matched": 25,
+     "rejected_matched": 30
+    },
+    "passed": false,
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z"
+  },
+  {
+   "text": "Take shorts on names up 20% or more in 24h when the 4h move has already turned down by 3% or more and Binance global retail is crowded short (0.45 or below).",
+   "when": [
+    {
+     "field": "price_moves_to_decision.24h_pct",
+     "op": ">=",
+     "value": 20.0
+    },
+    {
+     "field": "price_moves_to_decision.4h_pct",
+     "op": "<=",
+     "value": -3.0
+    },
+    {
+     "field": "crowd_positioning.bn_global.now",
+     "op": "<=",
+     "value": 0.45
+    }
+   ],
+   "do": "take",
+   "why": "Squeeze risk from crowded shorts matters while the pump is still running. Once the 4h move has rolled over, the late shorts are already right and the reversal tends to continue for the 24h hold.",
+   "proposed_at": "2026-12-11T07:00:02Z",
+   "status": "proposed",
+   "id": "eac0a68b10",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 13,
+     "mean_matched": 0.1008,
+     "mean_rest": 0.0278,
+     "p_random": 0.217,
+     "floors_matched": 3,
+     "rejected_matched": 12
+    },
+    "second": {
+     "n": 817,
+     "matched": 17,
+     "mean_matched": 0.3398,
+     "mean_rest": -0.0026,
+     "p_random": 0.0,
+     "floors_matched": 4,
+     "rejected_matched": 10
+    },
+    "all": {
+     "n": 1634,
+     "matched": 30,
+     "mean_matched": 0.2362,
+     "mean_rest": 0.0126,
+     "p_random": 0.0,
+     "floors_matched": 7,
+     "rejected_matched": 22
+    },
+    "passed": false,
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z"
+  },
+  {
+   "text": "Skip shorts where the Bybit crowd swung short by 15 points or more in 24h while the last hour is still up 1% or more.",
+   "when": [
+    {
+     "field": "book_rules.fav_bp",
+     "op": "<=",
+     "value": 0.0
+    },
+    {
+     "field": "derived.crowd_bybit_shift_24h",
+     "op": "<=",
+     "value": -0.15
+    },
+    {
+     "field": "price_moves_to_decision.1h_pct",
+     "op": ">=",
+     "value": 1.0
+    }
+   ],
+   "do": "skip",
+   "why": "Fresh shorts piling into a move that is still rising are the fuel for a squeeze. The swing in positioning plus live momentum marks an unfinished squeeze.",
+   "proposed_at": "2026-12-11T07:00:02Z",
+   "status": "proposed",
+   "id": "dfa9b28454",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 37,
+     "mean_matched": -0.0023,
+     "mean_rest": 0.0304,
+     "p_random": 0.275,
+     "floors_matched": 7,
+     "rejected_matched": 23
+    },
+    "second": {
+     "n": 817,
+     "matched": 40,
+     "mean_matched": -0.3302,
+     "mean_rest": 0.0218,
+     "p_random": 0.0,
+     "floors_matched": 21,
+     "rejected_matched": 33
+    },
+    "all": {
+     "n": 1634,
+     "matched": 77,
+     "mean_matched": -0.1726,
+     "mean_rest": 0.0261,
+     "p_random": 0.0,
+     "floors_matched": 28,
+     "rejected_matched": 56
+    },
+    "passed": false,
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z"
+  },
+  {
+   "text": "Skip longs on names up 5% or more in 24h that are still not falling over the last 4h; the long side should buy dips, not chase.",
+   "when": [
+    {
+     "field": "book_rules.fav_bp",
+     "op": ">=",
+     "value": 0.0
+    },
+    {
+     "field": "price_moves_to_decision.24h_pct",
+     "op": ">=",
+     "value": 5.0
+    },
+    {
+     "field": "price_moves_to_decision.4h_pct",
+     "op": ">=",
+     "value": 0.0
+    }
+   ],
+   "do": "skip",
+   "why": "The book's long edge is mean reversion after drops. Longs on names that have already rallied lose that edge and catch the give-back.",
+   "proposed_at": "2026-12-11T07:00:02Z",
+   "status": "proposed",
+   "id": "ddce68ec04",
+   "test": {
+    "first": {
+     "n": 817,
+     "matched": 20,
+     "mean_matched": -0.0161,
+     "mean_rest": 0.03,
+     "p_random": 0.255,
+     "floors_matched": 4,
+     "rejected_matched": 0
+    },
+    "second": {
+     "n": 817,
+     "matched": 8,
+     "mean_matched": -0.2262,
+     "mean_rest": 0.0068,
+     "p_random": 0.015,
+     "floors_matched": 2,
+     "rejected_matched": 0
+    },
+    "all": {
+     "n": 1634,
+     "matched": 28,
+     "mean_matched": -0.0761,
+     "mean_rest": 0.0184,
+     "p_random": 0.075,
+     "floors_matched": 6,
+     "rejected_matched": 0
+    },
+    "passed": false,
+    "why": "первая половина не держит",
+    "split_at": "2026-11-16 02:00"
+   },
+   "tested_at": "2026-12-11T07:00:02Z"
   }
  ],
  "rejected": [],
  "revoked": [],
- "updated": "2026-12-04T07:00:02Z"
+ "updated": "2026-12-11T07:00:02Z"
 }
