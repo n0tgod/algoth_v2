@@ -1319,7 +1319,216 @@
    "decided_at": 1796457603.4958866,
    "born_at": 1796461200.0,
    "status": "live"
+  },
+  {
+   "id": "m15",
+   "key": "optimal_h_m15",
+   "kind": "entry",
+   "rule": {
+    "when": [
+     {
+      "field": "burst_ratio",
+      "op": "<=",
+      "value": 0.5
+     },
+     {
+      "field": "since_signal",
+      "op": ">=",
+      "value": 0.015
+     }
+    ],
+    "W": 6,
+    "exit": "s8:t2:book"
+   },
+   "sig": "{\"W\": 6, \"exit\": \"s8:t2:book\", \"kind\": \"entry\", \"when\": [[\"burst_ratio\", \"<=\", 0.5], [\"since_signal\", \">=\", 0.015]]}",
+   "why": "Price is above the signal level, but trade-burst intensity has collapsed. The buying burst that lifted the price is exhausting, so the short is entered at a better price with momentum fading.",
+   "text": null,
+   "source": "patterns:2026-10-28T22:45:23Z",
+   "gate": {
+    "trig": 572,
+    "rule_mean": 0.02776,
+    "book_mean": -0.05593,
+    "p_random_hour": 0.0,
+    "search_at": "2026-12-11T07:01:05Z"
+   },
+   "decided_at": 1797148803.3559496,
+   "born_at": 1797152400.0,
+   "status": "live",
+   "exit_rules": [
+    {
+     "when": [
+      {
+       "field": "name_floor_share",
+       "op": ">=",
+       "value": 0.282
+      }
+     ],
+     "exit": "s3:t3:eq",
+     "why": "Coins that often hit the book's floor have large, fast losses. A 3% stop at equal risk cuts those losers early and still lets a 3x take capture the winners; this gain held in both halves.",
+     "gate": {
+      "matched": 691,
+      "mean_cell": -0.00542,
+      "mean_book": -0.05881,
+      "gain": 0.01397,
+      "p_random": 0.0,
+      "search_at": "2026-12-11T07:01:05Z"
+     }
+    },
+    {
+     "when": [
+      {
+       "field": "name_floor_share",
+       "op": ">=",
+       "value": 0.4
+      }
+     ],
+     "exit": "s2:t3:eq",
+     "why": "Coins that often hit the book's floor tend to run hard against the position. A 2% equal-risk stop cuts them early, and the x3 take keeps the rare winners. This is a stricter version of the held 0.28/s3 finding.",
+     "gate": {
+      "matched": 207,
+      "mean_cell": -0.03921,
+      "mean_book": -0.19814,
+      "gain": 0.01246,
+      "p_random": 0.0,
+      "search_at": "2026-12-11T07:01:05Z"
+     }
+    },
+    {
+     "when": [
+      {
+       "field": "btc_dom",
+       "op": ">=",
+       "value": 58.05
+      },
+      {
+       "field": "btc_dom",
+       "op": "<=",
+       "value": 59.23
+      }
+     ],
+     "exit": "s2:t3:eq",
+     "why": "In the mid band of BTC dominance, alts trend cleanly without regime shocks. A 2% stop at equal risk held in both halves.",
+     "gate": {
+      "matched": 262,
+      "mean_cell": -0.01294,
+      "mean_book": -0.11734,
+      "gain": 0.01036,
+      "p_random": 0.0,
+      "search_at": "2026-12-11T07:01:05Z"
+     }
+    }
+   ],
+   "exit_since": 1797152400.0,
+   "close_rules": [],
+   "close_since": 1797152400.0
+  },
+  {
+   "id": "m16",
+   "key": "optimal_h_m16",
+   "kind": "entry",
+   "rule": {
+    "when": [
+     {
+      "field": "px_4h",
+      "op": ">=",
+      "value": 0.04
+     },
+     {
+      "field": "trades_ratio",
+      "op": "<=",
+      "value": 0.8
+     },
+     {
+      "field": "btc_4h",
+      "op": "<=",
+      "value": 0.002
+     }
+    ],
+    "W": 6,
+    "exit": "s3:t2:book"
+   },
+   "sig": "{\"W\": 6, \"exit\": \"s3:t2:book\", \"kind\": \"entry\", \"when\": [[\"btc_4h\", \"<=\", 0.002], [\"px_4h\", \">=\", 0.04], [\"trades_ratio\", \"<=\", 0.8]]}",
+   "why": "A 4-hour run-up on falling trade activity and no BTC tailwind: the rally has lost participation. Shorting into the stale high should give a straight_for path with small MAE.",
+   "text": null,
+   "source": "patterns:2026-11-06T07:01:02Z",
+   "gate": {
+    "trig": 388,
+    "rule_mean": 0.04148,
+    "book_mean": -0.0898,
+    "p_random_hour": 0.0,
+    "search_at": "2026-12-11T07:01:05Z"
+   },
+   "decided_at": 1797148803.3559496,
+   "born_at": 1797152400.0,
+   "status": "live",
+   "exit_rules": [
+    {
+     "when": [
+      {
+       "field": "name_floor_share",
+       "op": ">=",
+       "value": 0.282
+      }
+     ],
+     "exit": "s3:t3:eq",
+     "why": "Coins that often hit the book's floor have large, fast losses. A 3% stop at equal risk cuts those losers early and still lets a 3x take capture the winners; this gain held in both halves.",
+     "gate": {
+      "matched": 691,
+      "mean_cell": -0.00542,
+      "mean_book": -0.05881,
+      "gain": 0.01397,
+      "p_random": 0.0,
+      "search_at": "2026-12-11T07:01:05Z"
+     }
+    },
+    {
+     "when": [
+      {
+       "field": "name_floor_share",
+       "op": ">=",
+       "value": 0.4
+      }
+     ],
+     "exit": "s2:t3:eq",
+     "why": "Coins that often hit the book's floor tend to run hard against the position. A 2% equal-risk stop cuts them early, and the x3 take keeps the rare winners. This is a stricter version of the held 0.28/s3 finding.",
+     "gate": {
+      "matched": 207,
+      "mean_cell": -0.03921,
+      "mean_book": -0.19814,
+      "gain": 0.01246,
+      "p_random": 0.0,
+      "search_at": "2026-12-11T07:01:05Z"
+     }
+    },
+    {
+     "when": [
+      {
+       "field": "btc_dom",
+       "op": ">=",
+       "value": 58.05
+      },
+      {
+       "field": "btc_dom",
+       "op": "<=",
+       "value": 59.23
+      }
+     ],
+     "exit": "s2:t3:eq",
+     "why": "In the mid band of BTC dominance, alts trend cleanly without regime shocks. A 2% stop at equal risk held in both halves.",
+     "gate": {
+      "matched": 262,
+      "mean_cell": -0.01294,
+      "mean_book": -0.11734,
+      "gain": 0.01036,
+      "p_random": 0.0,
+      "search_at": "2026-12-11T07:01:05Z"
+     }
+    }
+   ],
+   "exit_since": 1797152400.0,
+   "close_rules": [],
+   "close_since": 1797152400.0
   }
  ],
- "updated": "2026-12-12T08:00:12Z"
+ "updated": "2026-12-13T08:00:13Z"
 }
