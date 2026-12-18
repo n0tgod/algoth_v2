@@ -2234,8 +2234,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 24.4848,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0049,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0036,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -2247,7 +2247,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -2338,9 +2338,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.0,
+    "mark_usd": -0.0,
     "priced": 1,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -4491,8 +4491,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -4504,7 +4504,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -4595,9 +4595,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.01,
+    "mark_usd": -0.0,
     "priced": 1,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -7328,8 +7328,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 36.4078,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.6894,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.7412,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -7341,7 +7341,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -7364,8 +7364,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 35.9224,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0072,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0053,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -7377,7 +7377,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -7509,9 +7509,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.68,
+    "mark_usd": -1.75,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -10242,8 +10242,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.4501,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.4946,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -10255,7 +10255,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -10278,8 +10278,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -10291,7 +10291,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -10423,9 +10423,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.44,
+    "mark_usd": -1.5,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -13196,8 +13196,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.5501,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.6032,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.6524,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -13209,7 +13209,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -13232,8 +13232,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.5042,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0069,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.005,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -13245,7 +13245,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -13377,9 +13377,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.6,
+    "mark_usd": -1.66,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -16150,8 +16150,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.4501,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.4946,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -16163,7 +16163,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -16186,8 +16186,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -16199,7 +16199,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -16331,9 +16331,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.44,
+    "mark_usd": -1.5,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -19129,8 +19129,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 193.9513,
-      "mark_frac": -0.046402,
-      "mark_usd": -8.9998,
+      "mark_frac": -0.047826,
+      "mark_usd": -9.2759,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -19142,7 +19142,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -19165,8 +19165,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 193.8018,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.039,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0284,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -19178,7 +19178,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -19310,9 +19310,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -8.96,
+    "mark_usd": -9.3,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -22103,8 +22103,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -8.4104,
+      "mark_frac": -0.047826,
+      "mark_usd": -8.6685,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -22116,7 +22116,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -22139,8 +22139,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0365,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0265,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -22152,7 +22152,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -22284,9 +22284,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -8.37,
+    "mark_usd": -8.7,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -24566,7 +24566,7 @@
     ],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -26842,8 +26842,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -26855,7 +26855,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -26910,9 +26910,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.01,
+    "mark_usd": -0.0,
     "priced": 1,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -29663,8 +29663,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.9186,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.6203,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.67,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -29676,7 +29676,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -29699,8 +29699,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 33.3916,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0067,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0049,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -29712,7 +29712,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -29844,9 +29844,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.61,
+    "mark_usd": -1.67,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -32592,8 +32592,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.4501,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.4946,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -32605,7 +32605,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -32628,8 +32628,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -32641,7 +32641,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -32773,9 +32773,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.44,
+    "mark_usd": -1.5,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -35546,8 +35546,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 37.9542,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.7612,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.8152,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -35559,7 +35559,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -35582,8 +35582,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 37.7886,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0076,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0055,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -35595,7 +35595,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -35727,9 +35727,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.75,
+    "mark_usd": -1.82,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -38495,8 +38495,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.4501,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.4946,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -38508,7 +38508,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -38531,8 +38531,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -38544,7 +38544,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -38676,9 +38676,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -1.44,
+    "mark_usd": -1.5,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -41454,8 +41454,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 206.7584,
-      "mark_frac": -0.046402,
-      "mark_usd": -9.5941,
+      "mark_frac": -0.047826,
+      "mark_usd": -9.8884,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -41467,7 +41467,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -41490,8 +41490,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 206.235,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0415,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0302,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -41503,7 +41503,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -41635,9 +41635,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -9.55,
+    "mark_usd": -9.92,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -44413,8 +44413,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -8.4104,
+      "mark_frac": -0.047826,
+      "mark_usd": -8.6685,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -44426,7 +44426,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -44449,8 +44449,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0365,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0265,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -44462,7 +44462,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -44594,9 +44594,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": -8.37,
+    "mark_usd": -8.7,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -45998,7 +45998,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -47390,7 +47390,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -48787,7 +48787,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -50184,7 +50184,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -51586,7 +51586,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -52988,7 +52988,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -54390,7 +54390,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -55792,7 +55792,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -56729,7 +56729,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -57411,7 +57411,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -58677,8 +58677,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 26.5168,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.2304,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.2682,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -58690,7 +58690,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -58713,8 +58713,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 26.1719,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0053,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0038,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -58726,7 +58726,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -58744,9 +58744,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.23,
+    "mark_usd": -1.27,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -60012,8 +60012,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.4501,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.4946,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -60025,7 +60025,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -60048,8 +60048,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -60061,7 +60061,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -60079,9 +60079,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.44,
+    "mark_usd": -1.5,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -61362,8 +61362,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 30.8348,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.4308,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.4747,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -61375,7 +61375,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -61398,8 +61398,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 30.7964,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0062,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0045,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -61411,7 +61411,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -61429,9 +61429,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.42,
+    "mark_usd": -1.48,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -62712,8 +62712,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -1.4501,
+      "mark_frac": -0.047826,
+      "mark_usd": -1.4946,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -62725,7 +62725,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -62748,8 +62748,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0063,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0046,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -62761,7 +62761,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -62779,9 +62779,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -1.44,
+    "mark_usd": -1.5,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   },
@@ -64062,8 +64062,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 179.8684,
-      "mark_frac": -0.046402,
-      "mark_usd": -8.3463,
+      "mark_frac": -0.047826,
+      "mark_usd": -8.6024,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -64075,7 +64075,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -64098,8 +64098,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 179.7389,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0362,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0263,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -64111,7 +64111,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -64129,9 +64129,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -8.31,
+    "mark_usd": -8.63,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "compound"
    }
   },
@@ -65412,8 +65412,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": -0.046402,
-      "mark_usd": -8.4104,
+      "mark_frac": -0.047826,
+      "mark_usd": -8.6685,
       "entry_px": 0.02599,
       "avg": 0.025990000000000003,
       "depth": 1,
@@ -65425,7 +65425,7 @@
        ]
       ],
       "fav_bp": 2002.26,
-      "last_ts": 1797553740.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797581685.0,
       "cut_why": null,
       "book_end": null,
@@ -65448,8 +65448,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.000201,
-      "mark_usd": 0.0365,
+      "mark_frac": -0.000146,
+      "mark_usd": -0.0265,
       "entry_px": 0.005468,
       "avg": 0.005468,
       "depth": 1,
@@ -65461,7 +65461,7 @@
        ]
       ],
       "fav_bp": 357.47,
-      "last_ts": 1797553800.0,
+      "last_ts": 1797554400.0,
       "sched_end": 1797812086.2,
       "cut_why": null,
       "book_end": null,
@@ -65479,9 +65479,9 @@
      }
     ],
     "cut": [],
-    "mark_usd": -8.37,
+    "mark_usd": -8.7,
     "priced": 2,
-    "at": 1797553806.8675997,
+    "at": 1797554407.42337,
     "sizing": "fixed"
    }
   }
@@ -77583,11 +77583,11 @@
    "no_cash": 1994,
    "too_small": 27,
    "take_share": 0.0547,
-   "final": -0.2164,
+   "final": -0.2165,
    "max_dd": -0.4154,
    "day_median": -0.00196,
    "day_worst": -0.0782,
-   "day_green": 0.425,
+   "day_green": 0.417,
    "days": 127,
    "open_mean": 2.4,
    "open_median": 3.0,
@@ -88176,11 +88176,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "1041f152d7a0",
-   "pnl_taken": -0.6675,
+   "pnl_taken": -0.6678,
    "names": 98,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.7,
-   "final_wo_top": -0.3435,
+   "final_wo_top": -0.3436,
    "top_trade": 12.87,
    "open_n": 1,
    "cut_n": 2
@@ -88191,11 +88191,11 @@
    "no_cash": 2004,
    "too_small": 30,
    "take_share": 0.0486,
-   "final": -0.2203,
+   "final": -0.2204,
    "max_dd": -0.3838,
    "day_median": -0.00169,
    "day_worst": -0.0697,
-   "day_green": 0.433,
+   "day_green": 0.425,
    "days": 127,
    "open_mean": 2.2,
    "open_median": 2.0,
@@ -98474,11 +98474,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "2b37445316bc",
-   "pnl_taken": -0.7048,
+   "pnl_taken": -0.7052,
    "names": 87,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": -0.3294,
+   "final_wo_top": -0.3295,
    "top_trade": 10.22,
    "open_n": 1,
    "cut_n": 2
@@ -109137,11 +109137,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "fd48bf31e0d9",
-   "pnl_taken": 4.5603,
+   "pnl_taken": 4.5586,
    "names": 327,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.84,
-   "final_wo_top": 0.135,
+   "final_wo_top": 0.1349,
    "top_trade": 12.12,
    "open_n": 2,
    "cut_n": 3
@@ -109152,7 +109152,7 @@
    "no_cash": 1462,
    "too_small": 30,
    "take_share": 0.3022,
-   "final": 0.1577,
+   "final": 0.1576,
    "max_dd": -0.1115,
    "day_median": -0.00012,
    "day_worst": -0.0423,
@@ -119775,11 +119775,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "6c16988a3c6a",
-   "pnl_taken": 5.0462,
+   "pnl_taken": 5.0444,
    "names": 330,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": 0.1468,
+   "final_wo_top": 0.1467,
    "top_trade": 10.22,
    "open_n": 2,
    "cut_n": 3
@@ -130023,7 +130023,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "ea4549de755e",
-   "pnl_taken": 32.3194,
+   "pnl_taken": 32.3177,
    "names": 491,
    "top_sym": "SKLUSDT",
    "top_pnl": 14.6,
@@ -140291,7 +140291,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "e6b936f834c8",
-   "pnl_taken": 32.2152,
+   "pnl_taken": 32.2135,
    "names": 491,
    "top_sym": "SKLUSDT",
    "top_pnl": 13.8,
@@ -150609,7 +150609,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "5d73afbdf16d",
-   "pnl_taken": 37.4674,
+   "pnl_taken": 37.4656,
    "names": 508,
    "top_sym": "IRYSUSDT",
    "top_pnl": 83.99,
@@ -160922,7 +160922,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "5d7c17f4df9f",
-   "pnl_taken": 37.4718,
+   "pnl_taken": 37.47,
    "names": 508,
    "top_sym": "SKLUSDT",
    "top_pnl": 80.06,
@@ -170750,11 +170750,11 @@
    "no_cash": 1980,
    "too_small": 26,
    "take_share": 0.0683,
-   "final": -0.4526,
+   "final": -0.4527,
    "max_dd": -0.8259,
    "day_median": -0.00065,
    "day_worst": -0.4396,
-   "day_green": 0.484,
+   "day_green": 0.476,
    "days": 126,
    "open_mean": 3.0,
    "open_median": 3.0,
@@ -179923,11 +179923,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "34f5ab22ea4c",
-   "pnl_taken": -1.4483,
+   "pnl_taken": -1.4486,
    "names": 118,
    "top_sym": "BRUSDT",
    "top_pnl": 124.25,
-   "final_wo_top": -1.6951,
+   "final_wo_top": -1.6952,
    "top_trade": 112.04,
    "open_n": 1,
    "cut_n": 1
@@ -179940,7 +179940,7 @@
    "take_share": 0.2898,
    "final": 0.0669,
    "max_dd": -0.3297,
-   "day_median": -0.00019,
+   "day_median": -0.00022,
    "day_worst": -0.1447,
    "day_green": 0.472,
    "days": 127,
@@ -189651,11 +189651,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "f79d96af9ec8",
-   "pnl_taken": 3.2314,
+   "pnl_taken": 3.2296,
    "names": 328,
    "top_sym": "BRUSDT",
    "top_pnl": 105.63,
-   "final_wo_top": -0.0387,
+   "final_wo_top": -0.0388,
    "top_trade": 128.01,
    "open_n": 2,
    "cut_n": 3
@@ -189666,9 +189666,9 @@
    "no_cash": 1454,
    "too_small": 26,
    "take_share": 0.3126,
-   "final": 0.1537,
+   "final": 0.1536,
    "max_dd": -0.3031,
-   "day_median": -0.00017,
+   "day_median": -0.0002,
    "day_worst": -0.1164,
    "day_green": 0.48,
    "days": 127,
@@ -199339,11 +199339,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "31aa9d7f80df",
-   "pnl_taken": 4.9176,
+   "pnl_taken": 4.9158,
    "names": 337,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
-   "final_wo_top": 0.0607,
+   "final_wo_top": 0.0606,
    "top_trade": 112.04,
    "open_n": 2,
    "cut_n": 3
@@ -208702,7 +208702,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "7da837ac2e05",
-   "pnl_taken": 63.4102,
+   "pnl_taken": 63.4085,
    "names": 492,
    "top_sym": "BRUSDT",
    "top_pnl": 112.63,
@@ -218060,7 +218060,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "44ad899207fb",
-   "pnl_taken": 63.1793,
+   "pnl_taken": 63.1776,
    "names": 492,
    "top_sym": "BRUSDT",
    "top_pnl": 93.0,
@@ -218075,7 +218075,7 @@
    "no_cash": 0,
    "too_small": 3,
    "take_share": 0.9986,
-   "final": 0.1378,
+   "final": 0.1377,
    "max_dd": -0.0727,
    "day_median": -0.0,
    "day_worst": -0.02,
@@ -227493,7 +227493,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "6f888cd5353d",
-   "pnl_taken": 73.4742,
+   "pnl_taken": 73.4724,
    "names": 508,
    "top_sym": "BRUSDT",
    "top_pnl": 614.25,
@@ -236926,7 +236926,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "6f888cd5353d",
-   "pnl_taken": 73.4742,
+   "pnl_taken": 73.4724,
    "names": 508,
    "top_sym": "BRUSDT",
    "top_pnl": 539.4,
@@ -267206,7 +267206,7 @@
    "no_cash": 304,
    "too_small": 7,
    "take_share": 0.4042,
-   "final": -0.1637,
+   "final": -0.1638,
    "max_dd": -0.2158,
    "day_median": -0.00095,
    "day_worst": -0.0401,
@@ -271549,11 +271549,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "300d0bb76be9",
-   "pnl_taken": -5.5564,
+   "pnl_taken": -5.5582,
    "names": 155,
    "top_sym": "IRYSUSDT",
    "top_pnl": 44.39,
-   "final_wo_top": -0.2081,
+   "final_wo_top": -0.2082,
    "top_trade": 36.38,
    "open_n": 2,
    "cut_n": 0
@@ -271564,7 +271564,7 @@
    "no_cash": 313,
    "too_small": 4,
    "take_share": 0.3927,
-   "final": -0.1706,
+   "final": -0.1707,
    "max_dd": -0.2247,
    "day_median": -0.00102,
    "day_worst": -0.0404,
@@ -275892,7 +275892,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "c897ced15466",
-   "pnl_taken": -5.4601,
+   "pnl_taken": -5.4619,
    "names": 151,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.56,
@@ -279915,7 +279915,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "b6ca1a4fc1ce",
-   "pnl_taken": -4.7215,
+   "pnl_taken": -4.7233,
    "names": 354,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.66,
@@ -283938,7 +283938,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "e3db0d2a462c",
-   "pnl_taken": -4.7425,
+   "pnl_taken": -4.7443,
    "names": 354,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.57,
@@ -287961,7 +287961,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "34d8b7395a1e",
-   "pnl_taken": -4.6637,
+   "pnl_taken": -4.6655,
    "names": 357,
    "top_sym": "IRYSUSDT",
    "top_pnl": 253.01,
@@ -291984,7 +291984,7 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "34d8b7395a1e",
-   "pnl_taken": -4.6637,
+   "pnl_taken": -4.6655,
    "names": 357,
    "top_sym": "IRYSUSDT",
    "top_pnl": 252.73,
@@ -292077,7 +292077,7 @@
   "open": 8,
   "cut": 19
  },
- "data_end": 1797553800.0,
+ "data_end": 1797554400.0,
  "live": {
   "safe:100": {
    "positions": [
@@ -292088,8 +292088,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 24.4848,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0049,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0036,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -292101,7 +292101,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -292192,9 +292192,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.0,
+   "mark_usd": -0.0,
    "priced": 1,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "safe:100:fixed": {
@@ -292206,8 +292206,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -292219,7 +292219,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -292310,9 +292310,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.01,
+   "mark_usd": -0.0,
    "priced": 1,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "safe:1000": {
@@ -292324,8 +292324,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 36.4078,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.6894,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.7412,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -292337,7 +292337,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -292360,8 +292360,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 35.9224,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0072,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0053,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -292373,7 +292373,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -292505,9 +292505,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.68,
+   "mark_usd": -1.75,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "safe:1000:fixed": {
@@ -292519,8 +292519,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.4501,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.4946,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -292532,7 +292532,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -292555,8 +292555,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -292568,7 +292568,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -292700,9 +292700,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.44,
+   "mark_usd": -1.5,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "safe:10000": {
@@ -292714,8 +292714,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.5501,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.6032,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.6524,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -292727,7 +292727,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -292750,8 +292750,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.5042,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0069,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.005,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -292763,7 +292763,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -292895,9 +292895,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.6,
+   "mark_usd": -1.66,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "safe:10000:fixed": {
@@ -292909,8 +292909,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.4501,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.4946,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -292922,7 +292922,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -292945,8 +292945,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -292958,7 +292958,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -293090,9 +293090,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.44,
+   "mark_usd": -1.5,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "safe:100000": {
@@ -293104,8 +293104,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 193.9513,
-     "mark_frac": -0.046402,
-     "mark_usd": -8.9998,
+     "mark_frac": -0.047826,
+     "mark_usd": -9.2759,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -293117,7 +293117,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -293140,8 +293140,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 193.8018,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.039,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0284,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -293153,7 +293153,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -293285,9 +293285,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -8.96,
+   "mark_usd": -9.3,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "safe:100000:fixed": {
@@ -293299,8 +293299,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -8.4104,
+     "mark_frac": -0.047826,
+     "mark_usd": -8.6685,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -293312,7 +293312,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -293335,8 +293335,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0365,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0265,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -293348,7 +293348,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -293480,9 +293480,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -8.37,
+   "mark_usd": -8.7,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal:100": {
@@ -293568,7 +293568,7 @@
    ],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal:100:fixed": {
@@ -293580,8 +293580,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -293593,7 +293593,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -293648,9 +293648,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.01,
+   "mark_usd": -0.0,
    "priced": 1,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal:1000": {
@@ -293662,8 +293662,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.9186,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.6203,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.67,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -293675,7 +293675,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -293698,8 +293698,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 33.3916,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0067,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0049,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -293711,7 +293711,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -293843,9 +293843,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.61,
+   "mark_usd": -1.67,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal:1000:fixed": {
@@ -293857,8 +293857,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.4501,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.4946,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -293870,7 +293870,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -293893,8 +293893,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -293906,7 +293906,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -294038,9 +294038,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.44,
+   "mark_usd": -1.5,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal:10000": {
@@ -294052,8 +294052,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 37.9542,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.7612,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.8152,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -294065,7 +294065,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -294088,8 +294088,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 37.7886,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0076,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0055,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -294101,7 +294101,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -294233,9 +294233,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.75,
+   "mark_usd": -1.82,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal:10000:fixed": {
@@ -294247,8 +294247,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.4501,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.4946,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -294260,7 +294260,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -294283,8 +294283,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -294296,7 +294296,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -294428,9 +294428,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -1.44,
+   "mark_usd": -1.5,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal:100000": {
@@ -294442,8 +294442,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 206.7584,
-     "mark_frac": -0.046402,
-     "mark_usd": -9.5941,
+     "mark_frac": -0.047826,
+     "mark_usd": -9.8884,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -294455,7 +294455,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -294478,8 +294478,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 206.235,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0415,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0302,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -294491,7 +294491,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -294623,9 +294623,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -9.55,
+   "mark_usd": -9.92,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal:100000:fixed": {
@@ -294637,8 +294637,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -8.4104,
+     "mark_frac": -0.047826,
+     "mark_usd": -8.6685,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -294650,7 +294650,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -294673,8 +294673,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0365,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0265,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -294686,7 +294686,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -294818,9 +294818,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": -8.37,
+   "mark_usd": -8.7,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "aggr:100": {
@@ -294828,7 +294828,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "aggr:100:fixed": {
@@ -294836,7 +294836,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "aggr:1000": {
@@ -294844,7 +294844,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "aggr:1000:fixed": {
@@ -294852,7 +294852,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "aggr:10000": {
@@ -294860,7 +294860,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "aggr:10000:fixed": {
@@ -294868,7 +294868,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "aggr:100000": {
@@ -294876,7 +294876,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "aggr:100000:fixed": {
@@ -294884,7 +294884,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal_ai:100": {
@@ -294892,7 +294892,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal_ai:100:fixed": {
@@ -294900,7 +294900,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal_ai:1000": {
@@ -294912,8 +294912,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 26.5168,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.2304,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.2682,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -294925,7 +294925,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -294948,8 +294948,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 26.1719,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0053,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0038,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -294961,7 +294961,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -294979,9 +294979,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.23,
+   "mark_usd": -1.27,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal_ai:1000:fixed": {
@@ -294993,8 +294993,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.4501,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.4946,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -295006,7 +295006,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -295029,8 +295029,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -295042,7 +295042,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -295060,9 +295060,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.44,
+   "mark_usd": -1.5,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal_ai:10000": {
@@ -295074,8 +295074,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 30.8348,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.4308,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.4747,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -295087,7 +295087,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -295110,8 +295110,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 30.7964,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0062,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0045,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -295123,7 +295123,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -295141,9 +295141,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.42,
+   "mark_usd": -1.48,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal_ai:10000:fixed": {
@@ -295155,8 +295155,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -1.4501,
+     "mark_frac": -0.047826,
+     "mark_usd": -1.4946,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -295168,7 +295168,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -295191,8 +295191,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0063,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0046,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -295204,7 +295204,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -295222,9 +295222,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -1.44,
+   "mark_usd": -1.5,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   },
   "optimal_ai:100000": {
@@ -295236,8 +295236,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 179.8684,
-     "mark_frac": -0.046402,
-     "mark_usd": -8.3463,
+     "mark_frac": -0.047826,
+     "mark_usd": -8.6024,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -295249,7 +295249,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -295272,8 +295272,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 179.7389,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0362,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0263,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -295285,7 +295285,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -295303,9 +295303,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -8.31,
+   "mark_usd": -8.63,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "compound"
   },
   "optimal_ai:100000:fixed": {
@@ -295317,8 +295317,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": -0.046402,
-     "mark_usd": -8.4104,
+     "mark_frac": -0.047826,
+     "mark_usd": -8.6685,
      "entry_px": 0.02599,
      "avg": 0.025990000000000003,
      "depth": 1,
@@ -295330,7 +295330,7 @@
       ]
      ],
      "fav_bp": 2002.26,
-     "last_ts": 1797553740.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797581685.0,
      "cut_why": null,
      "book_end": null,
@@ -295353,8 +295353,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.000201,
-     "mark_usd": 0.0365,
+     "mark_frac": -0.000146,
+     "mark_usd": -0.0265,
      "entry_px": 0.005468,
      "avg": 0.005468,
      "depth": 1,
@@ -295366,7 +295366,7 @@
       ]
      ],
      "fav_bp": 357.47,
-     "last_ts": 1797553800.0,
+     "last_ts": 1797554400.0,
      "sched_end": 1797812086.2,
      "cut_why": null,
      "book_end": null,
@@ -295384,9 +295384,9 @@
     }
    ],
    "cut": [],
-   "mark_usd": -8.37,
+   "mark_usd": -8.7,
    "priced": 2,
-   "at": 1797553806.8675997,
+   "at": 1797554407.42337,
    "sizing": "fixed"
   }
  },
@@ -295394,15 +295394,15 @@
   "optimal_ai": {
    "why": null,
    "cut": 9,
-   "unjudged": 2,
+   "unjudged": 1,
    "closes": 3,
    "start": 1792368000.0
   }
  },
  "tail": {
-  "syms": 3,
-  "minutes": 7,
-  "dry": 4,
+  "syms": 4,
+  "minutes": 8,
+  "dry": 3,
   "span_med_h": 25.32,
   "zero_vol_tape": 0,
   "remote": {
@@ -295416,7 +295416,7 @@
    "cache_gb": 1.966
   },
   "entry_dropped": 0,
-  "marked": 6,
+  "marked": 8,
   "cut_why": {
    "книга есть, но не в окне этой позиции": 2,
    "книга кончилась раньше планового конца": 4,
@@ -295425,224 +295425,13 @@
   "closed_tail": 1883,
   "closed_all": 26159
  },
- "computed_at": "2026-12-18 00:30",
+ "computed_at": "2026-12-18 00:40",
  "watch": {
-  "at": 1797553811.3693666,
-  "prev_at": 1797552964.7335553,
+  "at": 1797554411.5637424,
+  "prev_at": 1797554111.3587012,
   "cells": 32,
-  "findings": [
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:100",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:100:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:1000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:1000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:10000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:10000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:100000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "safe:100000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal:100:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal:1000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal:1000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal:10000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal:10000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal:100000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal:100000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal_ai:1000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal_ai:1000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal_ai:10000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal_ai:10000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal_ai:100000",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   },
-   {
-    "t": 1797553811.3693666,
-    "family": "sit",
-    "cell": "optimal_ai:100000:fixed",
-    "kind": "open_late",
-    "pos": "PLAYSOUTUSDT:1797552886",
-    "sym": "PLAYSOUTUSDT",
-    "at": 1797552886.2,
-    "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-   }
-  ],
-  "n": 21,
+  "findings": [],
+  "n": 0,
   "day": {
    "n": 400,
    "by_kind": {
@@ -295651,599 +295440,599 @@
    },
    "items": [
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100",
+     "cell": "pair_safe:100:fixed",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100",
+     "cell": "pair_safe:1000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100:fixed",
+     "cell": "pair_safe:1000:fixed",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100:fixed",
+     "cell": "pair_safe:10000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:1000",
+     "cell": "pair_safe:10000:fixed",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:1000",
+     "cell": "pair_safe:100000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:1000:fixed",
+     "cell": "pair_safe:100000:fixed",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:1000:fixed",
+     "cell": "pair_optimal:100:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:10000",
+     "cell": "pair_optimal:1000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:10000",
+     "cell": "pair_optimal:1000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:10000:fixed",
+     "cell": "pair_optimal:10000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:10000:fixed",
+     "cell": "pair_optimal:10000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100000",
+     "cell": "pair_optimal:100000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100000",
+     "cell": "pair_optimal:100000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100000:fixed",
+     "cell": "pair_safe_g0:1000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g2:100000:fixed",
+     "cell": "pair_safe_g0:1000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100",
+     "cell": "pair_safe_g0:10000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100",
+     "cell": "pair_safe_g0:10000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100:fixed",
+     "cell": "pair_safe_g0:100000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100:fixed",
+     "cell": "pair_safe_g0:100000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:1000",
+     "cell": "pair_safe_g2:1000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:1000",
+     "cell": "pair_safe_g2:1000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:1000:fixed",
+     "cell": "pair_safe_g2:10000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:1000:fixed",
+     "cell": "pair_safe_g2:10000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:10000",
+     "cell": "pair_safe_g2:100000",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:10000",
+     "cell": "pair_safe_g2:100000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:10000:fixed",
+     "cell": "pair_safe_g6:100:fixed",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:10000:fixed",
+     "cell": "pair_safe_g6:1000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100000",
+     "cell": "pair_safe_g6:1000:fixed",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100000",
+     "cell": "pair_safe_g6:10000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100000:fixed",
+     "cell": "pair_safe_g6:10000:fixed",
      "kind": "open_late",
-     "pos": "EGLDUSDT:1797552000",
-     "sym": "EGLDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: EGLDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
-     "cell": "pair_aggr_g6:100000:fixed",
+     "cell": "pair_safe_g6:100000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_safe_g6:100000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g0:1000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g0:1000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g2:10000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g2:10000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g6:1000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g6:1000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g6:10000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g6:10000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100000",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
+     "family": "pair",
+     "cell": "pair_optimal_g6:100000:fixed",
+     "kind": "open_late",
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1797553874.3327491,
      "family": "pair",
      "cell": "pair_optimal_ai:100:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
      "cell": "pair_optimal_ai:1000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
      "cell": "pair_optimal_ai:1000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
      "cell": "pair_optimal_ai:10000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
      "cell": "pair_optimal_ai:10000:fixed",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
      "cell": "pair_optimal_ai:100000",
      "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
+     "pos": "PLAYSOUTUSDT:1797552886",
+     "sym": "PLAYSOUTUSDT",
+     "at": 1797552886.2,
+     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1797553630.378764,
+     "t": 1797553874.3327491,
      "family": "pair",
      "cell": "pair_optimal_ai:100000:fixed",
-     "kind": "open_late",
-     "pos": "BARDUSDT:1797552000",
-     "sym": "BARDUSDT",
-     "at": 1797552000.0,
-     "text": "открытая появилась задним числом: BARDUSDT (вход 12-18 00:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:100",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:100:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:1000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:1000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:10000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:10000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:100000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "safe:100000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal:100:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal:1000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal:1000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal:10000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal:10000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal:100000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal:100000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal_ai:1000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal_ai:1000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal_ai:10000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal_ai:10000:fixed",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal_ai:100000",
-     "kind": "open_late",
-     "pos": "PLAYSOUTUSDT:1797552886",
-     "sym": "PLAYSOUTUSDT",
-     "at": 1797552886.2,
-     "text": "открытая появилась задним числом: PLAYSOUTUSDT (вход 12-18 00:14 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1797553811.3693666,
-     "family": "sit",
-     "cell": "optimal_ai:100000:fixed",
      "kind": "open_late",
      "pos": "PLAYSOUTUSDT:1797552886",
      "sym": "PLAYSOUTUSDT",
@@ -296253,16 +296042,16 @@
    ]
   }
  },
- "secs": 9.1,
+ "secs": 8.6,
  "timing": {
-  "кэш": 1.11,
-  "решения": 0.03,
-  "реплей": 2.27,
-  "хвост и fav": 0.02,
-  "запись кэша": 0.87,
-  "касса": 2.2,
-  "журнал": 0.55,
-  "свод": 2.1
+  "кэш": 1.14,
+  "решения": 0.04,
+  "реплей": 2.18,
+  "хвост и fav": 0.01,
+  "запись кэша": 0.77,
+  "касса": 2.08,
+  "журнал": 0.52,
+  "свод": 1.87
  },
  "peak_rss_mb": 496,
  "rules": {
