@@ -1528,7 +1528,152 @@
    "exit_since": 1797152400.0,
    "close_rules": [],
    "close_since": 1797152400.0
+  },
+  {
+   "id": "m17",
+   "key": "optimal_h_m17",
+   "kind": "entry",
+   "rule": {
+    "when": [
+     {
+      "field": "burst_ratio",
+      "op": "<=",
+      "value": 0.5
+     },
+     {
+      "field": "px_4h",
+      "op": ">=",
+      "value": 0.03
+     }
+    ],
+    "W": 6,
+    "exit": "s3:t2:eq"
+   },
+   "sig": "{\"W\": 6, \"exit\": \"s3:t2:eq\", \"kind\": \"entry\", \"when\": [[\"burst_ratio\", \"<=\", 0.5], [\"px_4h\", \">=\", 0.03]]}",
+   "why": "After a 4h run-up, trade bursts have died out: buying exhaustion. Entering into a quiet top limits the move against us, so a short stop can survive.",
+   "text": null,
+   "source": "patterns:2026-10-29T11:35:51Z",
+   "gate": {
+    "trig": 358,
+    "rule_mean": 0.03297,
+    "book_mean": -0.02715,
+    "p_random_hour": 0.0,
+    "search_at": "2026-12-18T07:01:09Z"
+   },
+   "decided_at": 1797840002.9966078,
+   "born_at": 1797843600.0,
+   "status": "live",
+   "exit_rules": [
+    {
+     "when": [
+      {
+       "field": "name_floor_share",
+       "op": ">=",
+       "value": 0.4
+      }
+     ],
+     "exit": "s2:t3:eq",
+     "why": "Coins that often hit the book's floor tend to run hard against the position. A 2% equal-risk stop cuts them early, and the x3 take keeps the rare winners. This is a stricter version of the held 0.28/s3 finding.",
+     "gate": {
+      "matched": 180,
+      "mean_cell": -0.03799,
+      "mean_book": -0.17124,
+      "gain": 0.00939,
+      "p_random": 0.0,
+      "search_at": "2026-12-18T07:01:09Z"
+     }
+    },
+    {
+     "when": [
+      {
+       "field": "signal_rr",
+       "op": "<=",
+       "value": 0.79
+      },
+      {
+       "field": "name_floor_share",
+       "op": ">=",
+       "value": 0.2
+      }
+     ],
+     "exit": "s3:t3:eq",
+     "why": "Low reward/risk signals on floor-prone names: a tight equal-risk 3% stop limits the tail loss, while the x3 take keeps the upside.",
+     "gate": {
+      "matched": 360,
+      "mean_cell": 0.04217,
+      "mean_book": -0.02196,
+      "gain": 0.00904,
+      "p_random": 0.0,
+      "search_at": "2026-12-18T07:01:09Z"
+     }
+    },
+    {
+     "when": [
+      {
+       "field": "btc_dom",
+       "op": ">=",
+       "value": 58.05
+      },
+      {
+       "field": "btc_dom",
+       "op": "<=",
+       "value": 59.23
+      }
+     ],
+     "exit": "s2:t3:eq",
+     "why": "In the mid band of BTC dominance, alts trend cleanly without regime shocks. A 2% stop at equal risk held in both halves.",
+     "gate": {
+      "matched": 168,
+      "mean_cell": 0.00721,
+      "mean_book": -0.11585,
+      "gain": 0.00809,
+      "p_random": 0.0,
+      "search_at": "2026-12-18T07:01:09Z"
+     }
+    }
+   ],
+   "exit_since": 1797843600.0,
+   "close_rules": [],
+   "close_since": 1797843600.0
+  },
+  {
+   "id": "m18",
+   "key": "optimal_h_m18",
+   "kind": "skip",
+   "rule": {
+    "when": [
+     {
+      "field": "book_rules.lev",
+      "op": ">=",
+      "value": 20.0
+     },
+     {
+      "field": "price_moves_to_decision.24h_pct",
+      "op": ">=",
+      "value": 20.0
+     },
+     {
+      "field": "price_moves_to_decision.1h_pct",
+      "op": ">=",
+      "value": -2.0
+     }
+    ]
+   },
+   "sig": "{\"W\": null, \"kind\": \"skip\", \"when\": [[\"book_rules.lev\", \">=\", 20.0], [\"price_moves_to_decision.1h_pct\", \">=\", -2.0], [\"price_moves_to_decision.24h_pct\", \">=\", 20.0]]}",
+   "why": "This refines the 20x/24h rule by sparing shorts where a real 1h rollover had started (those were the winners). Without a rollover, the floor about 4% away is inside normal hourly noise of a parabolic name.",
+   "text": "Skip 20x+ shorts on names up 20% or more in 24h unless the last hour is already down at least 2%.",
+   "source": "lessons:d540ee82fa",
+   "gate": {
+    "n": 1799,
+    "matched": 107,
+    "mean_matched": -0.1623,
+    "mean_rest": 0.0353,
+    "p_random": 0.0
+   },
+   "decided_at": 1797840002.9966078,
+   "born_at": 1797843600.0,
+   "status": "live"
   }
  ],
- "updated": "2026-12-20T08:00:13Z"
+ "updated": "2026-12-21T08:00:14Z"
 }
