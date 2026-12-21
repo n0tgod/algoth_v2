@@ -2785,3 +2785,5 @@
 {"at": 1797820803.996, "role": "propose", "status": "start", "started": 1797820803.0, "ended": 1797820803.996, "dry": false, "pid": 2410909}
 {"at": 1797820804.363, "role": "propose", "status": "no-auth", "started": 1797820803.0, "ended": 1797820804.363, "dry": false, "note": "авторизации нет ни одним путём: либо claude auth login (подписка), либо ключ в /root/.anthropic/key (права 600)"}
 {"at": 1797821102.15, "role": "judge", "status": "start", "started": 1797821102.149, "ended": 1797821102.15, "dry": false, "pid": 2412347}
+{"at": 1797826629.513, "role": "judge", "status": "ok", "started": 1797821102.149, "ended": 1797826629.513, "dry": false, "note": "код возврата 0"}
+{"at": 1797826801.957, "role": "ceiling", "status": "start", "started": 1797826801.956, "ended": 1797826801.957, "dry": false, "pid": 2442616}
