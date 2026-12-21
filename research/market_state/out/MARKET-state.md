@@ -1,6 +1,6 @@
 # Состояние рынка (спека 19 §3b)
 
-Срез 2026-12-21T00:13:43Z, прогон 820.3 с, строк записано 2214 (из них докачка 0).
+Срез 2026-12-21T01:13:47Z, прогон 825.1 с, строк записано 2223 (из них докачка 0).
 
 | источник | имён получено | из | % |
 |---|---|---|---|
@@ -8,9 +8,9 @@
 | binance | 450 | 450 | 100.0 |
 | okx | 493 | 498 | 99.0 |
 
-Рынок: fng 14, fng_label Extreme Fear, btc_dom 54.18, mcap_usd 1716954544149, mcap_24h_pct -5.82, insurance_usdt 547096207, stables_usd 281105428502, trending ['ONDO', 'FET', 'BTC', 'VVV', 'DOGE', 'STRK', 'TAO', 'LINK', 'ETH', 'SUI', 'NEAR', 'GALA', 'JELLYJELLY', 'BRETT', 'BNB']
+Рынок: fng 14, fng_label Extreme Fear, btc_dom 54.12, mcap_usd 1710441016990, mcap_24h_pct -6.35, insurance_usdt 547096215, stables_usd 281106121189, trending ['BTC', 'ONDO', 'VVV', 'ZEC', 'PONS', 'PUMP', 'XRP', 'NEAR', 'ETH', 'TAO', 'FET', 'HYPE', 'SPX', 'AERO', 'UNI']
 
-Толпа в лонге сильнее всего: MELANIAUSDT 0.83, NVDAUSDT 0.82, LABUSDT 0.81, INTCUSDT 0.80, ONDOUSDT 0.80, GOOGLUSDT 0.79, SIRENUSDT 0.79, XAGUSDT 0.78, EVAAUSDT 0.78, MYXUSDT 0.78
-Толпа в шорте сильнее всего: ANTUSDT 0.25, SKYAI1USDT 0.26, HMSTRUSDT 0.27, ICNTUSDT 0.29, FIGHTUSDT 0.29, INITUSDT 0.34, IVVUSDT 0.34, XCUUSDT 0.36, PIEVERSEUSDT 0.37, ANETUSDT 0.37
+Толпа в лонге сильнее всего: MELANIAUSDT 0.83, NVDAUSDT 0.82, LABUSDT 0.82, INTCUSDT 0.80, GOOGLUSDT 0.79, ONDOUSDT 0.78, SIRENUSDT 0.78, EVAAUSDT 0.78, AKEUSDT 0.78, XAGUSDT 0.78
+Толпа в шорте сильнее всего: SKYAI1USDT 0.26, ANTUSDT 0.26, HMSTRUSDT 0.27, ICNTUSDT 0.28, FIGHTUSDT 0.29, IVVUSDT 0.34, INITUSDT 0.36, TRUSTUSDT 0.36, XCUUSDT 0.36, PIEVERSEUSDT 0.36
 
 Событий за сутки: 0.
