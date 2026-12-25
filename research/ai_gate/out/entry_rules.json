@@ -1125,9 +1125,91 @@
    "why": "A 4-hour pump that is now losing OI with no buy dominance is a squeeze that has already happened and is fading. Entering near the top limits the move against the short.",
    "exit": "s5:t3:book",
    "proposed_at": "2026-12-18T07:01:01Z"
+  },
+  {
+   "when": [
+    {
+     "field": "px_1h",
+     "op": "<=",
+     "value": -0.01
+    },
+    {
+     "field": "buy_share",
+     "op": "<=",
+     "value": 0.45
+    },
+    {
+     "field": "btc_1h",
+     "op": "<=",
+     "value": 0.002
+    }
+   ],
+   "W": 6,
+   "why": "Enter only once selling pressure has actually started: the coin is falling this hour, takers are net sellers and BTC is not ripping up. This turns 'against then for' paths into 'straight for' paths, which cuts the adverse excursion so a 5% stop survives.",
+   "exit": "s5:t3:book",
+   "proposed_at": "2026-12-25T07:01:00Z"
+  },
+  {
+   "when": [
+    {
+     "field": "crowd_bybit_shift",
+     "op": ">=",
+     "value": 0.02
+    },
+    {
+     "field": "oi_1h",
+     "op": "<=",
+     "value": -0.01
+    }
+   ],
+   "W": 6,
+   "why": "A short squeeze that has already happened: longs are crowding back in while open interest unwinds (shorts covered). With the fuel for the squeeze spent, the remaining adverse move is small and a 3% stop at equal risk fits.",
+   "exit": "s3:t3:eq",
+   "proposed_at": "2026-12-25T07:01:00Z"
+  },
+  {
+   "when": [
+    {
+     "field": "since_signal",
+     "op": ">=",
+     "value": 0.03
+    },
+    {
+     "field": "burst_ratio",
+     "op": "<=",
+     "value": 0.6
+    },
+    {
+     "field": "oi_1h",
+     "op": "<=",
+     "value": 0.0
+    }
+   ],
+   "W": 6,
+   "why": "A buying burst after the signal is exhausting itself: price is already above the signal level, trade intensity has faded and open interest is not growing. Shorting the top of the exhausted push gives a better average entry.",
+   "exit": "s0:t3:book",
+   "proposed_at": "2026-12-25T07:01:00Z"
+  },
+  {
+   "when": [
+    {
+     "field": "funding",
+     "op": ">=",
+     "value": 0.0
+    },
+    {
+     "field": "px_1h",
+     "op": "<=",
+     "value": -0.005
+    }
+   ],
+   "W": 5,
+   "why": "Funding has flipped from negative to non-negative (shorts no longer crowded and no longer paying) and the coin is starting to slip. There is less squeeze risk, so the adverse excursion is smaller.",
+   "exit": "s3:t3:book",
+   "proposed_at": "2026-12-25T07:01:00Z"
   }
  ],
- "updated": "2026-12-18T07:01:01Z",
+ "updated": "2026-12-25T07:01:00Z",
  "exit_rules": [
   {
    "when": [
@@ -1751,6 +1833,67 @@
    "exit": "s3:t3:eq",
    "why": "Low reward/risk signals on floor-prone names: a tight equal-risk 3% stop limits the tail loss, while the x3 take keeps the upside.",
    "proposed_at": "2026-12-18T07:01:01Z"
+  },
+  {
+   "when": [
+    {
+     "field": "signal_rr",
+     "op": "<=",
+     "value": 0.79
+    },
+    {
+     "field": "name_floor_share",
+     "op": ">=",
+     "value": 0.25
+    },
+    {
+     "field": "spread_bp",
+     "op": ">=",
+     "value": 5.0
+    }
+   ],
+   "exit": "s3:t3:eq",
+   "why": "Low reward/risk on a floor-prone coin with a thin book: losers run far, so a 3% stop at equal risk keeps the take-profit while cutting the tail. This refines the rule that held in both halves.",
+   "proposed_at": "2026-12-25T07:01:00Z"
+  },
+  {
+   "when": [
+    {
+     "field": "funding",
+     "op": ">=",
+     "value": 0.0
+    },
+    {
+     "field": "crowd_bybit_shift",
+     "op": "<=",
+     "value": -0.03
+    },
+    {
+     "field": "name_floor_share",
+     "op": ">=",
+     "value": 0.2
+    }
+   ],
+   "exit": "s2:t3:eq",
+   "why": "Non-negative funding while the crowd shifts toward shorts, on a floor-prone name: squeeze risk is building, so a short stop cuts the squeeze early.",
+   "proposed_at": "2026-12-25T07:01:00Z"
+  },
+  {
+   "when": [
+    {
+     "field": "px_168h",
+     "op": ">=",
+     "value": 0.345
+    },
+    {
+     "field": "spread_bp",
+     "op": "<=",
+     "value": 4.5
+    }
+   ],
+   "exit": "s0:t3:book",
+   "why": "A coin up strongly over the week with a liquid book tends to revert in a large, sustained move, so let the take run to ×3.",
+   "proposed_at": "2026-12-25T07:01:00Z"
   }
  ],
  "close_rules": [
@@ -2134,6 +2277,50 @@
    "H": 5,
    "why": "The crowd flips short while BTC rallies, which sets up a squeeze. On a floor-prone name, close early.",
    "proposed_at": "2026-12-18T07:01:01Z"
+  },
+  {
+   "when": [
+    {
+     "field": "name_floor_share",
+     "op": ">=",
+     "value": 0.3
+    },
+    {
+     "field": "btc_1h",
+     "op": ">=",
+     "value": 0.004
+    },
+    {
+     "field": "buy_share",
+     "op": ">=",
+     "value": 0.57
+    }
+   ],
+   "H": 4,
+   "why": "BTC turning up together with taker buying on a floor-prone name early in the trade: the reason for the short breaks, so close before the floor is hit.",
+   "proposed_at": "2026-12-25T07:01:00Z"
+  },
+  {
+   "when": [
+    {
+     "field": "oi_1h",
+     "op": ">=",
+     "value": 0.04
+    },
+    {
+     "field": "buy_share",
+     "op": ">=",
+     "value": 0.6
+    },
+    {
+     "field": "btc_4h",
+     "op": ">=",
+     "value": 0.008
+    }
+   ],
+   "H": 5,
+   "why": "Open interest rebuilding on aggressive buying with BTC trending up: new longs are entering, which signals a squeeze, so close early.",
+   "proposed_at": "2026-12-25T07:01:00Z"
   }
  ]
 }
