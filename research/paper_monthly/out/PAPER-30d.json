@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-24 06:06 UTC",
+ "run_at": "2026-12-25 06:05 UTC",
  "rules": 1,
  "k": 14,
  "h": 30,
  "width": 0.1,
  "cost_bp": 11.0,
- "decisions": 144,
- "resolutions": 116,
+ "decisions": 145,
+ "resolutions": 117,
  "summary": {
   "ahead": {
    "tranches": 2,
@@ -27,20 +27,20 @@
    "coverage_median": 0.965
   },
   "backfilled": {
-   "tranches": 114,
+   "tranches": 115,
    "from": "2026-08-01",
-   "to": "2026-11-24",
-   "gross_mean_bp": 141.5,
-   "net_mean_bp": 104.9,
-   "net_median_bp": 150.0,
-   "net_pos_share": 0.623,
-   "t_naive": 2.18,
-   "t_nw": 1.28,
+   "to": "2026-11-25",
+   "gross_mean_bp": 148.8,
+   "net_mean_bp": 113.3,
+   "net_median_bp": 150.2,
+   "net_pos_share": 0.626,
+   "t_naive": 2.33,
+   "t_nw": 1.36,
    "independent": 4,
    "t_independent": -0.44,
    "net_mean_independent_bp": -195.0,
-   "funding_mean_bp": 25.7,
-   "truncated_legs_total": 8356,
+   "funding_mean_bp": 24.5,
+   "truncated_legs_total": 8436,
    "elapsed_median": 0.0752,
    "coverage_median": 0.965
   }
