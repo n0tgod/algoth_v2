@@ -1,10 +1,10 @@
 {
  "meta": {
-  "at": "2026-12-24 02:45 UTC",
-  "legs": 354447,
-  "record_days": 138,
+  "at": "2026-12-25 02:45 UTC",
+  "legs": 355400,
+  "record_days": 140,
   "legs_by_target": {
-   "fwd_4h": 4093964
+   "fwd_4h": 4118858
   },
   "declared": [],
   "retired": []
@@ -19,25 +19,25 @@
    "control": 20,
    "control_active": 2
   },
-  "eff_n": 1.69,
-  "mean_r": 0.1868,
+  "eff_n": 1.54,
+  "mean_r": 0.3011,
   "days": 22,
-  "record_days": 138,
+  "record_days": 140,
   "verdict": "вердикта нет: отобранных книг в пуле ещё нет — фабрика судится ПАРНЫМ сравнением полос, и одной полосой оно не считается",
   "available": 1296,
   "available_declared": 1296,
-  "sheet": "fwd_4h — строк 1674, листов из 24: 24, порядок в σ есть, квантильные концы есть",
+  "sheet": "fwd_4h — строк 1670, листов из 24: 24, порядок в σ есть, квантильные концы есть",
   "blocked": {},
-  "null_median": -208.61641483203206
+  "null_median": -157.9278377193035
  },
- "null_median": -208.61641483203206,
+ "null_median": -157.9278377193035,
  "pending": null,
  "pending_why": "в заявке нет правила",
  "sheet_caps": {
   "path": "/root/algoth_v2/research/s8_loop/out/model_sit/sheets.jsonl",
   "targets": {
    "fwd_4h": {
-    "rows": 1674,
+    "rows": 1670,
     "z": true,
     "q": true
    }
@@ -46,24 +46,23 @@
   "recent": {
    "fwd_4h": 24
   },
-  "at": 1798048875.4,
-  "hour": "2026-12-23-16",
+  "at": 1798165175.7,
+  "hour": "2026-12-25-01",
   "why": null
  },
  "blocked": {},
  "candidates": {
   "h4_r_f30_w10_gs_rrlo_se_b0_a0": {
    "lane": "control",
-   "trades": 2494,
-   "net": 433.68163411192256,
+   "trades": 2438,
+   "net": 719.3608508102284,
    "daily": {
-    "20790": -37.80877192982455,
-    "20791": 37.15416666666666,
-    "20792": 28.81801801801801,
-    "20793": 24.664423076923075,
-    "20794": -27.159558823529423,
-    "20795": 81.45497076023393,
-    "20796": -46.98487394957988,
+    "20791": 128.38787878787883,
+    "20792": 14.585815602836885,
+    "20793": -19.42499999999999,
+    "20794": -12.078571428571392,
+    "20795": 86.92662721893491,
+    "20796": -58.53613445378156,
     "20797": 87.55825242718444,
     "20798": 169.6832061068702,
     "20799": -67.89999999999998,
@@ -78,368 +77,369 @@
     "20808": 19.212154696132576,
     "20809": 12.573737373737371,
     "20810": 6.280158730158725,
-    "20811": -183.49411764705886
+    "20811": -2.697142857142868,
+    "20812": 25.160000000000004
    },
    "last": [
     {
-     "at": 1798035281.5,
-     "exit": 1798036260,
-     "sym": "MSTUUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": -485.7,
-     "why": "стоп"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798084380,
-     "sym": "RVNUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": -417.8,
-     "why": "срок"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798041540,
-     "sym": "HOMEUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 718.2,
-     "why": "цель"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798054200,
-     "sym": "10000NEXUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 149.3,
-     "why": "цель"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798039260,
-     "sym": "BTWUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 384.2,
-     "why": "цель"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798042080,
-     "sym": "MOVRUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 288.0,
-     "why": "цель"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798044000,
-     "sym": "MSTUUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 328.6,
-     "why": "цель"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798047960,
-     "sym": "MOVRUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": 858.1,
-     "why": "цель"
-    },
-    {
-     "at": 1798038831.4,
-     "exit": 1798064220,
-     "sym": "INITUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": 639.5,
-     "why": "цель"
-    },
-    {
-     "at": 1798039896.7,
-     "exit": 1798047360,
-     "sym": "BTWUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": -558.6,
-     "why": "стоп"
-    },
-    {
-     "at": 1798039896.7,
-     "exit": 1798046760,
-     "sym": "RIVERUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 480.6,
-     "why": "цель"
-    },
-    {
-     "at": 1798039896.7,
-     "exit": 1798074120,
-     "sym": "DIAUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": -1177.9,
-     "why": "стоп"
-    },
-    {
-     "at": 1798041158.9,
-     "exit": 1798049520,
-     "sym": "ILMNUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 72.1,
-     "why": "цель"
-    },
-    {
-     "at": 1798041158.9,
-     "exit": 1798075800,
-     "sym": "MINIMAXUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": 452.3,
-     "why": "цель"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798044240,
-     "sym": "MOVRUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 284.0,
-     "why": "цель"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798047720,
-     "sym": "ANDDUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": -379.8,
-     "why": "стоп"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798046820,
-     "sym": "TACUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": -702.1,
-     "why": "стоп"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798043040,
-     "sym": "ANTAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 428.8,
-     "why": "цель"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798062780,
-     "sym": "OUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": -700.3,
-     "why": "стоп"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798074840,
-     "sym": "MINIMAXUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": -268.6,
-     "why": "стоп"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798043040,
+     "at": 1798128751.1,
+     "exit": 1798166520,
      "sym": "ANTAUSDT",
      "side": "short",
      "arm": "nn",
-     "net_bp": 492.4,
-     "why": "цель"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798059480,
-     "sym": "OUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": -516.4,
-     "why": "стоп"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798082760,
-     "sym": "HOMEUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": 469.6,
+     "net_bp": 256.1,
      "why": "срок"
     },
     {
-     "at": 1798042389.2,
-     "exit": 1798083600,
-     "sym": "MSTRUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": 229.9,
-     "why": "срок"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798047960,
-     "sym": "NVDUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": 319.0,
-     "why": "цель"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798052100,
-     "sym": "RIVERUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -506.4,
-     "why": "стоп"
-    },
-    {
-     "at": 1798042389.2,
-     "exit": 1798054440,
+     "at": 1798128751.1,
+     "exit": 1798134000,
      "sym": "ZCSHUSDT",
      "side": "long",
      "arm": "nn",
-     "net_bp": 424.3,
+     "net_bp": 216.9,
      "why": "цель"
     },
     {
-     "at": 1798042389.2,
-     "exit": 1798057020,
+     "at": 1798128751.1,
+     "exit": 1798169580,
      "sym": "MSTUUSDT",
      "side": "long",
      "arm": "nn",
-     "net_bp": 531.9,
-     "why": "цель"
+     "net_bp": 7.0,
+     "why": "срок"
     },
     {
-     "at": 1798043533.0,
-     "exit": 1798046040,
-     "sym": "ANTAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": -624.6,
-     "why": "стоп"
-    },
-    {
-     "at": 1798043533.0,
-     "exit": 1798080720,
-     "sym": "ANTAUSDT",
-     "side": "short",
+     "at": 1798128751.1,
+     "exit": 1798169940,
+     "sym": "PEAQUSDT",
+     "side": "long",
      "arm": "nn",
-     "net_bp": 353.9,
+     "net_bp": 104.7,
      "why": "срок"
     },
     {
-     "at": 1798048875.4,
-     "exit": 1798061280,
-     "sym": "ANDDUSDT",
+     "at": 1798128751.1,
+     "exit": 1798168680,
+     "sym": "FTNTUSDT",
      "side": "long",
-     "arm": "gbm",
-     "net_bp": -379.5,
-     "why": "стоп"
-    },
-    {
-     "at": 1798048875.4,
-     "exit": 1798078560,
-     "sym": "ANTAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 572.0,
-     "why": "цель"
-    },
-    {
-     "at": 1798048875.4,
-     "exit": 1798067160,
-     "sym": "BSBUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": -798.6,
-     "why": "стоп"
-    },
-    {
-     "at": 1798048875.4,
-     "exit": 1798082760,
-     "sym": "HOMEUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": -680.3,
+     "arm": "nn",
+     "net_bp": -72.7,
      "why": "срок"
     },
     {
-     "at": 1798048875.4,
-     "exit": 1798051500,
-     "sym": "CRMLUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 318.3,
+     "at": 1798128751.1,
+     "exit": 1798169040,
+     "sym": "IRENUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": -183.8,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798143240,
+     "sym": "MARSCOINUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": -460.9,
+     "why": "стоп"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798170720,
+     "sym": "STONKUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 36.0,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798169880,
+     "sym": "NVDUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 164.8,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798152900,
+     "sym": "UAIUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 282.6,
      "why": "цель"
     },
     {
-     "at": 1798048875.4,
-     "exit": 1798059240,
+     "at": 1798132657.5,
+     "exit": 1798169880,
      "sym": "NVDUSDT",
      "side": "long",
      "arm": "gbm",
-     "net_bp": -248.2,
-     "why": "стоп"
+     "net_bp": 92.8,
+     "why": "срок"
     },
     {
-     "at": 1798048875.4,
-     "exit": 1798067580,
-     "sym": "ANTUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 226.6,
-     "why": "цель"
-    },
-    {
-     "at": 1798048875.4,
-     "exit": 1798049100,
+     "at": 1798132657.5,
+     "exit": 1798168740,
      "sym": "GPROUSDT",
-     "side": "long",
+     "side": "short",
      "arm": "gbm",
-     "net_bp": 123.1,
-     "why": "цель"
+     "net_bp": -127.1,
+     "why": "срок"
     },
     {
-     "at": 1798048875.4,
-     "exit": 1798053540,
-     "sym": "CAPUSDT",
+     "at": 1798132657.5,
+     "exit": 1798134840,
+     "sym": "BTWUSDT",
      "side": "short",
-     "arm": "nn",
-     "net_bp": -675.2,
+     "arm": "gbm",
+     "net_bp": -557.5,
      "why": "стоп"
     },
     {
-     "at": 1798048875.4,
-     "exit": 1798059240,
-     "sym": "NVDUSDT",
+     "at": 1798132657.5,
+     "exit": 1798153440,
+     "sym": "XOMUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 33.9,
+     "why": "цель"
+    },
+    {
+     "at": 1798132657.5,
+     "exit": 1798168740,
+     "sym": "GPROUSDT",
      "side": "short",
      "arm": "nn",
-     "net_bp": 222.3,
+     "net_bp": -127.1,
+     "why": "срок"
+    },
+    {
+     "at": 1798136096.4,
+     "exit": 1798146300,
+     "sym": "BTWUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 571.4,
      "why": "цель"
+    },
+    {
+     "at": 1798136096.4,
+     "exit": 1798146360,
+     "sym": "GALAUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": -637.4,
+     "why": "стоп"
+    },
+    {
+     "at": 1798136096.4,
+     "exit": 1798167840,
+     "sym": "CHIPUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": -128.3,
+     "why": "срок"
+    },
+    {
+     "at": 1798136096.4,
+     "exit": 1798168680,
+     "sym": "FTNTUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": -10.0,
+     "why": "срок"
+    },
+    {
+     "at": 1798136096.4,
+     "exit": 1798156500,
+     "sym": "CIBRUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 112.6,
+     "why": "цель"
+    },
+    {
+     "at": 1798143361.8,
+     "exit": 1798151160,
+     "sym": "FETUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 200.1,
+     "why": "цель"
+    },
+    {
+     "at": 1798147026.9,
+     "exit": 1798162200,
+     "sym": "BTWUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": -554.2,
+     "why": "стоп"
+    },
+    {
+     "at": 1798147026.9,
+     "exit": 1798156980,
+     "sym": "GALAUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 446.8,
+     "why": "цель"
+    },
+    {
+     "at": 1798147026.9,
+     "exit": 1798157820,
+     "sym": "DIAUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": -442.4,
+     "why": "стоп"
+    },
+    {
+     "at": 1798150615.5,
+     "exit": 1798163460,
+     "sym": "SKYAI1USDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 484.7,
+     "why": "цель"
+    },
+    {
+     "at": 1798154214.6,
+     "exit": 1798170540,
+     "sym": "SNXXUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": -49.0,
+     "why": "срок"
+    },
+    {
+     "at": 1798154214.6,
+     "exit": 1798158660,
+     "sym": "GWEIUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": -598.1,
+     "why": "стоп"
+    },
+    {
+     "at": 1798154214.6,
+     "exit": 1798170840,
+     "sym": "ZCSHUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 157.4,
+     "why": "срок"
+    },
+    {
+     "at": 1798154214.6,
+     "exit": 1798170540,
+     "sym": "SOXLUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": -59.9,
+     "why": "срок"
+    },
+    {
+     "at": 1798157797.0,
+     "exit": 1798168680,
+     "sym": "GALAUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 363.2,
+     "why": "срок"
+    },
+    {
+     "at": 1798157797.0,
+     "exit": 1798157940,
+     "sym": "DIAUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 255.0,
+     "why": "цель"
+    },
+    {
+     "at": 1798157797.0,
+     "exit": 1798165740,
+     "sym": "BTWUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": 810.3,
+     "why": "цель"
+    },
+    {
+     "at": 1798157797.0,
+     "exit": 1798171080,
+     "sym": "USUALUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": -626.6,
+     "why": "срок"
+    },
+    {
+     "at": 1798157797.0,
+     "exit": 1798161000,
+     "sym": "CIBRUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": -156.9,
+     "why": "срок"
+    },
+    {
+     "at": 1798161385.2,
+     "exit": 1798170180,
+     "sym": "POWRUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 160.9,
+     "why": "срок"
+    },
+    {
+     "at": 1798161385.2,
+     "exit": 1798166700,
+     "sym": "1000TOSHIUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 205.4,
+     "why": "срок"
+    },
+    {
+     "at": 1798161385.2,
+     "exit": 1798170180,
+     "sym": "POWRUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": 160.9,
+     "why": "срок"
+    },
+    {
+     "at": 1798161385.2,
+     "exit": 1798168320,
+     "sym": "NTSKUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": -58.3,
+     "why": "срок"
+    },
+    {
+     "at": 1798165175.7,
+     "exit": 1798167120,
+     "sym": "B3USDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": -555.3,
+     "why": "стоп"
+    },
+    {
+     "at": 1798165175.7,
+     "exit": 1798167300,
+     "sym": "BATUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 141.7,
+     "why": "срок"
     }
    ],
    "declared_at": 1795923301.8412921,
@@ -458,13 +458,12 @@
   },
   "h4_z_f30_w3_gs_rr0_sv_b0_a0": {
    "lane": "control",
-   "trades": 653,
-   "net": -1062.934774860619,
+   "trades": 634,
+   "net": 22.39874695258961,
    "daily": {
-    "20790": -484.5795374273671,
-    "20791": -116.93994424005007,
-    "20792": -331.67757373987956,
-    "20793": -14.951451700696031,
+    "20791": -54.81575864023923,
+    "20792": -169.439786213974,
+    "20793": -15.382969659774831,
     "20794": 76.21063405227527,
     "20795": 292.4120959188134,
     "20796": -244.99368051421743,
@@ -482,243 +481,10 @@
     "20808": 85.74315959798543,
     "20809": 83.4741369702302,
     "20810": -525.809268295629,
-    "20811": 327.43809491933865
+    "20811": 560.6330707933638,
+    "20812": 143.62855334517877
    },
    "last": [
-    {
-     "at": 1797955432.6,
-     "exit": 1797972840,
-     "sym": "HOMEUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": 1971.3,
-     "why": "цель"
-    },
-    {
-     "at": 1797955432.6,
-     "exit": 1797965280,
-     "sym": "NESAUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": 979.8,
-     "why": "цель"
-    },
-    {
-     "at": 1797959917.2,
-     "exit": 1798037160,
-     "sym": "UNHUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": -78.5,
-     "why": "стоп"
-    },
-    {
-     "at": 1797966945.9,
-     "exit": 1798053300,
-     "sym": "CLSKUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 217.7,
-     "why": "срок"
-    },
-    {
-     "at": 1797966945.9,
-     "exit": 1797992940,
-     "sym": "SOXLUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -492.1,
-     "why": "стоп"
-    },
-    {
-     "at": 1797970489.0,
-     "exit": 1797979980,
-     "sym": "INITUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": -1128.3,
-     "why": "стоп"
-    },
-    {
-     "at": 1797973955.4,
-     "exit": 1797978900,
-     "sym": "FNUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": -173.9,
-     "why": "стоп"
-    },
-    {
-     "at": 1797973955.4,
-     "exit": 1798002420,
-     "sym": "SKYAI1USDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -1148.1,
-     "why": "стоп"
-    },
-    {
-     "at": 1797973955.4,
-     "exit": 1798037400,
-     "sym": "FNUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -269.8,
-     "why": "стоп"
-    },
-    {
-     "at": 1797981215.2,
-     "exit": 1797997680,
-     "sym": "ILMNUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": -113.8,
-     "why": "стоп"
-    },
-    {
-     "at": 1797981215.2,
-     "exit": 1797985920,
-     "sym": "MEMEUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 281.5,
-     "why": "цель"
-    },
-    {
-     "at": 1797981215.2,
-     "exit": 1797984480,
-     "sym": "INITUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": 542.0,
-     "why": "цель"
-    },
-    {
-     "at": 1797984832.2,
-     "exit": 1798059240,
-     "sym": "SQQQUSDT",
-     "side": "short",
-     "arm": "nn",
-     "net_bp": 265.2,
-     "why": "цель"
-    },
-    {
-     "at": 1797988463.0,
-     "exit": 1797991980,
-     "sym": "BOBAUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 135.1,
-     "why": "цель"
-    },
-    {
-     "at": 1797988463.0,
-     "exit": 1798010100,
-     "sym": "MIRAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 460.0,
-     "why": "цель"
-    },
-    {
-     "at": 1797988463.0,
-     "exit": 1798035720,
-     "sym": "DATAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 414.1,
-     "why": "цель"
-    },
-    {
-     "at": 1797992189.6,
-     "exit": 1798064940,
-     "sym": "MVLLUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 678.0,
-     "why": "цель"
-    },
-    {
-     "at": 1797996102.3,
-     "exit": 1798009440,
-     "sym": "HEIUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -743.4,
-     "why": "стоп"
-    },
-    {
-     "at": 1797999450.6,
-     "exit": 1798042140,
-     "sym": "AGPUUSDT",
-     "side": "long",
-     "arm": "gbm",
-     "net_bp": 212.9,
-     "why": "цель"
-    },
-    {
-     "at": 1798002993.8,
-     "exit": 1798009440,
-     "sym": "MOVRUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -386.6,
-     "why": "стоп"
-    },
-    {
-     "at": 1798010351.3,
-     "exit": 1798011840,
-     "sym": "DIAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 884.0,
-     "why": "цель"
-    },
-    {
-     "at": 1798010351.3,
-     "exit": 1798015500,
-     "sym": "DIAUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -2695.7,
-     "why": "стоп"
-    },
-    {
-     "at": 1798010351.3,
-     "exit": 1798012500,
-     "sym": "TBTUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": -301.1,
-     "why": "стоп"
-    },
-    {
-     "at": 1798013685.7,
-     "exit": 1798014900,
-     "sym": "DIAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": 903.6,
-     "why": "цель"
-    },
-    {
-     "at": 1798013685.7,
-     "exit": 1798059300,
-     "sym": "SOXLUSDT",
-     "side": "long",
-     "arm": "nn",
-     "net_bp": 599.2,
-     "why": "цель"
-    },
-    {
-     "at": 1798017301.5,
-     "exit": 1798020480,
-     "sym": "DIAUSDT",
-     "side": "short",
-     "arm": "gbm",
-     "net_bp": -990.3,
-     "why": "стоп"
-    },
     {
      "at": 1798017301.5,
      "exit": 1798022340,
@@ -739,11 +505,11 @@
     },
     {
      "at": 1798024605.9,
-     "exit": 1798083420,
+     "exit": 1798110960,
      "sym": "MEMEUSDT",
      "side": "short",
      "arm": "gbm",
-     "net_bp": -117.4,
+     "net_bp": -215.7,
      "why": "срок"
     },
     {
@@ -757,11 +523,11 @@
     },
     {
      "at": 1798038831.4,
-     "exit": 1798084380,
+     "exit": 1798125180,
      "sym": "RVNUSDT",
      "side": "short",
      "arm": "gbm",
-     "net_bp": -417.8,
+     "net_bp": 5.9,
      "why": "срок"
     },
     {
@@ -811,12 +577,12 @@
     },
     {
      "at": 1798042389.2,
-     "exit": 1798082760,
+     "exit": 1798099740,
      "sym": "HOMEUSDT",
      "side": "short",
      "arm": "nn",
-     "net_bp": 469.6,
-     "why": "срок"
+     "net_bp": 965.8,
+     "why": "цель"
     },
     {
      "at": 1798048875.4,
@@ -844,6 +610,240 @@
      "arm": "nn",
      "net_bp": 425.8,
      "why": "цель"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798098660,
+     "sym": "FLYUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 99.6,
+     "why": "цель"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798156860,
+     "sym": "1000TOSHIUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 725.9,
+     "why": "цель"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798089840,
+     "sym": "CSOPSKHYNIX2LUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 194.8,
+     "why": "цель"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798089900,
+     "sym": "BMNUUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 131.1,
+     "why": "цель"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798103700,
+     "sym": "HEIUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 1766.3,
+     "why": "цель"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798106340,
+     "sym": "MOVRUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": -235.4,
+     "why": "срок"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798096980,
+     "sym": "1000TOSHIUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": 459.6,
+     "why": "цель"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798114140,
+     "sym": "GPROUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": -909.4,
+     "why": "стоп"
+    },
+    {
+     "at": 1798086139.8,
+     "exit": 1798106940,
+     "sym": "MEWUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 185.3,
+     "why": "цель"
+    },
+    {
+     "at": 1798092279.6,
+     "exit": 1798167300,
+     "sym": "BBUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 318.9,
+     "why": "срок"
+    },
+    {
+     "at": 1798092279.6,
+     "exit": 1798105980,
+     "sym": "1000000BABYDOGEUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 165.3,
+     "why": "цель"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798167240,
+     "sym": "BABYUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 384.0,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798171260,
+     "sym": "XCNUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": -412.7,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798166520,
+     "sym": "BELUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": -163.6,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798169280,
+     "sym": "USDBRLUSDT",
+     "side": "long",
+     "arm": "gbm",
+     "net_bp": 5.7,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798167240,
+     "sym": "BABYUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": 384.0,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798143900,
+     "sym": "BTWUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": -702.4,
+     "why": "стоп"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798168320,
+     "sym": "NTSKUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": 33.8,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798170720,
+     "sym": "STONKUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 36.0,
+     "why": "срок"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798142460,
+     "sym": "NIULAIUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": -493.2,
+     "why": "стоп"
+    },
+    {
+     "at": 1798128751.1,
+     "exit": 1798169580,
+     "sym": "MSTUUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 7.0,
+     "why": "срок"
+    },
+    {
+     "at": 1798143361.8,
+     "exit": 1798153440,
+     "sym": "CSOPSKHYNIX2LUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 120.9,
+     "why": "цель"
+    },
+    {
+     "at": 1798147026.9,
+     "exit": 1798167720,
+     "sym": "BTWUSDT",
+     "side": "short",
+     "arm": "nn",
+     "net_bp": 612.2,
+     "why": "срок"
+    },
+    {
+     "at": 1798154214.6,
+     "exit": 1798170840,
+     "sym": "ZCSHUSDT",
+     "side": "long",
+     "arm": "nn",
+     "net_bp": 157.4,
+     "why": "срок"
+    },
+    {
+     "at": 1798157797.0,
+     "exit": 1798158060,
+     "sym": "POWRUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 153.5,
+     "why": "цель"
+    },
+    {
+     "at": 1798161385.2,
+     "exit": 1798170180,
+     "sym": "POWRUSDT",
+     "side": "short",
+     "arm": "gbm",
+     "net_bp": 160.9,
+     "why": "срок"
     }
    ],
    "declared_at": 1797740402.2851543,
