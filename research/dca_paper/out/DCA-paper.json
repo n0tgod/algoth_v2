@@ -2389,8 +2389,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 25.1471,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0095,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0146,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -2402,7 +2402,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -2425,8 +2425,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 25.1471,
-      "mark_frac": 0.006725,
-      "mark_usd": 0.1691,
+      "mark_frac": 0.007025,
+      "mark_usd": 0.1767,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -2438,7 +2438,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -2461,8 +2461,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 25.1471,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0315,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0049,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -2474,7 +2474,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -2565,9 +2565,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.21,
+    "mark_usd": 0.19,
     "priced": 3,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -4813,8 +4813,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -4826,7 +4826,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -4849,8 +4849,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.006725,
-      "mark_usd": 0.2102,
+      "mark_frac": 0.007025,
+      "mark_usd": 0.2195,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -4862,7 +4862,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -4953,9 +4953,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.22,
+    "mark_usd": 0.24,
     "priced": 2,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -7881,8 +7881,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 36.1475,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0137,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.021,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -7894,7 +7894,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -7917,8 +7917,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 36.1037,
-      "mark_frac": 0.006725,
-      "mark_usd": 0.2428,
+      "mark_frac": 0.007025,
+      "mark_usd": 0.2536,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -7930,7 +7930,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -7953,8 +7953,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 36.1037,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0453,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.007,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -7966,7 +7966,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -7976,6 +7976,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 36.1037,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0108,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -8139,9 +8175,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.3,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.26,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -11067,8 +11103,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -11080,7 +11116,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -11103,8 +11139,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.006725,
-      "mark_usd": 0.2102,
+      "mark_frac": 0.007025,
+      "mark_usd": 0.2195,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -11116,7 +11152,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -11139,8 +11175,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0392,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.006,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -11152,7 +11188,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -11162,6 +11198,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0094,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -11325,9 +11397,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.26,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.22,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -14293,8 +14365,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.5259,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0131,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0201,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -14306,7 +14378,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -14329,8 +14401,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.5216,
-      "mark_frac": 0.006725,
-      "mark_usd": 0.2322,
+      "mark_frac": 0.007025,
+      "mark_usd": 0.2425,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -14342,7 +14414,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -14365,8 +14437,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.5216,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0433,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0067,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -14378,7 +14450,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -14388,6 +14460,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 34.5216,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0103,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -14551,9 +14659,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.29,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.25,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -17519,8 +17627,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -17532,7 +17640,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -17555,8 +17663,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.006725,
-      "mark_usd": 0.2102,
+      "mark_frac": 0.007025,
+      "mark_usd": 0.2195,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -17568,7 +17676,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -17591,8 +17699,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0392,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.006,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -17604,7 +17712,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -17614,6 +17722,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0094,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -17777,9 +17921,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.26,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.22,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -20770,8 +20914,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 193.8725,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0735,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.1128,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -20783,7 +20927,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -20806,8 +20950,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 193.8588,
-      "mark_frac": 0.006725,
-      "mark_usd": 1.3038,
+      "mark_frac": 0.007025,
+      "mark_usd": 1.3619,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -20819,7 +20963,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -20842,8 +20986,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 193.8588,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.2431,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0374,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -20855,7 +20999,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -20865,6 +21009,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 193.8588,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.058,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -21028,9 +21208,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 1.62,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 1.38,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -24016,8 +24196,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0688,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.1054,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -24029,7 +24209,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -24052,8 +24232,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.006725,
-      "mark_usd": 1.219,
+      "mark_frac": 0.007025,
+      "mark_usd": 1.2733,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -24065,7 +24245,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -24088,8 +24268,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.2273,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.035,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -24101,7 +24281,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -24111,6 +24291,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 181.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0543,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -24274,9 +24490,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 1.52,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 1.29,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -26577,8 +26793,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 10.9691,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.1622,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.1694,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -26590,7 +26806,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -26732,9 +26948,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.16,
+    "mark_usd": 0.17,
     "priced": 1,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -29075,8 +29291,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -29088,7 +29304,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -29143,9 +29359,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.01,
+    "mark_usd": 0.02,
     "priced": 1,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -32096,8 +32312,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.4601,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0131,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.02,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -32109,7 +32325,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -32132,8 +32348,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 34.3692,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.5082,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.5309,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -32145,7 +32361,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -32168,8 +32384,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 34.3692,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0431,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0066,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -32181,7 +32397,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -32191,6 +32407,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 34.3692,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0103,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -32359,9 +32611,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.56,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.53,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -35307,8 +35559,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -35320,7 +35572,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -35343,8 +35595,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 31.25,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.4621,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.4827,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -35356,7 +35608,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -35379,8 +35631,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0392,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.006,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -35392,7 +35644,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -35402,6 +35654,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0094,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -35570,9 +35858,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.51,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.49,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -38543,8 +38831,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 37.9095,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0144,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0221,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -38556,7 +38844,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -38579,8 +38867,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 37.8992,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.5604,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.5854,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -38592,7 +38880,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -38615,8 +38903,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 37.8992,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0475,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0073,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -38628,7 +38916,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -38638,6 +38926,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 37.8992,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0113,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -38806,9 +39130,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.62,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.59,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -41774,8 +42098,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -41787,7 +42111,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -41810,8 +42134,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 31.25,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.4621,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.4827,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -41823,7 +42147,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -41846,8 +42170,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0392,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.006,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -41859,7 +42183,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -41869,6 +42193,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0094,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -42037,9 +42397,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 0.51,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.49,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -45015,8 +45375,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 206.6177,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0784,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.1202,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -45028,7 +45388,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -45051,8 +45411,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 206.5852,
-      "mark_frac": 0.014787,
-      "mark_usd": 3.0548,
+      "mark_frac": 0.015446,
+      "mark_usd": 3.191,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -45064,7 +45424,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -45087,8 +45447,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 206.5852,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.2591,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0399,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -45100,7 +45460,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -45110,6 +45470,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 206.5852,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0619,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -45278,9 +45674,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 3.39,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 3.21,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -48256,8 +48652,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0688,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.1054,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -48269,7 +48665,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -48292,8 +48688,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 181.25,
-      "mark_frac": 0.014787,
-      "mark_usd": 2.6802,
+      "mark_frac": 0.015446,
+      "mark_usd": 2.7996,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -48305,7 +48701,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -48328,8 +48724,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.2273,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.035,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -48341,7 +48737,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -48351,6 +48747,42 @@
        "liq_px": 0.0,
        "floor_px": 0.2073,
        "term_ts": 1798557443.7,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 181.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0543,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
        "depth": 1,
        "side": "long",
        "floor_frac": 0.1
@@ -48519,9 +48951,9 @@
       "state": "cut"
      }
     ],
-    "mark_usd": 2.98,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 2.82,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -50073,7 +50505,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -51615,7 +52047,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -53162,7 +53594,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -54709,7 +55141,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -56261,7 +56693,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -57813,7 +58245,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -59365,7 +59797,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -60917,7 +61349,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -61944,7 +62376,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -62626,7 +63058,7 @@
     "cut": [],
     "mark_usd": 0,
     "priced": 0,
-    "at": 1798305965.5108333,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -64092,8 +64524,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 26.907,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0102,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0157,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -64105,7 +64537,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -64128,8 +64560,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 26.89,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.3976,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.4154,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -64141,7 +64573,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -64164,8 +64596,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 26.89,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0337,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0052,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -64177,7 +64609,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -64192,12 +64624,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 26.89,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0081,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 0.44,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.42,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -65658,8 +66126,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -65671,7 +66139,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -65694,8 +66162,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 31.25,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.4621,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.4827,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -65707,7 +66175,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -65730,8 +66198,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0392,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.006,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -65743,7 +66211,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -65758,12 +66226,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0094,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 0.51,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.49,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -67244,8 +67748,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 30.8836,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0117,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.018,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -67257,7 +67761,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -67280,8 +67784,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 30.8816,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.4567,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.477,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -67293,7 +67797,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -67316,8 +67820,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 30.8816,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0387,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.006,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -67329,7 +67833,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -67344,12 +67848,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 30.8816,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0092,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 0.51,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.48,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -68830,8 +69370,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0119,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.0182,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -68843,7 +69383,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -68866,8 +69406,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 31.25,
-      "mark_frac": 0.014787,
-      "mark_usd": 0.4621,
+      "mark_frac": 0.015446,
+      "mark_usd": 0.4827,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -68879,7 +69419,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -68902,8 +69442,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 31.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.0392,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.006,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -68915,7 +69455,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -68930,12 +69470,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 31.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0094,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 0.51,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 0.49,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   },
@@ -70416,8 +70992,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 180.0341,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0683,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.1047,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -70429,7 +71005,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -70452,8 +71028,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 180.0273,
-      "mark_frac": 0.014787,
-      "mark_usd": 2.6621,
+      "mark_frac": 0.015446,
+      "mark_usd": 2.7808,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -70465,7 +71041,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -70488,8 +71064,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 180.0273,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.2258,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.0347,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -70501,7 +71077,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -70516,12 +71092,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 180.0273,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0539,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 2.96,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 2.8,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "compound"
    }
   },
@@ -72002,8 +72614,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.000379,
-      "mark_usd": 0.0688,
+      "mark_frac": 0.000582,
+      "mark_usd": 0.1054,
       "entry_px": 0.0003954,
       "avg": 0.0003954,
       "depth": 1,
@@ -72015,7 +72627,7 @@
        ]
       ],
       "fav_bp": 347.14,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798442412.7,
       "cut_why": null,
       "book_end": null,
@@ -72038,8 +72650,8 @@
       "book": null,
       "lev": 2.199,
       "margin": 181.25,
-      "mark_frac": 0.014787,
-      "mark_usd": 2.6802,
+      "mark_frac": 0.015446,
+      "mark_usd": 2.7996,
       "entry_px": 0.10676,
       "avg": 0.10676,
       "depth": 1,
@@ -72051,7 +72663,7 @@
        ]
       ],
       "fav_bp": 755.1,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -72074,8 +72686,8 @@
       "book": null,
       "lev": 1.0,
       "margin": 181.25,
-      "mark_frac": 0.001254,
-      "mark_usd": 0.2273,
+      "mark_frac": -0.000193,
+      "mark_usd": -0.035,
       "entry_px": 2.073,
       "avg": 2.073,
       "depth": 1,
@@ -72087,7 +72699,7 @@
        ]
       ],
       "fav_bp": 198.97,
-      "last_ts": 1798305960.0,
+      "last_ts": 1798307040.0,
       "sched_end": 1798557443.7,
       "cut_why": null,
       "book_end": null,
@@ -72102,12 +72714,48 @@
        "floor_frac": 0.1
       },
       "state": "open"
+     },
+     {
+      "sym": "WAVESUSDT",
+      "at": 1798305423.3,
+      "side": "long",
+      "book": null,
+      "lev": 1.0,
+      "margin": 181.25,
+      "mark_frac": -0.000299,
+      "mark_usd": -0.0543,
+      "entry_px": 0.0668,
+      "avg": 0.0668,
+      "depth": 1,
+      "fills": [
+       [
+        1798305960.0,
+        0.0668,
+        0.2
+       ]
+      ],
+      "fav_bp": 256.94,
+      "last_ts": 1798307040.0,
+      "sched_end": 1798564623.3,
+      "cut_why": null,
+      "book_end": null,
+      "levels": {
+       "avg": 0.0668,
+       "take_px": 0.07023271839999999,
+       "liq_px": 0.0,
+       "floor_px": 0.00668,
+       "term_ts": 1798564623.3,
+       "depth": 1,
+       "side": "long",
+       "floor_frac": 0.1
+      },
+      "state": "open"
      }
     ],
     "cut": [],
-    "mark_usd": 2.98,
-    "priced": 3,
-    "at": 1798305965.5108333,
+    "mark_usd": 2.82,
+    "priced": 4,
+    "at": 1798307107.112472,
     "sizing": "fixed"
    }
   }
@@ -84190,7 +84838,7 @@
    ]
   }
  },
- "positions": 8030,
+ "positions": 8031,
  "replayed": 21,
  "skipped": 2,
  "window": {
@@ -84206,10 +84854,10 @@
   "safe:100": {
    "sizing": "compound",
    "taken": 127,
-   "no_cash": 2026,
+   "no_cash": 2027,
    "too_small": 27,
-   "take_share": 0.0583,
-   "final": -0.1932,
+   "take_share": 0.0582,
+   "final": -0.1934,
    "max_dd": -0.4164,
    "day_median": -0.00153,
    "day_worst": -0.0782,
@@ -95157,11 +95805,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "3aabbe855173",
-   "pnl_taken": -0.5735,
+   "pnl_taken": -0.5745,
    "names": 106,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.7,
-   "final_wo_top": -0.3202,
+   "final_wo_top": -0.3205,
    "top_trade": 12.87,
    "open_n": 3,
    "cut_n": 2
@@ -95169,10 +95817,10 @@
   "safe:100:fixed": {
    "sizing": "fixed",
    "taken": 110,
-   "no_cash": 2040,
+   "no_cash": 2041,
    "too_small": 30,
-   "take_share": 0.0505,
-   "final": -0.2037,
+   "take_share": 0.0504,
+   "final": -0.2035,
    "max_dd": -0.3838,
    "day_median": -0.00132,
    "day_worst": -0.0697,
@@ -105755,21 +106403,21 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "a32d949a1638",
-   "pnl_taken": -0.6518,
+   "pnl_taken": -0.6513,
    "names": 92,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": -0.3128,
+   "final_wo_top": -0.3127,
    "top_trade": 10.22,
    "open_n": 2,
    "cut_n": 2
   },
   "safe:1000": {
    "sizing": "compound",
-   "taken": 656,
+   "taken": 657,
    "no_cash": 1500,
    "too_small": 24,
-   "take_share": 0.3009,
+   "take_share": 0.3012,
    "final": 0.1556,
    "max_dd": -0.1113,
    "day_median": -2e-05,
@@ -117072,23 +117720,23 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "fd1417a3e11c",
-   "pnl_taken": 4.7772,
+   "fp": "af2cbec5d7f1",
+   "pnl_taken": 4.7759,
    "names": 342,
    "top_sym": "IRYSUSDT",
    "top_pnl": 12.84,
-   "final_wo_top": 0.1428,
+   "final_wo_top": 0.1427,
    "top_trade": 12.12,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "safe:1000:fixed": {
    "sizing": "fixed",
-   "taken": 688,
+   "taken": 689,
    "no_cash": 1462,
    "too_small": 30,
-   "take_share": 0.3156,
-   "final": 0.1645,
+   "take_share": 0.3159,
+   "final": 0.1644,
    "max_dd": -0.1115,
    "day_median": -4e-05,
    "day_worst": -0.0423,
@@ -128365,22 +129013,22 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "de91094cadb9",
-   "pnl_taken": 5.263,
+   "fp": "20739a89bca6",
+   "pnl_taken": 5.2618,
    "names": 345,
    "top_sym": "IRYSUSDT",
    "top_pnl": 10.92,
-   "final_wo_top": 0.1536,
+   "final_wo_top": 0.1535,
    "top_trade": 10.22,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "safe:10000": {
    "sizing": "compound",
-   "taken": 2039,
+   "taken": 2040,
    "no_cash": 117,
    "too_small": 24,
-   "take_share": 0.9353,
+   "take_share": 0.9354,
    "final": 0.1047,
    "max_dd": -0.0475,
    "day_median": 1e-05,
@@ -139268,23 +139916,23 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "b3546578075e",
-   "pnl_taken": 32.5363,
+   "fp": "799354b5aa0e",
+   "pnl_taken": 32.535,
    "names": 496,
    "top_sym": "SKLUSDT",
    "top_pnl": 14.6,
    "final_wo_top": 0.1033,
    "top_trade": 11.34,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "safe:10000:fixed": {
    "sizing": "fixed",
-   "taken": 2032,
+   "taken": 2033,
    "no_cash": 118,
    "too_small": 30,
    "take_share": 0.9321,
-   "final": 0.1014,
+   "final": 0.1013,
    "max_dd": -0.0443,
    "day_median": 0.0,
    "day_worst": -0.0264,
@@ -150191,19 +150839,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "724fe5230461",
-   "pnl_taken": 32.4321,
+   "fp": "f9d504eff00c",
+   "pnl_taken": 32.4308,
    "names": 496,
    "top_sym": "SKLUSDT",
    "top_pnl": 13.8,
    "final_wo_top": 0.1,
    "top_trade": 10.22,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "safe:100000": {
    "sizing": "compound",
-   "taken": 2176,
+   "taken": 2177,
    "no_cash": 0,
    "too_small": 4,
    "take_share": 0.9982,
@@ -161164,19 +161812,19 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "387f91ab65dc",
-   "pnl_taken": 37.6842,
+   "fp": "493ce4974a64",
+   "pnl_taken": 37.683,
    "names": 512,
    "top_sym": "IRYSUSDT",
    "top_pnl": 83.99,
    "final_wo_top": 0.0687,
    "top_trade": 63.56,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "safe:100000:fixed": {
    "sizing": "fixed",
-   "taken": 2175,
+   "taken": 2176,
    "no_cash": 0,
    "too_small": 5,
    "take_share": 0.9977,
@@ -172132,23 +172780,23 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "f92353bf2678",
-   "pnl_taken": 37.6886,
+   "fp": "ff366881f3f3",
+   "pnl_taken": 37.6873,
    "names": 512,
    "top_sym": "SKLUSDT",
    "top_pnl": 80.06,
    "final_wo_top": 0.0675,
    "top_trade": 59.28,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "optimal:100": {
    "sizing": "compound",
    "taken": 128,
    "no_cash": 2021,
-   "too_small": 46,
+   "too_small": 47,
    "take_share": 0.0583,
-   "final": -0.6474,
+   "final": -0.6473,
    "max_dd": -0.9329,
    "day_median": -0.00248,
    "day_worst": -1.1985,
@@ -182496,11 +183144,11 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "6a14f9ac1fb8",
-   "pnl_taken": -0.6797,
+   "pnl_taken": -0.679,
    "names": 104,
    "top_sym": "RLCUSDT",
    "top_pnl": 199.85,
-   "final_wo_top": -2.6459,
+   "final_wo_top": -2.6458,
    "top_trade": 188.38,
    "open_n": 1,
    "cut_n": 3
@@ -182508,12 +183156,12 @@
   "optimal:100:fixed": {
    "sizing": "fixed",
    "taken": 150,
-   "no_cash": 2019,
+   "no_cash": 2020,
    "too_small": 26,
    "take_share": 0.0683,
-   "final": -0.4147,
+   "final": -0.4146,
    "max_dd": -0.8263,
-   "day_median": -0.00025,
+   "day_median": -0.00022,
    "day_worst": -0.4396,
    "day_green": 0.493,
    "days": 134,
@@ -191924,22 +192572,22 @@
    "ticket": null,
    "share_by_source": true,
    "fp": "def324eed45c",
-   "pnl_taken": -1.3271,
+   "pnl_taken": -1.3269,
    "names": 120,
    "top_sym": "BRUSDT",
    "top_pnl": 124.25,
-   "final_wo_top": -1.6572,
+   "final_wo_top": -1.6571,
    "top_trade": 112.04,
    "open_n": 1,
    "cut_n": 1
   },
   "optimal:1000": {
    "sizing": "compound",
-   "taken": 666,
+   "taken": 667,
    "no_cash": 1507,
    "too_small": 22,
-   "take_share": 0.3034,
-   "final": 0.1004,
+   "take_share": 0.3037,
+   "final": 0.1003,
    "max_dd": -0.3297,
    "day_median": -0.0001,
    "day_worst": -0.1447,
@@ -202286,22 +202934,22 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "e0134f3f2f8d",
-   "pnl_taken": 4.2307,
+   "fp": "7f3a2cf7e619",
+   "pnl_taken": 4.2298,
    "names": 343,
    "top_sym": "BRUSDT",
    "top_pnl": 108.96,
    "final_wo_top": -0.0086,
    "top_trade": 128.01,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "optimal:1000:fixed": {
    "sizing": "fixed",
-   "taken": 715,
+   "taken": 716,
    "no_cash": 1454,
    "too_small": 26,
-   "take_share": 0.3257,
+   "take_share": 0.326,
    "final": 0.1849,
    "max_dd": -0.3031,
    "day_median": -2e-05,
@@ -212609,19 +213257,19 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "3c3fbef2af82",
-   "pnl_taken": 5.9169,
+   "fp": "b9ca57d1194d",
+   "pnl_taken": 5.9161,
    "names": 352,
    "top_sym": "BRUSDT",
    "top_pnl": 96.11,
    "final_wo_top": 0.0888,
    "top_trade": 112.04,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "optimal:10000": {
    "sizing": "compound",
-   "taken": 2058,
+   "taken": 2059,
    "no_cash": 117,
    "too_small": 20,
    "take_share": 0.9376,
@@ -222607,22 +223255,22 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "c06ab8b7d9e4",
-   "pnl_taken": 64.4096,
+   "fp": "47b276a60803",
+   "pnl_taken": 64.4087,
    "names": 497,
    "top_sym": "BRUSDT",
    "top_pnl": 116.4,
    "final_wo_top": 0.2012,
    "top_trade": 135.77,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "optimal:10000:fixed": {
    "sizing": "fixed",
-   "taken": 2050,
+   "taken": 2051,
    "no_cash": 119,
    "too_small": 26,
-   "take_share": 0.9339,
+   "take_share": 0.934,
    "final": 0.2006,
    "max_dd": -0.1054,
    "day_median": 0.0,
@@ -232600,19 +233248,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "4052514269fe",
-   "pnl_taken": 64.1787,
+   "fp": "ffbed8b0f2dc",
+   "pnl_taken": 64.1778,
    "names": 497,
    "top_sym": "BRUSDT",
    "top_pnl": 96.11,
    "final_wo_top": 0.1909,
    "top_trade": 112.04,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "optimal:100000": {
    "sizing": "compound",
-   "taken": 2192,
+   "taken": 2193,
    "no_cash": 0,
    "too_small": 3,
    "take_share": 0.9986,
@@ -242668,19 +243316,19 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "be1feb224941",
-   "pnl_taken": 74.4735,
+   "fp": "a1880b5cb20d",
+   "pnl_taken": 74.4726,
    "names": 512,
    "top_sym": "BRUSDT",
    "top_pnl": 634.8,
    "final_wo_top": 0.1335,
    "top_trade": 740.27,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "optimal:100000:fixed": {
    "sizing": "fixed",
-   "taken": 2192,
+   "taken": 2193,
    "no_cash": 0,
    "too_small": 3,
    "take_share": 0.9986,
@@ -252736,14 +253384,14 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "be1feb224941",
-   "pnl_taken": 74.4735,
+   "fp": "a1880b5cb20d",
+   "pnl_taken": 74.4726,
    "names": 512,
    "top_sym": "BRUSDT",
    "top_pnl": 557.47,
    "final_wo_top": 0.1294,
    "top_trade": 649.85,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 4
   },
   "aggr:100": {
@@ -279754,8 +280402,8 @@
    "sizing": "compound",
    "taken": 43,
    "no_cash": 131,
-   "too_small": 389,
-   "take_share": 0.0764,
+   "too_small": 390,
+   "take_share": 0.0762,
    "final": -0.8105,
    "max_dd": -0.8924,
    "day_median": -0.00438,
@@ -284001,7 +284649,7 @@
   "optimal_ai:100:fixed": {
    "sizing": "fixed",
    "taken": 24,
-   "no_cash": 535,
+   "no_cash": 536,
    "too_small": 4,
    "take_share": 0.0426,
    "final": -0.8254,
@@ -286873,10 +287521,10 @@
   },
   "optimal_ai:1000": {
    "sizing": "compound",
-   "taken": 252,
+   "taken": 253,
    "no_cash": 304,
    "too_small": 7,
-   "take_share": 0.4476,
+   "take_share": 0.4486,
    "final": -0.1391,
    "max_dd": -0.2291,
    "day_median": -0.00056,
@@ -291704,22 +292352,22 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "be1733c92895",
-   "pnl_taken": -4.6081,
+   "fp": "26e1c63b8d7e",
+   "pnl_taken": -4.609,
    "names": 181,
    "top_sym": "IRYSUSDT",
    "top_pnl": 44.39,
    "final_wo_top": -0.1835,
    "top_trade": 36.38,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:1000:fixed": {
    "sizing": "fixed",
-   "taken": 243,
+   "taken": 244,
    "no_cash": 316,
    "too_small": 4,
-   "take_share": 0.4316,
+   "take_share": 0.4326,
    "final": -0.1503,
    "max_dd": -0.2403,
    "day_median": -0.00051,
@@ -296542,19 +297190,19 @@
    "slots": 40,
    "ticket": null,
    "share_by_source": true,
-   "fp": "6e3fea4b246a",
-   "pnl_taken": -4.8089,
+   "fp": "474eb42f5796",
+   "pnl_taken": -4.8098,
    "names": 175,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.56,
-   "final_wo_top": -0.1938,
+   "final_wo_top": -0.1939,
    "top_trade": 36.18,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:10000": {
    "sizing": "compound",
-   "taken": 558,
+   "taken": 559,
    "no_cash": 0,
    "too_small": 5,
    "take_share": 0.9911,
@@ -301050,19 +301698,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "94fbb92f95ac",
-   "pnl_taken": -3.7731,
+   "fp": "7d52784339b2",
+   "pnl_taken": -3.774,
    "names": 366,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.66,
    "final_wo_top": -0.0161,
    "top_trade": 36.2,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:10000:fixed": {
    "sizing": "fixed",
-   "taken": 559,
+   "taken": 560,
    "no_cash": 0,
    "too_small": 4,
    "take_share": 0.9929,
@@ -305558,19 +306206,19 @@
    "slots": 400,
    "ticket": null,
    "share_by_source": true,
-   "fp": "b254d9f68c4d",
-   "pnl_taken": -3.7941,
+   "fp": "485debde0f9d",
+   "pnl_taken": -3.795,
    "names": 366,
    "top_sym": "IRYSUSDT",
    "top_pnl": 43.57,
    "final_wo_top": -0.0162,
    "top_trade": 36.18,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:100000": {
    "sizing": "compound",
-   "taken": 563,
+   "taken": 564,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
@@ -310066,19 +310714,19 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "5896b319b65d",
-   "pnl_taken": -3.7153,
+   "fp": "c762424255e0",
+   "pnl_taken": -3.7162,
    "names": 369,
    "top_sym": "IRYSUSDT",
    "top_pnl": 253.01,
    "final_wo_top": -0.0092,
    "top_trade": 209.9,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   },
   "optimal_ai:100000:fixed": {
    "sizing": "fixed",
-   "taken": 563,
+   "taken": 564,
    "no_cash": 0,
    "too_small": 0,
    "take_share": 1.0,
@@ -314574,21 +315222,21 @@
    "slots": 689,
    "ticket": null,
    "share_by_source": true,
-   "fp": "5896b319b65d",
-   "pnl_taken": -3.7153,
+   "fp": "c762424255e0",
+   "pnl_taken": -3.7162,
    "names": 369,
    "top_sym": "IRYSUSDT",
    "top_pnl": 252.73,
    "final_wo_top": -0.0093,
    "top_trade": 209.83,
-   "open_n": 3,
+   "open_n": 4,
    "cut_n": 0
   }
  },
  "one_name": {
   "safe": {
-   "positions": 8030,
-   "kept": 2180,
+   "positions": 8031,
+   "kept": 2181,
    "skipped_repeats": 5850,
    "parts": null,
    "min_lev": null,
@@ -314606,8 +315254,8 @@
    "lev_median": 1.42
   },
   "optimal": {
-   "positions": 8030,
-   "kept": 2195,
+   "positions": 8031,
+   "kept": 2196,
    "skipped_repeats": 5835,
    "parts": null,
    "min_lev": null,
@@ -314625,12 +315273,12 @@
    "lev_median": 1.91
   },
   "aggr": {
-   "positions": 8030,
+   "positions": 8031,
    "kept": 699,
    "skipped_repeats": 1400,
    "parts": null,
    "min_lev": 4.0,
-   "gate_dropped": 5931,
+   "gate_dropped": 5932,
    "peak_names": 244,
    "peak_declared": 237,
    "floor": 6.25,
@@ -314644,8 +315292,8 @@
    "lev_median": 8.46
   },
   "optimal_ai": {
-   "positions": 1135,
-   "kept": 563,
+   "positions": 1136,
+   "kept": 564,
    "skipped_repeats": 572,
    "parts": null,
    "min_lev": null,
@@ -314668,7 +315316,7 @@
   "open": 8,
   "cut": 33
  },
- "data_end": 1798305960.0,
+ "data_end": 1798307040.0,
  "live": {
   "safe:100": {
    "positions": [
@@ -314679,8 +315327,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 25.1471,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0095,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0146,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -314692,7 +315340,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -314715,8 +315363,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 25.1471,
-     "mark_frac": 0.006725,
-     "mark_usd": 0.1691,
+     "mark_frac": 0.007025,
+     "mark_usd": 0.1767,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -314728,7 +315376,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -314751,8 +315399,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 25.1471,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0315,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0049,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -314764,7 +315412,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -314855,9 +315503,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.21,
+   "mark_usd": 0.19,
    "priced": 3,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "safe:100:fixed": {
@@ -314869,8 +315517,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -314882,7 +315530,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -314905,8 +315553,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.006725,
-     "mark_usd": 0.2102,
+     "mark_frac": 0.007025,
+     "mark_usd": 0.2195,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -314918,7 +315566,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315009,9 +315657,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.22,
+   "mark_usd": 0.24,
    "priced": 2,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "safe:1000": {
@@ -315023,8 +315671,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 36.1475,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0137,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.021,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -315036,7 +315684,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -315059,8 +315707,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 36.1037,
-     "mark_frac": 0.006725,
-     "mark_usd": 0.2428,
+     "mark_frac": 0.007025,
+     "mark_usd": 0.2536,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -315072,7 +315720,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315095,8 +315743,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 36.1037,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0453,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.007,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -315108,7 +315756,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315118,6 +315766,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 36.1037,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0108,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -315281,9 +315965,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.3,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.26,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "safe:1000:fixed": {
@@ -315295,8 +315979,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -315308,7 +315992,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -315331,8 +316015,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.006725,
-     "mark_usd": 0.2102,
+     "mark_frac": 0.007025,
+     "mark_usd": 0.2195,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -315344,7 +316028,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315367,8 +316051,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0392,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.006,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -315380,7 +316064,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315390,6 +316074,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0094,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -315553,9 +316273,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.26,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.22,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "safe:10000": {
@@ -315567,8 +316287,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.5259,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0131,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0201,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -315580,7 +316300,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -315603,8 +316323,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.5216,
-     "mark_frac": 0.006725,
-     "mark_usd": 0.2322,
+     "mark_frac": 0.007025,
+     "mark_usd": 0.2425,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -315616,7 +316336,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315639,8 +316359,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.5216,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0433,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0067,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -315652,7 +316372,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315662,6 +316382,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 34.5216,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0103,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -315825,9 +316581,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.29,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.25,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "safe:10000:fixed": {
@@ -315839,8 +316595,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -315852,7 +316608,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -315875,8 +316631,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.006725,
-     "mark_usd": 0.2102,
+     "mark_frac": 0.007025,
+     "mark_usd": 0.2195,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -315888,7 +316644,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315911,8 +316667,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0392,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.006,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -315924,7 +316680,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -315934,6 +316690,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0094,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -316097,9 +316889,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.26,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.22,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "safe:100000": {
@@ -316111,8 +316903,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 193.8725,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0735,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.1128,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -316124,7 +316916,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -316147,8 +316939,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 193.8588,
-     "mark_frac": 0.006725,
-     "mark_usd": 1.3038,
+     "mark_frac": 0.007025,
+     "mark_usd": 1.3619,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -316160,7 +316952,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -316183,8 +316975,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 193.8588,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.2431,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0374,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -316196,7 +316988,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -316206,6 +316998,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 193.8588,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.058,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -316369,9 +317197,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 1.62,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 1.38,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "safe:100000:fixed": {
@@ -316383,8 +317211,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0688,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.1054,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -316396,7 +317224,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -316419,8 +317247,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.006725,
-     "mark_usd": 1.219,
+     "mark_frac": 0.007025,
+     "mark_usd": 1.2733,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -316432,7 +317260,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -316455,8 +317283,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.2273,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.035,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -316468,7 +317296,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -316478,6 +317306,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 181.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0543,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -316641,9 +317505,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 1.52,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 1.29,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal:100": {
@@ -316655,8 +317519,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 10.9691,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.1622,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.1694,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -316668,7 +317532,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -316810,9 +317674,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.16,
+   "mark_usd": 0.17,
    "priced": 1,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal:100:fixed": {
@@ -316824,8 +317688,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -316837,7 +317701,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -316892,9 +317756,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.01,
+   "mark_usd": 0.02,
    "priced": 1,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal:1000": {
@@ -316906,8 +317770,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.4601,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0131,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.02,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -316919,7 +317783,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -316942,8 +317806,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 34.3692,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.5082,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.5309,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -316955,7 +317819,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -316978,8 +317842,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 34.3692,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0431,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0066,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -316991,7 +317855,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -317001,6 +317865,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 34.3692,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0103,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -317169,9 +318069,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.56,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.53,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal:1000:fixed": {
@@ -317183,8 +318083,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -317196,7 +318096,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -317219,8 +318119,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 31.25,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.4621,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.4827,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -317232,7 +318132,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -317255,8 +318155,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0392,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.006,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -317268,7 +318168,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -317278,6 +318178,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0094,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -317446,9 +318382,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.51,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.49,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal:10000": {
@@ -317460,8 +318396,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 37.9095,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0144,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0221,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -317473,7 +318409,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -317496,8 +318432,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 37.8992,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.5604,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.5854,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -317509,7 +318445,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -317532,8 +318468,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 37.8992,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0475,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0073,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -317545,7 +318481,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -317555,6 +318491,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 37.8992,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0113,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -317723,9 +318695,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.62,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.59,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal:10000:fixed": {
@@ -317737,8 +318709,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -317750,7 +318722,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -317773,8 +318745,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 31.25,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.4621,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.4827,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -317786,7 +318758,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -317809,8 +318781,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0392,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.006,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -317822,7 +318794,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -317832,6 +318804,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0094,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -318000,9 +319008,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 0.51,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.49,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal:100000": {
@@ -318014,8 +319022,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 206.6177,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0784,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.1202,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -318027,7 +319035,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -318050,8 +319058,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 206.5852,
-     "mark_frac": 0.014787,
-     "mark_usd": 3.0548,
+     "mark_frac": 0.015446,
+     "mark_usd": 3.191,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -318063,7 +319071,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318086,8 +319094,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 206.5852,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.2591,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0399,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -318099,7 +319107,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318109,6 +319117,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 206.5852,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0619,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -318277,9 +319321,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 3.39,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 3.21,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal:100000:fixed": {
@@ -318291,8 +319335,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0688,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.1054,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -318304,7 +319348,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -318327,8 +319371,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 181.25,
-     "mark_frac": 0.014787,
-     "mark_usd": 2.6802,
+     "mark_frac": 0.015446,
+     "mark_usd": 2.7996,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -318340,7 +319384,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318363,8 +319407,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.2273,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.035,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -318376,7 +319420,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318386,6 +319430,42 @@
       "liq_px": 0.0,
       "floor_px": 0.2073,
       "term_ts": 1798557443.7,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 181.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0543,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
       "depth": 1,
       "side": "long",
       "floor_frac": 0.1
@@ -318554,9 +319634,9 @@
      "state": "cut"
     }
    ],
-   "mark_usd": 2.98,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 2.82,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "aggr:100": {
@@ -318564,7 +319644,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "aggr:100:fixed": {
@@ -318572,7 +319652,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "aggr:1000": {
@@ -318580,7 +319660,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "aggr:1000:fixed": {
@@ -318588,7 +319668,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "aggr:10000": {
@@ -318596,7 +319676,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "aggr:10000:fixed": {
@@ -318604,7 +319684,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "aggr:100000": {
@@ -318612,7 +319692,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "aggr:100000:fixed": {
@@ -318620,7 +319700,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal_ai:100": {
@@ -318628,7 +319708,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal_ai:100:fixed": {
@@ -318636,7 +319716,7 @@
    "cut": [],
    "mark_usd": 0,
    "priced": 0,
-   "at": 1798305965.5108333,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal_ai:1000": {
@@ -318648,8 +319728,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 26.907,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0102,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0157,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -318661,7 +319741,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -318684,8 +319764,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 26.89,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.3976,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.4154,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -318697,7 +319777,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318720,8 +319800,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 26.89,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0337,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0052,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -318733,7 +319813,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318748,12 +319828,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 26.89,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0081,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 0.44,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.42,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal_ai:1000:fixed": {
@@ -318765,8 +319881,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -318778,7 +319894,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -318801,8 +319917,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 31.25,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.4621,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.4827,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -318814,7 +319930,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318837,8 +319953,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0392,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.006,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -318850,7 +319966,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318865,12 +319981,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0094,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 0.51,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.49,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal_ai:10000": {
@@ -318882,8 +320034,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 30.8836,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0117,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.018,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -318895,7 +320047,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -318918,8 +320070,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 30.8816,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.4567,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.477,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -318931,7 +320083,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318954,8 +320106,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 30.8816,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0387,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.006,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -318967,7 +320119,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -318982,12 +320134,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 30.8816,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0092,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 0.51,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.48,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal_ai:10000:fixed": {
@@ -318999,8 +320187,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0119,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.0182,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -319012,7 +320200,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -319035,8 +320223,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 31.25,
-     "mark_frac": 0.014787,
-     "mark_usd": 0.4621,
+     "mark_frac": 0.015446,
+     "mark_usd": 0.4827,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -319048,7 +320236,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -319071,8 +320259,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 31.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.0392,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.006,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -319084,7 +320272,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -319099,12 +320287,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 31.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0094,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 0.51,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 0.49,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   },
   "optimal_ai:100000": {
@@ -319116,8 +320340,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 180.0341,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0683,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.1047,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -319129,7 +320353,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -319152,8 +320376,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 180.0273,
-     "mark_frac": 0.014787,
-     "mark_usd": 2.6621,
+     "mark_frac": 0.015446,
+     "mark_usd": 2.7808,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -319165,7 +320389,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -319188,8 +320412,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 180.0273,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.2258,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.0347,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -319201,7 +320425,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -319216,12 +320440,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 180.0273,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0539,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 2.96,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 2.8,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "compound"
   },
   "optimal_ai:100000:fixed": {
@@ -319233,8 +320493,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.000379,
-     "mark_usd": 0.0688,
+     "mark_frac": 0.000582,
+     "mark_usd": 0.1054,
      "entry_px": 0.0003954,
      "avg": 0.0003954,
      "depth": 1,
@@ -319246,7 +320506,7 @@
       ]
      ],
      "fav_bp": 347.14,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798442412.7,
      "cut_why": null,
      "book_end": null,
@@ -319269,8 +320529,8 @@
      "book": null,
      "lev": 2.199,
      "margin": 181.25,
-     "mark_frac": 0.014787,
-     "mark_usd": 2.6802,
+     "mark_frac": 0.015446,
+     "mark_usd": 2.7996,
      "entry_px": 0.10676,
      "avg": 0.10676,
      "depth": 1,
@@ -319282,7 +320542,7 @@
       ]
      ],
      "fav_bp": 755.1,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -319305,8 +320565,8 @@
      "book": null,
      "lev": 1.0,
      "margin": 181.25,
-     "mark_frac": 0.001254,
-     "mark_usd": 0.2273,
+     "mark_frac": -0.000193,
+     "mark_usd": -0.035,
      "entry_px": 2.073,
      "avg": 2.073,
      "depth": 1,
@@ -319318,7 +320578,7 @@
       ]
      ],
      "fav_bp": 198.97,
-     "last_ts": 1798305960.0,
+     "last_ts": 1798307040.0,
      "sched_end": 1798557443.7,
      "cut_why": null,
      "book_end": null,
@@ -319333,12 +320593,48 @@
       "floor_frac": 0.1
      },
      "state": "open"
+    },
+    {
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "side": "long",
+     "book": null,
+     "lev": 1.0,
+     "margin": 181.25,
+     "mark_frac": -0.000299,
+     "mark_usd": -0.0543,
+     "entry_px": 0.0668,
+     "avg": 0.0668,
+     "depth": 1,
+     "fills": [
+      [
+       1798305960.0,
+       0.0668,
+       0.2
+      ]
+     ],
+     "fav_bp": 256.94,
+     "last_ts": 1798307040.0,
+     "sched_end": 1798564623.3,
+     "cut_why": null,
+     "book_end": null,
+     "levels": {
+      "avg": 0.0668,
+      "take_px": 0.07023271839999999,
+      "liq_px": 0.0,
+      "floor_px": 0.00668,
+      "term_ts": 1798564623.3,
+      "depth": 1,
+      "side": "long",
+      "floor_frac": 0.1
+     },
+     "state": "open"
     }
    ],
    "cut": [],
-   "mark_usd": 2.98,
-   "priced": 3,
-   "at": 1798305965.5108333,
+   "mark_usd": 2.82,
+   "priced": 4,
+   "at": 1798307107.112472,
    "sizing": "fixed"
   }
  },
@@ -319352,10 +320648,10 @@
   }
  },
  "tail": {
-  "syms": 5,
-  "minutes": 22,
-  "dry": 5,
-  "span_med_h": 37.99,
+  "syms": 4,
+  "minutes": 13,
+  "dry": 6,
+  "span_med_h": 37.65,
   "zero_vol_tape": 0,
   "remote": {
    "fetched": 0,
@@ -319367,7 +320663,7 @@
    "retries": 0,
    "cache_gb": 1.983
   },
-  "entry_dropped": 1,
+  "entry_dropped": 0,
   "marked": 8,
   "cut_why": {
    "книга есть, но не в окне этой позиции": 2,
@@ -319377,10 +320673,10 @@
   "closed_tail": 1993,
   "closed_all": 26958
  },
- "computed_at": "2026-12-26 17:26",
+ "computed_at": "2026-12-26 17:45",
  "watch": {
-  "at": 1798305969.7793086,
-  "prev_at": 1798305311.8715894,
+  "at": 1798307110.918972,
+  "prev_at": 1798306512.2118876,
   "cells": 32,
   "findings": [],
   "n": 0,
@@ -319391,620 +320687,620 @@
    },
    "items": [
     {
-     "t": 1798305735.521821,
+     "t": 1798306512.2118876,
+     "family": "sit",
+     "cell": "optimal_ai:100000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306512.2118876,
+     "family": "sit",
+     "cell": "optimal_ai:100000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe:1000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe:1000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe:10000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe:10000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe:100000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe:100000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal:100:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal:1000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal:1000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal:10000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal:10000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal:100000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal:100000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g0:1000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g0:1000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g0:10000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g0:10000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g0:100000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g0:100000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g2:1000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g2:1000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g2:10000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g2:10000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g2:100000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g2:100000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g6:1000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g6:1000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g6:10000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g6:10000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g6:100000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_safe_g6:100000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g0:1000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g0:1000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g0:10000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g0:100000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g2:100:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
+     "family": "pair",
+     "cell": "pair_optimal_g2:1000:fixed",
+     "kind": "open_late",
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
+    },
+    {
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g2:10000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g2:10000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g2:10000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g2:10000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g2:100000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g2:100000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g2:100000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g2:100000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g6:100:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g6:100:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g6:1000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g6:1000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g6:1000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g6:1000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g6:10000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g6:10000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g6:10000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g6:10000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g6:100000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g6:100000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_g6:100000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_g6:100000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:1000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:1000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:10000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:10000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g0:100000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:1000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:1000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:10000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:10000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g2:100000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:1000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:1000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:10000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:10000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100000",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_aggr_g6:100000:fixed",
-     "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_ai:100:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_ai:1000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_ai:1000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_ai:1000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_ai:10000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_ai:10000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_ai:10000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_ai:100000",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     },
     {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
+     "t": 1798306574.5880456,
      "family": "pair",
      "cell": "pair_optimal_ai:100000:fixed",
      "kind": "open_late",
-     "pos": "STRNUSDT:1798304400",
-     "sym": "STRNUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: STRNUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
-    },
-    {
-     "t": 1798305735.521821,
-     "family": "pair",
-     "cell": "pair_optimal_ai:100000:fixed",
-     "kind": "open_late",
-     "pos": "DYMUSDT:1798304400",
-     "sym": "DYMUSDT",
-     "at": 1798304400.0,
-     "text": "открытая появилась задним числом: DYMUSDT (вход 12-26 17:00 UTC, прошлый прогон её не показывал)"
+     "pos": "WAVESUSDT:1798305423",
+     "sym": "WAVESUSDT",
+     "at": 1798305423.3,
+     "text": "открытая появилась задним числом: WAVESUSDT (вход 12-26 17:17 UTC, прошлый прогон её не показывал)"
     }
    ]
   }
  },
- "secs": 67.7,
+ "secs": 8.4,
  "timing": {
-  "кэш": 1.13,
-  "решения": 58.26,
-  "реплей": 2.95,
-  "хвост и fav": 0.02,
-  "запись кэша": 0.74,
-  "касса": 2.06,
-  "журнал": 0.55,
-  "свод": 2.03
+  "кэш": 0.94,
+  "решения": 0.03,
+  "реплей": 2.64,
+  "хвост и fav": 0.01,
+  "запись кэша": 0.64,
+  "касса": 1.86,
+  "журнал": 0.5,
+  "свод": 1.75
  },
- "peak_rss_mb": 3806,
+ "peak_rss_mb": 515,
  "rules": {
   "RULES": 7,
   "TICKET": 25.0,
