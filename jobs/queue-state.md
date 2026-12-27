@@ -1,5 +1,3 @@
-2026-12-27T20:00:12Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-short.json (11 МБ)
-2026-12-27T20:00:12Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (11 МБ)
 2026-12-27T20:01:24Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (11 МБ)
 2026-12-27T20:10:04Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (11 МБ)
 2026-12-27T20:13:53Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (11 МБ)
@@ -18,3 +16,5 @@
 2026-12-27T21:40:15Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
 2026-12-27T21:45:38Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
 2026-12-27T21:55:04Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (11 МБ)
+2026-12-27T22:00:12Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (11 МБ)
+2026-12-27T22:00:13Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (11 МБ)
