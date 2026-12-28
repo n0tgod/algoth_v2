@@ -246,6 +246,65 @@ def selection(tr, uni, seeds=200):
             "null_not_worse": round(float(np.mean(null >= own.mean())), 4)}
 
 
+def no_outcome(tr, uni):
+    """«Без исхода» по стороне: сколько, у скольких ход виден по часовым
+    закрытиям, и какой он — пропуск обязан быть измерен, а не выброшен."""
+    out = {}
+    for side in ("short", "long"):
+        s = -1.0 if side == "short" else 1.0
+        sub = [t for t in tr if t.get("state") == "без исхода" and t.get("side") == side]
+        mv = []
+        for t in sub:
+            end = t.get("closes_at") or (float(t["opened_at"]) + 86400.0)
+            m = uni.move(t["sym"], uni.hour(float(t["opened_at"])), uni.hour(float(end)))
+            if m is not None:
+                mv.append(s * m * 1e4)
+        mv = np.array(mv)
+        days = {}
+        for t in sub:
+            d = day_of(t["opened_at"])
+            days[d] = days.get(d, 0) + 1
+        out[side] = {"n": len(sub), "seen": len(mv),
+                     "own_bp": round(float(mv.mean()), 1) if len(mv) else None,
+                     "own_median_bp": round(float(np.median(mv)), 1) if len(mv) else None,
+                     "worst_bp": round(float(mv.min()), 1) if len(mv) else None,
+                     "days": len(days), "top_days": sorted(days.items(), key=lambda kv: -kv[1])[:5]}
+    return out
+
+
+def capacity(tr, sizes=(25.0, 250.0, 1000.0, 3000.0, 10000.0)):
+    """Нетто той же сделки при другом размере — по ЗАПИСАННЫМ лесенкам
+    входа и выхода (`trades.exec_cost`); «не влезло» считается отдельно."""
+    table = TR.fee_table()
+    out = {}
+    base = [t for t in tr if t.get("cost_basis") == "книга" and t.get("cum_in") and t.get("cum_out")]
+    for sz in sizes:
+        nets, full = [], 0
+        for t in base:
+            ec = TR.exec_cost(t, sz, table)
+            if not ec:
+                continue
+            nets.append(ec["net_bp"])
+            full += 1 if ec["filled"] else 0
+        if nets:
+            v = np.array(nets)
+            out[str(int(sz))] = {"n": len(v), "net_bp_mean": round(float(v.mean()), 1),
+                                 "net_bp_median": round(float(np.median(v)), 1),
+                                 "filled_share": round(full / len(v), 3)}
+    return out
+
+
+def tails(tr):
+    v = np.array([float(t["net_bp"]) for t in tr if t.get("net_bp") is not None])
+    if len(v) < 50:
+        return None
+    worst = sorted(((float(t["net_bp"]), t["sym"], day_of(exit_ts(t))) for t in tr if t.get("net_bp") is not None))[:8]
+    return {"p01": round(float(np.percentile(v, 1)), 0), "p05": round(float(np.percentile(v, 5)), 0),
+            "p50": round(float(np.percentile(v, 50)), 0), "p95": round(float(np.percentile(v, 95)), 0),
+            "min": round(float(v.min()), 0), "worse_-3000": int((v < -3000).sum()),
+            "worst": [(round(a), b, c) for a, b, c in worst]}
+
+
 def side_of(tr):
     s = {t.get("side") for t in tr}
     return next(iter(s)) if len(s) == 1 else "both"
@@ -307,6 +366,14 @@ def main():
                 st = stats(sub, wave_of if b["key"] in ("h24", "h4", "z", "sit", "sit_lo") else None)
                 if st:
                     bk["cells"][f"{arm}:{side}"] = st
+        if b["key"] in ("h24", "z", "h24a"):
+            bk["no_outcome"] = no_outcome(tr, uni)
+            sh = [t for t in closed if t.get("side") == "short"]
+            bk["capacity_short"] = capacity(sh)
+            bk["tails_short"] = tails(sh)
+            print(f"      без исхода: {bk['no_outcome']}")
+            print(f"      ёмкость шортов (нетто б.п. при размере): {bk['capacity_short']}")
+            print(f"      хвост шортов: {bk['tails_short']}")
         res["books"][b["key"]] = bk
         c = bk["cells"]
         line = f"{b['key']:10s}"
