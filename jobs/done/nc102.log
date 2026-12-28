@@ -113,3 +113,13 @@ branch 'main' set up to track 'origin/main'.
 
 готово за 71.7 с
 конец: 2026-12-28T21:10:07Z, код 0
+ВНИМАНИЕ: 2026-12-28T21:10:07Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ docs/MAP.md         |  2 +-
+ jobs/done/nc102.log | 80 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/queue-state.md |  2 +-
+ 3 files changed, 82 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   eb6d776221..51a4ac85e7  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
