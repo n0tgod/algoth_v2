@@ -4,3 +4,15 @@
 запускаю: .venv/bin/python research/s8_loop/h24_short_real.py 
 свободной памяти 1925 МБ < 3000 — прогон не начат, чтобы не мешать циклу
 конец: 2026-12-28T21:01:23Z, код 0
+ВНИМАНИЕ: 2026-12-28T21:01:24Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc101.done                | 1 +
+ jobs/done/nc101.log                 | 6 ++++++
+ jobs/poke.log                       | 3 +++
+ jobs/queue-state.md                 | 2 +-
+ research/s8_loop/out/day_brake.json | 2 +-
+ 5 files changed, 12 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   ed7298c788..44bbf07518  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
