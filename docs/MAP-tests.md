@@ -4416,7 +4416,7 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
-## research/s8_loop/test_repeat_book.py · 163 строк
+## research/s8_loop/test_repeat_book.py · 214 строк
 
 Книга по повтору `h24r`: правило счёта и проход цикла.
 
@@ -4428,7 +4428,8 @@
 - L38 `source_picks()` — Часы 0…6 — CCC у обеих рук, DDD у деревьев; EEE 11 раз (часы 1…5 обе руки + час 0 деревья); FFF 12 раз в часа…
 - L59 `test_rule_counts_only_the_past_within_the_window()`
 - L77 `test_cycle_writes_only_passing_shorts_forward()`
-- L130 `test_judge_verdict_comes_from_numbers_and_rule_check_counts()`
+- L130 `test_history_is_imported_once_by_the_same_rule_and_marked()` — CCC проходит порог с часа 6; книгу заводят на часе 9 — часы 6…8 переносятся пересчётом.
+- L181 `test_judge_verdict_comes_from_numbers_and_rule_check_counts()`
 
 ## research/s8_loop/test_s8.py · 6016 строк
 
