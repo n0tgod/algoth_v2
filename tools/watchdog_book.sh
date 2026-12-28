@@ -183,6 +183,22 @@ books_mem_ok() {
     return 1
 }
 
+# Семейство книг в архиве (`rules.family_archived`, решение владельца
+# 28.12): живых книг в нём нет, прогон не нужен, а его артефакт законно
+# стар. Без этой проверки сторож запускал бы пустой прогон каждый такт и
+# занимал им очередь тяжёлых прогонов. Правила не читаются (пустой
+# ответ) — семейство считается ЖИВЫМ: отказ проверки не вправе молча
+# остановить книги.
+dca_family_live() {
+    local n
+    n=$(.venv/bin/python -c "
+import sys
+sys.path.insert(0, 'research/dca_paper')
+import rules as R
+print(len(R.order_of('$1')))" 2>/dev/null)
+    [ "${n:-1}" != "0" ]
+}
+
 # --- порт 80 → сборщик -----------------------------------------------
 # Страница наблюдения, очередь заданий (`/jobs-poke`) и проверка ACME
 # (`/.well-known/acme-challenge/`) живут на 80, а сборщик слушает 8765:
@@ -517,7 +533,7 @@ fi
 # циклом. Прогон инкрементальный: закрытые позиции берутся из кэша.
 DCAS=research/dca_paper/out/DCA-short.json
 DCAS_LOG=research/dca_paper/out/short.log
-if ! pgrep -f "dca_paper/run_short.py" >/dev/null; then
+if dca_family_live h24 && ! pgrep -f "dca_paper/run_short.py" >/dev/null; then
     dcs_age=999999999
     if [ -f "$DCAS" ]; then
         dcs_at=$(grep -o '"computed_at": *"[^"]*"' "$DCAS" \
@@ -571,7 +587,7 @@ fi
 # суток наблюдения.
 DCAP=research/dca_paper/out/DCA-paper.json
 DCAP_LOG=research/dca_paper/out/daily.log
-if ! pgrep -f "dca_paper/run_paper.py" >/dev/null; then
+if dca_family_live sit && ! pgrep -f "dca_paper/run_paper.py" >/dev/null; then
     dca_age=999999999
     if [ -f "$DCAP" ]; then
         dca_at=$(grep -o '"computed_at": *"[^"]*"' "$DCAP" \
@@ -609,7 +625,8 @@ DCAP_LOG=research/dca_paper/out/pair.log
 # источники общего счёта — своими именами, а не переменными чужих блоков
 PAIR_SRC_SHORT=research/dca_paper/out/DCA-short.json
 PAIR_SRC_LONG=research/dca_paper/out/DCA-paper.json
-if ! pgrep -f "dca_paper/run_pair.py" >/dev/null \
+if dca_family_live pair \
+   && ! pgrep -f "dca_paper/run_pair.py" >/dev/null \
    && ! pgrep -f "dca_paper/run_short.py" >/dev/null \
    && ! pgrep -f "dca_paper/run_paper.py" >/dev/null; then
     # Не по своему таймеру, а ПОСЛЕ обоих прогонов-источников (см.
@@ -737,6 +754,12 @@ if ! pgrep -f "research/news/collect.py" >/dev/null; then
     fi
 fi
 
+# Выключатели судьи и AI lab (решение владельца 28.12, архив) — файлы
+# `research/ai_gate/JUDGE_OFF` и `LAB_OFF`, те же, что читает питон
+# (`ai_gate/switches.py`). Проход `gate_run.py` ниже ИДЁТ и при
+# выключенном судье: модель он тогда не зовёт, а решения правил для
+# оставленных книг-фильтров пишет. Ветки судьи кассой, разбор путей и
+# недельная цепочка уроков под выключателем не запускаются вовсе.
 # --- судья спеки 19: запись решений вперёд (этап N3) ------------------
 # Каждые 15 мин — когда сводка старше 14 мин; идущий не дублируется; при
 # флаге ожидания обучения не стартует (соседи уступают, урок 15.10); сам
@@ -768,7 +791,8 @@ fi
 # флаге ожидания обучения не стартует. Предел памяти 2500 МБ — в прогоне.
 GBOOKS=research/ai_gate/out/AI-gate-books.json
 GBOOKS_LOG=research/ai_gate/out/gate_books.log
-if ! pgrep -f "ai_gate/gate_books.py" >/dev/null \
+if [ ! -f research/ai_gate/JUDGE_OFF ] \
+   && ! pgrep -f "ai_gate/gate_books.py" >/dev/null \
    && { [ ! -f research/s8_loop/out/train_wait.flag ] \
         || [ -n "$(find research/s8_loop/out/train_wait.flag -mmin +60 2>/dev/null)" ]; }; then
     gb_age=999999999
@@ -792,7 +816,8 @@ fi
 # записи закрытых позиций судимых книг; модели не зовёт.
 PATHS=research/ai_gate/out/paths_latest.json
 PATHS_LOG=research/ai_gate/out/paths.log
-if ! pgrep -f "ai_gate/path_review.py" >/dev/null \
+if [ ! -f research/ai_gate/JUDGE_OFF ] \
+   && ! pgrep -f "ai_gate/path_review.py" >/dev/null \
    && { [ ! -f research/s8_loop/out/train_wait.flag ] \
         || [ -n "$(find research/s8_loop/out/train_wait.flag -mmin +60 2>/dev/null)" ]; }; then
     pr_age=999999999
@@ -817,7 +842,8 @@ fi
 # по файлу СОСТОЯНИЯ уроков: его пишет только настоящий прогон.
 LESS=research/ai_gate/out/lessons.json
 LESS_LOG=research/ai_gate/out/lessons.log
-if ! pgrep -f "ai_gate/lessons.py" >/dev/null \
+if [ ! -f research/ai_gate/LAB_OFF ] \
+   && ! pgrep -f "ai_gate/lessons.py" >/dev/null \
    && { [ ! -f research/s8_loop/out/train_wait.flag ] \
         || [ -n "$(find research/s8_loop/out/train_wait.flag -mmin +60 2>/dev/null)" ]; }; then
     ls_age=999999999

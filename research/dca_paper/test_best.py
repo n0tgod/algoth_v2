@@ -12,6 +12,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import arch_off                                                # noqa: E402,F401 — состав книг без архива 28.12
 import rules as R                                             # noqa: E402
 
 H = 3600.0

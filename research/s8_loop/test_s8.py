@@ -23,7 +23,19 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 
 import bookfeat as FB                                      # noqa: E402
+import books as _BK                                        # noqa: E402
 import train as _TR                                        # noqa: E402
+
+# Архив 2026-12-28 снял с цикла большинство книг (`books.removed`):
+# входов у них больше нет. Проверки ниже судят МЕХАНИКУ цикла — выбор,
+# разбор, счёт, эхо — на всех книгах, поэтому идут на реестре без
+# пометок снятия. Само снятие судит `test_archived_books_take_no_entries`
+# на боевом реестре (`_LIVE_REGISTRY`), рядом с контрольным проходом.
+_LIVE_REGISTRY = _BK.REGISTRY
+_LIVE_CANDS_REMOVED = _BK.CANDIDATES_REMOVED
+_BK.REGISTRY = tuple({k: v for k, v in b.items() if k != "removed"}
+                     for b in _BK.REGISTRY)
+_BK.CANDIDATES_REMOVED = None
 
 # Пол входа главной книги на СИНТЕТИКЕ снимается: её прогнозы мельче
 # живых, и пол оставил бы без выборов тесты, чей предмет — дедуп,
@@ -5880,6 +5892,78 @@ def test_agree_echo_book():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def test_archived_books_take_no_entries():
+    """Архив 28.12: снятая книга входов не берёт, живая идёт как шла.
+
+    Два прохода одного и того же синтетического мира: контрольный — на
+    реестре без снятий, второй — на боевом. Сравнение с контролем
+    обязательно: «у главной книги нет выборов» без него неотличимо от
+    «цикл не дошёл до книг».
+    """
+    import train as T
+    import synth
+
+    def picks_of(md, sfx):
+        try:
+            with open(os.path.join(md + sfx, "picks.jsonl"), encoding="utf-8") as f:
+                return [json.loads(x) for x in f]
+        except OSError:
+            return []
+
+    def one(registry, cands_removed):
+        sd = tempfile.mkdtemp(prefix="arch-")
+        md = os.path.join(tempfile.mkdtemp(), "m")
+        keep = (T.MODEL_DIR, T.PRETEST, T.ARMS, T.gbm.fit, T.nn.fit,
+                _BK.REGISTRY, _BK.CANDIDATES_REMOVED)
+        T.MODEL_DIR, T.PRETEST = md, True
+        T.gbm.fit = (lambda x, y, seed, **kw: keep[3](x, y, seed, n_trees=12, **kw))
+        T.nn.fit = (lambda x, y, seed, **kw: keep[4](x, y, seed, epochs=3, **kw))
+        T.ARMS = (("gbm", T.gbm.fit),)
+        _BK.REGISTRY, _BK.CANDIDATES_REMOVED = registry, cands_removed
+        logs = []
+        try:
+            synth.write_summaries(sd, D=80)
+            T.cycle(sd, logs.append, book_root=None)
+            out = {sfx: picks_of(md, sfx) for sfx in ("", "_h24", "_h24z", "_h24b", "_h24a")}
+            try:
+                with open(os.path.join(md + "_sit", "scan_sheet.json"), encoding="utf-8") as f:
+                    out["sheet"] = json.load(f).get("books") or []
+            except (OSError, ValueError):
+                out["sheet"] = None
+            out["man"] = os.path.exists(os.path.join(md, "manifest.json"))
+            out["bad"] = [x for x in logs if "не сведена" in x]
+            return out
+        finally:
+            (T.MODEL_DIR, T.PRETEST, T.ARMS, T.gbm.fit, T.nn.fit,
+             _BK.REGISTRY, _BK.CANDIDATES_REMOVED) = keep
+            shutil.rmtree(sd, ignore_errors=True)
+            shutil.rmtree(os.path.dirname(md), ignore_errors=True)
+
+    ctl = one(_BK.REGISTRY, None)
+    arc = one(_LIVE_REGISTRY, _LIVE_CANDS_REMOVED)
+    check("контроль: главная книга и книга 24 ч берут входы",
+          len(ctl[""]) > 0 and len(ctl["_h24"]) > 0, f"{len(ctl[''])} {len(ctl['_h24'])}")
+    check("контроль: пара в σ и эхо берут входы",
+          len(ctl["_h24z"]) > 0 and len(ctl["_h24b"]) > 0,
+          f"{len(ctl['_h24z'])} {len(ctl['_h24b'])}")
+    check("архив: главная книга входов не берёт", arc[""] == [], str(len(arc[""])))
+    check("архив: пара в σ, корзинная и согласная входов не берут",
+          arc["_h24z"] == [] and arc["_h24b"] == [] and arc["_h24a"] == [],
+          f"{len(arc['_h24z'])} {len(arc['_h24b'])} {len(arc['_h24a'])}")
+    check("архив: книга 24 ч берёт те же входы, что в контроле",
+          [(p["arm"], p["hour"], [g["sym"] for g in p.get("short") or []]) for p in arc["_h24"]]
+          == [(p["arm"], p["hour"], [g["sym"] for g in p.get("short") or []]) for p in ctl["_h24"]]
+          and len(arc["_h24"]) > 0, f"{len(arc['_h24'])} против {len(ctl['_h24'])}")
+    check("архив: цикл дошёл до конца — манифест главной книги записан, книги сведены",
+          arc["man"] and not arc["bad"], str(arc["bad"])[:300])
+    check("контроль: в листе сканера пометок архива нет",
+          ctl["sheet"] is not None and not any(b.get("archived") for b in ctl["sheet"]), str(ctl["sheet"])[:200])
+    check("архив: в листе сканера те же книги, все с пометкой архива, служебного поля нет",
+          arc["sheet"] is not None and [b["dir"] for b in arc["sheet"]] == [b["dir"] for b in ctl["sheet"]]
+          and len(arc["sheet"]) >= 4 and all(b.get("archived") is True for b in arc["sheet"])
+          and not any("_removed" in b for b in arc["sheet"] + ctl["sheet"]), str(arc["sheet"])[:300])
+
+
 def test_train_window_keeps_last_days_by_hour_label():
     """Окно обучения (03.12): по меткам часов сетки — последние `days` суток,
     виды без копий, срез одинаков у признаков, целей, годности и сетки;
@@ -5979,6 +6063,7 @@ def main():
     test_awaiting_review_is_not_a_lost_outcome()
     test_entry_is_the_close_of_the_signal_hour()
     test_one_pick_per_arm_and_hour()
+    test_archived_books_take_no_entries()
     test_trades_close_on_an_hourly_cycle()
     test_adverse_path_matches_the_side()
     test_percent_is_the_display_unit()

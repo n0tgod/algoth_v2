@@ -95,8 +95,31 @@ def test_registry_is_self_consistent():
     # быть не может: в лиге её и так нет, а исключать её было бы не от
     # чего.
     check("эхо держит деньги",
-          BK.echo_keys() <= {k for k, _ in BK.traded()},
+          BK.echo_keys() <= {k for k, _ in BK.traded(with_removed=True)},
           str(BK.echo_keys()))
+    # Архив 2026-12-28: состав снятых — снимок, как сам реестр. Снятая
+    # книга уходит из кнопок и сводных сумм ОДНИМ флагом, а по адресу
+    # читается как прежде (каталог остаётся в карте).
+    gone = {b["key"]: b.get("removed") for b in BK.REGISTRY if b.get("removed")}
+    check("снятые книги — ровно список решения 28.12",
+          gone == {k: "2026-12-28" for k in (
+              "h4", "h24b", "h24bf", "h24c", "sit", "sit_lo", "sit_r",
+              "z", "h24a", "h24za", "sit_obs")}, str(gone))
+    check("в суммах и кнопках остались только живые",
+          BK.traded() == (("h24", "model_h24"), ("h24r", "model_h24r"))
+          and tuple(k for k, _ in BK.menu()) == ("h24", "h24r"),
+          f"{BK.traded()} {BK.menu()}")
+    check("снятая книга остаётся в карте каталогов",
+          set(gone) <= set(BK.dirs()), str(sorted(BK.dirs())))
+    check("день снятия читается функцией",
+          BK.removed("sit") == "2026-12-28" and BK.removed("h24") is None
+          and BK.removed("h24r") is None, "")
+    try:
+        BK.removed("h24x")
+        bad = False
+    except KeyError:
+        bad = True
+    check("неизвестный ключ — ошибка, а не «снята»", bad, "")
     check("наблюдательная запись существует без кнопки",
           BK.by_key("sit_obs") is not None
           and "sit_obs" not in dict(BK.menu()), "")

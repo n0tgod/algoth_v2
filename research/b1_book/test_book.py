@@ -22,6 +22,21 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# Механика показа Ladder судится на полном составе книг: архив 28.12
+# (`rules.ARCHIVE_1228_KEYS`) убрал из действующих почти все, а подделки
+# ниже стоят на них. Сам архив в показе судит `test_dca_archive.py`.
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "dca_paper"))
+import arch_off                                               # noqa: E402,F401
+sys.path.remove(os.path.join(os.path.dirname(HERE), "dca_paper"))
+# То же у книг часового цикла: реестр без пометок архива, до первого
+# импорта сборщика и страниц — они снимают списки книг на импорте.
+# Архив в показе этих книг судит `test_scan_archive.py`.
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "s8_loop"))
+import books as _BK                                           # noqa: E402
+_BK.REGISTRY = tuple({k: v for k, v in b.items() if k != "removed"}
+                     for b in _BK.REGISTRY)
+_BK.CANDIDATES_REMOVED = None
+sys.path.remove(os.path.join(os.path.dirname(HERE), "s8_loop"))
 
 from book import Book, parse_trades  # noqa: E402
 

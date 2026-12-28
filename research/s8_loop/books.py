@@ -40,42 +40,62 @@
                объявлено здесь, а не выведено из манифеста: книга без
                манифеста иначе МОЛЧА вернулась бы под руки;
   in_menu    — есть ли кнопка на странице сделок;
-  removed    — книга снята решением владельца: каталог на диске
-               остаётся записью, но не пишется и не показывается.
+  removed    — книга снята решением владельца (значение — день
+               снятия): НОВЫХ ВХОДОВ нет, кнопки и места в сводных
+               суммах нет; каталог остаётся записью, открытые позиции
+               цикл доводит до выхода (выход — обязанность), по адресу
+               книга читается как прежде.
 """
+
+# Архив 2026-12-28 (решение владельца: «всё, что без потенциала,
+# остановим и перенесём в архив»). Разбор всех стратегий того же дня
+# (`edge_review.py`, журнал 28.12) оставил в цикле две книги: `h24` —
+# источник листа и единственная сторона с плюсом вперёд (шорты), и
+# `h24r` — книга под объявленным судом. Остальные сняты одной датой.
+ARCHIVED_1228 = "2026-12-28"
+# Книги кандидатов фабрики сняты тем же решением: фабрика остановлена
+# (`research/factory/out/STOP`), её живые книги новых входов не берут.
+CANDIDATES_REMOVED = ARCHIVED_1228
 
 # Порядок записей = порядок кнопок на странице. Менять его — менять
 # показ, поэтому он объявлен здесь, а не собирается сортировкой.
 REGISTRY = (
     {"key": "h4", "dir": "model", "label": "4 h · per σ",
      "family": "timer", "horizon_h": 4, "traded": True,
-     "echo": False, "agree": False, "in_menu": True},
+     "echo": False, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     {"key": "h24", "dir": "model_h24", "label": "24 h",
      "family": "timer", "horizon_h": 24, "traded": True,
      "echo": False, "agree": False, "in_menu": True},
     {"key": "h24b", "dir": "model_h24b", "label": "24 h · basket",
      "family": "basket", "horizon_h": 24, "traded": True,
-     "echo": True, "agree": False, "in_menu": True},
+     "echo": True, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     {"key": "h24bf", "dir": "model_h24bf",
      "label": "24 h · basket ± floor",
      "family": "basket", "horizon_h": 24, "traded": True,
-     "echo": True, "agree": False, "in_menu": True},
+     "echo": True, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     {"key": "h24c", "dir": "model_h24c", "label": "24 h · basket only",
      "family": "basket", "horizon_h": 24, "traded": True,
-     "echo": True, "agree": False, "in_menu": True},
+     "echo": True, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     {"key": "sit", "dir": "model_sit", "label": "situational · per σ",
      "family": "situational", "horizon_h": None, "traded": True,
-     "echo": False, "agree": False, "in_menu": True},
+     "echo": False, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     # Книга низкого RR дизъюнктна с торгуемой по построению
     # (rr ≤ 1.5 против rr ≥ 2) — двойного счёта решений нет.
     {"key": "sit_lo", "dir": "model_sit_lo",
      "label": "situational · low RR",
      "family": "situational", "horizon_h": None, "traded": True,
-     "echo": False, "agree": False, "in_menu": True},
+     "echo": False, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     {"key": "sit_r", "dir": "model_sit_r",
      "label": "situational · fixed risk",
      "family": "situational", "horizon_h": None, "traded": True,
-     "echo": True, "agree": False, "in_menu": True},
+     "echo": True, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     # Пара «сырой порядок против порядка в σ» стоит на 24 ч. Прежде
     # она стояла на 4 ч, но решением владельца главная книга сама
     # перешла на порядок в σ — и пара стала бы её дубликатом. Каталог
@@ -83,13 +103,16 @@ REGISTRY = (
     # торговли в σ на 4 ч, но живой книгой он больше не является.
     {"key": "z", "dir": "model_h24z", "label": "24 h · per σ",
      "family": "sigma", "horizon_h": 24, "traded": True,
-     "echo": False, "agree": False, "in_menu": True},
+     "echo": False, "agree": False, "in_menu": True,
+     "removed": ARCHIVED_1228},
     {"key": "h24a", "dir": "model_h24a", "label": "24 h · agreed",
      "family": "agree", "horizon_h": 24, "traded": True,
-     "echo": True, "agree": True, "in_menu": True},
+     "echo": True, "agree": True, "in_menu": True,
+     "removed": ARCHIVED_1228},
     {"key": "h24za", "dir": "model_h24za", "label": "24 h · σ · agreed",
      "family": "agree", "horizon_h": 24, "traded": True,
-     "echo": True, "agree": True, "in_menu": True},
+     "echo": True, "agree": True, "in_menu": True,
+     "removed": ARCHIVED_1228},
     # Книга по повтору (решение владельца 2026-12-28): шорты книги
     # 24 ч, взятые только когда имя уже ≥ 12 раз стояло в шортах листа
     # за сутки (`repeat_rule.py`). Эхо тех же решений под фильтром
@@ -104,7 +127,8 @@ REGISTRY = (
     {"key": "sit_obs", "dir": "model_sit_obs",
      "label": "situational · any RR",
      "family": "situational", "horizon_h": None, "traded": False,
-     "echo": False, "agree": False, "in_menu": False},
+     "echo": False, "agree": False, "in_menu": False,
+     "removed": ARCHIVED_1228},
 )
 
 # Горизонты турнира темпов, снятые решением владельца. Держим ЧИСЛАМИ,
@@ -138,10 +162,21 @@ def dirs(books=None):
     return {b["key"]: b["dir"] for b in (books or REGISTRY)}
 
 
-def traded(books=None):
-    """Книги, держащие деньги, в порядке реестра."""
+def removed(key, books=None):
+    """День снятия книги ядра или None. Неизвестный ключ — ошибка, а не
+    «снята»: опечатка в ключе молча закрыла бы входы живой книге."""
+    b = by_key(key, books)
+    if b is None:
+        raise KeyError(f"книги {key!r} нет в реестре")
+    return b.get("removed")
+
+
+def traded(books=None, with_removed=False):
+    """Книги, держащие деньги, в порядке реестра. Снятые не входят:
+    лига, суммы корня и дневной тормоз считают только живые книги;
+    `with_removed=True` — читателю записи, которому нужна вся."""
     return tuple((b["key"], b["dir"]) for b in (books or REGISTRY)
-                 if b["traded"])
+                 if b["traded"] and (with_removed or not b.get("removed")))
 
 
 def echo_keys(books=None):
@@ -165,7 +200,24 @@ def agree_keys(books=None):
 def menu(books=None):
     """Кнопки страницы: ключ и подпись, в объявленном порядке."""
     return tuple((b["key"], b["label"]) for b in (books or REGISTRY)
+                 if b["in_menu"] and not b.get("removed"))
+
+
+def labels(books=None):
+    """Подписи ВСЕХ книг с кнопкой, снятые включая: ключ и подпись.
+
+    Кнопки (`menu`) у снятой книги нет, а читается она по адресу как
+    читалась — и страница обязана назвать её тем же именем, что прежде.
+    Без этого списка заголовок сделок снятой книги печатал голый ключ.
+    """
+    return tuple((b["key"], b["label"]) for b in (books or REGISTRY)
                  if b["in_menu"])
+
+
+def archived(books=None):
+    """Снятые книги с кнопкой: ключ → день снятия."""
+    return {b["key"]: b["removed"] for b in (books or REGISTRY)
+            if b["in_menu"] and b.get("removed")}
 
 
 # Каталог книги строится циклом как `MODEL_DIR + суффикс`, а не как

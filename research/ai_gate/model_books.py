@@ -379,6 +379,22 @@ def births(reg, cands, now):
 
 # ------------------------------------------------------------ отставка
 
+def births_gated(reg, cands, now, log=print):
+    """Рождение под выключателем AI lab (`switches.LAB_OFF`, архив 28.12).
+
+    Выключено — новых книг нет, а кандидаты названы с причиной: «никто
+    не родился» без неё неотличимо от «кандидатов не было». Отставка
+    живых книг правилом и отчёт от выключателя не зависят.
+    """
+    import switches as SW                                      # noqa: E402
+    off = SW.lab_off()
+    if off:
+        log(f"рождение книг выключено ({off}) — кандидатов {len(cands)} не рассматриваю")
+        return [], [{"rule": rule_text(c["kind"], c["rule"]), "why": f"рождение выключено: {off}"}
+                    for c in cands]
+    return births(reg, cands, now)
+
+
 def day_str(t):
     return time.strftime("%Y-%m-%d", time.gmtime(t))
 
@@ -422,6 +438,37 @@ def retire(reg, days_of, now):
             b.update(status="retired", retired_at=float(now), retired_why=why)
             out.append(b)
     return out
+
+
+ARCHIVE_WHY = "архив решением владельца"
+
+
+def archive_except(keep, reg=None, now=None, log=print, dry=False):
+    """Разовая отставка всех ЖИВЫХ книг, кроме названных (архив 28.12).
+
+    Та же запись, что у отставки правилом (`status`, `retired_at`,
+    `retired_why`), — её читают проход правил (`gate_run.model_pass`
+    перестаёт решать входы после `retired_at`), тик книг ТВХ и реестр
+    Ladder. Названная книга обязана быть живой: опечатка в имени иначе
+    молча отставила бы ту, которую хотели оставить.
+    """
+    reg = load() if reg is None else reg
+    now = now or time.time()
+    lv = {b["id"]: b for b in live(reg)}
+    missing = [k for k in keep if k not in lv]
+    if missing:
+        return {"error": f"оставляемых книг нет среди живых: {', '.join(missing)}; живые: {', '.join(sorted(lv))}"}
+    gone = []
+    for bid, b in sorted(lv.items()):
+        if bid in keep:
+            continue
+        b.update(status="retired", retired_at=float(now),
+                 retired_why=f"{ARCHIVE_WHY} {day_str(now)}")
+        gone.append(bid)
+        log(f"отставлена {bid}: {b['retired_why']}")
+    if gone and not dry:
+        save(reg)
+    return {"kept": sorted(keep), "retired": gone, "live": [b["id"] for b in live(reg)]}
 
 
 # ------------------------------------------------------------ книги ТВХ вперёд
@@ -793,7 +840,7 @@ def run(log=print, now=None, dry=False, client_cands=None):
     cands = (client_cands if client_cands is not None
              else skip_candidates(lstate) + entry_candidates(search, rfile) + exit_candidates(search, rfile)
              + close_candidates(csearch, rfile))
-    born, wait = births(reg, cands, now)
+    born, wait = births_gated(reg, cands, now, log)
     for b in born:
         log(f"родилась {b['id']} ({b['kind']}): {rule_text(b['kind'], b['rule'])}")
     lv = live(reg)
@@ -936,6 +983,8 @@ def main(argv=None):
                     help="разово: живым книгам ТВХ без правил выхода — правила выхода последнего поиска (владелец 29.10)")
     ap.add_argument("--attach-closes", action="store_true",
                     help="разово: живым книгам ТВХ — правила закрытия последнего разреза (владелец 29.10)")
+    ap.add_argument("--archive-except", default=None,
+                    help="разово: отставить все живые книги, кроме названных через точку (m12.m14)")
     ap.add_argument("--force", action="store_true", help="с --attach-*: заменить и у книг с правилами (прежние — в историю)")
     a = ap.parse_args(argv)
     try:
@@ -944,6 +993,14 @@ def main(argv=None):
         pass
     import arm_book as AB                                     # noqa: E402
     log = AB.guarded(print, limit=2500)
+    if a.archive_except is not None:
+        # через точку: запятая в строке задания очереди не допускается
+        keep = [x for x in a.archive_except.split(".") if x]
+        r = archive_except(keep, log=log, dry=a.dry)
+        print(json.dumps(r, ensure_ascii=False))
+        if not r.get("error") and r.get("retired") and not a.dry and not a.no_publish:
+            subprocess.run([os.path.join(ROOT, "tools", "publish.sh"), "книги модели: архив, оставлены названные"], cwd=ROOT, check=False)
+        return 0 if not r.get("error") else 1
     if a.attach_closes:
         r = attach_closes(log=log, dry=a.dry, force=a.force)
         print(json.dumps(r, ensure_ascii=False))

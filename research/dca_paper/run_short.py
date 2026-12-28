@@ -67,6 +67,16 @@ BOOKS = {"safe_h": "safe_s", "optimal_h": "optimal_s", "aggr_h": "optimal_s"}
 # Ветви (спека 18): сестра кормится ТОЙ ЖЕ линейкой кэша, что основная
 # книга, — охрана считается поверх записи, а не в симуляции.
 BOOKS.update({k: BOOKS[b["base"]] for k, b in R.BRANCHES.items() if b["base"] in BOOKS})
+def live_books():
+    """Книги, идущие в кассу и журнал: `BOOKS` без снятых (`rules.retired`).
+
+    Реплей и подпись кэша считаются по ПОЛНОМУ `BOOKS`: снятие книги не
+    вправе сменить подпись и пересчитать запись. Спрашивается в момент
+    вызова — состав снятых меняет реестр книг модели.
+    """
+    return {bk: rk for bk, rk in BOOKS.items() if not R.retired(bk)}
+
+
 # Подпись кэша — по ОСНОВНЫМ книгам: сестра ничего не считает и подпись
 # менять не вправе (урок: иначе один новый ключ пересчитал бы всю запись).
 BASE_BOOKS = {k: v for k, v in BOOKS.items() if not R.is_branch(k)}
@@ -297,7 +307,11 @@ def run(limit=None, src=None, log=print, legs_=None, journal=None,
     by_ruler = {}
     for (rk, _sym, _at), r in cache.items():
         by_ruler.setdefault(rk, []).append(r)
-    packed = {bk: list(by_ruler.get(rk) or []) for bk, rk in BOOKS.items()}
+    # Снятые книги (`rules.retired`, архив 28.12) в кассу не идут: записей
+    # им не собирают, строк в журнал не дописывают. Реплей и подпись кэша
+    # остаются по ПОЛНОМУ составу `BOOKS` — иначе снятие книги сменило бы
+    # подпись и пересчитало всю запись, включая хвост по котировке.
+    packed = {bk: list(by_ruler.get(rk) or []) for bk, rk in live_books().items()}
     lev_caps = {}
     for bk in list(packed):
         cap = R.lev_cap_of(bk)

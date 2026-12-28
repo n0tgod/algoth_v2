@@ -3969,15 +3969,27 @@ class Collector:
                 return round((now - os.path.getmtime(path)) / 3600.0, 1)
             except (OSError, TypeError):
                 return None
+        arch = getattr(DR, "family_archived", None) or (lambda f: None)
         if out.get("present"):
             out["age_h"] = age(DR.ARTIFACT)
-            out["stale"] = bool(out["age_h"] is not None and out["age_h"] > 36)
-        for blk, attr in (("short", "H24_ARTIFACT"), ("pair", "PAIR_ARTIFACT")):
+            out["archived"] = arch("sit")
+            out["stale"] = bool(not out["archived"] and out["age_h"] is not None
+                                and out["age_h"] > 36)
+        for blk, attr, fam in (("short", "H24_ARTIFACT", "h24"),
+                               ("pair", "PAIR_ARTIFACT", "pair")):
             b = out.get(blk)
             if isinstance(b, dict) and b.get("present"):
                 b["age_h"] = age(getattr(DR, attr, None))
-                b["stale"] = bool(b["age_h"] is not None and b["age_h"] > 3)
+                b["archived"] = arch(fam)
+                b["stale"] = bool(not b["archived"] and b["age_h"] is not None
+                                  and b["age_h"] > 3)
         return out
+
+    @staticmethod
+    def _dca_archived(DR, family):
+        """День, которым семейство книг снято целиком, или None."""
+        fn = getattr(DR, "family_archived", None)
+        return fn(family) if fn else None
 
     def _dca_rows(self, DR, path, acc=None):
         """Строки журнала DCA-книг — под замком кеша кусков.
@@ -4440,7 +4452,12 @@ class Collector:
                 self._dca_cache = (cat, cached)
                 return out
             acc = {}
-            rows, bad = self._dca_rows(DR, DR.JOURNAL, acc)
+            # Семейство в архиве (28.12): его журнал не читается — книг в
+            # показе нет, а сотни мегабайт строк в памяти сборщика были бы
+            # платой ни за что. Запись на диске остаётся как была.
+            sit_arch = self._dca_archived(DR, "sit")
+            rows, bad = (([], 0) if sit_arch
+                         else self._dca_rows(DR, DR.JOURNAL, acc))
             # Формат размера — ВТОРАЯ ось у каждой ячейки (решение владельца
             # 2026-10-09): книги фиксированного билета живут в своём журнале
             # (`rules.fixed_twin`), ключ ячейки несёт формат (`rules.cell_key`).
@@ -4454,7 +4471,7 @@ class Collector:
             out["sizing_title"] = dict(getattr(DR, "SIZING_TITLE", {}) or {})
             out["sizing_plain"] = dict(getattr(DR, "SIZING_PLAIN", {}) or {})
             frows = (self._dca_rows(DR, twin(DR.JOURNAL), acc)[0]
-                     if twin and len(sizings) > 1 else [])
+                     if twin and len(sizings) > 1 and not sit_arch else [])
             out["present"] = True
             out["bad_lines"] = bad
             out["rules"] = art.get("rules") or {}
@@ -4469,8 +4486,12 @@ class Collector:
                 rul, order = {DR.DEFAULT_RULER: dict(
                     DR.RULERS[DR.DEFAULT_RULER])}, [DR.DEFAULT_RULER]
                 out["rulers_legacy"] = True
+            # Снятые книги (`rules.retired`, архив 28.12) не показываются:
+            # артефакт снятого семейства заморожен и несёт их все.
+            gone = getattr(DR, "retired", None) or (lambda k: False)
             out["rulers"] = [dict(rul[k], key=k)
-                             for k in (order or sorted(rul)) if k in rul]
+                             for k in (order or sorted(rul))
+                             if k in rul and not gone(k)]
             out["secs"] = art.get("secs")
             out["window"] = art.get("window")
             # Слежение за счётом (`account_watch`): находки прогона и хвост
@@ -4483,8 +4504,11 @@ class Collector:
             except OSError:
                 out["age_h"] = None
             # устаревший прогон обязан кричать сам: суточный, запас на одно
-            # пропущенное окно
-            out["stale"] = bool(out["age_h"] is not None and out["age_h"] > 36)
+            # пропущенное окно. Семейство в архиве не считается вовсе — его
+            # артефакт стар по решению, и это печатается словом, а не тревогой.
+            out["archived"] = self._dca_archived(DR, "sit")
+            out["stale"] = bool(not out["archived"] and out["age_h"] is not None
+                                and out["age_h"] > 36)
             ahead_h = out["rules"].get("AHEAD_H") or DR.AHEAD_H
             books = {}
             art_books = art.get("books") or {}
@@ -4527,6 +4551,10 @@ class Collector:
                     (sh, "h24", "H24_JOURNAL", "short_bad_lines")):
                 if not blk.get("present"):
                     continue
+                if blk.get("archived") and not blk.get("rulers"):
+                    # семейство в архиве: журнал не читается (см. выше)
+                    out[badkey] = 0
+                    continue
                 jrows, fbad = self._dca_rows(DR, getattr(DR, jattr), acc)
                 out[badkey] = fbad
                 jfix = (self._dca_rows(DR, twin(getattr(DR, jattr)), acc)[0]
@@ -4539,6 +4567,15 @@ class Collector:
                 else:
                     out["rulers"] = out["rulers"] + add
             out["rulers"] = head + out["rulers"]
+            # Дерево каталога называет РОВНО отданные книги: снимок дерева в
+            # артефакте длинных книг после архива заморожен, а дерево без
+            # проверки по своду вело бы в пустые ячейки.
+            if hasattr(DR, "tree"):
+                try:
+                    out["rules"] = dict(out["rules"], TREE=DR.tree(
+                        only={x["key"] for x in out["rulers"]}))
+                except TypeError:                     # правила прежнего образца
+                    pass
             for (fam_rulers, fam_art, fam_rows, fam_fixed) in fams:
               for rk in [x["key"] for x in fam_rulers]:
                 for d, z in ((d_, z_) for d_ in out["deposits"] for z_ in sizings):
@@ -4723,9 +4760,14 @@ class Collector:
             age = round((now - os.path.getmtime(art_path)) / 3600.0, 1)
         except OSError:
             age = None
+        gone = getattr(DR, "retired", None) or (lambda k: False)
+        arch = self._dca_archived(DR, family)
         return {"present": True, "family": family,
                 "journal_present": bool(DR.journal_parts(journal)),
-                "rulers": [dict(rul[k], key=k) for k in order if k in rul],
+                # снятые книги не показываются; семейство в архиве — словом
+                "rulers": [dict(rul[k], key=k) for k in order
+                           if k in rul and not gone(k)],
+                "archived": arch,
                 "deposits": (art.get("rules") or {}).get("DEPOSITS")
                 or list(DR.DEPOSITS),
                 "books": art.get("books") or {},
@@ -4736,7 +4778,8 @@ class Collector:
                 "computed_at": art.get("computed_at"),
                 "best": art.get("best"),
                 "watch": art.get("watch"),
-                "age_h": age, "stale": bool(age is not None and age > 3)}
+                "age_h": age,
+                "stale": bool(not arch and age is not None and age > 3)}
 
     def paper_book(self, at=None):
         """Бумажная месячная книга: свод из артефакта, транши из журнала.
@@ -5580,6 +5623,16 @@ class Collector:
         self._asks_cache = (now, res)
         return res
 
+    @staticmethod
+    def _factory_stopped():
+        """Первая строка предохранителя круга или None, если его нет."""
+        fp = os.path.join(os.path.dirname(HERE), "factory", "out", "STOP")
+        try:
+            with open(fp, encoding="utf-8") as f:
+                return f.readline().strip() or "остановлено"
+        except OSError:
+            return None
+
     def agents_state(self):
         """Автономная система: конвейер, границы и что уже построено.
 
@@ -5608,6 +5661,7 @@ class Collector:
         sys.path.insert(0, os.path.join(research, "factory"))
         import agents as AG
         import runlog as RL
+        stopped = self._factory_stopped()
         # Прогоны ролей: у РОЛИ существования промпта мало. Промпт
         # есть рецепт, а не работа, и объявить роль построенной по
         # файлу значило бы сказать «работает» про то, что ни разу не
@@ -5696,7 +5750,7 @@ class Collector:
             st["fails_row"] = fn or None
             st["fail_why"] = fw if fn else None
             st["stale"] = bool(
-                sched and st["in_circle"] and not w
+                sched and st["in_circle"] and not w and not stopped
                 and (k not in okrun
                      or now - okrun[k] > self.AGENTS_STALE))
             if st["stale"]:
@@ -5726,6 +5780,10 @@ class Collector:
                "next_key": nxt,
                "boundaries": AG.BOUNDARIES, "risks": AG.RISKS,
                "stale_after_sec": self.AGENTS_STALE,
+               # Предохранитель круга (`factory/out/STOP`): система стоит
+               # по решению, и её тишина — состояние, а не отказ. Причина
+               # печатается словами из самого файла.
+               "stopped": stopped,
                "generated_at": round(now, 1), "pool": None}
         fp = os.path.join(os.path.dirname(HERE), "factory", "out",
                           "factory-day-1m.json")
@@ -5749,7 +5807,7 @@ class Collector:
                 "legs": (fj.get("meta") or {}).get("legs"),
                 "has_summary": bool(sm),
                 "run_age_sec": round(age, 1),
-                "stale": age > self.AGENTS_STALE}
+                "stale": bool(not stopped and age > self.AGENTS_STALE)}
             if not sm:
                 out["pool_status"] = ("прогон сделан до появления "
                                       "сводки числами — величины "
@@ -5961,7 +6019,8 @@ class Collector:
                "run_at": (art.get("meta") or {}).get("at"),
                "run_age_sec": None if run_age is None else round(run_age, 1),
                "run_stale": (run_age is not None
-                             and run_age > self.AGENTS_STALE),
+                             and run_age > self.AGENTS_STALE
+                             and not self._factory_stopped()),
                "art_error": art_err,
                "generated_at": round(now, 1)}
         self._built_cache = (now, res)
@@ -7256,7 +7315,12 @@ class Collector:
                 # места по сторонам и согласие рук), и кортеж такой
                 # длины читается только счётом запятых.
                 free[d] = {
-                    "free": int(b.get("slots") or 6) - len(held),
+                    # Снятая книга (пометка листа `archived`, архив
+                    # 28.12) свободных мест не имеет: новых входов нет,
+                    # а её позиции и уровни ведутся как прежде — выход
+                    # есть обязанность.
+                    "free": (0 if b.get("archived")
+                             else int(b.get("slots") or 6) - len(held)),
                     "held": held,
                     "min_rr": float(b.get("min_rr") or 0.0),
                     "max_rr": None if mx is None else float(mx),

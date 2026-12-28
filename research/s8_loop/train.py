@@ -2442,6 +2442,24 @@ def repeat_backfill(mdir, src_picks, cur_hour, log_):
     return info
 
 
+def entry_hour(mdir, grid, j_last):
+    """Час, за который книга-эхо берёт новые входы; None — входов нет.
+
+    Снятая книга (`BK.removed`) получает None: проход эха без часа
+    новых выборов не пишет, а разборы, выходы и счёт ведёт как прежде.
+    Ключ ищется по каталогу в ядре реестра: каталог вне ядра здесь —
+    ошибка вызывающего, а не «книга живая».
+    """
+    if j_last is None:
+        return None
+    name = os.path.basename(mdir)
+    main = os.path.basename(MODEL_DIR)
+    for b in BK.REGISTRY:
+        if main + b["dir"][len(BK.MAIN_DIR):] == name:
+            return None if b.get("removed") else grid[j_last]
+    raise KeyError(f"каталога {name!r} нет в реестре книг")
+
+
 def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
     """Один проход книги по повтору: шорты источника, давно стоящие в листе.
 
@@ -3202,7 +3220,10 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
         # и мысли молчали бы о разборе, который на деле состоялся.
         review = review_arm(MODEL_DIR, arm, TR.HOLD_H, targets, si,
                             grid, book_root, log_)
-        picks = [] if braked else make_pick(
+        # Снятая книга (`BK.removed`, архив 28.12) новых входов не
+        # берёт — тем же путём, что под дневным тормозом: разбор,
+        # выходы и счёт идут, выбор часа не пишется.
+        picks = [] if (braked or BK.removed("h4")) else make_pick(
             arm, TR.HOLD_H, models_b, x, mats, syms, rows_m,
             j_last, grid, nov_lo, nov_hi, book_root, log_,
             names=names, train_seq=seq_b,
@@ -3300,10 +3321,11 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
         for arm, _ in ARMS:
             review_arm(zdir, arm, 24, targets, si, grid,
                        book_root, log_)
-            pk = make_pick(arm, 24, models_b, x, mats, syms,
-                           rows_m, j_last, grid, nov_lo, nov_hi,
-                           book_root, log_, names=names, train_seq=seq_b,
-                           rank_key=rank_key_for(24, sigma=True))
+            pk = [] if BK.removed("z") else make_pick(
+                arm, 24, models_b, x, mats, syms,
+                rows_m, j_last, grid, nov_lo, nov_hi,
+                book_root, log_, names=names, train_seq=seq_b,
+                rank_key=rank_key_for(24, sigma=True))
             if pk:
                 write_pick(zdir, pk)
         rebuild_accounts(zdir, 24)
@@ -3392,8 +3414,7 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                 json.dump(bkm, f, ensure_ascii=False, indent=1)
             os.replace(bmp + ".tmp", bmp)
             basket_echo_cycle(bdir, book_dir(BASKET_H),
-                              grid[j_last] if j_last is not None
-                              else None,
+                              entry_hour(bdir, grid, j_last),
                               b_take, b_floor, book_root, log_,
                               age_h=b_age, timer_exits=b_timer,
                               slots=(None if b_timer
@@ -3442,8 +3463,7 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                 json.dump(am, f, ensure_ascii=False, indent=1)
             os.replace(amp + ".tmp", amp)
             agree_echo_cycle(adir, a_srcdir,
-                             grid[j_last] if j_last is not None
-                             else None,
+                             entry_hour(adir, grid, j_last),
                              BASKET_H, log_)
         except Exception as e:                        # noqa: BLE001
             log_(f"согласная книга {os.path.basename(adir)} не "
@@ -3588,13 +3608,24 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                            # ниже боевого порога. Обход кандидатов
                            # ОДИН на обе: второй считал бы ту же волну
                            # дважды и мог бы разойтись с первой.
-                           "books": [
+                           # Снятая книга (`BK.removed`, архив 28.12)
+                           # остаётся в составе с пометкой `archived`:
+                           # сканер ей входов не даёт, а уровни её
+                           # открытых позиций сторож ведёт до выхода.
+                           # Убрать её из списка нельзя — пустой
+                           # список сканер читает как «лист старого
+                           # образца» и торгует одной `sit`.
+                           "books": [dict(e, archived=True)
+                                     if e.pop("_removed") else e
+                                     for e in [
                                {"dir": os.path.basename(
                                     MODEL_DIR + BK.suffix("sit")),
+                                "_removed": bool(BK.removed("sit")),
                                 "min_rr": SIT_MIN_RR,
                                 "slots": SIT_SLOTS},
                                {"dir": os.path.basename(
                                     MODEL_DIR + BK.suffix("sit_obs")),
+                                "_removed": bool(BK.removed("sit_obs")),
                                 "min_rr": SIT_OBS_MIN_RR,
                                 "slots": SIT_OBS_SLOTS,
                                 # Наблюдательную запись дневной тормоз
@@ -3614,6 +3645,7 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                                # #ptadyrc — стоп в один фитиль).
                                {"dir": os.path.basename(
                                     MODEL_DIR + BK.suffix("sit_r")),
+                                "_removed": bool(BK.removed("sit_r")),
                                 "min_rr": SIT_MIN_RR,
                                 "slots": SIT_SLOTS,
                                 "noise_mult": SIT_R_NOISE_MULT,
@@ -3624,11 +3656,15 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                                # венное отличие от торгуемой.
                                {"dir": os.path.basename(
                                     MODEL_DIR + BK.suffix("sit_lo")),
+                                "_removed": bool(BK.removed("sit_lo")),
                                 "min_rr": 0.0,
                                 "max_rr": SIT_LO_MAX_RR,
                                 "slots": SIT_LO_SLOTS},
-                           ] + [cand_sheet_entry(b) for b in cands
-                                if not b.get("retired_at")],
+                           ]] + [dict(cand_sheet_entry(b),
+                                      **({"archived": True}
+                                         if BK.CANDIDATES_REMOVED else {}))
+                                 for b in cands
+                                 if not b.get("retired_at")],
                            "arms": sheets}, f, ensure_ascii=False)
             os.replace(sp + ".tmp", sp)
             # Лист ПЕРЕЗАПИСЫВАЕТСЯ каждый час, то есть история решений

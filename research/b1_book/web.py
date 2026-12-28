@@ -118,6 +118,18 @@ const EXIT_EN = {"прогноз развернулся": "flip",
 BOOKJS = (
     "\nconst BOOK_LIST = "
     + json.dumps([list(x) for x in BK.menu()]) + ";\n"
+    # Имена — у ВСЕХ книг, снятые включая (`BK.labels`): снятая книга
+    # читается по адресу, и её заголовок обязан называть её прежним
+    # именем, а не голым ключом. Кнопок у снятых нет (`BOOK_LIST`), но
+    # открытая по адресу снятая книга получает свою вкладку с пометкой
+    # архива — иначе страница показывала бы книгу, которой нет в ряду.
+    + "const BOOK_NAMES = "
+    + json.dumps([list(x) for x in BK.labels()]) + ";\n"
+    + "const BOOK_ARCHIVED = " + json.dumps(BK.archived()) + ";\n"
+    + "function bookTabs(cur){const a = BOOK_ARCHIVED[cur];"
+    + " return a ? BOOK_LIST.concat([[cur, ((BOOK_NAMES.find("
+    + "x => x[0] === cur) || [cur, cur])[1]) + \" \u00b7 archived \" + a]])"
+    + " : BOOK_LIST;}\n"
     # Ключ книги из адреса проверяется ПО ФОРМЕ, а существование
     # решает сервер. Прежде страница держала список законных ключей
     # (`BK.addressable()`), собранный на импорте, — и с появлением
@@ -1184,7 +1196,7 @@ function renderModel() {
   const bookBtns = (full.books && Object.keys(full.books).length)
     ? `<div style="margin-bottom:6px"><span class="dim"
          style="margin-right:4px">hold</span>` +
-      BOOKS.map(x => `<button data-book="${x[0]}" aria-pressed="${
+      bookTabs(MDL.book).map(x => `<button data-book="${x[0]}" aria-pressed="${
         String(MDL.book === x[0])}">${x[1]}</button>`).join(" ")
       + `</div>` : "";
   const d = bookState();
@@ -2083,7 +2095,8 @@ function renderBooks() {
   // доехала — страница открывалась, а вкладки у неё не было.
   document.getElementById("books").innerHTML =
     `<span class="k">book (hold)</span> `
-    + BOOK_LIST.map(x => mk(x[0] === "h4" ? "" : x[0], x[1])).join(" ");
+    + bookTabs(HZ || "h4").map(
+        x => mk(x[0] === "h4" ? "" : x[0], x[1])).join(" ");
 }
 renderBooks();
 // Percent of price move — the display unit across the whole project
@@ -2932,7 +2945,7 @@ async function load() {
   BOOK_HZ = d.book_hz || "";
   // Имя книги — из общего списка страниц: своя развилка называла
   // ситуационную книгу «situational», а остальные — голым ключом.
-  const bkName = (BOOK_LIST.find(x => x[0] === BOOK_HZ) || [])[1];
+  const bkName = (BOOK_NAMES.find(x => x[0] === BOOK_HZ) || [])[1];
   document.getElementById("src").textContent = `arm ${d.arm}`
     + (BOOK_HZ ? ` · ${bkName || BOOK_HZ}` : "");
   const hb = document.getElementById("hb");
@@ -4957,7 +4970,7 @@ function mrows() {
   // Имя книги — из общего списка, а не из ключа строковой хирургией:
   // у ключа `z` она давала «z h book», а у главной книги теряла
   // порядок сечения, которым та торгует.
-  const bookName = (BOOK_LIST.find(x => x[0] === (MDL.hz || "h4"))
+  const bookName = (BOOK_NAMES.find(x => x[0] === (MDL.hz || "h4"))
                     || [null, MDL.hz || "h4"])[1];
   document.getElementById("cap4").textContent =
     `${list.length} on ${sym.replace("USDT", "")} · ${
@@ -6159,7 +6172,7 @@ navMount("/book-page");
 // хирургией: у графика так уже выходило «z h book», и подпись врала о
 // том, что показано.
 const HZ = hzOf(Q.get("hz")) || "h4";
-const BOOK_NAME = (BOOK_LIST.find(x => x[0] === HZ) || [HZ, HZ])[1];
+const BOOK_NAME = (BOOK_NAMES.find(x => x[0] === HZ) || [HZ, HZ])[1];
 const ARMS = ["all", "gbm", "nn"];
 let ARM = ARMS.includes(Q.get("arm")) ? Q.get("arm") : "all";
 let DATA = null;
@@ -8804,7 +8817,7 @@ document.getElementById("home").href = "/?k=" + encodeURIComponent(KEY);
 navMount("/vol-page");
 // Имена книг — из общего списка (третья копия этой таблицы уже
 // разошлась с ним после перевода на per σ).
-const BOOK_EN = Object.fromEntries(BOOK_LIST);
+const BOOK_EN = Object.fromEntries(BOOK_NAMES);
 const ARM_EN = {all:"both arms", gbm:"trees (ML)", nn:"neural (AI)"};
 const BUCKETS = ["quiet", "normal", "loud"];
 
@@ -10233,7 +10246,7 @@ const ARM_EN = {gbm:"trees (ML)", nn:"neural (AI)"};
 // что в σ упорядочена одна из пяти, тогда как их четыре. Молчаливая
 // подмена смысла при неизменном виде — тот же класс, что молчаливый
 // ноль в числах.
-const BOOK_EN = Object.fromEntries(BOOK_LIST);
+const BOOK_EN = Object.fromEntries(BOOK_NAMES);
 const FAM_EN = {absorption:"book eaten (absorption)",
   book:"book imbalance / depth", tape:"tape pressure",
   liq:"liquidations", oi:"open interest", funding:"funding & basis",
@@ -11723,7 +11736,13 @@ function render(){
     al += `<p class="warn"><b>&#8226;</b> ${esc(p.verdict)}</p>`;
   // Тревога, кричащая всегда, перестаёт быть сигналом: пока
   // расписания нет, молчание ролей есть состояние, а не отказ.
-  if (d.scheduled === false)
+  // Предохранитель круга: система стоит по решению — это состояние,
+  // оно печатается словами из самого файла и тревогой не считается.
+  if (d.stopped)
+    al += `<p class="frame" data-stopped="1">` + (LANG === "ru"
+      ? `Система остановлена: ${esc(d.stopped)}`
+      : `The system is stopped: ${esc(d.stopped)}`) + `</p>`;
+  else if (d.scheduled === false)
     al += `<p class="frame" data-nosched="1">${T("nosched")}</p>`;
   else if ((d.stale_keys || []).length) {
     // Молчание шага круга при работающем расписании — отказ, и он

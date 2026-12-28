@@ -12,6 +12,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import switches_on                                             # noqa: E402,F401 — выключатели архива 28.12 сняты
 import gate_run as G                                         # noqa: E402
 
 H = 3600

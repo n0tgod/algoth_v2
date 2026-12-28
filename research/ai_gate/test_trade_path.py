@@ -7,6 +7,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import switches_on                                             # noqa: E402,F401 — выключатели архива 28.12 сняты
 import trade_path as TP                                      # noqa: E402
 
 T0 = 1_792_400_000.0

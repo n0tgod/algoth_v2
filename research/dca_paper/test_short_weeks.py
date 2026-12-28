@@ -11,6 +11,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import arch_off                                                # noqa: E402,F401 — состав книг без архива 28.12
 import short_weeks as SW                                      # noqa: E402
 import wave as W                                              # noqa: E402
 

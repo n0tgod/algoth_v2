@@ -333,6 +333,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-publish", action="store_true")
     a = ap.parse_args(argv)
+    import switches as SW                                      # noqa: E402
+    off = SW.judge_off()
+    if off:
+        print(f"ветки судьи кассой: судья выключен ({off}) — прогон не нужен")
+        return 0
     try:
         sys.stdout.reconfigure(line_buffering=True)
     except Exception:                                        # noqa: BLE001

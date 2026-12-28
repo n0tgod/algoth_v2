@@ -10,6 +10,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import arch_off                                                # noqa: E402,F401 — состав книг без архива 28.12
 import short_select as SS                                     # noqa: E402
 import short_weeks as SW                                      # noqa: E402
 import run_short as S                                         # noqa: E402

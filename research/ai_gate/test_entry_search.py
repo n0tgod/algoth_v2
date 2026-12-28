@@ -12,6 +12,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import switches_on                                             # noqa: E402,F401 — выключатели архива 28.12 сняты
 import entry_search as ES                                    # noqa: E402
 
 

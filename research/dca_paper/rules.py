@@ -1073,9 +1073,26 @@ def _register_model_books(path=None):
                    WAVE_GUARD_PCT, WAVE_INV_GUARD_PCT, PAIR_SHORT_GATE):
             if MODEL_BASE in _m:
                 _m[k] = _m[MODEL_BASE]
-        H24_ORDER.append(k)
+        # Отставленная книга модели (правилом отставки `model_books.retire`
+        # либо архивом 28.12): не считается и не показывается, как любая
+        # снятая; её журнал остаётся записью.
+        gone_day = (time.strftime("%Y-%m-%d", time.gmtime(float(b.get("retired_at") or b["born_at"])))
+                    if b.get("status") == "retired" else None)
+        if gone_day:
+            MODEL_RETIRED[k] = gone_day
+        if "H24_ORDER_ALL" in globals():
+            # вызов ПОСЛЕ импорта (перечитывание реестра): списки семейства
+            # уже разделены на полный и действующий — книга идёт в оба сама
+            H24_ORDER_ALL.append(k)
+            if gone_day:
+                RETIRED_AT[k] = gone_day
+            else:
+                H24_ORDER.append(k)
+        else:
+            H24_ORDER.append(k)
 
 
+MODEL_RETIRED = {}
 _register_model_books()
 
 
@@ -1240,17 +1257,27 @@ def address_of(key):
                        if br else [])}
 
 
-def tree():
+def tree(only=None):
     """Дерево книг для каталога: режим → сторона → ветви с ключами книг.
-    Готовое на сервере, чтобы читатель не собирал его из суффиксов."""
+    Готовое на сервере, чтобы читатель не собирал его из суффиксов.
+
+    Снятых книг в дереве нет; режим, где не осталось ни одной книги, не
+    показывается вовсе (после архива 28.12 таков, например, корень судьи).
+    `only` — множество ключей, которые читатель действительно отдаёт:
+    дерево обязано называть ровно те книги, у которых есть свод, иначе
+    каталог ведёт в пустую ячейку.
+    """
     out = []
     for mode in ("safe", "optimal", "aggr", AI_ROOT) + ((MODEL_ROOT,) if MODEL_BOOKS else ()):
         sides = []
         for side, fam in (("long", "sit"), ("short", "h24"), ("both", "pair")):
-            keys = [k for k in order_of(fam) if root_of(k) == mode]
+            keys = [k for k in order_of(fam) if root_of(k) == mode
+                    and (only is None or k in only)]
             default = next((k for k in keys if not is_branch(k)), keys[0] if keys else None)
             sides.append({"side": side, "default": default,
                           "branches": [address_of(k) for k in keys]})
+        if not any(sd["branches"] for sd in sides):
+            continue
         out.append({"mode": mode, "mode_en": MODE_EN.get(mode) or {MODEL_ROOT: MODEL_ROOT_EN}.get(mode, AI_ROOT_EN),
                     "sides": sides})
     return out
@@ -1307,6 +1334,37 @@ RETIRED_AT = {"safe_s": "2026-09-07", "optimal_s": "2026-09-07",
               "aggr_s": "2026-09-07"}
 
 
+# --- архив 2026-12-28 (решение владельца) --------------------------------
+# «Всё, что без потенциала, остановим и перенесём в архив». Правило отбора
+# объявлено владельцу до решения (журнал 28.12): запись вперёд на депозите
+# 10 000 $ в плюсе, t по дням ≥ 1 и плюс остаётся без трёх лучших дней;
+# среди сестёр, различающихся одним параметром, остаётся одна. Остались
+# ПЯТЬ книг, все шорты листа `h24`: `optimal_h`, `aggr_h_c10`,
+# `optimal_h_cr47` и книги-фильтры модели m12 и m14. Сняты: все длинные
+# (минус вперёд), весь общий счёт (его плюс целиком даёт короткая нога),
+# Sigma-шорт, сёстры по охране рынком, прочие гейты толпы, ветви судьи,
+# книга `aggr_h` (остаётся её сестра с потолком плеча — та считается с
+# линейки, а не с записи основной книги). Книги модели снимаются
+# реестром (`MODEL_RETIRED`). «Снята» значит то же, что 07.09: не
+# считается и не показывается, журнал и отчёты остаются.
+ARCHIVED_1228 = "2026-12-28"
+ARCHIVE_1228_KEYS = (
+    "safe", "optimal", "aggr", "optimal_ai",
+    "safe_h", "aggr_h",
+    "safe_h_g0", "safe_h_g2", "safe_h_g6",
+    "optimal_h_g0", "optimal_h_g2", "optimal_h_g6",
+    "aggr_h_g0", "aggr_h_g2", "aggr_h_g6",
+    "safe_h_g4i2", "optimal_h_g4i2", "aggr_h_g4i2",
+    "safe_h_cr47", "aggr_h_cr47", "optimal_h_ai",
+    "pair_safe", "pair_optimal", "pair_aggr",
+    "pair_safe_g0", "pair_safe_g2", "pair_safe_g6",
+    "pair_optimal_g0", "pair_optimal_g2", "pair_optimal_g6",
+    "pair_aggr_g0", "pair_aggr_g2", "pair_aggr_g6",
+    "pair_optimal_ai")
+RETIRED_AT.update({k: ARCHIVED_1228 for k in ARCHIVE_1228_KEYS})
+RETIRED_AT.update(MODEL_RETIRED)
+
+
 def retired(key):
     """Снята ли книга. Дата снятия — в `RETIRED_AT`, одним местом."""
     return key in RETIRED_AT
@@ -1317,6 +1375,15 @@ def retired(key):
 # Второго списка живых книг в проекте нет: он уже жил в восьми местах и
 # разошёлся.
 RULER_ORDER = [k for k in RULER_ORDER_ALL if not retired(k)]
+# То же у семейств `h24` и общего счёта: полный исторический порядок
+# остаётся в `*_ALL` (им читают журнал и отчёты), а `H24_ORDER` и
+# `PAIR_ORDER` — действующие списки. Сужаются НА МЕСТЕ: их держат по
+# ссылке прогоны и читатели, и новый список под прежним именем оставил бы
+# у них старый состав.
+H24_ORDER_ALL = list(H24_ORDER)
+PAIR_ORDER_ALL = list(PAIR_ORDER)
+H24_ORDER[:] = [k for k in H24_ORDER_ALL if not retired(k)]
+PAIR_ORDER[:] = [k for k in PAIR_ORDER_ALL if not retired(k)]
 
 
 def family_of(key):
@@ -1331,9 +1398,23 @@ def order_of(family="sit", with_retired=False):
     `with_retired=True` возвращает их обратно — этим читают журнал и
     отчёты, где запись обязана остаться целиком.
     """
-    out = list({"h24": H24_ORDER, "pair": PAIR_ORDER}.get(family)
-               or RULER_ORDER_ALL)
+    out = list({"h24": H24_ORDER_ALL, "pair": PAIR_ORDER_ALL,
+                "sit": RULER_ORDER_ALL}.get(family, RULER_ORDER_ALL))
     return out if with_retired else [k for k in out if not retired(k)]
+
+
+def family_archived(family):
+    """День, которым семейство снято ЦЕЛИКОМ (живых книг нет), или None.
+
+    Прогон такого семейства не нужен, а его артефакт законно стар:
+    читатель обязан печатать «в архиве с …», а не тревогу свежести —
+    тревога, кричащая всегда, перестаёт быть сигналом.
+    """
+    if order_of(family):
+        return None
+    days = [RETIRED_AT[k] for k in order_of(family, with_retired=True)
+            if k in RETIRED_AT]
+    return max(days) if days else None
 
 
 def hold_of(key):

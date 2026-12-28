@@ -272,9 +272,18 @@ def run(log=print, client=None, dry=False, now=None):
     judged = {r["key"] for r in prev if r.get("kind") == "entry" and r.get("branch") in ("ai_news", "ai_plain")}
     entry_ok = {r["key"]: r for r in prev if r.get("kind") == "entry" and r.get("branch") == "ai_news"}
     spent = spent_today(prev, now)
-    key = J.read_key()
+    # Выключатель судьи (`switches.JUDGE_OFF`, архив 28.12): модель не
+    # зовётся вовсе — ни судом входов, ни сторожем; клиент не создаётся и
+    # ключ не читается. Проход правил книг-фильтров ниже идёт как шёл.
+    import switches as SW                                      # noqa: E402
+    off = SW.judge_off()
+    if off:
+        log(f"судья выключен ({off}) — идёт только проход правил книг-фильтров")
+    key = None if off else J.read_key()
     if client is None and key and not dry:
         client = J.make_client(key)
+    if off:
+        client = None
     books, why = candidates(log)
     if why:
         return {"error": f"книги не загружены: {why}"}
@@ -305,7 +314,7 @@ def run(log=print, client=None, dry=False, now=None):
     stats["held"] = 0
     dossier_of = {}
     learn_cs, learn_lessons = None, None
-    for book, side, r, k in pick_new(cands, judged, now):
+    for book, side, r, k in ([] if off else pick_new(cands, judged, now)):
         recs = books[book]
         brs = ("ai_news", "ai_plain") + (("ai_learn",) if float(r["at"]) >= LEARN_SINCE else ())
         held = {br: holder_of(recs, book, dec_by.setdefault(br, {}),
@@ -382,7 +391,7 @@ def run(log=print, client=None, dry=False, now=None):
     now_ms = int(now * 1000)
     news_age, ms_age = file_age(NEWS_LATEST, now), file_age(MS_LATEST, now)
     fresh = (news_age is not None and news_age <= NEWS_STALE_S) and (ms_age is not None and ms_age <= MS_STALE_S)
-    for book, side in BOOKS:
+    for book, side in (() if off else BOOKS):
         recs = books.get(book) or []
         for r in recs:
             if (r.get("state") or "closed") != "open" or float(r["at"]) < GATE_SINCE:
@@ -440,6 +449,8 @@ def run(log=print, client=None, dry=False, now=None):
             json.dump(watch, f)
         os.replace(tmp, WATCH)
     s = summary(read_decisions(days=2) if not dry else prev + out_rows, now, stats, t0, fresh, news_age, ms_age)
+    # читатель сводки обязан видеть, что нули вызовов — выключатель, а не отказ
+    s["judge_off"] = off
     if not dry:
         with open(LATEST, "w", encoding="utf-8") as f:
             json.dump(s, f, ensure_ascii=False)

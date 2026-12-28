@@ -703,7 +703,7 @@ class App:
             x.pop("_open", None)
         return 200, {"rule": f"Ranked by return over the whole record at a ${dep:,.0f} deposit, compound sizing. "
                              "A showcase of past results, not a forecast.",
-                     "deposit": dep, "deposits": deposits, "top": top, "ranking": rows, "stale": bool(d.get("stale")),
+                     "deposit": dep, "deposits": deposits, "top": top, "ranking": rows, "stale": fresh_of(d)[1],
                      "best": best_of(d, dep),
                      "window": d.get("window"), "computed_at": computed_at_of(d)}
 
@@ -900,7 +900,7 @@ class App:
                               "ticket_usd": self.ticket_of(b, float(dep)),
                               "final": ((b.get("all") or {}).get("final")),
                               "n": ((b.get("all") or {}).get("n"))})
-        return 200, {"cells": cells, "stale": d.get("stale"), "window": d.get("window"),
+        return 200, {"cells": cells, "stale": fresh_of(d)[1], "window": d.get("window"),
                      "sizings": sizings, "sizing_title": d.get("sizing_title") or {},
                      "sizing_plain": d.get("sizing_plain") or {},
                      # дерево книг режим → сторона → ветви — готовое на сервере
@@ -1708,12 +1708,28 @@ def top_series(days_rows, open_days, dep):
     return series, (None if open_days is None else dips)
 
 
+def fresh_of(d):
+    """(возраст в часах, устарел ли) того семейства, чьи книги ЖИВЫ.
+
+    Свод сборщика несёт свежесть по семействам: длинные — в корне,
+    короткие и общий счёт — в своих блоках. Прежде витрина судила по
+    длинным; после архива 28.12 они сняты целиком (`archived`), их
+    артефакт заморожен по решению — и суд по нему показывал бы вечную
+    давность либо вечную тишину. Берётся первое не снятое семейство;
+    сняты все — возраста нет и тревоги нет.
+    """
+    for blk in (d, d.get("short"), d.get("pair")):
+        if isinstance(blk, dict) and blk.get("present") and not blk.get("archived"):
+            return blk.get("age_h"), bool(blk.get("stale"))
+    return None, False
+
+
 def computed_at_of(d):
-    """Момент последнего пересчёта длинных книг для витрины: свод сборщика
+    """Момент последнего пересчёта живых книг для витрины: свод сборщика
     несёт возраст артефакта в часах (`age_h`), а не метку — метка
     выводится из него к минуте; нет возраста — None, не «сейчас»."""
     try:
-        age_h = float(d.get("age_h"))
+        age_h = float(fresh_of(d)[0])
     except (TypeError, ValueError):
         return None
     return time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() - age_h * 3600.0))

@@ -11,6 +11,7 @@ from types import SimpleNamespace as NS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import switches_on                                             # noqa: E402,F401 — выключатели архива 28.12 сняты
 import patterns as P                                         # noqa: E402
 
 

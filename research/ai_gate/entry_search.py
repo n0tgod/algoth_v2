@@ -807,6 +807,11 @@ def main(argv=None):
     ap.add_argument("--from-table", action="store_true",
                     help="без реплея: таблица исходов прошлого прогона (новые правила модели на тех же сигналах)")
     a = ap.parse_args(argv)
+    import switches as SW                                      # noqa: E402
+    off = SW.lab_off()
+    if off:
+        print(f"поиск входов: AI lab выключен ({off}) — прогон не нужен")
+        return 0
     try:
         sys.stdout.reconfigure(line_buffering=True)
     except Exception:                                        # noqa: BLE001

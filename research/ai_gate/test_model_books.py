@@ -11,6 +11,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import switches_on                                             # noqa: E402,F401 — выключатели архива 28.12 сняты
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "dca_paper"))
 import model_books as MB                                     # noqa: E402
 

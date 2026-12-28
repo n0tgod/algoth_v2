@@ -582,6 +582,12 @@ def main(argv=None):
         sys.stdout.reconfigure(line_buffering=True)
     except Exception:                                        # noqa: BLE001
         pass
+    # Семейство снято целиком (архив 28.12): считать нечего. Артефакт,
+    # журнал и кэш НЕ трогаются — это запись; читатель печатает «в архиве».
+    arch = R.family_archived("pair")
+    if arch:
+        print(f"общий счёт: семейство в архиве с {arch} — живых книг нет, прогон не нужен")
+        return 0
     os.makedirs(R.OUT, exist_ok=True)
     s = run()
     s["watch"] = AW.safe_check(s, "pair")

@@ -7,6 +7,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import arch_off                                                # noqa: E402,F401 — состав книг без архива 28.12
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools"))
 import rules as R                                             # noqa: E402
 import run_short as S                                         # noqa: E402
