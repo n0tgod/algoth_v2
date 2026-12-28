@@ -96,3 +96,12 @@ branch 'main' set up to track 'origin/main'.
 - Счёт повторов по закрытым сделкам знает, что прошлая сделка дошла до исхода; строка «по всем шортам листа» этого знания лишена.
 
 конец: 2026-12-28T21:24:22Z, код 0
+ВНИМАНИЕ: 2026-12-28T21:24:23Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc104.log | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/queue-state.md |  2 +-
+ 2 files changed, 93 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   81f2b27f1f..d41f11e31b  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
