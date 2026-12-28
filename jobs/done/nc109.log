@@ -4,3 +4,46 @@
 запускаю: .venv/bin/python research/s8_loop/h24r_judge.py 
 [22:50:52] контекст издержек из кэша: рядов funding 1179
 [22:51:01] выборов источника 4700, книги 0; сделок источника 28200, книги 0
+ВНИМАНИЕ: 2026-12-28T22:51:02Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc108.log                                |   16 +
+ jobs/done/nc109.done                               |    1 +
+ jobs/done/nc109.log                                |    6 +
+ jobs/poke.log                                      |    3 +
+ jobs/queue-state.md                                |    2 +-
+ .../out/decisions/decisions-2026-12-28.jsonl       |    2 +
+ research/ai_gate/out/latest.json                   |    2 +-
+ research/dca_paper/out/DCA-pair.md                 |   26 +-
+ research/dca_paper/out/DCA-paper.json              | 1280 ++++++++++----------
+ research/dca_paper/out/DCA-paper.md                |   26 +-
+ research/dca_paper/out/watch/latest.json           |    2 +-
+ research/dca_paper/out/watch/pair.json             |    2 +-
+ research/dca_paper/out/watch/sit.json              |    2 +-
+ research/s8_loop/out/H24R-judge.json               |    1 +
+ research/s8_loop/out/H24R-judge.md                 |   18 +
+ research/s8_loop/out/day_brake.json                |    2 +-
+ 16 files changed, 719 insertions(+), 672 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   5ff7185858..bbecc3f3f0  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
+# Книга по повтору `h24r`: суд записи вперёд
+
+Прогон 2026-12-28 22:51 UTC · книга заведена 2026-12-28 22:47 UTC · записи вперёд 0.0 сут · билет 100 $ · funding учтён.
+
+**Вердикт: рано: записи вперёд 0.0 сут из 30.** С1 сделок — НЕТ; С2 Σ > 0 — НЕТ; С3 t дней — НЕТ; С4 выше шортов 24 ч — НЕТ; С5 без 3 лучших имён — НЕТ.
+
+| выборка, запись вперёд | сделок | на сделку | Σ $ | t дни | имён | без 3 лучших имён | худший день | худшая сделка |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| **книга по повтору** | 0 | — | — | — | — | — | — | — |
+| все шорты книги 24 ч | 0 | — | — | — | — | — | — | — |
+
+Касса книги (её собственные билеты, без funding): gbm 3000 $ при старте 3000 $; nn 3000 $ при старте 3000 $.
+
+## Сверка правила числом
+
+- Ног в книге 0; из них ниже порога 12: **0**; лонгов в книге: **0**.
+- Ног источника, прошедших порог с часа заведения: 0; не попало в книгу: **0**.
+- Правило по выборам против признака замера на истории книги 24 ч: совпадает у 98.9% из 13433 шортов (оба «да» 4079, только правило 148, только замер 0).
+
+конец: 2026-12-28T22:51:09Z, код 0
