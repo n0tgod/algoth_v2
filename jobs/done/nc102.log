@@ -1,0 +1,35 @@
+== задание nc102 ==
+строка: run research/s8_loop/h24_short_real.py
+начало: 2026-12-28T21:08:48Z
+запускаю: .venv/bin/python research/s8_loop/h24_short_real.py 
+[21:08:53] закрытых шортов h24: 12111
+[21:08:53] контекст издержек из кэша: рядов funding 1179
+[21:08:53] рядов funding 1179; имён сделок 510, с рядом 510
+[21:08:53] последнее начисление в хранилище: 2026-12-28 04:00 UTC
+[21:08:54] сводки: 0/510 имён, 0 с
+[21:09:07] сводки: 100/510 имён, 13 с
+[21:09:19] сводки: 200/510 имён, 26 с
+[21:09:31] сводки: 300/510 имён, 38 с
+[21:09:44] сводки: 400/510 имён, 50 с
+[21:09:56] сводки: 500/510 имён, 63 с
+[21:09:57] имён с путём 510 из 510
+[21:09:59] рука all: вариантов 12
+[21:09:59] рука gbm: вариантов 3
+[21:09:59] рука nn: вариантов 3
+[21:10:00] путь основного стопа: {'stops': 1395, 'close_beyond_level': 575, 'in_entry_hour': 13, 'overshoot_median_pct': 3.9, 'overshoot_mean_pct': 7.5, 'overshoot_p90_pct': 15.3}
+ВНИМАНИЕ: 2026-12-28T21:10:00Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc102.done                     |    1 +
+ jobs/done/nc102.log                      |   19 +
+ jobs/poke.log                            |    3 +
+ jobs/queue-state.md                      |    2 +-
+ research/dca_paper/out/DCA-pair.md       |   26 +-
+ research/dca_paper/out/DCA-paper.json    | 1524 ++++++++++++++++--------------
+ research/dca_paper/out/DCA-paper.md      |   26 +-
+ research/dca_paper/out/watch/latest.json |    2 +-
+ research/dca_paper/out/watch/pair.json   |    2 +-
+ research/dca_paper/out/watch/sit.json    |    2 +-
+ research/s8_loop/out/H24-short-real.json |    2 +-
+ research/s8_loop/out/H24-short-real.md   |    7 +-
+ research/s8_loop/out/day_brake.json      |    2 +-
+ 13 files changed, 876 insertions(+), 742 deletions(-)
