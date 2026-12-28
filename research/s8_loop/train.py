@@ -2352,6 +2352,96 @@ def echo_own_reviews(mdir, src_dir):
     return len(add)
 
 
+REPEAT_BACKFILL = "backfill.json"
+
+
+def _repeat_pick(pk, idx):
+    """Выбор источника под фильтром повтора; ни одна нога не прошла — None.
+
+    Одна функция на живой час и на перенос истории: правило, применённое
+    двумя кусками кода, однажды разошлось бы.
+    """
+    h0 = RPT.hour_ts(pk.get("hour"))
+    if h0 is None:
+        return None
+    legs = pk.get(RPT.SIDE) or []
+    kept, cnt = [], {}
+    for g in legs:
+        n = RPT.count_at(idx, g.get("sym"), h0) if g.get("sym") else 0
+        if n >= RPT.MIN:
+            kept.append(g)
+            cnt[g["sym"]] = n
+    if not kept:
+        return None
+    cp = dict(pk)
+    cp["long"], cp["short"] = [], []
+    cp[RPT.SIDE] = kept
+    # Счёт и число отфильтрованных — в саму запись: правило
+    # проверяется числом по артефакту, а не доверием.
+    cp["repeat_kept"] = [len(kept), len(legs)]
+    cp["repeat_n"] = cnt
+    return cp
+
+
+def repeat_backfill(mdir, src_picks, cur_hour, log_):
+    """Разовый перенос истории в книгу по повтору (владелец 2026-12-28).
+
+    Тем же правилом, что живой час: для каждого прошлого часа источника
+    считается, какие шорты прошли бы порог ПО ВЫБОРАМ ДО ЭТОГО ЧАСА, и
+    запись ложится в книгу с меткой `backfill`. Это ПЕРЕСЧЁТ, а не
+    запись вперёд: граница — `since_ts` манифеста, суд считает только
+    сделки после неё. Перенос делает цикл, а не отдельный скрипт: у
+    `picks.jsonl` один писатель, и гонки с часовым проходом нет.
+
+    Делается один раз: отметка — файл `backfill.json` в каталоге книги.
+    Файл выборов переписывается целиком по порядку часов (свои живые
+    записи сохраняются дословно) и заменяется атомарно.
+    """
+    mark = os.path.join(mdir, REPEAT_BACKFILL)
+    if os.path.exists(mark):
+        return None
+    # Источник не прочитан — переносить нечего, и отметку ставить
+    # нельзя: «перенесено 0» навсегда закрыло бы настоящий перенос.
+    if not src_picks:
+        return None
+    arms = {a for a, _ in ARMS}
+    ppath = os.path.join(mdir, "picks.jsonl")
+    own = _read_jsonl(ppath)
+    have = {((p.get("arm") or "gbm"), p.get("hour")) for p in own}
+    idx = RPT.index(src_picks)
+    h_cur = RPT.hour_ts(cur_hour) if cur_hour else None
+    add, n_legs = [], 0
+    for pk in src_picks:
+        arm, h0 = (pk.get("arm") or "gbm"), RPT.hour_ts(pk.get("hour"))
+        if h0 is None or arm not in arms or (arm, pk.get("hour")) in have:
+            continue
+        # Текущий час пишет обычный проход — без метки пересчёта.
+        if h_cur is not None and h0 >= h_cur:
+            continue
+        cp = _repeat_pick(pk, idx)
+        if cp is None:
+            continue
+        cp["backfill"] = True
+        add.append(cp)
+        have.add((arm, pk.get("hour")))
+        n_legs += len(cp[RPT.SIDE])
+    rows = sorted(own + add, key=lambda p: (RPT.hour_ts(p.get("hour")) or 0,
+                                            p.get("arm") or "gbm"))
+    with open(ppath + ".tmp", "w", encoding="utf-8") as f:
+        for p in rows:
+            f.write(json.dumps(p, ensure_ascii=False) + "\n")
+    os.replace(ppath + ".tmp", ppath)
+    info = {"at": time.time(), "picks": len(add), "legs": n_legs,
+            "before_hour": cur_hour, "own_before": len(own)}
+    with open(mark + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(info, f, ensure_ascii=False)
+    os.replace(mark + ".tmp", mark)
+    if log_:
+        log_(f"книга по повтору: история перенесена пересчётом — "
+             f"выборов {len(add)}, ног {n_legs}, до часа {cur_hour}")
+    return info
+
+
 def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
     """Один проход книги по повтору: шорты источника, давно стоящие в листе.
 
@@ -2361,31 +2451,27 @@ def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
     часов СТРОГО до часа решения. Лонгов в книге нет. Всё остальное —
     дословная копия источника, как у согласной книги: выбор с
     отфильтрованными ногами и таймерные разборы источника по своим
-    ногам. История не импортируется: запись книги — только вперёд,
-    с часа заведения (пересчёт назад уже лежит замером).
+    ногам.
 
-    Час без единой прошедшей ноги выбора НЕ пишет. Счёт каждой взятой
-    ноги кладётся в запись (`repeat_n`): правило проверяется числом по
-    артефакту, а не доверием.
+    История перенесена один раз тем же правилом (`repeat_backfill`,
+    второе решение владельца того же дня) и помечена как пересчёт;
+    запись ВПЕРЁД идёт с часа заведения (`since_ts` манифеста).
+
+    Час без единой прошедшей ноги выбора НЕ пишет.
     """
     os.makedirs(mdir, exist_ok=True)
     arms = {a for a, _ in ARMS}
+    src_picks = _read_jsonl(os.path.join(src_dir, "picks.jsonl"))
+    repeat_backfill(mdir, src_picks, cur_hour, log_)
     if cur_hour:
-        src_picks = _read_jsonl(os.path.join(src_dir, "picks.jsonl"))
-        ok = RPT.keep(src_picks, cur_hour)
+        idx = RPT.index(src_picks)
         for pk in src_picks:
             if pk.get("hour") != cur_hour:
                 continue
             if (pk.get("arm") or "gbm") not in arms:
                 continue
-            legs = pk.get(RPT.SIDE) or []
-            cp = dict(pk)
-            cp["long"], cp["short"] = [], []
-            cp[RPT.SIDE] = [g for g in legs if g.get("sym") in ok]
-            if cp[RPT.SIDE]:
-                cp["repeat_kept"] = [len(cp[RPT.SIDE]), len(legs)]
-                cp["repeat_n"] = {g["sym"]: ok[g["sym"]]
-                                  for g in cp[RPT.SIDE]}
+            cp = _repeat_pick(pk, idx)
+            if cp is not None:
                 write_pick(mdir, cp)
     n_add = echo_own_reviews(mdir, src_dir)
     rebuild_accounts(mdir, hold_h)
@@ -3383,6 +3469,12 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                 r_since = (json.load(f) or {}).get("since_ts")
         except (OSError, ValueError):
             r_since = None
+        try:
+            with open(os.path.join(rdir, REPEAT_BACKFILL),
+                      encoding="utf-8") as f:
+                r_back = json.load(f)
+        except (OSError, ValueError):
+            r_back = None
         rm = {"version": MODEL_VERSION, "horizon_h": BASKET_H,
               "hedge": man_b.get("hedge"),
               "trained_at": man_b.get("trained_at"),
@@ -3392,6 +3484,9 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
               # Час заведения: с него запись книги — вперёд. Пишется
               # один раз и переживает перезапись манифеста.
               "since_ts": r_since or time.time(),
+              # Перенос истории (пересчёт до `since_ts`): что и когда
+              # перенесено. Нет — история ещё не переносилась.
+              "backfill": r_back,
               "rank_target": rkey, "target": f"fwd_{BASKET_H}h",
               "target_rows": n_r, "target_need": MIN_TARGET_ROWS,
               "probe": PROBE, "pretest": PRETEST}

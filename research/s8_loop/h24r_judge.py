@@ -99,12 +99,15 @@ def history_agreement(src_picks, src_trades):
             "only_rule": only_rule, "only_measure": only_meas}
 
 
-def rows_of(trades, fund_of, since_ts):
+def rows_of(trades, fund_of, since_ts, before_ts=None):
+    """Закрытые шорты со входом в [since_ts, before_ts): запись вперёд либо пересчёт до заведения."""
     out = []
     for t in trades:
         if t.get("side") != "short" or t.get("state") != "закрыта" or t.get("net_bp") is None:
             continue
         if not t.get("opened_at") or (since_ts and float(t["opened_at"]) < since_ts):
+            continue
+        if before_ts and float(t["opened_at"]) >= before_ts:
             continue
         a, e = HR.t_in_of(t), HR.t_out_of(t)
         fb = fund_of(t["sym"], a, e)
@@ -151,6 +154,10 @@ def report(res):
          "| выборка, запись вперёд | сделок | на сделку | Σ $ | t дни | имён | без 3 лучших имён | худший день | худшая сделка |",
          "|---|--:|--:|--:|--:|--:|--:|--:|--:|",
          _line("**книга по повтору**", res["own"]), _line("все шорты книги 24 ч", res["base"]), "",
+         "| выборка, ПЕРЕСЧЁТ до заведения (в суд не входит) | сделок | на сделку | Σ $ | t дни | имён | без 3 лучших имён | худший день | худшая сделка |",
+         "|---|--:|--:|--:|--:|--:|--:|--:|--:|",
+         _line("книга по повтору", res["own_back"]), _line("все шорты книги 24 ч", res["base_back"]), "",
+         f"Перенос истории: {res['backfill']}.", "",
          f"Касса книги (её собственные билеты, без funding): {res['book_money']}.", "",
          "## Сверка правила числом", "",
          f"- Ног в книге {rc['own_legs']}; из них ниже порога {RPT.MIN}: **{rc['below_min']}**; лонгов в книге: **{rc['longs']}**.",
@@ -197,6 +204,11 @@ def main():
     days = (time.time() - float(since)) / 86400.0
     own = REP.stats(rows_of(own_tr, fund_of, since))
     base = REP.stats(rows_of(src_tr, fund_of, since))
+    own_back = REP.stats(rows_of(own_tr, fund_of, None, before_ts=since))
+    base_back = REP.stats(rows_of(src_tr, fund_of, None, before_ts=since))
+    bf = man.get("backfill")
+    backfill = (f"выборов {bf.get('picks')}, ног {bf.get('legs')}, до часа {bf.get('before_hour')}"
+                if isinstance(bf, dict) else "не делался — истории в книге нет")
     verdict, crit = judge(own, base, days)
     money = []
     for arm in ("gbm", "nn"):
@@ -208,7 +220,8 @@ def main():
             money.append(f"{arm} — счёта нет")
     res = {"computed_at": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
            "since": time.strftime("%Y-%m-%d %H:%M", time.gmtime(float(since))), "days": round(days, 2),
-           "own": own, "base": base, "verdict": verdict, "criteria": crit, "book_money": "; ".join(money),
+           "own": own, "base": base, "own_back": own_back, "base_back": base_back, "backfill": backfill,
+           "verdict": verdict, "criteria": crit, "book_money": "; ".join(money),
            "rule_check": rule_check(src_picks, own_picks, float(since)),
            "history": history_agreement(src_picks, src_tr)}
     text = report(res)

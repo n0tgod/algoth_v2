@@ -99,7 +99,7 @@ def test_cycle_writes_only_passing_shorts_forward():
               T._read_jsonl(os.path.join(dst, "picks.jsonl")) == [], "")
         T.repeat_echo_cycle(dst, src, hour(6), 24, log)
         pks = T._read_jsonl(os.path.join(dst, "picks.jsonl"))
-        check("выборов два — по одному на руку, история не импортирована",
+        check("выборов два — по одному на руку; в прошлом порог не проходил никто",
               len(pks) == 2 and {p["hour"] for p in pks} == {hour(6)}, str([(p["arm"], p["hour"]) for p in pks]))
         check("в книге только CCC в шортах и ни одного лонга",
               all([g["sym"] for g in p["short"]] == ["CCCUSDT"] and p["long"] == [] for p in pks), str(pks))
@@ -123,6 +123,57 @@ def test_cycle_writes_only_passing_shorts_forward():
         check("сделки книги — два шорта CCC, оба закрыты",
               len(tr) == 2 and all(t["state"] == "закрыта" and t["side"] == "short" and t["sym"] == "CCCUSDT"
                                    for t in tr), str([(t["sym"], t["side"], t["state"]) for t in tr]))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def test_history_is_imported_once_by_the_same_rule_and_marked():
+    """CCC проходит порог с часа 6; книгу заводят на часе 9 — часы 6…8 переносятся пересчётом."""
+    import train as T
+    import h24r_judge as J
+    d = tempfile.mkdtemp()
+    logs = []
+    src, dst = os.path.join(d, "model_h24"), os.path.join(d, "model_h24r")
+    try:
+        os.makedirs(src)
+        pk = source_picks()
+        for k in range(7, 10):
+            for arm in ("gbm", "nn"):
+                pk.append({"arm": arm, "hour": hour(k), "at_ts": RPT.hour_ts(hour(k)) + 3900.0,
+                           "long": [leg("AAAUSDT")], "short": [leg("CCCUSDT"), leg("GGGUSDT")]})
+        with open(os.path.join(src, "picks.jsonl"), "w", encoding="utf-8") as f:
+            for p in pk:
+                f.write(json.dumps(p, ensure_ascii=False) + "\n")
+        with open(os.path.join(src, "review.jsonl"), "w", encoding="utf-8") as f:
+            for k in (6, 7):
+                for arm in ("gbm", "nn"):
+                    f.write(json.dumps({"arm": arm, "hour": hour(k), "cost_bp": 11.0,
+                                        "at_ts": RPT.hour_ts(hour(k)) + 25 * 3600.0,
+                                        "rows": [{"sym": "CCCUSDT", "side": "short", "expected": 40.0, "got": 12.0, "net": 1.0},
+                                                 {"sym": "AAAUSDT", "side": "long", "expected": 40.0, "got": 12.0, "net": 1.0}]},
+                                       ensure_ascii=False) + "\n")
+        T.repeat_echo_cycle(dst, src, hour(9), 24, logs.append)
+        own = T._read_jsonl(os.path.join(dst, "picks.jsonl"))
+        got = [(p["hour"], p["arm"], bool(p.get("backfill"))) for p in own]
+        want = [(hour(k), arm, k < 9) for k in (6, 7, 8, 9) for arm in ("gbm", "nn")]
+        check("перенесены часы 6…8, час 9 записан живым, порядок по часам", got == want, str(got))
+        check("в перенесённом — только прошедшие ноги и счёт",
+              all([g["sym"] for g in p["short"]] == ["CCCUSDT"] and p["long"] == [] and p["repeat_n"]["CCCUSDT"] >= 12
+                  for p in own), str([(p["hour"], p.get("repeat_n")) for p in own]))
+        with open(os.path.join(dst, T.REPEAT_BACKFILL), encoding="utf-8") as f:
+            info = json.load(f)
+        check("отметка переноса несёт числа", (info["picks"], info["legs"], info["before_hour"]) == (6, 6, hour(9)), str(info))
+        check("перенос назван в логе числом", any("выборов 6" in x for x in logs), str(logs))
+        rvs = T._read_jsonl(os.path.join(dst, "review.jsonl"))
+        check("разборы перенесённых часов скопированы по своим ногам",
+              len(rvs) == 4 and all([(r["sym"], r["side"]) for r in rv["rows"]] == [("CCCUSDT", "short")] for rv in rvs), str(rvs))
+        rc = J.rule_check(pk, own, RPT.hour_ts(hour(9)) + 3600.0)
+        check("сверка: перенос не нарушил правило и не потерял живых ног",
+              (rc["own_legs"], rc["below_min"], rc["longs"], rc["missed"]) == (8, 0, 0, 0), str(rc))
+        T.repeat_echo_cycle(dst, src, hour(9), 24, logs.append)
+        check("повторный проход историю не переносит дважды",
+              len(T._read_jsonl(os.path.join(dst, "picks.jsonl"))) == 8
+              and len(T._read_jsonl(os.path.join(dst, "review.jsonl"))) == 4, "")
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
