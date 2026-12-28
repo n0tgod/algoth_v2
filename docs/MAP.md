@@ -4,7 +4,7 @@
 
 Как пользоваться: этот файл отвечает «где что лежит и что делает». Точное место — `docs/MAP-symbols.md` (функции, классы, константы со строками; искать грепом по имени), что закреплено тестами — `docs/MAP-tests.md`. История решений и уроки — `docs/memory/README.md`.
 
-Модулей кода: 726, строк: 278786, каталогов: 90.
+Модулей кода: 728, строк: 279644, каталогов: 90.
 
 
 ## корень — память проекта, идеи, README
@@ -768,6 +768,7 @@
 - `diag_books.py` · 68 строк — Диагностика шага книг: каталоги model_h24*, хвост журнала цикла.
 - `edge_review.py` · 416 строк — Разбор «есть ли эдж» по книгам S8 (28.12, владелец) — только чтение.
 - `families.py` · 525 строк — Семейства признаков — вид СИТУАЦИИ словами трейдера, и объяснение каждого простыми словами на двух языках.
+- `h24_short_lab.py` · 711 строк — Перебор вариантов использования шортов `h24` (владелец 28.12) — только чтение.
 - `h24_short_real.py` · 482 строк — Шорты `h24` с funding и защитой от сквиза (решение владельца 28.12).
 - `negdur_restat.py` · 200 строк — Переоценка сделок с отрицательной длительностью — седьмой дефект кассы.
 - `nn.py` · 163 строк — Нейросеть на numpy — «AI-рука» турнира моделей (спека 08, объявлена до окна вердикта; испытаний в вердикте ст…
@@ -784,7 +785,7 @@
 - `train.py` · 4241 строк — S8.2: цикл переобучения модели на стакане (спека 08 §5).
 - `train_effect.py` · 321 строк — Что даёт обучение: качество сигнала по НОМЕРУ обучения.
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
-- тесты: `test_books.py` (263), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_short_real.py` (133), `test_s8.py` (6016), `test_sheet_supply.py` (117), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64)
+- тесты: `test_books.py` (263), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_s8.py` (6016), `test_sheet_supply.py` (117), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64)
 - отчёты в `out/` (13): CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-short-real.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, negdur-restat-remote.md
 
 ## research/s9_sweep — S9 — перебор правил ситуационной книги по журналу листов
@@ -900,7 +901,7 @@
 ## jobs — очередь заданий серверу (файл = задание, done/ = лог)
 
 - документы: `README.md` — Очередь заданий, `queue-state.md` — 
-- заданий `.job`: 1101, логов `done/*.log`: 1103 (в карту не перечисляются — их читают по имени)
+- заданий `.job`: 1102, логов `done/*.log`: 1104 (в карту не перечисляются — их читают по имени)
 
 ## tools — команды сервера, защита коммитов, хуки
 

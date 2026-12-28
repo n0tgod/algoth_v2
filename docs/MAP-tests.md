@@ -4369,6 +4369,23 @@
 - L72 `_write_weights(d, models, seq, skip=None)`
 - L82 `test_frozen_refuses_partial_grid_and_writes_full()`
 
+## research/s8_loop/test_h24_short_lab.py · 147 строк
+
+Проверки перебора вариантов шортов h24: путь выхода, предел на имя, калибровочная пара.
+
+- L8 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L13 `N_H = 24 * 150`
+- L14 `H_SPLIT = HR.hour_ix(L.SPLIT)`
+- L17 `fake_mats(rng, n_alts=30, planted=False)`
+- L42 `make_trades(M, rng)`
+- L57 `series_factory()`
+- L63 `lab(planted, seed=5)`
+- L72 `test_planted_funding_effect_is_found_and_confirmed_on_check()`
+- L83 `test_noise_is_not_confirmed()`
+- L89 `test_path_exit_horizon_take_and_close_stop()`
+- L114 `test_cap_knows_only_open_positions()`
+- L122 `test_features_use_the_last_closed_hour_only()`
+
 ## research/s8_loop/test_h24_short_real.py · 133 строк
 
 Проверки меры «шорты h24 с funding и стопом» на подставных путях.

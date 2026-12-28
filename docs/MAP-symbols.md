@@ -8679,6 +8679,60 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L519 `GLOSSARY_BY_KEY = dict(GLOSSARY)`
 - L525 `BILINGUAL = ('title', 'plain', 'reads')` — Поля, которые обязаны быть на обоих языках. Список объявлен здесь и проверяется тестом: приписать семейство и…
 
+## research/s8_loop/h24_short_lab.py · 711 строк
+
+Перебор вариантов использования шортов `h24` (владелец 28.12) — только чтение.
+
+- L26 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L27 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L32 `OUT = os.path.join(HERE, 'out')`
+- L34 `TICKET = HR.TICKET`
+- L37 `SPLIT = calendar.timegm((2026, 11, 1, 0, 0, 0))` — --- объявлено до прогона ---------------------------------------------------
+- L38 `SEEDS = 200`
+- L39 `MIN_N_SEARCH = 500`
+- L40 `NULL_MAX = 0.05`
+- L41 `MAX_GROUPS = 3`
+- L42 `CHECK_MIN_N = 200`
+- L43 `T_MIN = 2.0`
+- L44 `RANK_CORR_MIN = 0.3`
+- L45 `THRU = 0.002`
+- L46 `STRESS_BP = HR.STRESS_EXIT_BP`
+- L47 `SLIP_OUT_DEFAULT = 7.0`
+- L48 `HEDGE_COST_BP = 11.0`
+- L49 `HORIZONS = (4, 8, 12, 24, 48)`
+- L50 `TAKES = (0.05, 0.1, 0.2)`
+- L51 `STOPS_CLOSE = (0.3, 0.5)`
+- L52 `CAPS = (1, 2, 3, 6, 12)`
+- L53 `PROXY = ('BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPU…`
+- L57 `FIELDS = ('mid_close', 'mid_high', 'mid_low', 'f…`
+- L60 `FILTERS = [('fr_ge0', 'funding', 'funding за час …` — фильтры: (ключ, группа, подпись, признак, условие)
+- L103 `PORTRAIT = [('fr_h', 'funding за час', [(-9, -0.00…`
+- L116 `log(msg)`
+- L123 `class Mats` — Часовые сводки по именам: матрица имён × часов на каждое поле.
+  - L126 `Mats.__init__(self, root, names, now=None, say=log)`
+  - L169 `Mats.v(self, fld, sym, k)`
+  - L176 `Mats.window(self, fld, sym, k0, k1)` — Значения поля за часы [k0, k1]; пустой массив — имени нет.
+  - L183 `Mats.market(self, k0, k1)` — Средний ход прокси-имён от закрытия часа k0 к закрытию k1; < 5 имён — None.
+- L193 `fund_interval_h(series, a)` — Шаг начислений на момент входа, ч; None — ряда нет или шаг странный.
+- L205 `features(trades, M, series_of, crowd_of=None)` — Признаки, известные в момент решения: час сигнала s — последний закрытый.
+- L258 `path_exit(t, M, horizon=24, take=None, stop_close=None, short=T…` — → (нетто б.п. без funding, момент выхода) по часовому пути; None — не измерено.
+- L294 `class Table` — Строки варианта: сделка j → (нетто б.п., funding б.п., вход, выход); mask — кто в варианте.
+  - L297 `Table.__init__(self, trades, net, fund, t_exit, mask=None)`
+  - L308 `Table.with_mask(self, mask)`
+- L315 `cap_mask(tab, k)` — Не больше k открытых позиций на имя: решение знает только уже открытое.
+- L330 `period_of(T)`
+- L334 `stats(tab, period)`
+- L362 `null_share(base, mask, period, rng)` — Доля случайных выборок того же размера из того же периода с доходом на сделку не хуже.
+- L376 `spearman(x, y)`
+- L386 `filter_mask(feats, name, cond)`
+- L398 `run(shorts, longs, M, fund_of, feats, say=log)`
+- L569 `_p(x, nd=2)`
+- L573 `_u(x)`
+- L577 `_row(label, s)`
+- L584 `HEAD = ['| вариант | сделок | на сделку | Σ $ …`
+- L588 `report(res, meta)`
+- L647 `main()`
+
 ## research/s8_loop/h24_short_real.py · 482 строк
 
 Шорты `h24` с funding и защитой от сквиза (решение владельца 28.12).
