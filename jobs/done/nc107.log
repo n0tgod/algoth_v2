@@ -21,3 +21,15 @@ Already up to date.
   остановлен, сторож поднимет: s8_loop/train.py$
 restart_book.sh код 0
 конец: 2026-12-28T22:34:26Z, код 0
+ВНИМАНИЕ: 2026-12-28T22:34:26Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc106.log  | 19 +++++++++++++++++++
+ jobs/done/nc107.done |  1 +
+ jobs/done/nc107.log  | 23 +++++++++++++++++++++++
+ jobs/poke.log        |  3 +++
+ jobs/queue-state.md  |  2 +-
+ 5 files changed, 47 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   af86610bae..0dbcabab53  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
