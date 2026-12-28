@@ -8644,6 +8644,19 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L13 `OUT = os.path.join(HERE, 'out')`
 - L16 `main()`
 
+## research/s8_loop/edge_review.py · 151 строк
+
+Разбор «есть ли эдж» по книгам S8 (28.12, владелец) — только чтение.
+
+- L27 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L28 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L35 `OUT = os.path.join(HERE, 'out')`
+- L36 `DAY = 86400.0`
+- L39 `day_of(ts)`
+- L43 `exit_ts(t)`
+- L47 `stats(tr, wave_of=None)`
+- L90 `main()`
+
 ## research/s8_loop/families.py · 525 строк
 
 Семейства признаков — вид СИТУАЦИИ словами трейдера, и объяснение каждого простыми словами на двух языках.
