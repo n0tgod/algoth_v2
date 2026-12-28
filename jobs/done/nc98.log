@@ -85,4 +85,37 @@ sit_obs    | both  n  32607 Σ     -2315 $ t_дн -1.0 пол -619/-1696 без3
       состояния {'закрыта|long': 14243, 'открыта|long': 19, 'закрыта|short': 18364, 'открыта|short': 4}; закрытых без денег 0, с нулевым размером 27
 h4_r_f30_w5_gl_rrlo_se_b0_a0 | both  n    454 Σ        19 $ t_дн 0.18 пол 26/-7 без3дн -96 | short n    270 Σ        21 $ t_дн 0.25 пол 7/14 без3дн -64 | long  n    184 Σ        -2 $ t_дн -0.02 пол 0/-3 без3дн -105
       состояния {'закрыта|short': 270, 'закрыта|long': 184}; закрытых без денег 0, с нулевым размером 0
-h4_z_f30_w5_gl_rrlo_se_b0_a0 | both  n    500 Σ       -38 $ t_дн -0.3 пол 26/-64 без3дн -153 | short n    293 Σ       -26 $ t_дн -0.26 пол 26/-52 без3дн -111 | long  n    207 Σ       -12 $ t_дн -0.1 пол 0/-12 без3дн -115
+h4_z_f30_w5_gl_rrlo_se_b0_a0 | both  n    500 Σ       -38 $ t_дн -0.3 пол 26/-64 без3дн -153 | short n    293 Σ       -26 $ t_дн -0.26 пол 26/-52 без3дн -111 | long  n    207 Σ       -12 $ t_дн -0.1 пол 0/-12 без3дн -115ВНИМАНИЕ: 2026-12-28T20:36:02Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc98.done                                |    1 +
+ jobs/done/nc98.log                                 |   88 ++
+ jobs/poke.log                                      |    3 +
+ jobs/queue-state.md                                |    2 +-
+ .../out/decisions/decisions-2026-12-28.jsonl       |    1 +
+ research/ai_gate/out/latest.json                   |    2 +-
+ research/dca_paper/out/DCA-pair.md                 |   28 +-
+ research/dca_paper/out/DCA-paper.json              | 1344 ++++++++++----------
+ research/dca_paper/out/DCA-paper.md                |   26 +-
+ research/dca_paper/out/DCA-short.md                |  116 +-
+ .../dca_paper/out/fixed_short-2026-12-28.jsonl     |   28 +
+ research/dca_paper/out/short-2026-12-28.jsonl      |   25 +
+ research/dca_paper/out/watch/h24.json              |    2 +-
+ research/dca_paper/out/watch/latest.json           |    2 +-
+ research/dca_paper/out/watch/log.jsonl             |   16 +-
+ research/dca_paper/out/watch/pair.json             |    2 +-
+ research/dca_paper/out/watch/sit.json              |    2 +-
+ research/s8_loop/out/EDGE-review.json              |    2 +-
+ research/s8_loop/out/day_brake.json                |    2 +-
+ 19 files changed, 931 insertions(+), 761 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   58ae600746..b5e62de029  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
+
+      состояния {'закрыта|long': 207, 'закрыта|short': 293}; закрытых без денег 0, с нулевым размером 0
+h4_z_f30_w5_gl_rrlo_sr_b0_a0 | both  n    454 Σ       -14 $ t_дн -0.91 пол -2/-12 без3дн -28 | short n    270 Σ       -11 $ t_дн -0.7 пол -8/-2 без3дн -23 | long  n    184 Σ        -3 $ t_дн -0.16 пол 5/-8 без3дн -25
+      состояния {'закрыта|short': 270, 'закрыта|long': 184}; закрытых без денег 0, с нулевым размером 0
+h4_z_f30_w5_gt_rrlo_se_b0_a0 | both  n    219 Σ       -64 $ t_дн -0.26 пол 60/-124 без3дн -231 | short n    110 Σ        77 $ t_дн 0.36 пол 78/-0 без3дн -174 | long  n    109 Σ      -141 $ t_дн -0.71 пол 20/-161 без3дн -277
+      состояния {'закрыта|long': 109, 'закрыта|short': 110}; закрытых без денег 0, с нулевым размером 0
+дней волны рынка 145; записано /root/algoth_v2/research/s8_loop/out/EDGE-review.json; 202.2 с
+конец: 2026-12-28T20:36:09Z, код 0
