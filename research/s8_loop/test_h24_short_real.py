@@ -97,6 +97,10 @@ def test_pause_and_one_per_name_skip_trades():
     tr = [trade("SQZ", 100, net=-30000.0), trade("SQZ", 112, px=400.0), trade("QUIET", 100), trade("QUIET", 105)]
     c = H.variant(tr, P, fund_none, stop=0.30, pause=True)
     assert c["skipped"] == 1 and sum(1 for r in c["rows"] if r[6] == "SQZ") == 1
+    # вход ДО стопа соседней сделки паузой не убирается: будущего пауза не знает
+    early = [trade("SQZ", 100, net=-30000.0), trade("SQZ", 105, net=-30000.0), trade("SQZ", 112, px=400.0)]
+    ce = H.variant(early, P, fund_none, stop=0.30, pause=True)
+    assert ce["skipped"] == 1 and sum(1 for r in ce["rows"] if r[5]) == 2, ce["skipped"]
     d = H.variant(tr, P, fund_none, stop=0.30, one_per_name=True)
     assert d["skipped"] == 1 and sum(1 for r in d["rows"] if r[6] == "QUIET") == 1
     assert sum(1 for r in d["rows"] if r[6] == "SQZ") == 2  # после стопа имя свободно

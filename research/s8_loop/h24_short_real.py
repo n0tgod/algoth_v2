@@ -172,12 +172,16 @@ def variant(trades, paths, fund_of, stop=None, bound="worst", pause=False, one_p
     """Строки варианта: (день выхода, нетто б.п. без funding, funding б.п. | None,
     вход, выход, сработал ли стоп, имя)."""
     rows = []
-    open_until, paused_until = {}, {}
+    open_until, stops_at = {}, {}
     n_skip = n_gap = n_nopath = 0
     for t in sorted(trades, key=t_in_of):
         a, b = t_in_of(t), t_out_of(t)
         sym = t["sym"]
-        if pause and paused_until.get(sym, 0.0) > a:
+        # Пауза знает только УЖЕ случившиеся стопы: момент стопа ≤ вход.
+        # Первая версия (nc100) ставила паузу «до конца стопа + 24 ч» и
+        # выбрасывала входы, сделанные ДО стопа соседней сделки, — знание
+        # будущего; её число варианта C недействительно.
+        if pause and any(s <= a < s + PAUSE_H * HOUR for s in stops_at.get(sym, ())):
             n_skip += 1
             continue
         if one_per_name and open_until.get(sym, 0.0) > a:
@@ -195,7 +199,7 @@ def variant(trades, paths, fund_of, stop=None, bound="worst", pause=False, one_p
                 b = min(b, BASE + (k + 1) * HOUR)
                 hit = True
         if hit and pause:
-            paused_until[sym] = b + PAUSE_H * HOUR
+            stops_at.setdefault(sym, []).append(b)
         if one_per_name:
             open_until[sym] = b
         rows.append((day_of(b), net, fund_of(sym, a, b), a, b, hit, sym))
@@ -391,6 +395,10 @@ def report(res, meta):
           f"- Путь часовой: внутри часа порядок цен неизвестен; худшая граница берёт максимум часа, мягкая — уровень + {SOFT_ADD:.0%}. Правда между ними.",
           f"- Часов без сводки на пути: у {b['path_gaps']} сделок (стоп их не видит); без пути вовсе: {b['no_path']}.",
           "- Деньги — равный билет без кассы: очереди за капиталом и реинвеста нет; «одна на имя» здесь просто убирает сделки.",
+          (f"- У основного стопа максимум часа выше уровня в среднем на {meta['path_check']['overshoot_mean_pct']} % "
+           f"(медиана {meta['path_check']['overshoot_median_pct']} %); пробой держится до закрытия часа у "
+           f"{meta['path_check']['close_beyond_level']} из {meta['path_check']['stops']} стопов."
+           if meta.get("path_check") else "- Диагностика пути стопа: стопов нет."),
           "- Исполнение стопа живьём (стоп-маркет на тонком имени в сквиз) не мерилось; 0.30 % на выход — допущение.",
           "- «Без исхода» (10 % шортов) в счёт не входят; их ход измерен отдельно (28.12: в среднем +0.4 % в пользу).", ""]
     return "\n".join(L)
@@ -437,13 +445,25 @@ def main():
             "secs": round(time.time() - t0, 1),
             "declared": {"stops": STOPS, "main_stop": MAIN_STOP, "soft_add": SOFT_ADD, "stress_exit_bp": STRESS_EXIT_BP,
                          "ticket": TICKET, "pause_h": PAUSE_H, "min_fund_cover": MIN_FUND_COVER, "t_min": T_MIN}}
-    # сверка пути с записанной ядром худшей точкой сделки
-    mae = [t for t in trades if t.get("mae_bp") is not None]
-    if mae:
-        hit_mae = sum(1 for t in mae if float(t["mae_bp"]) <= -MAIN_STOP * 1e4)
-        hit_path = sum(1 for t in mae if stop_walk(paths, t, MAIN_STOP)[0] is not None)
-        meta["mae_check"] = {"n": len(mae), "mae_beyond_stop": hit_mae, "path_stops": hit_path}
-        log(f"сверка: худшая точка ядра за уровнем у {hit_mae}, путь дал стоп у {hit_path} (из {len(mae)})")
+    # Диагностика пути у основного стопа: насколько максимум часа выше уровня
+    # и держится ли пробой до закрытия часа (шип середины стакана против хода).
+    over, held, first = [], 0, 0
+    for t in trades:
+        k, worst, _soft, _g = stop_walk(paths, t, MAIN_STOP)
+        if k is None:
+            continue
+        level = entry_px(t) * (1.0 + MAIN_STOP)
+        over.append(worst / level - 1.0)
+        c = float(paths.close[paths.row[t["sym"]], k])
+        held += 1 if c >= level else 0
+        first += 1 if k == hour_ix(t_in_of(t)) else 0
+    if over:
+        ov = np.array(over)
+        meta["path_check"] = {"stops": len(ov), "close_beyond_level": held, "in_entry_hour": first,
+                              "overshoot_median_pct": round(float(np.median(ov)) * 100, 1),
+                              "overshoot_mean_pct": round(float(ov.mean()) * 100, 1),
+                              "overshoot_p90_pct": round(float(np.percentile(ov, 90)) * 100, 1)}
+        log(f"путь основного стопа: {meta['path_check']}")
     res["meta"] = meta
     os.makedirs(OUT, exist_ok=True)
     for name, body in (("H24-short-real.json", json.dumps(res, ensure_ascii=False)),
