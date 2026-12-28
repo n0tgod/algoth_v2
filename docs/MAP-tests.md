@@ -4319,7 +4319,7 @@
   - L167 `TestVolFloor.test_high_vol_tail_is_not_trimmed(self)` — Подавлять волатильные имена и есть смысл правила — верхний хвост подрезать нельзя.
   - L175 `TestVolFloor.test_still_downweights_the_volatile_name(self)`
 
-## research/s8_loop/test_books.py · 263 строк
+## research/s8_loop/test_books.py · 265 строк
 
 Проверки реестра книг.
 
@@ -4327,16 +4327,16 @@
 - L29 `FAILED = []`
 - L32 `check(name, ok, got='')`
 - L40 `SNAPSHOT = (('h4', 'model', '4 h · per σ', 'timer'…` — Снимок на день заведения реестра: ключ, каталог, подпись, семья, горизонт, торгуемая, эхо, согласная, кнопка.
-- L64 `FIELDS = ('key', 'dir', 'label', 'family', 'hori…`
-- L68 `test_registry_matches_the_snapshot()`
-- L84 `test_registry_is_self_consistent()`
-- L103 `_web_book_list()` — BOOK_LIST со страницы — разбором ТОГО ЖЕ куска JS, что уезжает в браузер. Копию списка на стороне питона здес…
-- L120 `_web_hz_keys()` — Список законных ключей на СТРАНИЦЕ — его там быть не должно.
-- L128 `test_readers_agree_with_the_registry()`
-- L165 `_extras(rows)`
-- L173 `test_factory_books_come_from_a_file()`
-- L198 `test_a_bad_file_drops_candidates_and_names_the_reason()`
-- L245 `main()`
+- L66 `FIELDS = ('key', 'dir', 'label', 'family', 'hori…`
+- L70 `test_registry_matches_the_snapshot()`
+- L86 `test_registry_is_self_consistent()`
+- L105 `_web_book_list()` — BOOK_LIST со страницы — разбором ТОГО ЖЕ куска JS, что уезжает в браузер. Копию списка на стороне питона здес…
+- L122 `_web_hz_keys()` — Список законных ключей на СТРАНИЦЕ — его там быть не должно.
+- L130 `test_readers_agree_with_the_registry()`
+- L167 `_extras(rows)`
+- L175 `test_factory_books_come_from_a_file()`
+- L200 `test_a_bad_file_drops_candidates_and_names_the_reason()`
+- L247 `main()`
 
 ## research/s8_loop/test_cycle_health.py · 234 строк
 
@@ -4415,6 +4415,20 @@
 - L22 `test_count_is_strictly_before_and_windowed()`
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
+
+## research/s8_loop/test_repeat_book.py · 163 строк
+
+Книга по повтору `h24r`: правило счёта и проход цикла.
+
+- L15 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L19 `FAILS = []`
+- L22 `check(name, ok, detail='')`
+- L28 `hour(k)`
+- L34 `leg(sym)`
+- L38 `source_picks()` — Часы 0…6 — CCC у обеих рук, DDD у деревьев; EEE 11 раз (часы 1…5 обе руки + час 0 деревья); FFF 12 раз в часа…
+- L59 `test_rule_counts_only_the_past_within_the_window()`
+- L77 `test_cycle_writes_only_passing_shorts_forward()`
+- L130 `test_judge_verdict_comes_from_numbers_and_rule_check_counts()`
 
 ## research/s8_loop/test_s8.py · 6016 строк
 

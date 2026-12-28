@@ -1261,7 +1261,7 @@ A3 — кандидаты в пары на момент окна.
   - L169 `Book._sample(self, ladder=LADDER, bands=BANDS)`
 - L202 `parse_trades(msg)` — Сделки темы `publicTrade` в компактный вид.
 
-## research/b1_book/collect.py · 8300 строк
+## research/b1_book/collect.py · 8343 строк
 
 Сбор стакана и ленты площадки исполнения живьём.
 
@@ -1376,83 +1376,83 @@ A3 — кандидаты в пары на момент окна.
   - L2931 `Collector.book_rec(self, hz)` — Запись книги по ключу — (запись или None, причина отказа).
   - L2959 `Collector.book_hold(mman, default_h)` — Срок сборки сделок книги; None — у книги нет таймера.
   - L2986 `Collector.arms_twins(trades)` — Тождественны ли руки книги — проверка ЧИСЛОМ, не словом.
-  - L3439 `Collector.closed_rows(self, books=None)` — Закрытые сделки всех торгуемых книг — с деньгами.
-  - L3560 `Collector._book_pairs(self, rows)` — Парное сравнение книг по ОБЩИМ часам, с интервалом.
-  - L3613 `Collector._league_from(self, rows, errors, scanned, now)` — Агрегаты лиги из готовых строк — арифметика без чтения.
-  - L3748 `Collector._spearman(xs, ys)` — Ранговая связь — одна реализация на весь сборщик.
-  - L3771 `Collector._dca_take_frac(rules_mod, row, ruler=None)` — Доля цели у записи позиции. None — правило по ней неизвестно.
-  - L3791 `Collector._dca_adds(fills, notional)` — Доливы позиции для графика: деньги и контракты, а не доля.
-  - L3839 `Collector._dca_part_cost(m)`
-  - L3842 `Collector._dca_parts_trim(self, exclude_prefix=())`
-  - L3876 `Collector._dca_sig(self, DR, now=None)` — Подпись всего, из чего собирается свод DCA: куски шести журналов и три артефакта (путь, mtime, размер). Та же…
-  - L3891 `Collector._dca_sig_now(self, DR)`
-  - L3915 `Collector._dca_freshen(out, DR, now)` — Свежесть — на каждом ответе, не на пересборке: кешированный свод, у которого возраст застыл, скрыл бы останов…
-  - L3933 `Collector._dca_rows(self, DR, path, acc=None)` — Строки журнала DCA-книг — под замком кеша кусков.
-  - L3949 `Collector._dca_rows_locked(self, DR, path, acc=None)` — Строки журнала DCA-книг ТЕКУЩИХ правил — через кеш кусков сборщика (только под `_dca_parts_lock`).
-  - L3998 `Collector.dca_trades(self, sym, book)` — Позиции DCA-книги по одной монете — В ФОРМЕ, ЖДАННОЙ ГРАФИКОМ.
-  - L4186 `Collector.dca_marks(self, dep=None, ruler=None, sizing=None)` — Живая переоценка открытых позиций DCA-книги — частый опрос.
-  - L4300 `Collector.dca_paper(self, dep=None, ruler=None, full=None, sizing=None, w…` — Бумажные DCA-книги: свод из артефакта, сделки из журнала.
-  - L4631 `Collector._dca_rebuild_bg(self, dep, ruler, full, sizing, key)` — Пересборка свода в фоне, одна на ключ.
-  - L4650 `Collector._dca_family(self, DR, now, art_attr, journal_attr, family, what)` — Свод СЕМЕЙСТВА книг из его артефакта — одним кодом на все.
-  - L4692 `Collector.paper_book(self, at=None)` — Бумажная месячная книга: свод из артефакта, транши из журнала.
-  - L4779 `Collector.learning(self)` — Умнеет ли модель и переходит ли это в деньги — по дням.
-  - L4877 `Collector.book_days(self, hz)` — Дневная статистика ОДНОЙ книги — по просьбе владельца.
-  - L4994 `Collector._day_cell(rows)` — Числа одной клетки «день × рука». Одно определение на день, на итог и на обе руки: три реализации одного счёт…
-  - L5026 `Collector.market_vol(self)` — Волатильность рынка по часам — из наших же почасовых сводок.
-  - L5119 `Collector.vol_vs_models(self)` — Влияет ли волатильность рынка на результат книг.
-  - L5274 `Collector.model_glossary(self)` — Справочник: какие ситуации модель вообще способна читать.
-  - L5379 `Collector.model_tournament(self)` — Полный лист турнира политик: все 72 ветки и селектор.
-  - L5453 `Collector._run_row(r, now)` — Строка прогона для показа: заметка урезается, не выбрасывается.
-  - L5470 `Collector._produced(root, rel, now)` — Файл, который роль обязана была оставить.
-  - L5492 `Collector.owner_asks(self)` — Чего система ждёт ОТ ВЛАДЕЛЬЦА, и чем это подтверждено.
-  - L5534 `Collector.agents_state(self)` — Автономная система: конвейер, границы и что уже построено.
-  - L5722 `Collector._cand_live(self, cid)` — Живая книга кандидата: закрытые сделки и деньги по рукам.
-  - L5763 `Collector.factory_built(self)` — Что автономная система объявила: механика в корне, книги ветками.
-  - L5939 `Collector._cand_decisions(self, cid, rec)` — Множество РЕШЕНИЙ живой книги кандидата.
-  - L5960 `Collector.factory_strategy(self, cid)` — Полная карточка ОДНОЙ стратегии автономной системы.
-  - L6100 `Collector.model_tree(self)` — Дерево моделей: две руки и их книги, с логикой каждой ветки.
-  - L6280 `Collector.entry_px(self, picks)` — Цены входа для выборов, которые их не несут.
-  - L6297 `Collector.paths(self, trades, hold_h=None)` — Просадка по каждой сделке — из тех же почасовых сводок.
-  - L6318 `Collector.dd_money(trades)` — Просадку в деньги и в доли депозита — ПОСЛЕ расчёта счёта.
-  - L6329 `Collector.marks(self, trades)` — Текущая середина по символам открытых сделок.
-  - L6347 `Collector.model_marks(self, hz=None)` — Только переоценка открытых сделок — для частого опроса.
-  - L6404 `Collector.trade_by_id(self, tid)` — Сделка по короткому id — поиск по всем книгам разом.
-  - L6505 `Collector._jsonl_file_stat(path, what, who=None)`
-  - L6515 `Collector._jsonl_who(depth=2)` — Имена двух вызывающих выше `_jsonl`: читатель и его заказчик.
-  - L6526 `Collector._jsonl_cost(entry)` — Сколько памяти держит запись кеша — байты объектов.
-  - L6531 `Collector._jsonl(path, pin=False)` — Строки файла из кеша. `pin` — файл читается периодическим сторожем: закрепляется и из кеша не выбрасывается (…
-  - L6601 `Collector._jsonl_trim()`
-  - L6623 `Collector.trades(self, sym=None)` — История бумажных сделок и сводка — по требованию, не в опросе.
-  - L6651 `Collector.disk_view(self)` — Диск в человеческих единицах, с запасом хода в сутках.
-  - L6674 `Collector.diskstat(self)` — Сколько занято, с какой скоростью растёт и надолго ли хватит.
-  - L6706 `Collector.statuser(self)`
-  - L6726 `Collector.stall_meter(self)` — Замирание процесса (19.10): поток просыпается каждые 0.25 с и меряет, насколько позже обещанного. Опоздание —…
-  - L6742 `Collector.reporter(self)` — Строка в журнал раз в минуту: прогон, который молчит, неотличим от повисшего.
-  - L6785 `Collector.metrics_poll(self)` — Funding, открытый интерес и базис — раз в 5 минут, один запрос на все символы. Ставка и интерес доказали ценн…
-  - L6809 `Collector.sit_load_positions(self, books)` — Открытые позиции КАЖДОЙ книги сканера, без исключений.
-  - L6829 `Collector.sit_watch(self)` — Живой сторож выходов ситуационной книги.
-  - L6997 `Collector.sit_noise(self, sym, now)` — Живой шум монеты: минутный размах середины, б.п. (v12).
-  - L7064 `Collector.sit_absorb_now(self, mdir)` — Живое поглощение событий книги: pnl сразу после закрытия.
-  - L7108 `Collector._sit_scan(self, root, sheet, want, books, now, armed)` — Один тик сканера входов: лист сечения против живых цен.
-  - L7439 `Collector._brake_books(self)` — Книги, которые тормоз СЧИТАЕТ: торгуемые без эхо. Эхо-книги (`ECHO_BOOKS`) в сумму не входят — читать их журн…
-  - L7448 `Collector._brake_sig_book(self, name)`
-  - L7460 `Collector._brake_sig(self, now)` — Подпись входов тормоза: журналы торгуемых книг и день UTC.
-  - L7476 `Collector._brake_rows(self, mem)` — Закрытые сделки считаемых книг — из кеша ПО КНИГЕ: перечитывается только книга, чьи файлы изменились (починка…
-  - L7496 `Collector._brake_step(self, TR, path, limit, mem, now=None)` — Один шаг тормоза: счёт при изменившихся входах, иначе прежнее состояние со свежей меткой. Ошибка счёта не зап…
-  - L7532 `Collector.brake_watch(self)` — Дневной тормоз: реализованный день торгуемых книг против порога −1 % суммарного капитала (`trades.DAY_BRAKE_S…
-  - L7575 `Collector.run(self, hours)`
-- L7613 `sit_scan_entry(row, mid, wave_bp, min_edge, min_rr, min_disc, n…` — Живой вход по ситуации: якорим прогноз листа к живой цене.
-- L7758 `sit_cross(side, entry_px, adv, mid, fav=None, hi=None, lo=None)` — Дошёл ли живой ход цены до обещанного уровня.
-- L7814 `take_limit_fill(side, entry_px, fav, hi, lo)` — Цена исполнения тейка-лимитки, если принты прошли уровень.
-- L7850 `sit_exit_event(pos, mid, hi, lo, now)` — Событие живого выхода по уровню — или None.
-- L7883 `sit_watched(want, root)` — Каталоги книг, у которых 5-секундный сторож ведёт УРОВНИ.
-- L7901 `sit_open_levels(picks, reviews, entries=None)` — Открытые позиции ситуационной книги с уровнями против.
-- L7951 `_unfinished(rows)` — Записи об открытии, у которых нет парного закрытия.
-- L7963 `warm_start(root, symbols, collector, log, hours=4, trade_hours=…` — Поднять историю из собственных файлов сборщика.
-- L8064 `stable_token(root)` — Ключ доступа, переживающий перезапуск.
-- L8092 `selftest(root)` — Прогнать поддельный поток через путь записи и показать итог.
-- L8132 `dropped_symbols(root, syms, days=3)` — Символы, по которым на диске есть свежие ряды, а в запуске их нет.
-- L8175 `main()`
+  - L3482 `Collector.closed_rows(self, books=None)` — Закрытые сделки всех торгуемых книг — с деньгами.
+  - L3603 `Collector._book_pairs(self, rows)` — Парное сравнение книг по ОБЩИМ часам, с интервалом.
+  - L3656 `Collector._league_from(self, rows, errors, scanned, now)` — Агрегаты лиги из готовых строк — арифметика без чтения.
+  - L3791 `Collector._spearman(xs, ys)` — Ранговая связь — одна реализация на весь сборщик.
+  - L3814 `Collector._dca_take_frac(rules_mod, row, ruler=None)` — Доля цели у записи позиции. None — правило по ней неизвестно.
+  - L3834 `Collector._dca_adds(fills, notional)` — Доливы позиции для графика: деньги и контракты, а не доля.
+  - L3882 `Collector._dca_part_cost(m)`
+  - L3885 `Collector._dca_parts_trim(self, exclude_prefix=())`
+  - L3919 `Collector._dca_sig(self, DR, now=None)` — Подпись всего, из чего собирается свод DCA: куски шести журналов и три артефакта (путь, mtime, размер). Та же…
+  - L3934 `Collector._dca_sig_now(self, DR)`
+  - L3958 `Collector._dca_freshen(out, DR, now)` — Свежесть — на каждом ответе, не на пересборке: кешированный свод, у которого возраст застыл, скрыл бы останов…
+  - L3976 `Collector._dca_rows(self, DR, path, acc=None)` — Строки журнала DCA-книг — под замком кеша кусков.
+  - L3992 `Collector._dca_rows_locked(self, DR, path, acc=None)` — Строки журнала DCA-книг ТЕКУЩИХ правил — через кеш кусков сборщика (только под `_dca_parts_lock`).
+  - L4041 `Collector.dca_trades(self, sym, book)` — Позиции DCA-книги по одной монете — В ФОРМЕ, ЖДАННОЙ ГРАФИКОМ.
+  - L4229 `Collector.dca_marks(self, dep=None, ruler=None, sizing=None)` — Живая переоценка открытых позиций DCA-книги — частый опрос.
+  - L4343 `Collector.dca_paper(self, dep=None, ruler=None, full=None, sizing=None, w…` — Бумажные DCA-книги: свод из артефакта, сделки из журнала.
+  - L4674 `Collector._dca_rebuild_bg(self, dep, ruler, full, sizing, key)` — Пересборка свода в фоне, одна на ключ.
+  - L4693 `Collector._dca_family(self, DR, now, art_attr, journal_attr, family, what)` — Свод СЕМЕЙСТВА книг из его артефакта — одним кодом на все.
+  - L4735 `Collector.paper_book(self, at=None)` — Бумажная месячная книга: свод из артефакта, транши из журнала.
+  - L4822 `Collector.learning(self)` — Умнеет ли модель и переходит ли это в деньги — по дням.
+  - L4920 `Collector.book_days(self, hz)` — Дневная статистика ОДНОЙ книги — по просьбе владельца.
+  - L5037 `Collector._day_cell(rows)` — Числа одной клетки «день × рука». Одно определение на день, на итог и на обе руки: три реализации одного счёт…
+  - L5069 `Collector.market_vol(self)` — Волатильность рынка по часам — из наших же почасовых сводок.
+  - L5162 `Collector.vol_vs_models(self)` — Влияет ли волатильность рынка на результат книг.
+  - L5317 `Collector.model_glossary(self)` — Справочник: какие ситуации модель вообще способна читать.
+  - L5422 `Collector.model_tournament(self)` — Полный лист турнира политик: все 72 ветки и селектор.
+  - L5496 `Collector._run_row(r, now)` — Строка прогона для показа: заметка урезается, не выбрасывается.
+  - L5513 `Collector._produced(root, rel, now)` — Файл, который роль обязана была оставить.
+  - L5535 `Collector.owner_asks(self)` — Чего система ждёт ОТ ВЛАДЕЛЬЦА, и чем это подтверждено.
+  - L5577 `Collector.agents_state(self)` — Автономная система: конвейер, границы и что уже построено.
+  - L5765 `Collector._cand_live(self, cid)` — Живая книга кандидата: закрытые сделки и деньги по рукам.
+  - L5806 `Collector.factory_built(self)` — Что автономная система объявила: механика в корне, книги ветками.
+  - L5982 `Collector._cand_decisions(self, cid, rec)` — Множество РЕШЕНИЙ живой книги кандидата.
+  - L6003 `Collector.factory_strategy(self, cid)` — Полная карточка ОДНОЙ стратегии автономной системы.
+  - L6143 `Collector.model_tree(self)` — Дерево моделей: две руки и их книги, с логикой каждой ветки.
+  - L6323 `Collector.entry_px(self, picks)` — Цены входа для выборов, которые их не несут.
+  - L6340 `Collector.paths(self, trades, hold_h=None)` — Просадка по каждой сделке — из тех же почасовых сводок.
+  - L6361 `Collector.dd_money(trades)` — Просадку в деньги и в доли депозита — ПОСЛЕ расчёта счёта.
+  - L6372 `Collector.marks(self, trades)` — Текущая середина по символам открытых сделок.
+  - L6390 `Collector.model_marks(self, hz=None)` — Только переоценка открытых сделок — для частого опроса.
+  - L6447 `Collector.trade_by_id(self, tid)` — Сделка по короткому id — поиск по всем книгам разом.
+  - L6548 `Collector._jsonl_file_stat(path, what, who=None)`
+  - L6558 `Collector._jsonl_who(depth=2)` — Имена двух вызывающих выше `_jsonl`: читатель и его заказчик.
+  - L6569 `Collector._jsonl_cost(entry)` — Сколько памяти держит запись кеша — байты объектов.
+  - L6574 `Collector._jsonl(path, pin=False)` — Строки файла из кеша. `pin` — файл читается периодическим сторожем: закрепляется и из кеша не выбрасывается (…
+  - L6644 `Collector._jsonl_trim()`
+  - L6666 `Collector.trades(self, sym=None)` — История бумажных сделок и сводка — по требованию, не в опросе.
+  - L6694 `Collector.disk_view(self)` — Диск в человеческих единицах, с запасом хода в сутках.
+  - L6717 `Collector.diskstat(self)` — Сколько занято, с какой скоростью растёт и надолго ли хватит.
+  - L6749 `Collector.statuser(self)`
+  - L6769 `Collector.stall_meter(self)` — Замирание процесса (19.10): поток просыпается каждые 0.25 с и меряет, насколько позже обещанного. Опоздание —…
+  - L6785 `Collector.reporter(self)` — Строка в журнал раз в минуту: прогон, который молчит, неотличим от повисшего.
+  - L6828 `Collector.metrics_poll(self)` — Funding, открытый интерес и базис — раз в 5 минут, один запрос на все символы. Ставка и интерес доказали ценн…
+  - L6852 `Collector.sit_load_positions(self, books)` — Открытые позиции КАЖДОЙ книги сканера, без исключений.
+  - L6872 `Collector.sit_watch(self)` — Живой сторож выходов ситуационной книги.
+  - L7040 `Collector.sit_noise(self, sym, now)` — Живой шум монеты: минутный размах середины, б.п. (v12).
+  - L7107 `Collector.sit_absorb_now(self, mdir)` — Живое поглощение событий книги: pnl сразу после закрытия.
+  - L7151 `Collector._sit_scan(self, root, sheet, want, books, now, armed)` — Один тик сканера входов: лист сечения против живых цен.
+  - L7482 `Collector._brake_books(self)` — Книги, которые тормоз СЧИТАЕТ: торгуемые без эхо. Эхо-книги (`ECHO_BOOKS`) в сумму не входят — читать их журн…
+  - L7491 `Collector._brake_sig_book(self, name)`
+  - L7503 `Collector._brake_sig(self, now)` — Подпись входов тормоза: журналы торгуемых книг и день UTC.
+  - L7519 `Collector._brake_rows(self, mem)` — Закрытые сделки считаемых книг — из кеша ПО КНИГЕ: перечитывается только книга, чьи файлы изменились (починка…
+  - L7539 `Collector._brake_step(self, TR, path, limit, mem, now=None)` — Один шаг тормоза: счёт при изменившихся входах, иначе прежнее состояние со свежей меткой. Ошибка счёта не зап…
+  - L7575 `Collector.brake_watch(self)` — Дневной тормоз: реализованный день торгуемых книг против порога −1 % суммарного капитала (`trades.DAY_BRAKE_S…
+  - L7618 `Collector.run(self, hours)`
+- L7656 `sit_scan_entry(row, mid, wave_bp, min_edge, min_rr, min_disc, n…` — Живой вход по ситуации: якорим прогноз листа к живой цене.
+- L7801 `sit_cross(side, entry_px, adv, mid, fav=None, hi=None, lo=None)` — Дошёл ли живой ход цены до обещанного уровня.
+- L7857 `take_limit_fill(side, entry_px, fav, hi, lo)` — Цена исполнения тейка-лимитки, если принты прошли уровень.
+- L7893 `sit_exit_event(pos, mid, hi, lo, now)` — Событие живого выхода по уровню — или None.
+- L7926 `sit_watched(want, root)` — Каталоги книг, у которых 5-секундный сторож ведёт УРОВНИ.
+- L7944 `sit_open_levels(picks, reviews, entries=None)` — Открытые позиции ситуационной книги с уровнями против.
+- L7994 `_unfinished(rows)` — Записи об открытии, у которых нет парного закрытия.
+- L8006 `warm_start(root, symbols, collector, log, hours=4, trade_hours=…` — Поднять историю из собственных файлов сборщика.
+- L8107 `stable_token(root)` — Ключ доступа, переживающий перезапуск.
+- L8135 `selftest(root)` — Прогнать поддельный поток через путь записи и показать итог.
+- L8175 `dropped_symbols(root, syms, days=3)` — Символы, по которым на диске есть свежие ряды, а в запуске их нет.
+- L8218 `main()`
 
 ## research/b1_book/layout_check.py · 148 строк
 
@@ -8588,30 +8588,30 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L303 `feature_pack(s)` — Все признаки спеки 08 §3 разом из словаря матриц сводки.
 - L389 `target_pack(s, r, elig, beta, horizons=None)` — Цели: остаток к волне + путь, по каждому горизонту.
 
-## research/s8_loop/books.py · 315 строк
+## research/s8_loop/books.py · 323 строк
 
 Реестр книг: ОДНО место, где записано, какие книги существуют.
 
 - L49 `REGISTRY = ({'key': 'h4', 'dir': 'model', 'label':…` — Порядок записей = порядок кнопок на странице. Менять его — менять показ, поэтому он объявлен здесь, а не соби…
-- L107 `REMOVED_HORIZONS = (1,)` — Горизонты турнира темпов, снятые решением владельца. Держим ЧИСЛАМИ, а не ключами: цикл заводит книги обходом…
-- L112 `CANON_ARM = 'gbm'` — Каноническая рука согласной книги. Её руки тождественны по построению, и показ сводится к одной; та же рука к…
-- L115 `all_keys(books=None)`
-- L119 `by_key(key, books=None)`
-- L126 `dirs(books=None)` — Ключ → каталог. Карта существует затем, чтобы каталог НЕ выводился соглашением `model_<ключ>`: у четырёх книг…
-- L133 `traded(books=None)` — Книги, держащие деньги, в порядке реестра.
-- L139 `echo_keys(books=None)`
-- L143 `agree_keys(books=None)`
-- L157 `menu(books=None)` — Кнопки страницы: ключ и подпись, в объявленном порядке.
-- L170 `MAIN_DIR = 'model'` — Каталог книги строится циклом как `MODEL_DIR + суффикс`, а не как «out/<каталог>»: в демо- и песочном прогоне…
-- L173 `suffix(key, books=None)`
-- L183 `family(name, books=None)`
-- L204 `EXTRAS_FILE = 'books_extra.json'` — --- Книги фабрики --------------------------------------------------- Реестр выше — ЯДРО: книги, заведённые р…
-- L206 `FAMILIES = ('timer', 'sigma', 'basket', 'agree', '…`
-- L211 `_SAFE = set('abcdefghijklmnopqrstuvwxyz01234567…` — Ключ уезжает в адрес страницы, каталог — в путь на диске. Файл пишет автомат, поэтому оба проверяются набором…
-- L214 `_safe_name(s)`
-- L218 `_extras_path(path=None)`
-- L226 `extras(path=None)` — Книги фабрики с диска: (список, причина отказа или None).
-- L307 `load(path=None)` — Все книги: ядро плюс кандидаты фабрики, и причина отказа.
+- L115 `REMOVED_HORIZONS = (1,)` — Горизонты турнира темпов, снятые решением владельца. Держим ЧИСЛАМИ, а не ключами: цикл заводит книги обходом…
+- L120 `CANON_ARM = 'gbm'` — Каноническая рука согласной книги. Её руки тождественны по построению, и показ сводится к одной; та же рука к…
+- L123 `all_keys(books=None)`
+- L127 `by_key(key, books=None)`
+- L134 `dirs(books=None)` — Ключ → каталог. Карта существует затем, чтобы каталог НЕ выводился соглашением `model_<ключ>`: у четырёх книг…
+- L141 `traded(books=None)` — Книги, держащие деньги, в порядке реестра.
+- L147 `echo_keys(books=None)`
+- L151 `agree_keys(books=None)`
+- L165 `menu(books=None)` — Кнопки страницы: ключ и подпись, в объявленном порядке.
+- L178 `MAIN_DIR = 'model'` — Каталог книги строится циклом как `MODEL_DIR + суффикс`, а не как «out/<каталог>»: в демо- и песочном прогоне…
+- L181 `suffix(key, books=None)`
+- L191 `family(name, books=None)`
+- L212 `EXTRAS_FILE = 'books_extra.json'` — --- Книги фабрики --------------------------------------------------- Реестр выше — ЯДРО: книги, заведённые р…
+- L214 `FAMILIES = ('timer', 'sigma', 'basket', 'agree', '…`
+- L219 `_SAFE = set('abcdefghijklmnopqrstuvwxyz01234567…` — Ключ уезжает в адрес страницы, каталог — в путь на диске. Файл пишет автомат, поэтому оба проверяются набором…
+- L222 `_safe_name(s)`
+- L226 `_extras_path(path=None)`
+- L234 `extras(path=None)` — Книги фабрики с диска: (список, причина отказа или None).
+- L315 `load(path=None)` — Все книги: ядро плюс кандидаты фабрики, и причина отказа.
 
 ## research/s8_loop/cycle_health.py · 324 строк
 
@@ -8804,6 +8804,28 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L185 `report(res, meta)`
 - L209 `main()`
 
+## research/s8_loop/h24r_judge.py · 226 строк
+
+Суд книги по повтору `h24r` и сверка её правила числом — только чтение.
+
+- L17 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L18 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L26 `OUT = os.path.join(HERE, 'out')`
+- L29 `COURT_DAYS = 30` — --- объявлено до заведения книги -------------------------------------------
+- L30 `EXTEND_DAYS = 30`
+- L31 `MIN_TRADES = 300`
+- L32 `T_MIN = 2.0`
+- L35 `log(msg)`
+- L39 `read_jsonl(path)`
+- L53 `rule_check(src_picks, own_picks, since_ts)` — Правило числом: взятые ноги проходят порог; прошедшие ноги источника не потеряны.
+- L84 `history_agreement(src_picks, src_trades)` — Совпадает ли правило по выборам с признаком замера (счёт по сделкам листа) на истории источника.
+- L102 `rows_of(trades, fund_of, since_ts)`
+- L115 `judge(own, base, days)` — → (вердикт словами, критерии). Вердикт выводится из чисел.
+- L134 `_u(x)`
+- L138 `_line(label, s)`
+- L145 `report(res)`
+- L165 `main()`
+
 ## research/s8_loop/negdur_restat.py · 200 строк
 
 Переоценка сделок с отрицательной длительностью — седьмой дефект кассы.
@@ -8856,6 +8878,19 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L74 `step(ok, name, detail='')` — Строка таблицы шагов. Состояний ТРИ, а не два.
 - L88 `write(d, out_path)` — Собрать отчёт по каталогу артефактов. Возвращает путь.
 - L299 `main()`
+
+## research/s8_loop/repeat_rule.py · 72 строк
+
+Правило книги `h24r`: шорт берётся, только когда имя уже давно в листе.
+
+- L21 `MIN = 12`
+- L22 `WINDOW_H = 24`
+- L23 `SIDE = 'short'`
+- L24 `SOURCE_KEY = 'h24'`
+- L27 `hour_ts(hour)` — Начало часа по ярлыку `ГГГГ-ММ-ДД-ЧЧ`; негодный ярлык — None.
+- L35 `index(picks, side=SIDE)` — {имя: [начала часов по возрастанию]} — по одному на (руку, час, имя).
+- L55 `count_at(idx, sym, hour, window_h=WINDOW_H)` — Сколько раз имя стояло в листе за `window_h` часов СТРОГО до часа.
+- L64 `keep(picks, hour, idx=None)` — {имя: счёт} для имён, проходящих правило в этот час.
 
 ## research/s8_loop/sheet_supply.py · 256 строк
 
@@ -9038,161 +9073,163 @@ S8.1, этап 1: запись стакана → почасовая сводк�
 - L1814 `mark(trades, prices, cost_bp=ROUND_COST_BP)` — Проставить открытым сделкам нереализованный результат.
 - L1842 `by_symbol(trades, sym)` — Сделки одной монеты — для меток на её графике.
 
-## research/s8_loop/train.py · 4241 строк
+## research/s8_loop/train.py · 4335 строк
 
 S8.2: цикл переобучения модели на стакане (спека 08 §5).
 
 - L38 `HERE = os.path.dirname(os.path.abspath(__file_…`
 - L39 `RESEARCH = os.path.dirname(HERE)`
-- L64 `OUT = os.path.join(HERE, 'out')`
-- L65 `MODEL_DIR = os.path.join(OUT, 'model')`
-- L72 `LIVE_MODEL_DIR = MODEL_DIR` — Боевой каталог, запомненный НА ИМПОРТЕ. Демо-прогон, песочный контур и тесты подменяют `MODEL_DIR`, а состав…
-- L76 `FACTORY_OUT = os.path.join(RESEARCH, 'factory', 'out')` — Откуда берутся кандидаты и куда пишется состав их книг. Константами, а не выражением на месте: тест обязан по…
-- L77 `EXTRAS_PATH = os.path.join(HERE, BK.EXTRAS_FILE)`
-- L79 `MODEL_VERSION = 2`
-- L87 `STOP_H = 4` — Горизонт, на котором ставятся заявки (он же `SIT_SIGNAL_H` ниже: сигнал ситуационной книги). Квантильные цели…
-- L98 `STOP_TAU = 0.2` — Доля случаев, в которых цена ВПРАВЕ зайти за стоп. Число объявлено до прогона и выведено из замера `s9_sweep/…
-- L104 `QUANT_TARGETS = {f'maeq_{STOP_H}h': (f'mae_{STOP_H}h', …` — Цель квантильной модели — та же КОЛОНКА, что у средней; отличается только потеря обучения. Отдельная колонка…
-- L112 `RANK_Z = f'fwd_{FB.SIGNAL_H}h_z'` — Ранжирующая цель книги в единицах собственной σ монеты. Заведена по замеру отбора: размах выбранной моделью м…
-- L115 `rank_z(h)` — Ключ порядка сечения в единицах σ для своего горизонта.
-- L125 `TARGETS = [f'{k}_{h}h' for k in ('fwd', 'mfe', 'm…`
-- L130 `target_col(tgt)` — Колонка целей, по которой обучается и оценивается цель `tgt`.
-- L144 `ARMS = (('gbm', gbm.fit), ('nn', nn.fit))` — Турнир: две руки на одних данных, объявлены до окна вердикта. gbm — деревья (ML), nn — сеть (AI-рука). Прогно…
-- L152 `RETRY_SEC = 3600` — Цикл ЕЖЕЧАСНЫЙ, а не суточный (спека §5 писала «раз в сутки» про переобучение). Причина не в качестве весов —…
-- L166 `TRAIN_EVERY_H = 24` — Каденция переобучения. Час — темп КНИГ, а не весов: замер `cycle_health` 2026-08-31 показал, что цикл перевал…
-- L169 `MARGIN_SEC = 120` — Запас после закрытия часа: сначала его надо свести по всем монетам, и только потом обучаться. Он же есть нижн…
-- L176 `PRETEST_MARGIN_SEC = 360` — Предпросмотр сводку не пишет — он читает готовую, а пишет её боевой цикл. Значит приходить он обязан ПОСЛЕ не…
-- L178 `STALE_RETRY_SEC = 300` — Пришёл, а сводка ещё не дописана — ждать час незачем: пробуем скоро.
-- L179 `MIN_TRAIN_SECTIONS = 48`
-- L182 `PROBE_MIN_SECTIONS = 4` — Пробный прогон: тот же конвейер на том, что уже накоплено, но в свой каталог и со своей пометкой. Порог 48 не…
-- L183 `PROBE = False`
-- L187 `PRETEST = False` — Предпросмотр: та же модель на том, что уже накоплено, своим циклом и в свой каталог. Задача — показать владел…
-- L188 `PRETEST_MIN_SECTIONS = 4`
-- L192 `HEDGE_PRETEST = 'грубый: бета = 1 (посимвольная не оцен…` — Режим хеджа — строкой, а не флагом: она едет в манифест, на страницу и в проверку смены режима. Смена этой ст…
-- L193 `HEDGE_LIVE = 'включён'`
-- L194 `CANARY_STOP = 0.05`
-- L198 `MIN_TARGET_ROWS = 1000` — Меньше тысячи строк цель не обучается: гейт главной цели, пропуск цели в обучении и объяснение «книга ждёт» н…
-- L202 `START_BALANCE = 1000.0` — Бумажный счёт руки: старт $1000, 6 позиций равными долями, тейкерский круг 11 б.п. с позиции, без проскальзыв…
-- L205 `ROUND_COST_BP = TR_COST` — Круг издержек — из `trades`: его читает и сборщик, переоценивая открытые сделки. Одно определение на двоих.
-- L206 `SEED0 = 20260801`
-- L209 `log(m)`
-- L214 `mem_mb()` — (RSS сейчас, пик) в МБ — память шага, а не процесса вообще.
-- L235 `mem_line(where)`
-- L246 `FEATURE_RU = (('imb_best', 'перекос у лучших цен'), …` — --- мысли модели: перевод её состояния в трейдерские слова ------------ Это НЕ речь модели (бустинг не говори…
-- L291 `feat_ru(name)`
-- L298 `_ic_words(v)`
-- L308 `think(prev_man, man, ic_rows, picks)` — Мысли одного цикла. Чистая функция — закреплена тестами.
-- L383 `summary_files(sum_dir)` — Файлы сводок в порядке чтения: символы по имени, внутри — дни.
-- L402 `_summary_rows(path)` — Строки одного файла сводок по одной; битая строка пропускается.
-- L412 `load_matrices(sum_dir)` — Сводки всех символов → словарь матриц (символы, часы).
-- L475 `context_mats(syms, grid)` — Контекст, который несут не сводки, а сами оси: время и сектор.
-- L505 `assemble(mats, horizons=None)` — Матрицы сводки → (X, имена признаков, цели, elig, r).
-- L556 `TRAIN_WINDOW_D = 60` — Окно истории обучения (решение владельца 03.12, вариант «2»): модели учатся на последних TRAIN_WINDOW_D сутка…
-- L559 `train_window(x, targets, elig, grid, days=None)` — Срез сетки часов до последних `days` суток (по часам сетки, а не по номерам: сетка непрерывна, дыра — NaN). →…
-- L575 `flatten(x, y, elig)` — (S, H) → строки обучения: только сечения, только закрытые цели.
-- L581 `novelty_bounds(x, elig)` — Диапазон обучения по каждому признаку: 0.5–99.5 процентили по строкам сечений. Это ЗАМЕР, а не правило (идея…
-- L599 `novelty(xrow, lo, hi)` — Доля признаков монеты вне диапазона обучения, 0…1.
-- L614 `section_ic(pred_mat, y_mat, elig, cols)`
-- L625 `predict_matrix(model, x, elig)`
-- L634 `PREDS_KEEP_H = 48`
-- L635 `WHY_TOP = 3`
-- L636 `WHY_FLOOR_BP = 1.0`
-- L639 `explain_rows(model, xj, names)` — «Почему прогноз такой»: главные признаки КАЖДОЙ строки, в б.п.
-- L688 `save_preds(arm, hour, syms, rows_m, pred, target='fwd_4h')` — Сохранить ВЕСЬ вектор предсказаний сечения, а не только выбор.
-- L716 `score_preds(targets, elig, grid, syms, log_)` — Оценить сохранённые векторы, у которых форвард уже закрылся.
-- L803 `_hours_apart(a, b)` — Сколько часов между двумя ключами часа. Не смогли — считаем много.
-- L813 `eval_previous(x, targets, elig, grid, log_)` — Живой вневыборочный IC: прежние веса на часах после их обучения.
-- L860 `CANARY_SEEDS = 5`
-- L863 `canary_many(x, targets, elig, grid, seed, log_, name, seeds)` — Канарейка несколькими зёрнами: среднее — оценка, разброс — шум.
-- L899 `canary_verdict(med)` — Три состояния канарейки, а не два.
-- L919 `canary_target(targets, elig, want='fwd_4h', need=MIN_TARGET_ROW…` — На какой цели считать канарейку.
-- L945 `canary(x, y, elig, grid, seed, log_, name='fwd_4h')` — Обучение на перемешанных целях: кричит только на грубую течь.
-- L965 `write_readiness(syms, grid, per_hour, n_sections, n_feat, hist_…` — Готовность к обучению — файлом, а не строкой в журнале.
-- L1006 `fresh_on_mode_change(mode, log_=None)` — Сменился режим хеджа — прежние выборы и счёт отставляются в архив.
-- L1051 `tradable_rows(rows_m, syms, ref=None, flat=None)` — Строки сечения, которыми МОЖНО торговать: не-крипто и плоское прочь.
-- L1075 `write_outcome(reason, **nums)` — Чем кончился ЭТОТ цикл — отдельным файлом, всегда.
-- L1103 `_read_jsonl(path)` — Строки jsonl; битая строка пропускается, нет файла — пусто.
-- L1141 `RANK_BY_HORIZON = {1: True, 4: True, 24: False}` — Решение владельца (2026-08-11): книги 4 ч, 1 ч и ситуационная упорядочиваются в единицах СОБСТВЕННОЙ волатиль…
-- L1144 `rank_key_for(h, sigma=None)` — Ключ порядка сечения книги горизонта `h`.
-- L1154 `book_key(h, sigma=False)` — Ключ книги по горизонту и порядку сечения.
-- L1167 `book_dir(h, sigma=False)` — Каталог книги горизонта `h` часов рядом с главным каталогом.
-- L1176 `review_arm(mdir, arm, hold_h, targets, si, grid, book_root, log…` — Разобрать все неразобранные выборы одной руки одной книги.
-- L1272 `SIT_SLOTS = 6` — --- ситуационная книга ----------------------------------------------- Решение владельца (2026-08-07): книга,…
-- L1273 `SIT_MIN_EDGE_BP = 3 * ROUND_COST_BP`
-- L1274 `SIT_MIN_RR = 2.0`
-- L1286 `SIT_LO_MAX_RR = 1.5` — Книга НИЗКОГО RR (решение владельца 2026-08-22). Замер по наблюдательной записи (2321 закрытая сделка, неделя…
-- L1287 `SIT_LO_SLOTS = 6`
-- L1298 `SIT_MIN_DISC_BP = ROUND_COST_BP` — Цена обязана ПРИЙТИ К НАМ, а не лист — объявить. Остаток хода обязан превышать то, что обещал сам лист, на кр…
-- L1316 `SIT_ARM_BAND_BP = ROUND_COST_BP` — Полоса нечувствительности взведения. Требование «имя было замечено НЕ проходящим гейт» отличает пересечение п…
-- L1328 `SIT_MAX_EATEN = 0.5` — Потолок на съеденную долю обещания против (правило v11, часть 2). Ход цены против прогноза до входа считался…
-- L1329 `SIT_MAX_AGE_H = 24`
-- L1336 `SIT_R_EXIT_POLICY = 'levels_only'` — Книга равного риска (решение владельца 2026-08-13): сделка закрывается ТОЛЬКО уровнем — стопом или тейком. Ра…
-- L1341 `SIT_LEVELS_AGE = 'levels_age'` — Политика кандидата фабрики: уровни и предел возраста, без разворота прогноза. Ровно то, чем закрывает сделку…
-- L1347 `SIT_AGE_ONLY = 'age_only'` — Только предел возраста: ни стопа, ни цели, ни разворота прогноза. Так устроена ось `geom: timer` фабрики — «в…
-- L1355 `SIT_R_NOISE_MULT = 1.5` — Второе правило той же книги (решение владельца после #ptadyrc): запас до стопа обязан быть не тоньше ПОЛУТОРА…
-- L1365 `SIT_R_MIN_STOP_BP = TR.FIXED_RISK_SHARE / TR.NAME_CAP_SHARE…` — Третье правило той же книги (решение владельца: «размер тейков и стопов должен быть одинаковый»): вход только…
-- L1377 `SIT_OBS_SLOTS = 24` — Наблюдательная книга: те же гейты, КРОМЕ отношения. Нужна затем, чтобы фильтру владельца было что показывать…
-- L1378 `SIT_OBS_MIN_RR = 0.0`
-- L1379 `SIT_SIGNAL_H = 4`
-- L1440 `SIT_RULES_VERSION = 13` — Версия ПРАВИЛ книги — часть её определения (урок RULES_VERSION). v1 — часовые входы, и в выходах жил дефект п…
-- L1458 `BOOK_FILES = ('picks.jsonl', 'review.jsonl', 'entrie…` — Файлы, которые принадлежат КНИГЕ, а не модели. Всё остальное в каталоге — веса, манифест модели, сохранённые…
-- L1462 `archive_book(mdir, dst, log_=None)` — Перенести КНИГУ каталога `mdir` в каталог `dst`.
-- L1499 `fresh_book_on_rank_change(mdir, want, log_=None, floor=None)` — Сменился ПОРЯДОК сечения — старая книга уходит в архив.
-- L1570 `fresh_sit_on_rules_change(mdir, log_=None, rules=None, version=…` — Сменились правила ситуационной книги — старая уходит в архив.
-- L1622 `sheet_rows(models, arm, x, mats, syms, rows_m, j_last, nov_lo, …` — Лист сечения одной руки по данным весам — без книги и без входов.
-- L1708 `FROZEN_DIR_NAME = 'frozen'` — Замороженная модель (решение владельца 2026-10-15): веса одного обучения лежат в `MODEL_DIR/frozen/` (кладёт…
-- L1709 `ARCHIVE_DIR_NAME = 'archive'`
-- L1710 `_FROZEN_CACHE = {'sig': None, 'models': None, 'seq': No…`
-- L1713 `frozen_dir()`
-- L1717 `load_frozen_models(names)` — Полная сетка весов из `frozen/` — либо (None, причина).
-- L1746 `frozen_sheets(mdir, x, mats, syms, rows_m, j_last, grid, nov_lo…` — Лист часа замороженными весами — в `sheets_frozen.jsonl`.
-- L1784 `archive_weights(train_seq, log_)` — Копия весов этого обучения — `archive/seq<N>/`; отказ — строкой.
-- L1808 `situational_arm(mdir, arm, models, x, mats, syms, rows_m, j_las…` — Один проход ситуационной книги: сначала выходы, потом входы.
-- L1988 `H4_FLOOR_BP = 30.0` — Пол на вход книги 4 ч — из зонда крайности (probe_extreme, 2026-08-12): исход растёт монотонно с величиной пр…
-- L1991 `REMOVED_BOOKS = set(BK.REMOVED_HORIZONS)` — Снятые горизонты турнира темпов — из реестра книг, а не числом здесь: почему часовая удалена, записано там же…
-- L2011 `BASKET_H = 24` — Корзинные книги-эхо 24 ч (решение владельца 2026-08-14): под-модель, которая смотрит не на сделку, а на ОБЩИЙ…
-- L2012 `BASKET_TAKE_SHARE = 0.05`
-- L2013 `BASKET_FLOOR_SHARE = 0.05`
-- L2014 `BASKET_TAKE_REASON = 'корзина дошла до цели'`
-- L2015 `BASKET_FLOOR_REASON = 'корзина дошла до предела убытка'`
-- L2026 `BASKET_AGE_H = 24` — Третья корзинная книга `model_h24c` (решение владельца 2026-08-30, по реплею probe_basket серии 1–2): у ног Н…
-- L2027 `BASKET_AGE_REASON = 'корзина дошла до предела возраста'`
-- L2028 `BASKET_SLOTS = 6 * BASKET_H`
-- L2031 `make_pick(arm, hold_h, models, x, mats, syms, rows_m, j_last, g…` — Выбор монет одной книги: цели fwd/mae/mfe СВОЕГО горизонта.
-- L2148 `write_pick(mdir, picks)` — Один выбор на (руку, час) — и не больше.
-- L2165 `rebuild_accounts(mdir, hold_h, slots=None)` — Счета книги — пересборкой ЦЕЛИКОМ из выборов и разборов.
-- L2204 `echo_picks(mdir, src_dir, cur_hour)` — Скопировать в книгу-эхо выборы источника за текущий час.
-- L2223 `echo_reviews(mdir, src_dir)` — Скопировать разборы источника для выборов, живущих в эхе.
-- L2249 `agree_keys(src_dir, hour)` — Что выбрала КАЖДАЯ рука источника за час: {(имя, сторона)}.
-- L2271 `agree_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_)` — Один проход согласной книги-эха: пересечение рук источника.
-- L2344 `basket_state(trades, arm)` — Деньги корзины руки: сумма нереализованного нетто открытых.
-- L2367 `basket_close_records(op, arm, reason, now, books=None)` — Записи разбора закрытия корзины — по одной на час выбора.
-- L2405 `basket_echo_cycle(mdir, src_dir, cur_hour, take_share, floor_sh…` — Один проход корзинной книги-эха: копия, переоценка, решение.
-- L2481 `live_px(syms, book_root, now=None, log_=None)` — Цена, доступная В МОМЕНТ РЕШЕНИЯ, а не в момент сигнала.
-- L2515 `book_at(sym, ts, book_root, tol=120.0)` — Снимок книги, ближайший к моменту `ts` и не позже него.
-- L2549 `stamp_book(syms, ts, book_root, log_=None, what='')` — `{символ: {mid, b, a, t}}` — книга для расчёта исполнения.
-- L2575 `log_cycle(row, log_)` — Строка журнала циклов. Один писатель на оба пути.
-- L2602 `TRAIN_MEM_MIN_MB = 3072` — Обучение начинается, только когда в машине есть под него место. Замер 02.10 (строки «память» в train.log): ба…
-- L2611 `TRAIN_MEM_WAIT_S = 600` — Ожидание памяти (15.10). Книги считаются каждые 5 минут (прогон ≤ 2.5 мин), и разовая проверка в :09 попадала…
-- L2612 `TRAIN_MEM_STEP_S = 15`
-- L2613 `TRAIN_WAIT_FLAG = os.path.join(OUT, 'train_wait.flag')`
-- L2616 `raise_train_flag(path=TRAIN_WAIT_FLAG)` — Флаг «обучение ждёт памяти или идёт»: pid цикла и момент.
-- L2627 `clear_train_flag(path=TRAIN_WAIT_FLAG)`
-- L2634 `wait_train_mem(min_mb=None, max_wait_s=None, step_s=None, log_=…` — Хватает ли памяти на обучение — с ожиданием до `max_wait_s`.
-- L2665 `mem_available_mb()` — MemAvailable ядра в МБ; None — если /proc не читается.
-- L2677 `train_mem_ok(avail_mb, min_mb=None)` — Хватает ли памяти на обучение: (да/нет, причина словами).
-- L2693 `mem_holders_line(lines=None, n=3, width=60)` — Кто держит память — строкой в лог при откладывании обучения.
-- L2724 `train_due(prev_man, now_ts, every_h=None)` — Пора ли переобучать: (да/нет, причина словами).
-- L2761 `load_prev_models(names)` — Веса ПРОШЛОГО цикла с диска — для шага книг до обучения.
-- L2798 `cand_sheet_entry(b)` — Запись кандидата в списке книг листа сечения.
-- L2833 `cand_book(b, sm, models_b, x, mats, syms, rows_sit, j_last, gri…` — Свести одну книгу кандидата: манифест, выборы, счёт.
-- L2890 `retire_dropped_books(books, log_)` — Каталог книги кандидата вне состава — в архив.
-- L2948 `candidate_books(log_)` — Кандидаты фабрики → живые книги. Возвращает список записей.
-- L3007 `run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, el…` — Шаг книг: разбор, выборы, лист сканера и счета всех книг.
-- L3568 `cycle(sum_dir, log_, book_root=SM.BOOK_ROOT)`
-- L4050 `stale_summary()` — Отстал ли последний прогон от закрывшегося часа.
-- L4070 `demo()` — Полный вывод цикла на синтетике — ответ на «что я буду видеть».
-- L4116 `main()`
+- L65 `OUT = os.path.join(HERE, 'out')`
+- L66 `MODEL_DIR = os.path.join(OUT, 'model')`
+- L73 `LIVE_MODEL_DIR = MODEL_DIR` — Боевой каталог, запомненный НА ИМПОРТЕ. Демо-прогон, песочный контур и тесты подменяют `MODEL_DIR`, а состав…
+- L77 `FACTORY_OUT = os.path.join(RESEARCH, 'factory', 'out')` — Откуда берутся кандидаты и куда пишется состав их книг. Константами, а не выражением на месте: тест обязан по…
+- L78 `EXTRAS_PATH = os.path.join(HERE, BK.EXTRAS_FILE)`
+- L80 `MODEL_VERSION = 2`
+- L88 `STOP_H = 4` — Горизонт, на котором ставятся заявки (он же `SIT_SIGNAL_H` ниже: сигнал ситуационной книги). Квантильные цели…
+- L99 `STOP_TAU = 0.2` — Доля случаев, в которых цена ВПРАВЕ зайти за стоп. Число объявлено до прогона и выведено из замера `s9_sweep/…
+- L105 `QUANT_TARGETS = {f'maeq_{STOP_H}h': (f'mae_{STOP_H}h', …` — Цель квантильной модели — та же КОЛОНКА, что у средней; отличается только потеря обучения. Отдельная колонка…
+- L113 `RANK_Z = f'fwd_{FB.SIGNAL_H}h_z'` — Ранжирующая цель книги в единицах собственной σ монеты. Заведена по замеру отбора: размах выбранной моделью м…
+- L116 `rank_z(h)` — Ключ порядка сечения в единицах σ для своего горизонта.
+- L126 `TARGETS = [f'{k}_{h}h' for k in ('fwd', 'mfe', 'm…`
+- L131 `target_col(tgt)` — Колонка целей, по которой обучается и оценивается цель `tgt`.
+- L145 `ARMS = (('gbm', gbm.fit), ('nn', nn.fit))` — Турнир: две руки на одних данных, объявлены до окна вердикта. gbm — деревья (ML), nn — сеть (AI-рука). Прогно…
+- L153 `RETRY_SEC = 3600` — Цикл ЕЖЕЧАСНЫЙ, а не суточный (спека §5 писала «раз в сутки» про переобучение). Причина не в качестве весов —…
+- L167 `TRAIN_EVERY_H = 24` — Каденция переобучения. Час — темп КНИГ, а не весов: замер `cycle_health` 2026-08-31 показал, что цикл перевал…
+- L170 `MARGIN_SEC = 120` — Запас после закрытия часа: сначала его надо свести по всем монетам, и только потом обучаться. Он же есть нижн…
+- L177 `PRETEST_MARGIN_SEC = 360` — Предпросмотр сводку не пишет — он читает готовую, а пишет её боевой цикл. Значит приходить он обязан ПОСЛЕ не…
+- L179 `STALE_RETRY_SEC = 300` — Пришёл, а сводка ещё не дописана — ждать час незачем: пробуем скоро.
+- L180 `MIN_TRAIN_SECTIONS = 48`
+- L183 `PROBE_MIN_SECTIONS = 4` — Пробный прогон: тот же конвейер на том, что уже накоплено, но в свой каталог и со своей пометкой. Порог 48 не…
+- L184 `PROBE = False`
+- L188 `PRETEST = False` — Предпросмотр: та же модель на том, что уже накоплено, своим циклом и в свой каталог. Задача — показать владел…
+- L189 `PRETEST_MIN_SECTIONS = 4`
+- L193 `HEDGE_PRETEST = 'грубый: бета = 1 (посимвольная не оцен…` — Режим хеджа — строкой, а не флагом: она едет в манифест, на страницу и в проверку смены режима. Смена этой ст…
+- L194 `HEDGE_LIVE = 'включён'`
+- L195 `CANARY_STOP = 0.05`
+- L199 `MIN_TARGET_ROWS = 1000` — Меньше тысячи строк цель не обучается: гейт главной цели, пропуск цели в обучении и объяснение «книга ждёт» н…
+- L203 `START_BALANCE = 1000.0` — Бумажный счёт руки: старт $1000, 6 позиций равными долями, тейкерский круг 11 б.п. с позиции, без проскальзыв…
+- L206 `ROUND_COST_BP = TR_COST` — Круг издержек — из `trades`: его читает и сборщик, переоценивая открытые сделки. Одно определение на двоих.
+- L207 `SEED0 = 20260801`
+- L210 `log(m)`
+- L215 `mem_mb()` — (RSS сейчас, пик) в МБ — память шага, а не процесса вообще.
+- L236 `mem_line(where)`
+- L247 `FEATURE_RU = (('imb_best', 'перекос у лучших цен'), …` — --- мысли модели: перевод её состояния в трейдерские слова ------------ Это НЕ речь модели (бустинг не говори…
+- L292 `feat_ru(name)`
+- L299 `_ic_words(v)`
+- L309 `think(prev_man, man, ic_rows, picks)` — Мысли одного цикла. Чистая функция — закреплена тестами.
+- L384 `summary_files(sum_dir)` — Файлы сводок в порядке чтения: символы по имени, внутри — дни.
+- L403 `_summary_rows(path)` — Строки одного файла сводок по одной; битая строка пропускается.
+- L413 `load_matrices(sum_dir)` — Сводки всех символов → словарь матриц (символы, часы).
+- L476 `context_mats(syms, grid)` — Контекст, который несут не сводки, а сами оси: время и сектор.
+- L506 `assemble(mats, horizons=None)` — Матрицы сводки → (X, имена признаков, цели, elig, r).
+- L557 `TRAIN_WINDOW_D = 60` — Окно истории обучения (решение владельца 03.12, вариант «2»): модели учатся на последних TRAIN_WINDOW_D сутка…
+- L560 `train_window(x, targets, elig, grid, days=None)` — Срез сетки часов до последних `days` суток (по часам сетки, а не по номерам: сетка непрерывна, дыра — NaN). →…
+- L576 `flatten(x, y, elig)` — (S, H) → строки обучения: только сечения, только закрытые цели.
+- L582 `novelty_bounds(x, elig)` — Диапазон обучения по каждому признаку: 0.5–99.5 процентили по строкам сечений. Это ЗАМЕР, а не правило (идея…
+- L600 `novelty(xrow, lo, hi)` — Доля признаков монеты вне диапазона обучения, 0…1.
+- L615 `section_ic(pred_mat, y_mat, elig, cols)`
+- L626 `predict_matrix(model, x, elig)`
+- L635 `PREDS_KEEP_H = 48`
+- L636 `WHY_TOP = 3`
+- L637 `WHY_FLOOR_BP = 1.0`
+- L640 `explain_rows(model, xj, names)` — «Почему прогноз такой»: главные признаки КАЖДОЙ строки, в б.п.
+- L689 `save_preds(arm, hour, syms, rows_m, pred, target='fwd_4h')` — Сохранить ВЕСЬ вектор предсказаний сечения, а не только выбор.
+- L717 `score_preds(targets, elig, grid, syms, log_)` — Оценить сохранённые векторы, у которых форвард уже закрылся.
+- L804 `_hours_apart(a, b)` — Сколько часов между двумя ключами часа. Не смогли — считаем много.
+- L814 `eval_previous(x, targets, elig, grid, log_)` — Живой вневыборочный IC: прежние веса на часах после их обучения.
+- L861 `CANARY_SEEDS = 5`
+- L864 `canary_many(x, targets, elig, grid, seed, log_, name, seeds)` — Канарейка несколькими зёрнами: среднее — оценка, разброс — шум.
+- L900 `canary_verdict(med)` — Три состояния канарейки, а не два.
+- L920 `canary_target(targets, elig, want='fwd_4h', need=MIN_TARGET_ROW…` — На какой цели считать канарейку.
+- L946 `canary(x, y, elig, grid, seed, log_, name='fwd_4h')` — Обучение на перемешанных целях: кричит только на грубую течь.
+- L966 `write_readiness(syms, grid, per_hour, n_sections, n_feat, hist_…` — Готовность к обучению — файлом, а не строкой в журнале.
+- L1007 `fresh_on_mode_change(mode, log_=None)` — Сменился режим хеджа — прежние выборы и счёт отставляются в архив.
+- L1052 `tradable_rows(rows_m, syms, ref=None, flat=None)` — Строки сечения, которыми МОЖНО торговать: не-крипто и плоское прочь.
+- L1076 `write_outcome(reason, **nums)` — Чем кончился ЭТОТ цикл — отдельным файлом, всегда.
+- L1104 `_read_jsonl(path)` — Строки jsonl; битая строка пропускается, нет файла — пусто.
+- L1142 `RANK_BY_HORIZON = {1: True, 4: True, 24: False}` — Решение владельца (2026-08-11): книги 4 ч, 1 ч и ситуационная упорядочиваются в единицах СОБСТВЕННОЙ волатиль…
+- L1145 `rank_key_for(h, sigma=None)` — Ключ порядка сечения книги горизонта `h`.
+- L1155 `book_key(h, sigma=False)` — Ключ книги по горизонту и порядку сечения.
+- L1168 `book_dir(h, sigma=False)` — Каталог книги горизонта `h` часов рядом с главным каталогом.
+- L1177 `review_arm(mdir, arm, hold_h, targets, si, grid, book_root, log…` — Разобрать все неразобранные выборы одной руки одной книги.
+- L1273 `SIT_SLOTS = 6` — --- ситуационная книга ----------------------------------------------- Решение владельца (2026-08-07): книга,…
+- L1274 `SIT_MIN_EDGE_BP = 3 * ROUND_COST_BP`
+- L1275 `SIT_MIN_RR = 2.0`
+- L1287 `SIT_LO_MAX_RR = 1.5` — Книга НИЗКОГО RR (решение владельца 2026-08-22). Замер по наблюдательной записи (2321 закрытая сделка, неделя…
+- L1288 `SIT_LO_SLOTS = 6`
+- L1299 `SIT_MIN_DISC_BP = ROUND_COST_BP` — Цена обязана ПРИЙТИ К НАМ, а не лист — объявить. Остаток хода обязан превышать то, что обещал сам лист, на кр…
+- L1317 `SIT_ARM_BAND_BP = ROUND_COST_BP` — Полоса нечувствительности взведения. Требование «имя было замечено НЕ проходящим гейт» отличает пересечение п…
+- L1329 `SIT_MAX_EATEN = 0.5` — Потолок на съеденную долю обещания против (правило v11, часть 2). Ход цены против прогноза до входа считался…
+- L1330 `SIT_MAX_AGE_H = 24`
+- L1337 `SIT_R_EXIT_POLICY = 'levels_only'` — Книга равного риска (решение владельца 2026-08-13): сделка закрывается ТОЛЬКО уровнем — стопом или тейком. Ра…
+- L1342 `SIT_LEVELS_AGE = 'levels_age'` — Политика кандидата фабрики: уровни и предел возраста, без разворота прогноза. Ровно то, чем закрывает сделку…
+- L1348 `SIT_AGE_ONLY = 'age_only'` — Только предел возраста: ни стопа, ни цели, ни разворота прогноза. Так устроена ось `geom: timer` фабрики — «в…
+- L1356 `SIT_R_NOISE_MULT = 1.5` — Второе правило той же книги (решение владельца после #ptadyrc): запас до стопа обязан быть не тоньше ПОЛУТОРА…
+- L1366 `SIT_R_MIN_STOP_BP = TR.FIXED_RISK_SHARE / TR.NAME_CAP_SHARE…` — Третье правило той же книги (решение владельца: «размер тейков и стопов должен быть одинаковый»): вход только…
+- L1378 `SIT_OBS_SLOTS = 24` — Наблюдательная книга: те же гейты, КРОМЕ отношения. Нужна затем, чтобы фильтру владельца было что показывать…
+- L1379 `SIT_OBS_MIN_RR = 0.0`
+- L1380 `SIT_SIGNAL_H = 4`
+- L1441 `SIT_RULES_VERSION = 13` — Версия ПРАВИЛ книги — часть её определения (урок RULES_VERSION). v1 — часовые входы, и в выходах жил дефект п…
+- L1459 `BOOK_FILES = ('picks.jsonl', 'review.jsonl', 'entrie…` — Файлы, которые принадлежат КНИГЕ, а не модели. Всё остальное в каталоге — веса, манифест модели, сохранённые…
+- L1463 `archive_book(mdir, dst, log_=None)` — Перенести КНИГУ каталога `mdir` в каталог `dst`.
+- L1500 `fresh_book_on_rank_change(mdir, want, log_=None, floor=None)` — Сменился ПОРЯДОК сечения — старая книга уходит в архив.
+- L1571 `fresh_sit_on_rules_change(mdir, log_=None, rules=None, version=…` — Сменились правила ситуационной книги — старая уходит в архив.
+- L1623 `sheet_rows(models, arm, x, mats, syms, rows_m, j_last, nov_lo, …` — Лист сечения одной руки по данным весам — без книги и без входов.
+- L1709 `FROZEN_DIR_NAME = 'frozen'` — Замороженная модель (решение владельца 2026-10-15): веса одного обучения лежат в `MODEL_DIR/frozen/` (кладёт…
+- L1710 `ARCHIVE_DIR_NAME = 'archive'`
+- L1711 `_FROZEN_CACHE = {'sig': None, 'models': None, 'seq': No…`
+- L1714 `frozen_dir()`
+- L1718 `load_frozen_models(names)` — Полная сетка весов из `frozen/` — либо (None, причина).
+- L1747 `frozen_sheets(mdir, x, mats, syms, rows_m, j_last, grid, nov_lo…` — Лист часа замороженными весами — в `sheets_frozen.jsonl`.
+- L1785 `archive_weights(train_seq, log_)` — Копия весов этого обучения — `archive/seq<N>/`; отказ — строкой.
+- L1809 `situational_arm(mdir, arm, models, x, mats, syms, rows_m, j_las…` — Один проход ситуационной книги: сначала выходы, потом входы.
+- L1989 `H4_FLOOR_BP = 30.0` — Пол на вход книги 4 ч — из зонда крайности (probe_extreme, 2026-08-12): исход растёт монотонно с величиной пр…
+- L1992 `REMOVED_BOOKS = set(BK.REMOVED_HORIZONS)` — Снятые горизонты турнира темпов — из реестра книг, а не числом здесь: почему часовая удалена, записано там же…
+- L2012 `BASKET_H = 24` — Корзинные книги-эхо 24 ч (решение владельца 2026-08-14): под-модель, которая смотрит не на сделку, а на ОБЩИЙ…
+- L2013 `BASKET_TAKE_SHARE = 0.05`
+- L2014 `BASKET_FLOOR_SHARE = 0.05`
+- L2015 `BASKET_TAKE_REASON = 'корзина дошла до цели'`
+- L2016 `BASKET_FLOOR_REASON = 'корзина дошла до предела убытка'`
+- L2027 `BASKET_AGE_H = 24` — Третья корзинная книга `model_h24c` (решение владельца 2026-08-30, по реплею probe_basket серии 1–2): у ног Н…
+- L2028 `BASKET_AGE_REASON = 'корзина дошла до предела возраста'`
+- L2029 `BASKET_SLOTS = 6 * BASKET_H`
+- L2032 `make_pick(arm, hold_h, models, x, mats, syms, rows_m, j_last, g…` — Выбор монет одной книги: цели fwd/mae/mfe СВОЕГО горизонта.
+- L2149 `write_pick(mdir, picks)` — Один выбор на (руку, час) — и не больше.
+- L2166 `rebuild_accounts(mdir, hold_h, slots=None)` — Счета книги — пересборкой ЦЕЛИКОМ из выборов и разборов.
+- L2205 `echo_picks(mdir, src_dir, cur_hour)` — Скопировать в книгу-эхо выборы источника за текущий час.
+- L2224 `echo_reviews(mdir, src_dir)` — Скопировать разборы источника для выборов, живущих в эхе.
+- L2250 `agree_keys(src_dir, hour)` — Что выбрала КАЖДАЯ рука источника за час: {(имя, сторона)}.
+- L2272 `agree_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_)` — Один проход согласной книги-эха: пересечение рук источника.
+- L2323 `echo_own_reviews(mdir, src_dir)` — Разборы источника — для своих часов и ТОЛЬКО своих ног.
+- L2355 `repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_)` — Один проход книги по повтору: шорты источника, давно стоящие в листе.
+- L2395 `basket_state(trades, arm)` — Деньги корзины руки: сумма нереализованного нетто открытых.
+- L2418 `basket_close_records(op, arm, reason, now, books=None)` — Записи разбора закрытия корзины — по одной на час выбора.
+- L2456 `basket_echo_cycle(mdir, src_dir, cur_hour, take_share, floor_sh…` — Один проход корзинной книги-эха: копия, переоценка, решение.
+- L2532 `live_px(syms, book_root, now=None, log_=None)` — Цена, доступная В МОМЕНТ РЕШЕНИЯ, а не в момент сигнала.
+- L2566 `book_at(sym, ts, book_root, tol=120.0)` — Снимок книги, ближайший к моменту `ts` и не позже него.
+- L2600 `stamp_book(syms, ts, book_root, log_=None, what='')` — `{символ: {mid, b, a, t}}` — книга для расчёта исполнения.
+- L2626 `log_cycle(row, log_)` — Строка журнала циклов. Один писатель на оба пути.
+- L2653 `TRAIN_MEM_MIN_MB = 3072` — Обучение начинается, только когда в машине есть под него место. Замер 02.10 (строки «память» в train.log): ба…
+- L2662 `TRAIN_MEM_WAIT_S = 600` — Ожидание памяти (15.10). Книги считаются каждые 5 минут (прогон ≤ 2.5 мин), и разовая проверка в :09 попадала…
+- L2663 `TRAIN_MEM_STEP_S = 15`
+- L2664 `TRAIN_WAIT_FLAG = os.path.join(OUT, 'train_wait.flag')`
+- L2667 `raise_train_flag(path=TRAIN_WAIT_FLAG)` — Флаг «обучение ждёт памяти или идёт»: pid цикла и момент.
+- L2678 `clear_train_flag(path=TRAIN_WAIT_FLAG)`
+- L2685 `wait_train_mem(min_mb=None, max_wait_s=None, step_s=None, log_=…` — Хватает ли памяти на обучение — с ожиданием до `max_wait_s`.
+- L2716 `mem_available_mb()` — MemAvailable ядра в МБ; None — если /proc не читается.
+- L2728 `train_mem_ok(avail_mb, min_mb=None)` — Хватает ли памяти на обучение: (да/нет, причина словами).
+- L2744 `mem_holders_line(lines=None, n=3, width=60)` — Кто держит память — строкой в лог при откладывании обучения.
+- L2775 `train_due(prev_man, now_ts, every_h=None)` — Пора ли переобучать: (да/нет, причина словами).
+- L2812 `load_prev_models(names)` — Веса ПРОШЛОГО цикла с диска — для шага книг до обучения.
+- L2849 `cand_sheet_entry(b)` — Запись кандидата в списке книг листа сечения.
+- L2884 `cand_book(b, sm, models_b, x, mats, syms, rows_sit, j_last, gri…` — Свести одну книгу кандидата: манифест, выборы, счёт.
+- L2941 `retire_dropped_books(books, log_)` — Каталог книги кандидата вне состава — в архив.
+- L2999 `candidate_books(log_)` — Кандидаты фабрики → живые книги. Возвращает список записей.
+- L3058 `run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, el…` — Шаг книг: разбор, выборы, лист сканера и счета всех книг.
+- L3662 `cycle(sum_dir, log_, book_root=SM.BOOK_ROOT)`
+- L4144 `stale_summary()` — Отстал ли последний прогон от закрывшегося часа.
+- L4164 `demo()` — Полный вывод цикла на синтетике — ответ на «что я буду видеть».
+- L4210 `main()`
 
 ## research/s8_loop/train_effect.py · 321 строк
 
