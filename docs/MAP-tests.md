@@ -4405,6 +4405,17 @@
 - L95 `test_pause_and_one_per_name_skip_trades()`
 - L109 `test_verdict_comes_from_numbers()`
 
+## research/s8_loop/test_h24_short_repeat.py · 73 строк
+
+Проверки убивающей меры повтора: счёт не видит будущего, эпизоды, вердикт из чисел.
+
+- L8 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L13 `T0 = HR.BASE + 50 * 86400`
+- L16 `tr(sym, h, arm='gbm', net=100.0, state='закрыта')`
+- L22 `test_count_is_strictly_before_and_windowed()`
+- L32 `book(rng, n_names, effect, concentrated=False)`
+- L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
+
 ## research/s8_loop/test_s8.py · 6016 строк
 
 Тесты S8.1. Главные — заглядывание (один тест на ВСЕ признаки, правило M1) и правильность пути (MFE/MAE): на…

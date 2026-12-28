@@ -8776,6 +8776,34 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L407 `load_trades()`
 - L414 `main()`
 
+## research/s8_loop/h24_short_repeat.py · 247 строк
+
+Убивающая проверка признака «повтор входа ≥ 12 за 24 ч» у шортов `h24` — только чтение.
+
+- L19 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L20 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L26 `OUT = os.path.join(HERE, 'out')`
+- L30 `REP_MIN = 12` — --- объявлено до прогона ---------------------------------------------------
+- L31 `OWN_MIN = 6`
+- L32 `WINDOW_H = 24`
+- L33 `EPISODE_GAP_H = 24`
+- L34 `MIN_NAMES = 20`
+- L35 `T_EPISODE_MIN = 2.0`
+- L36 `THRESHOLDS = (6, 12, 18, 24, 36)`
+- L39 `log(msg)`
+- L43 `count_before(times, T)` — Сколько входов в [T − 24 ч, T): строго РАНЬШЕ момента.
+- L48 `enrich(closed, all_shorts)` — Каждой закрытой сделке: rep (по закрытым), rep_all (по всем шортам листа), rep_own (своя рука), эпизод.
+- L76 `tstat(v)`
+- L83 `stats(rows)` — rows: [(sym, episode, T, a, exit, tot_bp)] → сводка в долларах на билет.
+- L120 `split(rows, period)`
+- L128 `run(closed, all_shorts, fund_of)`
+- L166 `_u(x)`
+- L170 `_line(label, s)`
+- L178 `HEAD = ['| выборка | сделок | на сделку | Σ $ …`
+- L180 `KILL_SAID = {'K1_names': f'К1: имён в половине < {M…`
+- L185 `report(res, meta)`
+- L209 `main()`
+
 ## research/s8_loop/negdur_restat.py · 200 строк
 
 Переоценка сделок с отрицательной длительностью — седьмой дефект кассы.
