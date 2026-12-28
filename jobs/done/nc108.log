@@ -4,3 +4,19 @@
 запускаю: .venv/bin/python research/s8_loop/h24r_judge.py 
 манифеста книги нет (/root/algoth_v2/research/s8_loop/out/model_h24r) — книга ещё не заведена циклом; суда нет
 конец: 2026-12-28T22:40:56Z, код 0
+ВНИМАНИЕ: 2026-12-28T22:40:57Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc108.done                     |    1 +
+ jobs/done/nc108.log                      |    6 +
+ jobs/poke.log                            |    3 +
+ jobs/queue-state.md                      |    2 +-
+ research/dca_paper/out/DCA-paper.json    | 1116 +++++++++++++++---------------
+ research/dca_paper/out/DCA-paper.md      |   26 +-
+ research/dca_paper/out/watch/latest.json |    2 +-
+ research/dca_paper/out/watch/sit.json    |    2 +-
+ research/s8_loop/out/day_brake.json      |    2 +-
+ 9 files changed, 585 insertions(+), 575 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   62d2e05754..f6cc82ec7a  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
