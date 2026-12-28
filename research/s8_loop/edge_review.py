@@ -73,18 +73,50 @@ def stats(tr, wave_of=None):
            "months": {m: round(v, 2) for m, v in sorted(months.items())},
            "first": order[0], "last": order[-1],
            "daily": {d: round(days[d], 2) for d in order}}
+    basis = {}
+    for t in tr:
+        k = t.get("cost_basis") or "?"
+        basis[k] = basis.get(k, 0) + 1
+    out["cost_basis"] = basis
     if wave_of is not None:
-        raw, nw = 0.0, 0
+        # Рынок за срок сделки и своя часть результата (28.12). У сделок с
+        # основой «книга» нетто — СЫРОЙ ход по ценам исполнения, не остаток:
+        # регрессия нетто на волну даёт наклон (рыночную долю) и свободный
+        # член — результат при нулевом ходе рынка. Хедж: нетто − b·волна.
+        xs, ys, sz, dd = [], [], [], []
         for t in tr:
             w = wave_of(float(t["opened_at"]), float(exit_ts(t)))
             if w is None or not t.get("size"):
                 continue
-            s = -1.0 if t.get("side") == "short" else 1.0
-            raw += float(t["pnl"]) + s * float(t.get("beta") or 1.0) * w * float(t["size"])
-            nw += 1
-        out["raw_usd"] = round(raw, 2)
-        out["raw_n"] = nw
+            xs.append(w * 1e4)
+            ys.append(float(t["net_bp"]))
+            sz.append(float(t["size"]))
+            dd.append(day_of(exit_ts(t)))
+        if len(xs) > 30:
+            x, y, z = np.array(xs), np.array(ys), np.array(sz)
+            b, a = np.polyfit(x, y, 1)
+            out["wave"] = {"n": len(xs), "slope": round(float(b), 3), "alpha_bp": round(float(a), 1),
+                           "wave_mean_bp": round(float(x.mean()), 1), "corr": round(float(np.corrcoef(x, y)[0, 1]), 3)}
+            for name, beta in (("fit", float(b)), ("unit", -1.0 if side_of(tr) == "short" else (1.0 if side_of(tr) == "long" else 0.0))):
+                h = z * (y - beta * x) / 1e4
+                hd = {}
+                for d_, v in zip(dd, h):
+                    hd[d_] = hd.get(d_, 0.0) + float(v)
+                hv = np.array([hd[k] for k in sorted(hd)])
+                hm = {}
+                for k, v in hd.items():
+                    hm[k[:7]] = hm.get(k[:7], 0.0) + v
+                out["wave"][name] = {"beta": round(beta, 3), "usd": round(float(h.sum()), 2),
+                                     "t_day": (round(float(hv.mean() / (hv.std(ddof=1) / math.sqrt(len(hv)))), 2)
+                                               if len(hv) > 5 and hv.std(ddof=1) > 0 else None),
+                                     "months": {k: round(v, 2) for k, v in sorted(hm.items())},
+                                     "daily": {k: round(hd[k], 2) for k in sorted(hd)}}
     return out
+
+
+def side_of(tr):
+    s = {t.get("side") for t in tr}
+    return next(iter(s)) if len(s) == 1 else "both"
 
 
 def main():
@@ -116,7 +148,7 @@ def main():
         for arm in ("gbm", "nn", "all"):
             for side in ("short", "long", "both"):
                 sub = [t for t in closed if (arm == "all" or t.get("arm") == arm) and (side == "both" or t.get("side") == side)]
-                st = stats(sub, wave_of if b["key"] in ("h24", "h4", "z") else None)
+                st = stats(sub, wave_of if b["key"] in ("h24", "h4", "z", "sit", "sit_lo") else None)
                 if st:
                     bk["cells"][f"{arm}:{side}"] = st
         res["books"][b["key"]] = bk
@@ -127,6 +159,11 @@ def main():
             line += (f" | {cell.split(':')[1]:5s} n {x['n']:6d} Σ {x['usd']:9.0f} $ t_дн {x['t_day']} пол {x['half_a']:.0f}/{x['half_b']:.0f} без3дн {x['wo_top3d']:.0f}"
                      if x else f" | {cell.split(':')[1]:5s} —")
         print(line)
+        for cell in ("all:short", "all:long"):
+            w = (c.get(cell) or {}).get("wave")
+            if w:
+                print(f"      {cell}: основа {c[cell]['cost_basis']}; нетто ~ {w['alpha_bp']:+.1f} б.п. {w['slope']:+.3f}·волна (корр {w['corr']}, ср. волна {w['wave_mean_bp']:+.1f} б.п.); "
+                      f"хедж по наклону Σ {w['fit']['usd']:.0f} $ t_дн {w['fit']['t_day']}; хедж β=1 Σ {w['unit']['usd']:.0f} $ t_дн {w['unit']['t_day']}")
     # дневная волна рынка — по часовым сводкам, сутки UTC
     wv = {}
     end = int(time.time() // DAY) * DAY
