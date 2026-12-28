@@ -4369,7 +4369,7 @@
 - L72 `_write_weights(d, models, seq, skip=None)`
 - L82 `test_frozen_refuses_partial_grid_and_writes_full()`
 
-## research/s8_loop/test_h24_short_real.py · 129 строк
+## research/s8_loop/test_h24_short_real.py · 133 строк
 
 Проверки меры «шорты h24 с funding и стопом» на подставных путях.
 
@@ -4386,7 +4386,7 @@
 - L76 `test_identity_stop_gives_no_stop_numbers()`
 - L84 `test_funding_short_receives_positive_rate_and_gap_is_not_zero()`
 - L95 `test_pause_and_one_per_name_skip_trades()`
-- L105 `test_verdict_comes_from_numbers()`
+- L109 `test_verdict_comes_from_numbers()`
 
 ## research/s8_loop/test_s8.py · 6016 строк
 

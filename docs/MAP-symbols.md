@@ -8679,7 +8679,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L519 `GLOSSARY_BY_KEY = dict(GLOSSARY)`
 - L525 `BILINGUAL = ('title', 'plain', 'reads')` — Поля, которые обязаны быть на обоих языках. Список объявлен здесь и проверяется тестом: приписать семейство и…
 
-## research/s8_loop/h24_short_real.py · 462 строк
+## research/s8_loop/h24_short_real.py · 482 строк
 
 Шорты `h24` с funding и защитой от сквиза (решение владельца 28.12).
 
@@ -8713,14 +8713,14 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L152 `stopped_net_bp(t, stop_px)`
 - L159 `funding_bp(series, a, b)` — Вклад funding в шорт за [a, b), б.п. размера; None — ряд не покрывает.
 - L171 `variant(trades, paths, fund_of, stop=None, bound='worst', pause…` — Строки варианта: (день выхода, нетто б.п. без funding, funding б.п. | None, вход, выход, сработал ли стоп, им…
-- L205 `tstat(v)`
-- L211 `summarize(v, with_funding=True)`
-- L278 `judge(main, base)` — Вердикт из чисел по объявленным критериям.
-- L295 `run(trades, paths, funding, to_asset, say=log)`
-- L328 `_u(x)`
-- L332 `report(res, meta)`
-- L399 `load_trades()`
-- L406 `main()`
+- L209 `tstat(v)`
+- L215 `summarize(v, with_funding=True)`
+- L282 `judge(main, base)` — Вердикт из чисел по объявленным критериям.
+- L299 `run(trades, paths, funding, to_asset, say=log)`
+- L332 `_u(x)`
+- L336 `report(res, meta)`
+- L407 `load_trades()`
+- L414 `main()`
 
 ## research/s8_loop/negdur_restat.py · 200 строк
 
