@@ -786,7 +786,7 @@
 - `train_effect.py` · 321 строк — Что даёт обучение: качество сигнала по НОМЕРУ обучения.
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
 - тесты: `test_books.py` (263), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_s8.py` (6016), `test_sheet_supply.py` (117), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64)
-- отчёты в `out/` (13): CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-short-real.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, negdur-restat-remote.md
+- отчёты в `out/` (14): CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-short-lab.md, H24-short-real.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, negdur-restat-remote.md
 
 ## research/s9_sweep — S9 — перебор правил ситуационной книги по журналу листов
 
