@@ -118,3 +118,12 @@ h4_z_f30_w5_gt_rrlo_se_b0_a0 | both  n    219 Σ       -64 $ t_дн -0.26 пол
       состояния {'закрыта|long': 109, 'закрыта|short': 110}; закрытых без денег 0, с нулевым размером 0
 дней волны рынка 145; записано /root/algoth_v2/research/s8_loop/out/EDGE-review.json; 194.7 с
 конец: 2026-12-28T20:41:57Z, код 0
+ВНИМАНИЕ: 2026-12-28T20:41:57Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ) research/dca_paper/out/DCA-short.json (12 МБ)
+публикуется в ветку main:
+ jobs/done/nc99.log  | 37 ++++++++++++++++++++++++++++++++++++-
+ jobs/queue-state.md |  2 +-
+ 2 files changed, 37 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   c39dcc4eb4..6518175243  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
