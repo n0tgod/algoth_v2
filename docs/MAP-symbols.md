@@ -8644,7 +8644,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L13 `OUT = os.path.join(HERE, 'out')`
 - L16 `main()`
 
-## research/s8_loop/edge_review.py · 151 строк
+## research/s8_loop/edge_review.py · 188 строк
 
 Разбор «есть ли эдж» по книгам S8 (28.12, владелец) — только чтение.
 
@@ -8655,7 +8655,8 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L39 `day_of(ts)`
 - L43 `exit_ts(t)`
 - L47 `stats(tr, wave_of=None)`
-- L90 `main()`
+- L117 `side_of(tr)`
+- L122 `main()`
 
 ## research/s8_loop/families.py · 525 строк
 
