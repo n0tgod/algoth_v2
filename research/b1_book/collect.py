@@ -3384,6 +3384,49 @@ class Collector:
                         "согласные теряли наравне с одиночными; "
                         "хвост остаётся дневному тормозу. В лигу и "
                         "сумму корня не входит: эхо тех же решений."},
+        "h24r": {
+            "title": "24 h · short · repeat — the name has been on "
+                     "the sheet for hours",
+            "title_ru": "24 ч · шорт · повтор — имя давно в листе",
+            "plain": "Owner's decision 2026-12-28. A scan of 41 entry "
+                     "filters on the 24 h book's shorts (funding "
+                     "counted, window split in halves) found that "
+                     "almost every pattern flips between halves — "
+                     "except one: all the profit sits in entries made "
+                     "when the name had ALREADY been among the "
+                     "sheet's shorts 12+ times in the previous 24 h "
+                     "(both heads, hourly): +3.95 % per trade, both "
+                     "halves, worst trade −119 %, while earlier "
+                     "entries earn zero with a −603 % tail. This "
+                     "book keeps exactly those shorts of the 24 h "
+                     "book and no longs; everything else is copied "
+                     "verbatim. The rule was found AFTER looking at "
+                     "41 filters, so it is a hypothesis: the book "
+                     "records forward only, from the hour it was "
+                     "created, and is judged after 30 days by "
+                     "criteria declared in the journal beforehand. "
+                     "Known risk: 12+ tickets sit in one name at "
+                     "once. Not in league or root sums: an echo of "
+                     "the same decisions.",
+            "plain_ru": "Решение владельца 2026-12-28. Перебор 41 "
+                        "фильтра входа у шортов книги 24 ч (с funding, "
+                        "окно пополам) показал: почти все "
+                        "закономерности переворачиваются между "
+                        "половинами — кроме одной. Весь доход живёт "
+                        "во входах, когда имя УЖЕ 12 и более раз "
+                        "стояло в шортах листа за предыдущие сутки "
+                        "(обе руки, по часу): +3.95 % на сделку, обе "
+                        "половины, худшая сделка −119 %; ранние "
+                        "входы дают ноль с хвостом −603 %. Книга "
+                        "держит ровно такие шорты книги 24 ч, лонгов "
+                        "в ней нет; остальное — дословная копия. "
+                        "Правило найдено ПОСЛЕ просмотра 41 фильтра, "
+                        "поэтому это гипотеза: запись книги — только "
+                        "вперёд, с часа заведения, суд через 30 дней "
+                        "по критериям, объявленным в журнале заранее. "
+                        "Известный риск: в одном имени открыто 12+ "
+                        "билетов сразу. В лигу и сумму корня не "
+                        "входит: эхо тех же решений."},
         "h24za": {
             "title": "24 h · per σ · agreed",
             "title_ru": "24 ч · per σ · согласные",

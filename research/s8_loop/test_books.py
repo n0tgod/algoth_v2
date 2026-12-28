@@ -58,6 +58,8 @@ SNAPSHOT = (
      True, True, True, True),
     ("h24za", "model_h24za", "24 h · σ · agreed", "agree", 24,
      True, True, True, True),
+    ("h24r", "model_h24r", "24 h · short · repeat", "timer", 24,
+     True, True, False, True),
     ("sit_obs", "model_sit_obs", "situational · any RR", "situational", None,
      False, False, False, False),
 )

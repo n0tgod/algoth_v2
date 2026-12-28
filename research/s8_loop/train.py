@@ -52,6 +52,7 @@ pyenv.need("numpy")
 import numpy as np                                        # noqa: E402
 
 import books as BK                                         # noqa: E402
+import repeat_rule as RPT                                  # noqa: E402
 import bookfeat as FB                                      # noqa: E402
 import gbm                                                 # noqa: E402
 import nn                                                  # noqa: E402
@@ -2314,7 +2315,18 @@ def agree_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
                 # проверяется числом по артефакту, а не доверием.
                 cp["agree_kept"] = [kept, total]
                 write_pick(mdir, cp)
-    # Разборы источника — для своих часов и ТОЛЬКО своих ног.
+    n_add = echo_own_reviews(mdir, src_dir)
+    rebuild_accounts(mdir, hold_h)
+    return n_add
+
+
+def echo_own_reviews(mdir, src_dir):
+    """Разборы источника — для своих часов и ТОЛЬКО своих ног.
+
+    Общий хвост книг-эхо с фильтром входа (согласная, по повтору):
+    лишняя нога разбора описывала бы сделку, которой в книге нет.
+    Вынесен из согласной книги дословно — второй копии быть не должно.
+    """
     have = {}
     for p in _read_jsonl(os.path.join(mdir, "picks.jsonl")):
         k = ((p.get("arm") or "gbm"), p.get("hour"))
@@ -2337,8 +2349,47 @@ def agree_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
                   encoding="utf-8") as f:
             for rv in add:
                 f.write(json.dumps(rv, ensure_ascii=False) + "\n")
-    rebuild_accounts(mdir, hold_h)
     return len(add)
+
+
+def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
+    """Один проход книги по повтору: шорты источника, давно стоящие в листе.
+
+    Решение владельца 2026-12-28. Правило одно и живёт в
+    `repeat_rule.py`: шорт источника берётся, только если имя уже
+    ≥ `RPT.MIN` раз стояло в шортах листа (обе руки) за `RPT.WINDOW_H`
+    часов СТРОГО до часа решения. Лонгов в книге нет. Всё остальное —
+    дословная копия источника, как у согласной книги: выбор с
+    отфильтрованными ногами и таймерные разборы источника по своим
+    ногам. История не импортируется: запись книги — только вперёд,
+    с часа заведения (пересчёт назад уже лежит замером).
+
+    Час без единой прошедшей ноги выбора НЕ пишет. Счёт каждой взятой
+    ноги кладётся в запись (`repeat_n`): правило проверяется числом по
+    артефакту, а не доверием.
+    """
+    os.makedirs(mdir, exist_ok=True)
+    arms = {a for a, _ in ARMS}
+    if cur_hour:
+        src_picks = _read_jsonl(os.path.join(src_dir, "picks.jsonl"))
+        ok = RPT.keep(src_picks, cur_hour)
+        for pk in src_picks:
+            if pk.get("hour") != cur_hour:
+                continue
+            if (pk.get("arm") or "gbm") not in arms:
+                continue
+            legs = pk.get(RPT.SIDE) or []
+            cp = dict(pk)
+            cp["long"], cp["short"] = [], []
+            cp[RPT.SIDE] = [g for g in legs if g.get("sym") in ok]
+            if cp[RPT.SIDE]:
+                cp["repeat_kept"] = [len(cp[RPT.SIDE]), len(legs)]
+                cp["repeat_n"] = {g["sym"]: ok[g["sym"]]
+                                  for g in cp[RPT.SIDE]}
+                write_pick(mdir, cp)
+    n_add = echo_own_reviews(mdir, src_dir)
+    rebuild_accounts(mdir, hold_h)
+    return n_add
 
 
 def basket_state(trades, arm):
@@ -3311,6 +3362,49 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
         except Exception as e:                        # noqa: BLE001
             log_(f"согласная книга {os.path.basename(adir)} не "
                  f"сведена: {type(e).__name__}: {e}")
+
+    # Книга по повтору (решение владельца 2026-12-28): шорты книги
+    # 24 ч, взятые только когда имя уже ≥ 12 раз стояло в шортах листа
+    # за сутки. Эхо: в лигу, суммы корня и тормоз не входит. Запись —
+    # только вперёд, с часа заведения (`since_ts` в манифесте); суд —
+    # `h24r_judge.py` по критериям, объявленным в журнале до старта.
+    rdir = MODEL_DIR + BK.suffix("h24r")
+    try:
+        r_rules = {"repeat_min": RPT.MIN, "repeat_window_h": RPT.WINDOW_H,
+                   "repeat_side": RPT.SIDE}
+        fresh_sit_on_rules_change(rdir, log_, version=1, rules=r_rules)
+        os.makedirs(rdir, exist_ok=True)
+        rkey = rank_key_for(BASKET_H)
+        n_r = (int((elig & np.isfinite(targets[rkey])).sum())
+               if rkey in targets else 0)
+        rmp = os.path.join(rdir, "manifest.json")
+        try:
+            with open(rmp, encoding="utf-8") as f:
+                r_since = (json.load(f) or {}).get("since_ts")
+        except (OSError, ValueError):
+            r_since = None
+        rm = {"version": MODEL_VERSION, "horizon_h": BASKET_H,
+              "hedge": man_b.get("hedge"),
+              "trained_at": man_b.get("trained_at"),
+              "sections": n_sections, "symbols": len(syms),
+              "canary_ic": man_b.get("canary_ic"),
+              "echo_of": "model_h24", "repeat_filter": True,
+              # Час заведения: с него запись книги — вперёд. Пишется
+              # один раз и переживает перезапись манифеста.
+              "since_ts": r_since or time.time(),
+              "rank_target": rkey, "target": f"fwd_{BASKET_H}h",
+              "target_rows": n_r, "target_need": MIN_TARGET_ROWS,
+              "probe": PROBE, "pretest": PRETEST}
+        rm.update(r_rules)
+        with open(rmp + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(rm, f, ensure_ascii=False, indent=1)
+        os.replace(rmp + ".tmp", rmp)
+        repeat_echo_cycle(rdir, book_dir(BASKET_H),
+                          grid[j_last] if j_last is not None else None,
+                          BASKET_H, log_)
+    except Exception as e:                            # noqa: BLE001
+        log_(f"книга по повтору {os.path.basename(rdir)} не "
+             f"сведена: {type(e).__name__}: {e}")
 
     # Ситуационная книга: вход когда модель видит ситуацию, выход когда
     # ситуация кончилась. Сигнал — цели главного горизонта; своя касса
