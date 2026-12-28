@@ -8679,6 +8679,49 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L519 `GLOSSARY_BY_KEY = dict(GLOSSARY)`
 - L525 `BILINGUAL = ('title', 'plain', 'reads')` — Поля, которые обязаны быть на обоих языках. Список объявлен здесь и проверяется тестом: приписать семейство и…
 
+## research/s8_loop/h24_short_real.py · 462 строк
+
+Шорты `h24` с funding и защитой от сквиза (решение владельца 28.12).
+
+- L29 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L30 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L34 `OUT = os.path.join(HERE, 'out')`
+- L35 `SUMMARY_DIR = os.path.join(OUT, 'summary')`
+- L36 `BOOK_DIR = 'model_h24'`
+- L37 `BASE = 1785542400`
+- L38 `HOUR = 3600.0`
+- L41 `STOPS = (0.15, 0.3, 0.5)` — --- объявлено до прогона ---------------------------------------------------
+- L42 `MAIN_STOP = 0.3`
+- L43 `SOFT_ADD = 0.01`
+- L44 `STRESS_EXIT_BP = 30.0`
+- L45 `TICKET = 100.0`
+- L46 `PAUSE_H = 24`
+- L47 `MIN_FUND_COVER = 0.8`
+- L48 `T_MIN = 2.0`
+- L49 `MONTHS_POS_MIN = 4`
+- L50 `FLAT_ROUND_BP = 11.0`
+- L51 `IDENTITY_STOP = 100.0`
+- L54 `log(msg)`
+- L58 `day_of(ts)`
+- L62 `hour_ix(ts)`
+- L66 `class Paths` — Закрытие и максимум часа по именам: матрицы имён × часов (float32).
+  - L69 `Paths.__init__(self, root=SUMMARY_DIR, names=None, now=None, say=log)`
+- L110 `entry_px(t)`
+- L118 `t_in_of(t)`
+- L122 `t_out_of(t)`
+- L126 `stop_walk(paths, t, stop)` — → (час срабатывания | None, худшая цена, мягкая цена, дыр в пути).
+- L152 `stopped_net_bp(t, stop_px)`
+- L159 `funding_bp(series, a, b)` — Вклад funding в шорт за [a, b), б.п. размера; None — ряд не покрывает.
+- L171 `variant(trades, paths, fund_of, stop=None, bound='worst', pause…` — Строки варианта: (день выхода, нетто б.п. без funding, funding б.п. | None, вход, выход, сработал ли стоп, им…
+- L205 `tstat(v)`
+- L211 `summarize(v, with_funding=True)`
+- L278 `judge(main, base)` — Вердикт из чисел по объявленным критериям.
+- L295 `run(trades, paths, funding, to_asset, say=log)`
+- L328 `_u(x)`
+- L332 `report(res, meta)`
+- L399 `load_trades()`
+- L406 `main()`
+
 ## research/s8_loop/negdur_restat.py · 200 строк
 
 Переоценка сделок с отрицательной длительностью — седьмой дефект кассы.

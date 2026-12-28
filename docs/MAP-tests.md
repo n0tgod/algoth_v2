@@ -4369,6 +4369,25 @@
 - L72 `_write_weights(d, models, seq, skip=None)`
 - L82 `test_frozen_refuses_partial_grid_and_writes_full()`
 
+## research/s8_loop/test_h24_short_real.py · 129 строк
+
+Проверки меры «шорты h24 с funding и стопом» на подставных путях.
+
+- L8 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L13 `class FakePaths`
+  - L14 `FakePaths.__init__(self, n_h)`
+  - L20 `FakePaths.put(self, sym, i, closes, highs=None)`
+- L26 `T0 = H.BASE + 100 * 3600`
+- L29 `trade(sym, k_in, px=100.0, net=300.0, arm='gbm', lag=720)`
+- L36 `build()`
+- L51 `fund_none(sym, a, b)`
+- L55 `test_squeeze_is_cut_and_quiet_is_untouched()`
+- L70 `test_entry_hour_is_judged_by_close_only()`
+- L76 `test_identity_stop_gives_no_stop_numbers()`
+- L84 `test_funding_short_receives_positive_rate_and_gap_is_not_zero()`
+- L95 `test_pause_and_one_per_name_skip_trades()`
+- L105 `test_verdict_comes_from_numbers()`
+
 ## research/s8_loop/test_s8.py · 6016 строк
 
 Тесты S8.1. Главные — заглядывание (один тест на ВСЕ признаки, правило M1) и правильность пути (MFE/MAE): на…
