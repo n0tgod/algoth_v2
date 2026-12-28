@@ -8644,7 +8644,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L13 `OUT = os.path.join(HERE, 'out')`
 - L16 `main()`
 
-## research/s8_loop/edge_review.py · 188 строк
+## research/s8_loop/edge_review.py · 349 строк
 
 Разбор «есть ли эдж» по книгам S8 (28.12, владелец) — только чтение.
 
@@ -8652,11 +8652,18 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L28 `ROOT = os.path.dirname(os.path.dirname(HERE))`
 - L35 `OUT = os.path.join(HERE, 'out')`
 - L36 `DAY = 86400.0`
-- L39 `day_of(ts)`
-- L43 `exit_ts(t)`
-- L47 `stats(tr, wave_of=None)`
-- L117 `side_of(tr)`
-- L122 `main()`
+- L37 `SEL_BOOKS = ('h24', 'z', 'h4', 'sit', 'sit_lo', 'h2…`
+- L40 `day_of(ts)`
+- L44 `exit_ts(t)`
+- L48 `stats(tr, wave_of=None)`
+- L121 `class Universe` — Закрытия часа по ВСЕМ именам со сводками — контроль отбора (28.12).
+  - L130 `Universe.__init__(self, root, log=print)`
+  - L171 `Universe.hour(self, ts)`
+  - L174 `Universe.move(self, sym, h0, h1)`
+  - L181 `Universe.all_moves(self, h0, h1)`
+- L195 `selection(tr, uni, seeds=200)` — Отбор стороны: Σ (свой ход − средний ход всех имён) со знаком стороны, б.п. на сделку, t по дням; жребий — сл…
+- L249 `side_of(tr)`
+- L254 `main()`
 
 ## research/s8_loop/families.py · 525 строк
 
