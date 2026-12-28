@@ -34,6 +34,7 @@ import trades as TR                                           # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 DAY = 86400.0
+SEL_BOOKS = ("h24", "z", "h4", "sit", "sit_lo", "h24a")
 
 
 def day_of(ts):
@@ -62,7 +63,10 @@ def stats(tr, wave_of=None):
     half = len(order) // 2
     top3 = sum(sorted(days.values(), reverse=True)[:3])
     top_name = max(names.items(), key=lambda kv: kv[1])
-    out = {"n": len(tr), "usd": round(float(pn.sum()), 2), "net_bp_mean": round(float(nb.mean()), 1),
+    sz = float(sum(float(t.get("size") or 0.0) for t in tr))
+    out = {"n": len(tr), "usd": round(float(pn.sum()), 2), "size_sum": round(sz, 0),
+           "net_bp_money": round(float(pn.sum()) / sz * 1e4, 1) if sz else None,
+           "net_bp_mean": round(float(nb.mean()), 1),
            "net_bp_median": round(float(np.median(nb)), 1), "win": round(float(np.mean(nb > 0)), 3),
            "days": len(dv), "t_day": None if t_day is None else round(t_day, 2),
            "green_days": round(float(np.mean(dv > 0)), 3),
@@ -114,6 +118,134 @@ def stats(tr, wave_of=None):
     return out
 
 
+class Universe:
+    """Закрытия часа по ВСЕМ именам со сводками — контроль отбора (28.12).
+
+    Ход имени и средний ход всех имён считаются ОДНОЙ мерой (закрытие часа
+    входа → закрытие часа выхода), поэтому разность — чистый отбор: дрейф
+    рынка альтов и издержки в ней сокращаются."""
+
+    BASE = 1785542400            # 2026-08-01 00:00 UTC — раньше записи стакана нет
+
+    def __init__(self, root, log=print):
+        # Матрица имён × часов (float32, NaN — нет сводки): ~10 МБ вместо
+        # сотен МБ словарей; рядом живут цикл S8 и сборщик.
+        import calendar
+        self.n_h = int((time.time() - self.BASE) // 3600) + 2
+        names = sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)))
+        self.row = {}
+        self.m = np.full((len(names), self.n_h), np.nan, dtype=np.float32)
+        t0 = time.time()
+        for i, sym in enumerate(names):
+            sd = os.path.join(root, sym)
+            got = False
+            for fn in os.listdir(sd):
+                if not fn.endswith(".jsonl"):
+                    continue
+                try:
+                    with open(os.path.join(sd, fn), encoding="utf-8") as f:
+                        for line in f:
+                            try:
+                                r = json.loads(line)
+                            except ValueError:
+                                continue
+                            v, h = r.get("mid_close"), r.get("hour")
+                            if not (h and v):
+                                continue
+                            try:
+                                k = (calendar.timegm(time.strptime(h, "%Y-%m-%d-%H")) - self.BASE) // 3600
+                            except ValueError:
+                                continue
+                            if 0 <= k < self.n_h:
+                                self.m[i, k] = float(v)
+                                got = True
+                except OSError:
+                    continue
+            if got:
+                self.row[sym] = i
+            if i % 100 == 0:
+                log(f"сводки: {i}/{len(names)} имён, {time.time() - t0:.0f} с")
+        self.px = self.row
+        self._mean = {}
+
+    def hour(self, ts):
+        return int((float(ts) - self.BASE) // 3600)
+
+    def move(self, sym, h0, h1):
+        i = self.row.get(sym)
+        if i is None or not (0 <= h0 < self.n_h and 0 <= h1 < self.n_h):
+            return None
+        a, b = self.m[i, h0], self.m[i, h1]
+        return float(b / a - 1.0) if (a == a and b == b and a > 0) else None
+
+    def all_moves(self, h0, h1):
+        key = (h0, h1)
+        if key not in self._mean:
+            if not (0 <= h0 < self.n_h and 0 <= h1 < self.n_h):
+                self._mean[key] = None
+            else:
+                a, b = self.m[:, h0], self.m[:, h1]
+                ok = (a == a) & (b == b) & (a > 0)
+                self._mean[key] = (b[ok] / a[ok] - 1.0).astype(float) if int(ok.sum()) >= 50 else None
+            if len(self._mean) > 20000:
+                self._mean.clear()
+        return self._mean[key]
+
+
+def selection(tr, uni, seeds=200):
+    """Отбор стороны: Σ (свой ход − средний ход всех имён) со знаком стороны,
+    б.п. на сделку, t по дням; жребий — случайное имя того же часа."""
+    rows = []
+    for t in tr:
+        if t.get("net_bp") is None:
+            continue
+        h0, h1 = uni.hour(float(t["opened_at"])), uni.hour(float(exit_ts(t)))
+        if h0 == h1:
+            continue
+        own = uni.move(t["sym"], h0, h1)
+        allm = uni.all_moves(h0, h1)
+        if own is None or allm is None:
+            continue
+        s = -1.0 if t.get("side") == "short" else 1.0
+        rows.append((day_of(exit_ts(t)), s * own * 1e4, s * float(allm.mean()) * 1e4,
+                     s * float(np.median(allm)) * 1e4, allm, s, float(t["net_bp"])))
+    if len(rows) < 50:
+        return None
+    own = np.array([r[1] for r in rows])
+    uni_m = np.array([r[2] for r in rows])
+    ex = own - uni_m
+    dd, dn = {}, {}
+    for r, e in zip(rows, ex):
+        dd[r[0]] = dd.get(r[0], 0.0) + float(e)
+        dn[r[0]] = dn.get(r[0], 0) + 1
+    order = sorted(dd)
+    dv = np.array([dd[d] / dn[d] for d in order])            # средний отбор дня, б.п.
+    t_day = float(dv.mean() / (dv.std(ddof=1) / math.sqrt(len(dv)))) if len(dv) > 5 and dv.std(ddof=1) > 0 else None
+    months = {}
+    for d in order:
+        a = months.setdefault(d[:7], [0.0, 0])
+        a[0] += dd[d]
+        a[1] += dn[d]
+    half = len(order) // 2
+    rng = np.random.default_rng(7)
+    null = np.zeros(seeds)
+    for r in rows:
+        null += r[5] * rng.choice(r[4], size=seeds) * 1e4
+    null /= len(rows)
+    return {"n": len(rows), "own_bp": round(float(own.mean()), 1), "own_median_bp": round(float(np.median(own)), 1),
+            "universe_bp": round(float(uni_m.mean()), 1), "universe_median_bp": round(float(np.mean([r[3] for r in rows])), 1),
+            "excess_bp": round(float(ex.mean()), 1), "excess_median_bp": round(float(np.median(ex)), 1),
+            "excess_win": round(float(np.mean(ex > 0)), 3), "t_day": None if t_day is None else round(t_day, 2),
+            "days": len(dv), "days_pos": round(float(np.mean(dv > 0)), 3),
+            "net_bp_same_rows": round(float(np.mean([r[6] for r in rows])), 1),
+            "half_a_bp": round(float(sum(dd[d] for d in order[:half]) / max(1, sum(dn[d] for d in order[:half]))), 1),
+            "half_b_bp": round(float(sum(dd[d] for d in order[half:]) / max(1, sum(dn[d] for d in order[half:]))), 1),
+            "months_bp": {m: round(v[0] / v[1], 1) for m, v in sorted(months.items())},
+            "null_seeds": seeds, "null_mean_bp": round(float(null.mean()), 1),
+            "null_p95_bp": round(float(np.percentile(null, 95)), 1), "null_max_bp": round(float(null.max()), 1),
+            "null_not_worse": round(float(np.mean(null >= own.mean())), 4)}
+
+
 def side_of(tr):
     s = {t.get("side") for t in tr}
     return next(iter(s)) if len(s) == 1 else "both"
@@ -124,6 +256,16 @@ def main():
     import wave as WV                                          # noqa: E402
     mkt = WV.Market(hours=WV.Hours())
     wave_of = lambda a, b: mkt.wave(a, b)                      # noqa: E731
+    try:
+        with open("/proc/meminfo") as f:
+            avail = next(int(x.split()[1]) // 1024 for x in f if x.startswith("MemAvailable"))
+    except (OSError, StopIteration):
+        avail = None
+    if avail is not None and avail < 3000:
+        print(f"свободной памяти {avail} МБ < 3000 — прогон не начат, чтобы не мешать циклу")
+        return
+    uni = Universe(WV.SUMMARY_DIR)
+    print(f"имён со сводками {len(uni.px)}", flush=True)
     books, why = BK.load()
     if why:
         print(f"реестр: {why}")
@@ -139,12 +281,26 @@ def main():
         if not tr:
             continue
         closed = [t for t in tr if t.get("state") == "закрыта"]
+        states = {}
+        for t in tr:
+            k = f"{t.get('state')}|{t.get('side')}"
+            states[k] = states.get(k, 0) + 1
+        nopnl = sum(1 for t in closed if t.get("pnl") is None or t.get("net_bp") is None)
+        zero = sum(1 for t in closed if not t.get("size"))
         if not shown and closed:
             print("поля сделки:", sorted(closed[0].keys()))
             shown = True
         bk = {"label": b.get("label") or b["key"], "family": b.get("family"), "echo": bool(b.get("echo")),
               "traded": bool(b.get("traded", True)), "horizon_h": (mman or {}).get("horizon_h"),
-              "start": TR.start_of(mman or {}), "cells": {}}
+              "start": TR.start_of(mman or {}), "cells": {}, "states": states,
+              "closed_no_pnl": nopnl, "closed_zero_size": zero, "selection": {}}
+        if b["key"] in SEL_BOOKS:
+            for arm in ("gbm", "nn", "all"):
+                for side in ("short", "long"):
+                    sub = [t for t in closed if (arm == "all" or t.get("arm") == arm) and t.get("side") == side]
+                    sel = selection(sub, uni)
+                    if sel:
+                        bk["selection"][f"{arm}:{side}"] = sel
         for arm in ("gbm", "nn", "all"):
             for side in ("short", "long", "both"):
                 sub = [t for t in closed if (arm == "all" or t.get("arm") == arm) and (side == "both" or t.get("side") == side)]
@@ -159,6 +315,11 @@ def main():
             line += (f" | {cell.split(':')[1]:5s} n {x['n']:6d} Σ {x['usd']:9.0f} $ t_дн {x['t_day']} пол {x['half_a']:.0f}/{x['half_b']:.0f} без3дн {x['wo_top3d']:.0f}"
                      if x else f" | {cell.split(':')[1]:5s} —")
         print(line)
+        print(f"      состояния {states}; закрытых без денег {nopnl}, с нулевым размером {zero}")
+        for cell, x in bk["selection"].items():
+            print(f"      отбор {cell}: n {x['n']}, свой ход {x['own_bp']:+.1f} (мед {x['own_median_bp']:+.1f}), все имена {x['universe_bp']:+.1f}, "
+                  f"отбор {x['excess_bp']:+.1f} б.п. (мед {x['excess_median_bp']:+.1f}, доля > 0 {x['excess_win']}), t_дн {x['t_day']}, "
+                  f"половины {x['half_a_bp']:+.1f}/{x['half_b_bp']:+.1f}, месяцы {x['months_bp']}, жребий ср {x['null_mean_bp']:+.1f} макс {x['null_max_bp']:+.1f} не хуже {x['null_not_worse']}; нетто тех же {x['net_bp_same_rows']:+.1f}")
         for cell in ("all:short", "all:long"):
             w = (c.get(cell) or {}).get("wave")
             if w:
