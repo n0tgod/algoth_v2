@@ -198,3 +198,21 @@
 - Путь часовой: порядок событий внутри часа не виден; худший момент по открытым — все ноги по максимуму своего часа разом.
 - Час решения взят из времени входа; funding у сработавшего уровня считается внутри потери.
 - Доход здесь с funding, в ячейках приложения — без него: числа не совпадают по построению.
+ВНИМАНИЕ: 2026-12-29T23:35:16Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc162.done                      |   1 +
+ jobs/done/nc162.log                       | 200 ++++++++++++++++++++++++++++++
+ jobs/poke.log                             |   3 +
+ jobs/queue-state.md                       |   2 +-
+ research/ai_gate/out/latest.json          |   2 +-
+ research/s8_loop/out/SHORT-guard-lab.json |   1 +
+ research/s8_loop/out/SHORT-guard-lab.md   | 179 ++++++++++++++++++++++++++
+ research/s8_loop/out/day_brake.json       |   2 +-
+ 8 files changed, 387 insertions(+), 3 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   b2453467c7..103149589c  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
+
+готово за 220 с, пик памяти 946 МБ
+конец: 2026-12-29T23:35:23Z, код 0
