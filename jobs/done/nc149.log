@@ -19,3 +19,15 @@ Already up to date.
 == перезапускаю циклы обучения ==
   не запущен: s8_loop/train.py --pretest
   остановлен, сторож поднимет: s8_loop/train.py$
+ВНИМАНИЕ: 2026-12-29T21:06:00Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc149.done                |  1 +
+ jobs/done/nc149.log                 | 21 +++++++++++++++++++++
+ jobs/poke.log                       |  3 +++
+ jobs/queue-state.md                 |  2 +-
+ research/s8_loop/out/day_brake.json |  2 +-
+ 5 files changed, 27 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   4de36e8ecb..d06f405c19  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
