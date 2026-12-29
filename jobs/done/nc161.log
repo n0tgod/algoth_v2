@@ -81,3 +81,13 @@ fatal: cannot lock ref 'HEAD': is at a08febcf3a445f01dc66c57a3f38a4eeca73b3f2 bu
 
 готово за 186 с, пик памяти 950 МБ
 конец: 2026-12-29T23:05:15Z, код 0
+ВНИМАНИЕ: 2026-12-29T23:05:16Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ docs/MAP.md         |  2 +-
+ jobs/done/nc161.log | 64 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/queue-state.md |  2 +-
+ 3 files changed, 66 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   a08febcf3a..4c94e7e7c3  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
