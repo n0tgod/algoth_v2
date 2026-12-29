@@ -12695,6 +12695,21 @@ def serve(collector, port, token, log):
                                          q.get("book", [""])[0]),
                     ensure_ascii=False).encode("utf-8"),
                     "application/json; charset=utf-8")
+            if u.path == "/s8":
+                # Книги часового цикла в форме свода Ladder — для
+                # приложения (владелец 29.12). `focus` — ячейка на экране
+                # (её сделки отдаются, у прочих нет), `full` — ячейка,
+                # у которой список закрытых нужен целиком.
+                return self._ok(json.dumps(
+                    collector.s8_app(focus=q.get("focus", [None])[0],
+                                     full=q.get("full", [None])[0]),
+                    ensure_ascii=False).encode("utf-8"),
+                    "application/json; charset=utf-8")
+            if u.path == "/s8_marks":
+                return self._ok(json.dumps(
+                    collector.s8_marks(q.get("ruler", [None])[0]),
+                    ensure_ascii=False).encode("utf-8"),
+                    "application/json; charset=utf-8")
             if u.path == "/dca-page":
                 return self._ok(DCAPAGE.encode("utf-8"),
                                 "text/html; charset=utf-8")

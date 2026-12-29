@@ -1740,7 +1740,11 @@ PUB_ROUTES = {"dca": ("full", "focus", "dep", "ruler", "sizing"),
               "dca_trades": ("sym", "book"),
               "candles": ("sym", "hours", "end"),
               # живая минута открытой позиции (17.10): из памяти сборщика
-              "live_bar": ("sym",)}
+              "live_bar": ("sym",),
+              # книги часового цикла `h24`/`h24r` в форме свода Ladder
+              # (владелец 29.12): свой ответ сборщика, свод Ladder не тронут
+              "s8": ("full", "focus"),
+              "s8_marks": ("dep", "ruler", "sizing")}
 PUB_VALUE = re.compile(r"^[A-Za-z0-9._:\-]{1,64}$")
 
 # Сайт (спека 16 L4): главная, документы, кабинет — файлы `site/`, те же

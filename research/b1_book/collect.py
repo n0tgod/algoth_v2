@@ -5126,6 +5126,133 @@ class Collector:
             "worst_pnl": round(min(pnls), 2),
             "exits": exits}
 
+    # --- книги часового цикла в приложении (владелец 29.12) ------------
+    #
+    # `h24` и `h24r` отдаются приложению ответом той же формы, что свод
+    # Ladder (`s8_app.py`): экран книги один, и вторая его копия под другую
+    # форму ответа разошлась бы с первой. Сделки и деньги — тем же
+    # `_book_view`, что у страниц сборщика.
+    S8APP_TTL = 300.0
+    S8APP_FILES = ("picks.jsonl", "review.jsonl", "books.jsonl",
+                   "manifest.json")
+
+    def _s8app_dir(self, key):
+        rec, _why = self.book_rec(key)
+        if not (rec and rec.get("traded")):
+            return None
+        return os.path.join(os.path.dirname(HERE), "s8_loop", "out",
+                            rec["dir"])
+
+    def _s8app_state(self, key):
+        """Состояние книги для приложения: (состояние или None, причина).
+
+        Строится при СМЕНЕ файлов книги (выборы и разборы пишет часовой
+        цикл) либо раз в `S8APP_TTL` — у позиции срок истекает и без
+        новых строк. Между сменами ответ собирается из кеша: приложение
+        спрашивает раз в минуту с каждого устройства, а книга `h24` — это
+        тысячи ног с лесенками стакана (тот же урок, что у `dca_paper`:
+        периодический читатель не вправе пересобирать всё на каждый такт).
+        Строят по одному (замок): два запроса разом удвоили бы пик памяти.
+
+        Отказ сборки НЕ стирает прошлое состояние: оно отдаётся дальше, а
+        причина едет рядом словами — пустой экран вместо чисел читался бы
+        как «книги нет».
+        """
+        import s8_app as SA
+        mdir = self._s8app_dir(key) if key in SA.BOOKS else None
+        if mdir is None:
+            return None, f"{key}: книги нет среди торгуемых"
+        sig = []
+        for name in self.S8APP_FILES:
+            try:
+                st = os.stat(os.path.join(mdir, name))
+                sig.append((st.st_mtime_ns, st.st_size))
+            except OSError:
+                sig.append(None)
+        sig = tuple(sig)
+        lock = self.__dict__.setdefault("_s8app_lock", threading.Lock())
+        cache = self.__dict__.setdefault("_s8app", {})
+        with lock:
+            now = time.time()
+            hit = cache.get(key)
+            if (hit and hit["sig"] == sig
+                    and now - hit["state"]["built_at"] < self.S8APP_TTL):
+                return hit["state"], None
+            old = hit["state"] if hit else None
+            try:
+                with open(os.path.join(mdir, "manifest.json"),
+                          encoding="utf-8") as f:
+                    mman = json.load(f) or {}
+            except (OSError, ValueError) as e:
+                return old, f"{key}: манифест не читается: {e}"
+            try:
+                v = self._book_view(mdir, mman, lite=True)
+                state = SA.state_of(key, v["trades"], mman, now=now)
+            except Exception as e:                    # noqa: BLE001
+                return old, f"{key}: {type(e).__name__}: {e}"
+            cache[key] = {"sig": sig, "state": state}
+            return state, None
+
+    def _s8app_remark(self, state):
+        """Живая отметка открытых ног — той же `TR.mark`, что у страниц.
+
+        Имя без живой цены (стакан пуст на переподключении шарда) держит
+        ПРОШЛУЮ отметку, а не теряет её: сумма открытых иначе прыгала бы,
+        теряя имя на полминуты (урок 19.10 у `dca_marks`).
+        """
+        op = state.get("open_trades") or []
+        if not op or not getattr(self, "books", None):
+            return
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), "s8_loop"))
+        import trades as TR
+        TR.mark(op, self.marks(op))
+
+    def _s8app_age(self):
+        """Возраст записи цикла в часах: свежайший файл выборов или разборов
+        книги `h24` — она берёт входы каждый час, и её тишина есть тишина
+        цикла. У `h24r` своих выборов может не быть сутками, и по ней о
+        цикле судить нельзя. Файлов нет — None («не измерено»)."""
+        mdir = self._s8app_dir("h24")
+        if mdir is None:
+            return None
+        ts = []
+        for name in ("picks.jsonl", "review.jsonl"):
+            try:
+                ts.append(os.stat(os.path.join(mdir, name)).st_mtime)
+            except OSError:
+                pass
+        return (time.time() - max(ts)) / 3600.0 if ts else None
+
+    def s8_app(self, focus=None, full=None):
+        """Свод книг часового цикла для приложения — ответ `/s8`."""
+        import s8_app as SA
+        states, errors = {}, []
+        for key in SA.BOOKS:
+            st, why = self._s8app_state(key)
+            if st is not None:
+                states[key] = st
+                try:
+                    self._s8app_remark(st)
+                except Exception as e:                # noqa: BLE001
+                    errors.append(f"{key}: переоценка: "
+                                  f"{type(e).__name__}: {e}")
+            if why:
+                errors.append(why)
+        return SA.summary(states, errors=errors, age_h=self._s8app_age(),
+                          focus=focus, full=full)
+
+    def s8_marks(self, ruler=None):
+        """Отметка открытых одной книги — частый опрос, ответ `/s8_marks`."""
+        import s8_app as SA
+        if ruler not in SA.BOOKS:
+            return {"error": f"книги {ruler!r} в приложении нет",
+                    "known": False, "rows": []}
+        st, why = self._s8app_state(ruler)
+        if st is None:
+            return {"error": why, "known": False, "rows": []}
+        self._s8app_remark(st)
+        return SA.marks(st)
+
     def market_vol(self):
         """Волатильность рынка по часам — из наших же почасовых сводок.
 
