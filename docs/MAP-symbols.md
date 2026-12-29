@@ -9052,6 +9052,34 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L114 `money_of(mdir)`
 - L126 `main()`
 
+## research/s8_loop/long_repeat_short.py · 243 строк
+
+Шорт по повторяющимся сигналам `h24` на ПОКУПКУ: статистика наблюдения (владелец 29.12).
+
+- L30 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L31 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L39 `OUT = os.path.join(HERE, 'out')`
+- L40 `TICKET = HR.TICKET`
+- L41 `MAIN = 12`
+- L42 `THRESHOLDS = (0, 1, 3, 6, 12, 18, 24)`
+- L43 `BUCKETS = [(0, 1, 'первый сигнал'), (1, 3, 'повто…`
+- L45 `PLACES = [('топ-20', lambda v: v <= 20), ('21–50…`
+- L47 `HORIZONS = (4, 8, 12, 24, 48)`
+- L48 `MEM_LIMIT_MB = 2500`
+- L51 `log(msg)`
+- L55 `as_short(t)` — Лонг книги как шорт: вход по живой цене решения минус проскальзывание против.
+- L63 `table(trades, M, fund_of, horizon=24)`
+- L76 `months(tab, mask)`
+- L86 `top_names(tab, mask, k=8)`
+- L96 `run(closed, side_all, M, X, fund_of, series_of, say=log)`
+- L137 `_p(x, nd=2)`
+- L141 `_u(x)`
+- L145 `_z(x)`
+- L149 `HEAD = ['| выборка | сделок | имён | на сделку…`
+- L153 `_row(v)`
+- L163 `report(res, meta)`
+- L191 `main()`
+
 ## research/s8_loop/min_order_test.py · 335 строк
 
 Замер правила минимального ордера 5 $ на малом депозите (владелец 29.12).
