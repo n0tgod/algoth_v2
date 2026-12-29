@@ -206,7 +206,19 @@ def test_cell_and_summary_shape():
     check("издержки названы применёнными, funding — словом, не нулём",
           foc["costs"]["applied"] == 5 and foc["costs"]["funding"] == "not charged"
           and foc["live_known"] is True and foc["single"] is True
-          and foc["skipped"] == {"no_size": 3, "unpriced": 0, "legs": len(tr)}, str(foc["skipped"]))
+          and foc["skipped"] == {"no_size": 3, "unpriced": 0, "no_outcome": 1, "legs": len(tr)},
+          str(foc["skipped"]))
+    wasc = SA.CUT_TAIL
+    try:
+        SA.CUT_TAIL = 1
+        many = dict(states["h24r"])
+        many["cut"] = states["h24r"]["cut"] * 3
+        cc = SA.cell(many, now)
+    finally:
+        SA.CUT_TAIL = wasc
+    check("ноги без исхода: строками хвост, числом все",
+          len(cc["open"]["cut"]) == 1 and cc["open"]["cut_n"] == 3
+          and cc["skipped"]["no_outcome"] == 3, str(cc["open"]["cut_n"]))
     # хвост и «целиком»
     was = SA.TAIL
     try:

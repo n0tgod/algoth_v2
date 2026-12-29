@@ -46,6 +46,11 @@ TAIL = 200                     # хвост списка закрытых, ка�
 # приложение, 06.11). Предел назван полем `trades_cap`, а статистика
 # ячейки считается по ВСЕМ ногам и от него не зависит.
 FULL_MAX = 3000
+# Ноги «без исхода» (разбор не смог оценить выход) строками — только
+# последние: у `h24` их 1874 с августа (сверка 29.12), и в списке позиций
+# они вытеснили бы живое. Их ЧИСЛО едет целиком (`cut_n`,
+# `skipped.no_outcome`): денег этих ног в результате книги нет.
+CUT_TAIL = 50
 STALE_H = 3.0                  # тот же порог, что у семейств Ladder
 ARMS = ("gbm", "nn")
 
@@ -264,7 +269,7 @@ def open_block(state, now=None, lite=False):
     pos = sorted((open_row(t, state["since"], now) for t in state["open_trades"]),
                  key=lambda r: r["at"] or 0.0)
     priced = [p for p in pos if p["mark_usd"] is not None]
-    out = {"positions": pos, "cut": [] if lite else state["cut"],
+    out = {"positions": pos, "cut": [] if lite else state["cut"][-CUT_TAIL:],
            "cut_n": len(state["cut"]),
            # Сумма — только по ПЕРЕОЦЕНЁННЫМ, и их число рядом
            "mark_usd": (round(sum(p["mark_usd"] for p in priced), 2) if priced else None),
@@ -300,7 +305,7 @@ def cell(state, now=None, focus=True, full=False):
         "n_journal": n,
         "trades_total": n,
         "skipped": {"no_size": state["skipped"], "unpriced": state["unpriced"],
-                    "legs": state["legs"]},
+                    "no_outcome": len(state["cut"]), "legs": state["legs"]},
         "single": True,
     }
     if focus:
