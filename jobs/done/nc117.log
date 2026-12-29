@@ -63,3 +63,24 @@ train.log: строк 157459, изменён 12-29 00:19 UTC
   [12-29 00:19:11] обучение пропущено по каденции: весам 4.8 ч при каденции 24; цикл 849 с (сведение часа 115 с, матрица 427 с, книги 301 с, оценка 0 с)
   [12-29 00:19:11] следующая попытка через 42 мин (обучения не было)
 конец: 2026-12-29T00:20:17Z, код 0
+ВНИМАНИЕ: 2026-12-29T00:20:17Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc116.done                               |   1 +
+ jobs/done/nc116.log                                |   5 +
+ jobs/done/nc117.done                               |   1 +
+ jobs/done/nc117.log                                |  65 +++++
+ jobs/poke.log                                      |   4 +
+ jobs/queue-state.md                                |   2 +-
+ research/ai_gate/out/latest.json                   |   2 +-
+ research/dca_paper/out/DCA-short.json              |   2 +-
+ research/dca_paper/out/DCA-short.md                | 266 +++------------------
+ .../dca_paper/out/fixed_short-2026-12-28.jsonl     |  20 ++
+ research/dca_paper/out/short-2026-12-28.jsonl      |  16 ++
+ research/dca_paper/out/watch/h24.json              |   2 +-
+ research/dca_paper/out/watch/latest.json           |   2 +-
+ research/s8_loop/out/day_brake.json                |   2 +-
+ 14 files changed, 146 insertions(+), 244 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   44b2572c00..d644b6de42  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
