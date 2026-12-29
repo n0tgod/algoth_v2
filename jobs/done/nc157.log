@@ -12,3 +12,15 @@
   [12-29 21:23:11] матрица: 880 символов × 3653 часов, сечений с ≥30 именами: 3438, признаков 50
   [12-29 21:30:34] переобучаю: весам 26.0 ч при каденции 24
 конец: 2026-12-29T21:35:31Z, код 0
+ВНИМАНИЕ: 2026-12-29T21:35:32Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc156.log  | 12 ++++++++++++
+ jobs/done/nc157.done |  1 +
+ jobs/done/nc157.log  | 14 ++++++++++++++
+ jobs/poke.log        |  3 +++
+ jobs/queue-state.md  |  2 +-
+ 5 files changed, 31 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   f36f358ec7..5aadadaf16  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
