@@ -245,3 +245,21 @@
 | повтор ≥ 12 и место топ-50 | 1924 | -6.63 % | -4.03 | 1 | 1457 | -4.24 % | -3.25 | 0.978 | -6 179 $ | -7 388 $ | 0 |
 | повтор ≥ 12 и место ниже 50 | 285 | +4.06 % | 1.87 | 0.072 | 158 | +1.74 % | 0.51 | 0.203 | +275 $ | -427 $ | 0 |
 | повтор ≥ 12 и место ниже 150 | 103 | +4.80 % | 1.41 | 0.108 | 2 | — | — | — | — | — | 0 |
+ВНИМАНИЕ: 2026-12-29T19:20:28Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc145.done                   |   1 +
+ jobs/done/nc145.log                    | 247 ++++++++++++++
+ jobs/poke.log                          |   3 +
+ jobs/queue-state.md                    |   2 +-
+ research/ai_gate/out/latest.json       |   2 +-
+ research/s8_loop/out/H24-long-lab.json |   1 +
+ research/s8_loop/out/H24-long-lab.md   | 592 +++++++++++++++++++++++++++++++++
+ research/s8_loop/out/day_brake.json    |   2 +-
+ 8 files changed, 847 insertions(+), 3 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   6c618abf9a..f1f33dbb7c  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
+
+полный отчёт: research/s8_loop/out/H24-long-lab.md; готово за 163 с, пик памяти 1099 МБ
+конец: 2026-12-29T19:20:35Z, код 0
