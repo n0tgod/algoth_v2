@@ -9052,6 +9052,31 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L114 `money_of(mdir)`
 - L126 `main()`
 
+## research/s8_loop/long_repeat_h48.py · 250 строк
+
+Шорт по повторяющимся сигналам на покупку: срок 48 ч против 24 ч (владелец 29.12).
+
+- L36 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L37 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L46 `OUT = os.path.join(HERE, 'out')`
+- L47 `TICKET = HR.TICKET`
+- L50 `HORIZONS = (24, 36, 48, 72, 96)`
+- L51 `NULL_MAX = 0.05`
+- L52 `T_MIN = 2.0`
+- L53 `MEM_LIMIT_MB = 2500`
+- L56 `log(msg)`
+- L60 `block_t(exit_ts, usd, days)` — t по блокам длиной в срок сделки: суммы блоков, а не перекрывающихся дней.
+- L70 `cell(tab, mask, period, pool, rng, horizon, sx, mk)` — Статистика выборки на сроке: деньги, сверх рынка, нуль, блоки.
+- L90 `run(closed, side_all, M, X, fund_of, series_of, say=log)`
+- L144 `_p(x, nd=2)`
+- L148 `_u(x)`
+- L152 `_z(x)`
+- L156 `SAID = {'K1_excess': 'К1 сверх рынка > 0 в обе…`
+- L159 `HEAD = ['| срок | сделок | на сделку | на сутк…`
+- L163 `_row(h, r)`
+- L173 `report(res, meta)`
+- L199 `main()`
+
 ## research/s8_loop/long_repeat_short.py · 243 строк
 
 Шорт по повторяющимся сигналам `h24` на ПОКУПКУ: статистика наблюдения (владелец 29.12).
