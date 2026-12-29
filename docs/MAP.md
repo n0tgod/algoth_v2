@@ -798,7 +798,7 @@
 - `turn_rank_test.py` · 290 строк — Книга `h24r` только на самых оборотных монетах: замер кассой (владелец 29.12).
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
 - тесты: `test_books.py` (288), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_h24_short_repeat.py` (73), `test_repeat_book.py` (214), `test_s8.py` (6101), `test_sheet_supply.py` (117), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64)
-- отчёты в `out/` (18): ASSET-types.md, CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-short-lab.md, H24-short-real.md, H24-short-repeat.md, H24R-judge.md, MIN-order-test.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, negdur-restat-remote.md
+- отчёты в `out/` (19): ASSET-types.md, CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-short-lab.md, H24-short-real.md, H24-short-repeat.md, H24R-judge.md, MIN-order-test.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, TURN-rank-test.md, negdur-restat-remote.md
 
 ## research/s9_sweep — S9 — перебор правил ситуационной книги по журналу листов
 
@@ -913,7 +913,7 @@
 ## jobs — очередь заданий серверу (файл = задание, done/ = лог)
 
 - документы: `README.md` — Очередь заданий, `queue-state.md` — 
-- заданий `.job`: 1139, логов `done/*.log`: 1140 (в карту не перечисляются — их читают по имени)
+- заданий `.job`: 1139, логов `done/*.log`: 1141 (в карту не перечисляются — их читают по имени)
 
 ## tools — команды сервера, защита коммитов, хуки
 
