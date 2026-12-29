@@ -49,3 +49,18 @@ sub_3f11698eb30279fa: статусу 6848207 с, режим live, позиций
 sub_b0b417879b985874: статусу 6487908 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
   чужое на счёте: нет
 конец: 2026-12-29T21:11:48Z
+ВНИМАНИЕ: 2026-12-29T21:11:48Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc150.log                      | 51 ++++++++++++++++++++++++++++++++
+ jobs/poke.log                            |  2 ++
+ jobs/queue-state.md                      |  2 +-
+ research/dca_paper/out/DCA-short.json    |  2 +-
+ research/dca_paper/out/DCA-short.md      | 22 +++++++-------
+ research/dca_paper/out/watch/h24.json    |  2 +-
+ research/dca_paper/out/watch/latest.json |  2 +-
+ research/s8_loop/out/day_brake.json      |  2 +-
+ 8 files changed, 69 insertions(+), 16 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   b37e2ff79d..53041036ba  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
