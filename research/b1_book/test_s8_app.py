@@ -229,7 +229,7 @@ def test_cell_and_summary_shape():
     check("ячейка несёт капитал руки и меры размера ноги",
           foc["arms"] == 2 and foc["arm_start"] == 3000.0 and foc["sizing"] == "compound"
           and foc["legs"] == {"size_med": 125.0, "below_min": 0, "min_notional": 5.0,
-                              "thin_book": 0, "n": 5, "bumped": 0, "unplaced": 0,
+                              "thin_book": 0, "n": 5, "bumped": 0, "unplaced": None,
                               "picks": foc["skipped"]["legs"]}
           and foc["warn_en"] is None and foc["warn_short_en"] is None
           and foc["note_en"] is None and foc["note_short_en"] is None
@@ -397,10 +397,13 @@ def test_collector_on_real_files():
         check("на мелком депозите нога поднята до минимального ордера, а не мельче него",
               # поднятых пять: четыре закрытые и открытая нога gbm
               small["legs"]["bumped"] == 5 and small["legs"]["below_min"] == 0
-              and small["legs"]["size_med"] == 5.0 and small["legs"]["unplaced"] == 0
+              and small["legs"]["size_med"] == 5.0 and small["skipped"]["no_size"] == 0
               and small["legs"]["n"] == 4 and abs(small["all"]["usd"] - 0.17) < 0.006
               and small["all"]["final"] > cellv["all"]["final"]
-              and small["note_en"] is None and small["warn_en"] is None
+              # все ноги подняты: оговорка горит и называет обе доли
+              and "100 % of legs raised to $5 minimum · 0 % of picks not funded" == small["note_short_en"]
+              and "5 of 5 legs" in small["note_en"] and cellv["note_en"] is None
+              and small["warn_en"] is None
               and d["rules"]["MIN_NOTIONAL"] == 5.0, f"{small['legs']} {small['all']['usd']}")
         check("деньги мелкого депозита не округлены в ноль",
               [round(r["usd"], 4) for r in col.s8_app(focus="h24:100")["books"]["h24:100"]["trades"]]
@@ -447,9 +450,11 @@ def test_collector_on_real_files():
         c60 = SA.cell(s60)
         check("пол не помещается в потолок имени — выбор не открыт, и это названо",
               s60["n_rows"] == 0 and s60["unplaced"] == s60["legs"] == 5 and b60 == {"gbm": 30.0, "nn": 30.0}
-              and s60["errors"] == [] and "100 % of picks not opened" in c60["note_short_en"]
-              and "name cap" in c60["note_en"] and c60["legs"]["unplaced"] == 5
-              and c60["skipped"]["no_size"] == 5, f"{s60['unplaced']} {s60['legs']} {b60}")
+              # ни одной ноги с деньгами: сказано словами и числом в `skipped`
+              and s60["errors"] == [] and "no pick could be opened" in c60["note_short_en"]
+              and "none of the 5 picks" in c60["note_en"]
+              and c60["skipped"]["no_size"] == 5 and c60["skipped"]["legs"] == 5
+              and c60["all"] is None, f"{s60['unplaced']} {s60['legs']} {b60}")
         # сверка «сумма ног = итог кассы» обязана уметь краснеть
         st_bad = SA.state_of("h24", v6["trades"], {"horizon_h": 24}, deposit=6000.0,
                              balances={"gbm": bal6["gbm"] + 1.0, "nn": bal6["nn"]})

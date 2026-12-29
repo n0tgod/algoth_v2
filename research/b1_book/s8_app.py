@@ -59,8 +59,14 @@ MIN_SIZE = float(R.MIN_NOTIONAL)
 MIN_RULE_EN = (f"Exchange minimum order ${MIN_SIZE:g}: a leg the cash sized smaller is raised to "
                f"${MIN_SIZE:g}; a pick whose ${MIN_SIZE:g} does not fit the free cash or the 10 % "
                "name cap is not opened.")
-# Доля выборов, не открытых из-за пола площадки, с которой ячейка несёт
-# оговорку словами (порог объявлен до прогона; числа печатаются всегда).
+# Доля ног, ПОДНЯТЫХ до пола площадки, с которой ячейка несёт оговорку
+# словами. Порог 10 % объявлен до прогона; мера сменена 29.12 после первого
+# взгляда, и причина записана: прежняя («выборы, не открытые из-за пола»)
+# считала и те выборы, которым потолок имени не давал денег и БЕЗ правила
+# — у `h24r` таких 40 % в самой записанной книге, и оговорка горела на
+# ячейках, где правило не изменило ни одной ноги. Поднятая нога — прямой
+# счёт ядра (`min_bumped`): она забирает больше кассы, чем отводит книга,
+# и именно это сужает состав.
 BELOW_MIN_WARN = 0.10
 TAIL = 200                     # хвост списка закрытых, как у свода Ladder
 # Предел списка «целиком». У `h24` 24.5 тыс. закрытых ног: все разом — это
@@ -420,17 +426,28 @@ def open_block(state, now=None, lite=False):
 def note_of(state):
     """Оговорка ячейки словами: (длинная, короткая) либо (None, None).
 
-    Не открытые из-за пола площадки выборы — доля от ВСЕХ выборов книги:
-    при большой доле ячейка торгует не тем составом, что записанная книга.
+    Горит, когда заметная доля ног с деньгами поднята до пола площадки:
+    каждая такая нога забирает больше кассы, чем отводит книга, и денег
+    хватает меньшему числу выборов — ячейка торгует более узким составом,
+    чем записанная книга. Рядом — сколько выборов осталось без денег всего.
     """
-    n = state["legs"]
-    if not n or state["unplaced"] / n < BELOW_MIN_WARN:
+    picks = state["legs"]
+    funded = picks - state["skipped"]
+    if picks and funded <= 0:
+        # Ни одной ноги с деньгами — доли считать не от чего, но молчать
+        # нельзя: это самый тяжёлый случай, а не отсутствие оговорки.
+        return ((f"At this deposit none of the {picks} picks could be opened: the ${MIN_SIZE:g} "
+                 "exchange minimum does not fit the free cash or the 10 % name cap."),
+                f"no pick could be opened: ${MIN_SIZE:g} minimum does not fit this deposit")
+    if funded <= 0 or state["bumped"] / funded < BELOW_MIN_WARN:
         return None, None
-    pct = round(100.0 * state["unplaced"] / n)
-    return ((f"At this deposit {state['unplaced']} of {n} picks ({pct} %) were not opened: the "
-             f"${MIN_SIZE:g} exchange minimum did not fit the free cash or the 10 % name cap. "
-             "This cell trades fewer names than the recorded book."),
-            f"{pct} % of picks not opened: ${MIN_SIZE:g} minimum order did not fit")
+    pct = round(100.0 * state["bumped"] / funded)
+    out = round(100.0 * state["skipped"] / picks)
+    return ((f"At this deposit {state['bumped']} of {funded} legs ({pct} %) are raised to the "
+             f"${MIN_SIZE:g} exchange minimum. Each takes more of the cash than the book intends, "
+             f"so {state['skipped']} of {picks} picks ({out} %) get no money: this cell trades a "
+             "narrower set of names than the recorded book."),
+            f"{pct} % of legs raised to ${MIN_SIZE:g} minimum · {out} % of picks not funded")
 
 
 def cell(state, now=None, focus=True, full=False):
@@ -460,8 +477,11 @@ def cell(state, now=None, focus=True, full=False):
                     "no_outcome": state["cut_n"], "legs": state["legs"]},
         "legs": {"size_med": state["size_med"], "below_min": state["below_min"],
                  "min_notional": R.MIN_NOTIONAL, "thin_book": state["thin"], "n": n,
-                 "bumped": state["bumped"], "unplaced": state["unplaced"],
-                 "picks": state["legs"]},
+                 "bumped": state["bumped"], "picks": state["legs"],
+                 # Причину «без денег» по одной ноге честно не разделить (потолок
+                 # имени, пустая касса и пол площадки связаны): общее число — в
+                 # `skipped.no_size`, отдельного счёта «из-за пола» свод не несёт.
+                 "unplaced": None},
         # Прежние поля оговорки (`warn_*`: «ноги мельче ордера — не выставить»)
         # пусты: сборка приложения 203–204 дописывала к ним «not tradable», а с
         # правилом пола это неправда. Новая оговорка — своими полями.
