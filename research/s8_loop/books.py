@@ -121,6 +121,14 @@ REGISTRY = (
     {"key": "h24r", "dir": "model_h24r", "label": "24 h · short · repeat",
      "family": "timer", "horizon_h": 24, "traded": True,
      "echo": True, "agree": False, "in_menu": True},
+    # Книга по обороту (решение владельца 2026-12-29): ноги книги по
+    # повтору, взятые только на 20 самых оборотных монетах за сутки до
+    # часа сигнала (`turn_rule.py`). Эхо книги по повтору — в сводные
+    # суммы не идёт.
+    {"key": "h24rt", "dir": "model_h24rt",
+     "label": "24 h · short · repeat · top-20",
+     "family": "timer", "horizon_h": 24, "traded": True,
+     "echo": True, "agree": False, "in_menu": True},
     # Наблюдательная запись: те же кандидаты, что у торгуемой, без
     # порога отношения. Денег не держит и кнопки не имеет, но
     # адресуема — на неё уводит фильтр владельца по RR.

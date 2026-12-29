@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Книги часового цикла (`h24`, `h24r`) в ФОРМЕ свода Ladder — для приложения.
+"""Книги часового цикла (`h24`, `h24r`, `h24rt`) в ФОРМЕ свода Ladder — для приложения.
 
 Решение владельца 29.12: «добавь h24 и h24r в приложение». Экран книги в
 приложении читает свод Ladder (`/dca`): линейки, депозиты, ячейки
@@ -38,7 +38,7 @@ import book_stats as BS                                       # noqa: E402
 import rules as R                                             # noqa: E402
 
 # Книги, которые видит приложение (владелец 29.12). Новая — его решением.
-BOOKS = ("h24", "h24r")
+BOOKS = ("h24", "h24r", "h24rt")
 FAMILY = "s8"
 # Депозиты и форматы размера — те же, что у книг Ladder (владелец 29.12:
 # «чтобы депозит подстраивался под переключатели сверху»): один список на
@@ -119,6 +119,27 @@ META = {
                      "The rule was FOUND on this same history, so the “with backtest” number is "
                      "in-sample: it shows what was found, not what to expect. The forward record "
                      "starts on 28 Dec — switch to “without backtest” to see only that."],
+    },
+    # Книга по обороту (владелец 29.12: «на топ20 заводи»): ноги книги по
+    # повтору на 20 самых оборотных монетах. Правило — `s8_loop/turn_rule.py`.
+    "h24rt": {
+        "title": "24 ч · шорт · повтор · топ-20", "title_en": "24h model · repeat · top-20",
+        "side": "short",
+        "branch_en": "short · repeat ≥ 12 · top-20 by turnover",
+        "plain_en_short": "shorts of the repeat book, only in the 20 most traded coins of the last 24 h",
+        "plain_en": ("A filter over the repeat book: it keeps a short only when the coin is among the "
+                     "20 most traded Bybit crypto perpetuals by turnover over the 24 hours before the "
+                     "signal. Everything else is the repeat book: one entry per pick, no averaging, "
+                     "no leverage, exit when the 24-hour term ends. The rule was found on 29 Dec; "
+                     "everything before that day is the same rule recomputed over history "
+                     "(“with backtest”), and only later trades are a forward record. "
+                     "It is judged on the forward record about 28 Jan."),
+        "notes_en": [FUNDING_NOTE,
+                     "The top-20 cut was FOUND on this same history, so the “with backtest” number "
+                     "is in-sample: it shows what was found, not what to expect. The forward record "
+                     "starts on 29 Dec — switch to “without backtest” to see only that.",
+                     "Most traded today does not mean large: the top-20 list changes every hour and "
+                     "is mostly coins that are trading wildly right now."],
     },
 }
 
@@ -525,6 +546,8 @@ def ruler(key):
 
 BUILDING_EN = ("The model books are being rebuilt after a server restart; "
                "this takes about a minute.")
+NOT_STARTED_EN = ("This book is registered, but the hourly cycle has not written it yet; "
+                  "it appears after the next hourly pass.")
 
 
 def summary(states, errors=None, age_h=None, now=None, focus=None, full=None, building=None,

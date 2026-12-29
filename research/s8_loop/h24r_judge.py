@@ -115,20 +115,27 @@ def rows_of(trades, fund_of, since_ts, before_ts=None):
     return out
 
 
-def judge(own, base, days):
-    """→ (вердикт словами, критерии). Вердикт выводится из чисел."""
-    c = {"С1 сделок": own.get("n", 0) >= MIN_TRADES,
+def judge(own, base, days, min_trades=MIN_TRADES, base_name="шортов 24 ч",
+          base_words="обычных шортов"):
+    """→ (вердикт словами, критерии). Вердикт выводится из чисел.
+
+    Умолчания — суд `h24r`. Суд книги по обороту (`h24rt_judge.py`) зовёт
+    ту же функцию со своим порогом сделок и своей базой сравнения: второй
+    копии правила вердикта быть не должно.
+    """
+    c4 = f"С4 выше {base_name}"
+    c = {"С1 сделок": own.get("n", 0) >= min_trades,
          "С2 Σ > 0": (own.get("usd") or 0) > 0,
          "С3 t дней": (own.get("t_day") or 0) >= T_MIN,
-         "С4 выше шортов 24 ч": (own.get("per_trade_pct") is not None and base.get("per_trade_pct") is not None
-                                and own["per_trade_pct"] > base["per_trade_pct"]),
+         c4: (own.get("per_trade_pct") is not None and base.get("per_trade_pct") is not None
+              and own["per_trade_pct"] > base["per_trade_pct"]),
          "С5 без 3 лучших имён": (own.get("wo_top3_names") or 0) > 0}
     if days < COURT_DAYS:
         return f"рано: записи вперёд {days:.1f} сут из {COURT_DAYS}", c
     if all(c.values()):
         return "гипотеза ПОДТВЕРЖДЕНА записью вперёд", c
-    if not c["С2 Σ > 0"] or not c["С4 выше шортов 24 ч"]:
-        return "гипотеза ЗАКРЫТА: плюса нет или он не выше обычных шортов", c
+    if not c["С2 Σ > 0"] or not c[c4]:
+        return f"гипотеза ЗАКРЫТА: плюса нет или он не выше {base_words}", c
     if days < COURT_DAYS + EXTEND_DAYS:
         return f"плюс есть, значимости нет: единственное продление до {COURT_DAYS + EXTEND_DAYS} сут", c
     return "гипотеза ЗАКРЫТА: продление не дало значимости", c

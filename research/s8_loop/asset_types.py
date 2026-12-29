@@ -57,6 +57,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "dca_paper"))
 import h24_short_real as HR                                   # noqa: E402
 import h24_short_lab as LAB                                   # noqa: E402
 import sectors as SEC                                         # noqa: E402
+import turn_rule as TRN                                       # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 INSTRUMENTS = os.path.join(os.path.dirname(HERE), "a1_universe", "out", "instruments.json")
@@ -142,18 +143,11 @@ class Cross:
     """Сечения по всем монетам: оборот за 24 ч, его ранг, ход рынка."""
 
     def __init__(self, M, inst):
-        tb, ts = M.m["buy"], M.m["sell"]
-        ok = (tb == tb) & (ts == ts)
-        turn = np.where(ok, tb + ts, 0.0).astype(np.float64)
-        cs = np.concatenate([np.zeros((turn.shape[0], 1)), np.cumsum(turn, axis=1)], axis=1)
-        cn = np.concatenate([np.zeros((turn.shape[0], 1)), np.cumsum(ok, axis=1)], axis=1)
-        n_h = turn.shape[1]
-        lo = np.maximum(np.arange(n_h) - 23, 0)
-        hi = np.arange(n_h) + 1
-        s24 = cs[:, hi] - cs[:, lo]
-        n24 = cn[:, hi] - cn[:, lo]
-        self.turn24 = np.where(n24 >= 12, s24, np.nan)
-        self.crypto = np.ones(turn.shape[0], dtype=bool)
+        # Оборот и место — правилом книги `h24rt` (`turn_rule.py`): одна формула
+        # на разбор, замер и цикл.
+        self.turn24 = TRN.turn24(M.m["buy"], M.m["sell"])
+        n_h = self.turn24.shape[1]
+        self.crypto = np.ones(self.turn24.shape[0], dtype=bool)
         for sym, i in M.row.items():
             if (inst.get(sym) or {}).get("symbol_type") in NON_CRYPTO:
                 self.crypto[i] = False
@@ -168,11 +162,8 @@ class Cross:
             self.mkt = np.where(cnt >= 5, np.nansum(pr, axis=0) / np.maximum(cnt, 1), np.nan)
 
     def rank(self, i, k):
-        col = self.turn24[:, k]
-        own = col[i]
-        if own != own:
-            return None
-        return float(1 + int(np.sum((col > own) & self.crypto)))
+        r = TRN.rank_col(self.turn24, self.crypto, i, k)
+        return None if r is None else float(r)
 
 
 def features(trades, M, X, inst, series_of):

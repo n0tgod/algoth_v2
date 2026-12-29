@@ -53,6 +53,7 @@ import numpy as np                                        # noqa: E402
 
 import books as BK                                         # noqa: E402
 import repeat_rule as RPT                                  # noqa: E402
+import turn_rule as TRN                                    # noqa: E402
 import bookfeat as FB                                      # noqa: E402
 import gbm                                                 # noqa: E402
 import nn                                                  # noqa: E402
@@ -2397,6 +2398,22 @@ def repeat_backfill(mdir, src_picks, cur_hour, log_):
     Файл выборов переписывается целиком по порядку часов (свои живые
     записи сохраняются дословно) и заменяется атомарно.
     """
+    if os.path.exists(os.path.join(mdir, REPEAT_BACKFILL)) or not src_picks:
+        return None
+    idx = RPT.index(src_picks)
+    return echo_backfill(mdir, src_picks, cur_hour, log_,
+                         lambda pk: _repeat_pick(pk, idx),
+                         "книга по повтору")
+
+
+def echo_backfill(mdir, src_picks, cur_hour, log_, pick_of, name):
+    """Перенос истории книги-эхо с фильтром входа — общий ход.
+
+    `pick_of(выбор источника)` — выбор книги под её правилом либо None;
+    это та же функция, что пишет живой час. Вынесен из книги по повтору
+    дословно, когда появилась вторая такая книга (по обороту, 29.12):
+    второй копии переноса быть не должно.
+    """
     mark = os.path.join(mdir, REPEAT_BACKFILL)
     if os.path.exists(mark):
         return None
@@ -2408,7 +2425,6 @@ def repeat_backfill(mdir, src_picks, cur_hour, log_):
     ppath = os.path.join(mdir, "picks.jsonl")
     own = _read_jsonl(ppath)
     have = {((p.get("arm") or "gbm"), p.get("hour")) for p in own}
-    idx = RPT.index(src_picks)
     h_cur = RPT.hour_ts(cur_hour) if cur_hour else None
     add, n_legs = [], 0
     for pk in src_picks:
@@ -2418,7 +2434,7 @@ def repeat_backfill(mdir, src_picks, cur_hour, log_):
         # Текущий час пишет обычный проход — без метки пересчёта.
         if h_cur is not None and h0 >= h_cur:
             continue
-        cp = _repeat_pick(pk, idx)
+        cp = pick_of(pk)
         if cp is None:
             continue
         cp["backfill"] = True
@@ -2437,7 +2453,7 @@ def repeat_backfill(mdir, src_picks, cur_hour, log_):
         json.dump(info, f, ensure_ascii=False)
     os.replace(mark + ".tmp", mark)
     if log_:
-        log_(f"книга по повтору: история перенесена пересчётом — "
+        log_(f"{name}: история перенесена пересчётом — "
              f"выборов {len(add)}, ног {n_legs}, до часа {cur_hour}")
     return info
 
@@ -2489,6 +2505,92 @@ def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
             if (pk.get("arm") or "gbm") not in arms:
                 continue
             cp = _repeat_pick(pk, idx)
+            if cp is not None:
+                write_pick(mdir, cp)
+    n_add = echo_own_reviews(mdir, src_dir)
+    rebuild_accounts(mdir, hold_h)
+    return n_add
+
+
+def _turn_pick(pk, rank_of):
+    """Выбор книги по повтору под фильтром оборота; ни одна нога не прошла — None.
+
+    `rank_of(имя, час)` — место имени по обороту за окно СТРОГО до часа
+    сигнала (`turn_rule.py`) либо None, если оборот не измерен. Одна
+    функция на живой час и на перенос истории.
+    """
+    legs = pk.get(RPT.SIDE) or []
+    kept, rk = [], {}
+    for g in legs:
+        r = rank_of(g.get("sym"), pk.get("hour")) if g.get("sym") else None
+        if TRN.passes(r):
+            kept.append(g)
+            rk[g["sym"]] = r
+    if not kept:
+        return None
+    cp = dict(pk)
+    cp["long"], cp["short"] = [], []
+    cp[RPT.SIDE] = kept
+    # Источник переносил свою историю с меткой пересчёта; у этой книги
+    # метку ставит её собственный перенос, а живой час её не несёт.
+    cp.pop("backfill", None)
+    # Место и число отфильтрованных — в саму запись: правило
+    # проверяется числом по артефакту, а не доверием.
+    cp["turn_kept"] = [len(kept), len(legs)]
+    cp["turn_rank"] = rk
+    return cp
+
+
+def turn_rank_of(mats, syms, grid, non_crypto=None):
+    """`rank_of(имя, час)` по матрицам цикла — правило `turn_rule.py`.
+
+    Оборот — поля сводки `buy` и `sell`; не-крипто — по разметке
+    площадки (справочник), как объявлено в правиле. Полей оборота в
+    сводке нет — исключение: книга без меры не пишется, и отказ идёт в
+    лог цикла словами, а не пустым часом.
+    """
+    t24 = TRN.turn24(np.asarray(mats["buy"]), np.asarray(mats["sell"]))
+    ref = UF.exchange_non_crypto() if non_crypto is None else non_crypto
+    crypto = TRN.crypto_mask(syms, ref)
+    si_of = {s: i for i, s in enumerate(syms)}
+    j_of = {h: j for j, h in enumerate(grid)}
+
+    def rank_of(sym, hour):
+        j = j_of.get(hour)
+        if j is None:
+            return None
+        return TRN.rank_before(t24, crypto, si_of.get(sym), j)
+    return rank_of
+
+
+def turn_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_, rank_of):
+    """Один проход книги по обороту: шорты книги по повтору на самых оборотных.
+
+    Решение владельца 2026-12-29 («на топ20 заводи»). Правило одно и
+    живёт в `turn_rule.py`: нога источника (`h24r`) берётся, только если
+    место имени по обороту за 24 часа СТРОГО до часа сигнала не ниже
+    `TRN.TOP`. Всё остальное — дословная копия источника: выбор с
+    отфильтрованными ногами и разборы источника по своим ногам.
+
+    История переносится один раз тем же правилом (`echo_backfill`) и
+    помечается пересчётом; запись ВПЕРЁД идёт с часа заведения
+    (`since_ts` манифеста). Зовётся ПОСЛЕ прохода источника: его выбор
+    текущего часа уже должен лежать в файле.
+
+    Час без единой прошедшей ноги выбора НЕ пишет.
+    """
+    os.makedirs(mdir, exist_ok=True)
+    arms = {a for a, _ in ARMS}
+    src_picks = _read_jsonl(os.path.join(src_dir, "picks.jsonl"))
+    echo_backfill(mdir, src_picks, cur_hour, log_,
+                  lambda pk: _turn_pick(pk, rank_of), "книга по обороту")
+    if cur_hour:
+        for pk in src_picks:
+            if pk.get("hour") != cur_hour:
+                continue
+            if (pk.get("arm") or "gbm") not in arms:
+                continue
+            cp = _turn_pick(pk, rank_of)
             if cp is not None:
                 write_pick(mdir, cp)
     n_add = echo_own_reviews(mdir, src_dir)
@@ -3519,6 +3621,60 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                           BASKET_H, log_)
     except Exception as e:                            # noqa: BLE001
         log_(f"книга по повтору {os.path.basename(rdir)} не "
+             f"сведена: {type(e).__name__}: {e}")
+
+    # Книга по обороту (решение владельца 2026-12-29): ноги книги по
+    # повтору, взятые только на 20 самых оборотных монетах за сутки до
+    # часа сигнала (`turn_rule.py`). Эхо книги по повтору — идёт ПОСЛЕ
+    # неё: её выбор этого часа уже записан. В лигу, суммы корня и
+    # тормоз не входит. Суд — `h24rt_judge.py` по критериям, объявленным
+    # в журнале до старта.
+    tdir = MODEL_DIR + BK.suffix("h24rt")
+    try:
+        t_rules = {"turn_top": TRN.TOP, "turn_window_h": TRN.WINDOW_H,
+                   "turn_min_hours": TRN.MIN_HOURS,
+                   "repeat_min": RPT.MIN, "repeat_window_h": RPT.WINDOW_H,
+                   "repeat_side": RPT.SIDE}
+        fresh_sit_on_rules_change(tdir, log_, version=1, rules=t_rules)
+        os.makedirs(tdir, exist_ok=True)
+        tkey = rank_key_for(BASKET_H)
+        n_t = (int((elig & np.isfinite(targets[tkey])).sum())
+               if tkey in targets else 0)
+        tmp_ = os.path.join(tdir, "manifest.json")
+        try:
+            with open(tmp_, encoding="utf-8") as f:
+                t_since = (json.load(f) or {}).get("since_ts")
+        except (OSError, ValueError):
+            t_since = None
+        try:
+            with open(os.path.join(tdir, REPEAT_BACKFILL),
+                      encoding="utf-8") as f:
+                t_back = json.load(f)
+        except (OSError, ValueError):
+            t_back = None
+        tm = {"version": MODEL_VERSION, "horizon_h": BASKET_H,
+              "hedge": man_b.get("hedge"),
+              "trained_at": man_b.get("trained_at"),
+              "sections": n_sections, "symbols": len(syms),
+              "canary_ic": man_b.get("canary_ic"),
+              "echo_of": "model_h24r", "repeat_filter": True,
+              "turn_filter": True,
+              # Час заведения: с него запись книги — вперёд. Пишется
+              # один раз и переживает перезапись манифеста.
+              "since_ts": t_since or time.time(),
+              "backfill": t_back,
+              "rank_target": tkey, "target": f"fwd_{BASKET_H}h",
+              "target_rows": n_t, "target_need": MIN_TARGET_ROWS,
+              "probe": PROBE, "pretest": PRETEST}
+        tm.update(t_rules)
+        with open(tmp_ + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(tm, f, ensure_ascii=False, indent=1)
+        os.replace(tmp_ + ".tmp", tmp_)
+        turn_echo_cycle(tdir, rdir,
+                        grid[j_last] if j_last is not None else None,
+                        BASKET_H, log_, turn_rank_of(mats, syms, grid))
+    except Exception as e:                            # noqa: BLE001
+        log_(f"книга по обороту {os.path.basename(tdir)} не "
              f"сведена: {type(e).__name__}: {e}")
 
     # Ситуационная книга: вход когда модель видит ситуацию, выход когда

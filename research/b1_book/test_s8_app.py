@@ -366,9 +366,25 @@ def test_collector_on_real_files():
         check("ячейки — депозиты и форматы Ladder, у обеих книг",
               d["deposits"] == [100.0, 1000.0, 10000.0, 100000.0]
               and d["sizings"] == ["compound", "fixed"] and len(d["books"]) == 16
-              and all(f"{b}:{n}{z}" in d["books"] for b in SA.BOOKS
+              and all(f"{b}:{n}{z}" in d["books"] for b in ("h24", "h24r")
                       for n in (100, 1000, 10000, 100000) for z in ("", ":fixed")),
               str(sorted(d["books"])))
+        # `h24rt` есть в реестре, а каталога нет: цикл её ещё не писал
+        check("книга из реестра, которую цикл ещё не писал, — ожидание, а не ошибка",
+              d["not_started"] == ["h24rt"] and [r["key"] for r in d["rulers"]] == ["h24", "h24r"],
+              str(d.get("not_started")))
+        wm0 = col.s8_marks("h24rt", dep="10000", sizing="compound")
+        check("отметки незаведённой книги — «не известно» и словами почему",
+              wm0["known"] is False and wm0["error"] == SA.NOT_STARTED_EN and wm0["building"] is False,
+              str(wm0))
+        col.started = time.time() - 2 * 3600.0
+        try:
+            late = col.s8_app(focus=K)
+        finally:
+            del col.started
+        check("ожидание не бессрочно: сборщик два часа как поднят — отказ словами",
+              late["not_started"] == [] and any("h24rt" in e and "не завёл" in e for e in late["errors"])
+              and late["books"][K]["all"] == cellv["all"], str(late.get("errors")))
         check("записанная книга (капитал манифеста) равна `book_days` — другая дорога к тем же деньгам",
               d["canon"]["h24"]["usd"] == days["totals"]["all"]["pnl"]
               and d["canon"]["h24"]["n"] == days["totals"]["all"]["trades"] == 4
@@ -569,7 +585,7 @@ def test_collector_on_real_files():
         check("после фоновой сборки — те же числа, что у сборки в запросе",
               w2["present"] is True and w2["building"] == [] and w2["errors"] == []
               and w2["books"][K]["all"] == c3["all"], str(w2.get("errors")))
-        check("список книг приложения — решение владельца: две", SA.BOOKS == ("h24", "h24r"),
+        check("список книг приложения — решения владельца 29.12: три", SA.BOOKS == ("h24", "h24r", "h24rt"),
               str(SA.BOOKS))
     finally:
         C.HERE = was

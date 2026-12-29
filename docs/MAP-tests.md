@@ -707,7 +707,7 @@
 - L123 `tar_of(members)` — Архив дня, как его пишет выгрузка: {имя члена: байты}.
 - L134 `main()`
 
-## research/b1_book/test_s8_app.py · 698 строк
+## research/b1_book/test_s8_app.py · 714 строк
 
 Книги часового цикла в приложении (`s8_app.py`, владелец 29.12): `h24` и `h24r` отдаются ответом формы свода…
 
@@ -724,8 +724,8 @@
   - L294 `B.__init__(self, px)`
   - L297 `B.best(self)`
 - L301 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
-- L579 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
-- L664 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
+- L595 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
+- L680 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
 
 ## research/b1_book/test_scan_archive.py · 128 строк
 
@@ -4398,7 +4398,7 @@
   - L167 `TestVolFloor.test_high_vol_tail_is_not_trimmed(self)` — Подавлять волатильные имена и есть смысл правила — верхний хвост подрезать нельзя.
   - L175 `TestVolFloor.test_still_downweights_the_volatile_name(self)`
 
-## research/s8_loop/test_books.py · 288 строк
+## research/s8_loop/test_books.py · 291 строк
 
 Проверки реестра книг.
 
@@ -4406,16 +4406,16 @@
 - L29 `FAILED = []`
 - L32 `check(name, ok, got='')`
 - L40 `SNAPSHOT = (('h4', 'model', '4 h · per σ', 'timer'…` — Снимок на день заведения реестра: ключ, каталог, подпись, семья, горизонт, торгуемая, эхо, согласная, кнопка.
-- L66 `FIELDS = ('key', 'dir', 'label', 'family', 'hori…`
-- L70 `test_registry_matches_the_snapshot()`
-- L86 `test_registry_is_self_consistent()`
-- L128 `_web_book_list()` — BOOK_LIST со страницы — разбором ТОГО ЖЕ куска JS, что уезжает в браузер. Копию списка на стороне питона здес…
-- L145 `_web_hz_keys()` — Список законных ключей на СТРАНИЦЕ — его там быть не должно.
-- L153 `test_readers_agree_with_the_registry()`
-- L190 `_extras(rows)`
-- L198 `test_factory_books_come_from_a_file()`
-- L223 `test_a_bad_file_drops_candidates_and_names_the_reason()`
-- L270 `main()`
+- L68 `FIELDS = ('key', 'dir', 'label', 'family', 'hori…`
+- L72 `test_registry_matches_the_snapshot()`
+- L88 `test_registry_is_self_consistent()`
+- L131 `_web_book_list()` — BOOK_LIST со страницы — разбором ТОГО ЖЕ куска JS, что уезжает в браузер. Копию списка на стороне питона здес…
+- L148 `_web_hz_keys()` — Список законных ключей на СТРАНИЦЕ — его там быть не должно.
+- L156 `test_readers_agree_with_the_registry()`
+- L193 `_extras(rows)`
+- L201 `test_factory_books_come_from_a_file()`
+- L226 `test_a_bad_file_drops_candidates_and_names_the_reason()`
+- L273 `main()`
 
 ## research/s8_loop/test_cycle_health.py · 234 строк
 
@@ -4686,6 +4686,26 @@
 
 - L13 `HERE = os.path.dirname(os.path.abspath(__file_…`
 - L18 `main()`
+
+## research/s8_loop/test_turn_book.py · 259 строк
+
+Книга по обороту `h24rt`: правило места и проход цикла.
+
+- L21 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L27 `FAILS = []`
+- L28 `N_H = 80`
+- L29 `SIG = 60`
+- L32 `check(name, ok, detail='')`
+- L38 `hour(k)` — Сетка начинается в начале отсчёта замера: колонка сетки = `HR.hour_ix`.
+- L43 `world()` — (mats, syms, grid, не-крипто): 25 монет по убыванию оборота, акция и новичок.
+- L59 `leg(sym)`
+- L63 `test_rule_ranks_by_turnover_strictly_before_the_signal_hour()`
+- L86 `test_cycle_and_measurement_agree_on_the_hour()` — Цикл считает место по своей сетке, замер — по часам от начала отсчёта: час обязан совпасть.
+- L115 `source(k_live)` — Выборы книги по повтору: часы SIG-2…k_live у обеих рук; история источника несёт метку пересчёта.
+- L131 `write(mdir, picks, revs)`
+- L139 `test_cycle_imports_history_once_and_writes_only_top_names()`
+- L218 `test_court_uses_the_same_verdict_with_its_own_floor()`
+- L234 `test_book_is_registered_and_wired()`
 
 ## research/s9_sweep/test_b1_modules.py · 34 строк
 

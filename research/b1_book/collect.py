@@ -3433,6 +3433,48 @@ class Collector:
                         "Известный риск: в одном имени открыто 12+ "
                         "билетов сразу. В лигу и сумму корня не "
                         "входит: эхо тех же решений."},
+        "h24rt": {
+            "title": "24 h · short · repeat · top-20 — only the most "
+                     "traded coins",
+            "title_ru": "24 ч · шорт · повтор · топ-20 — только самые "
+                        "оборотные монеты",
+            "plain": "Owner's decision 2026-12-29. A breakdown of the "
+                     "repeat book by asset type found no class that "
+                     "works, but one dependency: the short earns on "
+                     "the coins that trade the most that day. This "
+                     "book keeps a short of the repeat book only when "
+                     "the coin is among the 20 most traded crypto "
+                     "perpetuals by turnover over the 24 hours "
+                     "STRICTLY before the signal hour. A cash run on "
+                     "history: +127.0 % against +106.6 % for the "
+                     "repeat book with funding, both halves, 2 of 100 "
+                     "random selections of the same size not worse. "
+                     "The cut was found on the same data it was "
+                     "checked on, so it is a hypothesis. Trades "
+                     "before the hour the book was started are a "
+                     "RECOMPUTATION by the same rule; only the "
+                     "forward record is judged — after 30 days, by "
+                     "criteria declared in the journal beforehand. "
+                     "Not in league or root sums: an echo of the "
+                     "same decisions.",
+            "plain_ru": "Решение владельца 2026-12-29. Разбор книги по "
+                        "повтору по типам активов не нашёл класса, "
+                        "который работает, но нашёл одну зависимость: "
+                        "шорт зарабатывает на монетах, которые в этот "
+                        "день торгуются активнее всех. Книга берёт шорт "
+                        "книги по повтору, только когда монета входит "
+                        "в 20 самых оборотных крипто-перпов за 24 часа "
+                        "СТРОГО до часа сигнала. Прогон кассой на "
+                        "истории: +127.0 % против +106.6 % у книги по "
+                        "повтору с funding, обе половины, 2 случайных "
+                        "отбора того же размера из 100 не хуже. Порог "
+                        "найден на тех же данных, на которых проверен, "
+                        "поэтому это гипотеза. Сделки до часа "
+                        "заведения — ПЕРЕСЧЁТ тем же правилом; судится "
+                        "только запись вперёд — через 30 дней, по "
+                        "критериям, объявленным в журнале заранее. В "
+                        "лигу и сумму корня не входит: эхо тех же "
+                        "решений."},
         "h24za": {
             "title": "24 h · per σ · agreed",
             "title_ru": "24 ч · per σ · согласные",
@@ -5144,6 +5186,10 @@ class Collector:
     S8APP_TTL = 1800.0
     S8APP_RETRY = 120.0        # после отказа сборки — не чаще
     S8APP_SYNC = False         # тестам: сборка в потоке запроса
+    # Книга, заведённая в реестре, появляется на диске первым проходом
+    # цикла — до часа после заливки. Столько её каталога может не быть
+    # без тревоги; дольше — цикл прошёл, а книгу не завёл, и это отказ.
+    S8APP_START_GRACE = 5400.0
     S8APP_FILES = ("picks.jsonl", "review.jsonl", "books.jsonl",
                    "manifest.json")
 
@@ -5211,6 +5257,18 @@ class Collector:
         mdir = self._s8app_dir(key) if key in SA.BOOKS else None
         if mdir is None:
             return None, f"{key}: книги нет среди торгуемых", False
+        if not os.path.isdir(mdir):
+            # Книга есть в реестре, а цикл её ещё не писал (заведена
+            # заливкой, первый проход впереди): это ожидание, а не отказ,
+            # и оно названо в ответе списком `not_started`. Но ожидание
+            # не бессрочно — иначе отказ шага книги в цикле (он уходит
+            # только в лог цикла) выглядел бы «ещё не завелась» вечно.
+            up = time.time() - getattr(self, "started", time.time())
+            if up < self.S8APP_START_GRACE:
+                return None, None, None
+            return None, (f"{key}: каталога книги нет через "
+                          f"{up / 3600.0:.1f} ч после запуска сборщика — "
+                          f"цикл её не завёл"), False
         sig = []
         for name in self.S8APP_FILES:
             try:
@@ -5284,9 +5342,11 @@ class Collector:
     def s8_app(self, focus=None, full=None):
         """Свод книг часового цикла для приложения — ответ `/s8`."""
         import s8_app as SA
-        states, errors, building = {}, [], []
+        states, errors, building, waiting = {}, [], [], []
         for key in SA.BOOKS:
             cells, why, busy = self._s8app_state(key)
+            if busy is None:
+                waiting.append(key)     # в реестре есть, цикл ещё не писал
             if busy:
                 building.append(key)
             if cells:
@@ -5306,6 +5366,7 @@ class Collector:
                          focus=focus, full=full, building=building,
                          canon=canon)
         out["build_s"] = took
+        out["not_started"] = waiting
         return out
 
     def s8_marks(self, ruler=None, dep=None, sizing=None):
@@ -5316,8 +5377,9 @@ class Collector:
                     "known": False, "rows": []}
         cells, why, busy = self._s8app_state(ruler)
         if not cells:
-            return {"error": why or SA.BUILDING_EN, "known": False,
-                    "rows": [], "building": bool(busy)}
+            return {"error": why or (SA.NOT_STARTED_EN if busy is None
+                                     else SA.BUILDING_EN),
+                    "known": False, "rows": [], "building": bool(busy)}
         try:
             ck = SA.R.cell_key(ruler, float(dep), sizing
                                if sizing in SA.SIZINGS else SA.SIZING)

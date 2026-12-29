@@ -57,11 +57,11 @@ import h24_short_real as HR                                   # noqa: E402
 import h24_short_lab as LAB                                   # noqa: E402
 import asset_types as AT                                      # noqa: E402
 import repeat_rule as RPT                                     # noqa: E402
+import turn_rule as TRN                                       # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 BOOK = "h24r"
-TOPS = (20, 50)
-MIN_HOURS = 12
+TOPS = (TRN.TOP, 50)
 DEPOSIT = 6000.0
 SEEDS = 100
 SPLIT = LAB.SPLIT
@@ -74,15 +74,14 @@ def log(msg):
 
 
 def rank_before(X, M, sym, hour_label):
-    """Место имени по обороту за 24 ч СТРОГО до часа сигнала; None — не измерено."""
+    """Место имени по обороту за 24 ч СТРОГО до часа сигнала; None — не измерено.
+
+    Правилом книги `h24rt` (`turn_rule.py`) — тем же, что зовёт цикл.
+    """
     h0 = RPT.hour_ts(hour_label)
-    i = M.row.get(sym)
-    if h0 is None or i is None:
+    if h0 is None:
         return None
-    k = HR.hour_ix(h0) - 1
-    if not 0 <= k < M.n_h:
-        return None
-    return X.rank(i, k)
+    return TRN.rank_before(X.turn24, X.crypto, M.row.get(sym), HR.hour_ix(h0))
 
 
 def measure(trades, man, hold, fund_of):
