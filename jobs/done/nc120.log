@@ -1,0 +1,6 @@
+== задание nc120 ==
+строка: run tools/app_api/restart.py
+начало: 2026-12-29T00:32:52Z
+запускаю: .venv/bin/python tools/app_api/restart.py 
+порт 443: слушает
+конец: 2026-12-29T00:32:57Z, код 0
