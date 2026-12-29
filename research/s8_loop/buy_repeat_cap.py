@@ -132,26 +132,26 @@ def table(trades, M, fund_of, now=None, **kw):
     return LAB.Table(trades, nets, fund, exits), np.array(whys, dtype=object)
 
 
-def blocks(exit_ts, usd):
+def blocks(exit_ts, usd, block_days=BLOCK_DAYS):
     b = {}
     for e, u in zip(exit_ts, usd):
-        k = int(e // 86400) // BLOCK_DAYS
+        k = int(e // 86400) // block_days
         b[k] = b.get(k, 0.0) + float(u)
     return b
 
 
-def cell(tab, sel):
+def cell(tab, sel, block_days=BLOCK_DAYS):
     """Деньги выборки на равном билете: Σ, на сделку, блоки, худшее."""
     n = int(sel.sum())
     if n < 5:
         return {"n": n}
     usd = tab.tot[sel] / 1e4 * TICKET
-    b = blocks(tab.exit[sel], usd)
+    b = blocks(tab.exit[sel], usd, block_days)
     by = {}
     for s, u in zip(np.array(tab.sym, dtype=object)[sel], usd):
         by[s] = by.get(s, 0.0) + float(u)
     v = sorted(by.values())
-    t, nb = H48.block_t(tab.exit[sel], usd, BLOCK_DAYS)
+    t, nb = H48.block_t(tab.exit[sel], usd, block_days)
     return {"n": n, "usd": round(float(usd.sum()), 1), "per_trade_pct": round(float(usd.mean()), 3),
             "t_block": t, "blocks": nb, "worst_block": round(min(b.values()), 1),
             "worst_trade_pct": round(float(tab.tot[sel].min()) / 100, 1),

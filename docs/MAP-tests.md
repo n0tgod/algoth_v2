@@ -4696,6 +4696,21 @@
 - L58 `test_diagnosis_compares_the_edges_of_the_window_not_the_best_da…`
 - L92 `test_short_window_says_why_instead_of_zeros()`
 
+## research/s8_loop/test_short_cap_books.py · 139 строк
+
+Проверки замера `short_cap_books.py`: выборки трёх книг, рост против шорта, вердикт словами.
+
+- L8 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L16 `FAILS = []`
+- L18 `NOW = BASE + 300 * HOUR`
+- L21 `check(name, ok, detail='')`
+- L27 `test_declared_numbers()`
+- L33 `test_entry_price()`
+- L43 `test_peak_up_reads_the_same_hours_as_the_cap()`
+- L52 `test_verdict_and_words()`
+- L73 `test_three_books_on_one_path()` — PUMP растёт в 4 раза на часах 30…60; шорты PUMP: два с повтором (один в топ-20), один без повтора.
+- L129 `main()`
+
 ## research/s8_loop/test_side_split.py · 173 строк
 
 Проверки `side_split.py`: сделки собираются ядром кассы, стороны не смешиваются, вердикт держит порог и полов…

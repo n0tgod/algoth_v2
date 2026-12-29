@@ -8783,8 +8783,8 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L64 `log(msg)`
 - L68 `walk(t, M, horizon=MAIN_H, liq=None, stop_close=None, open_ok=F…` — → (нетто б.п. без funding, момент выхода, причина) по часовому пути шорта; None — не измерено.
 - L115 `table(trades, M, fund_of, now=None, **kw)` — → (таблица варианта, причины выхода). У сработавшего предела funding внутри −100 %.
-- L135 `blocks(exit_ts, usd)`
-- L143 `cell(tab, sel)` — Деньги выборки на равном билете: Σ, на сделку, блоки, худшее.
+- L135 `blocks(exit_ts, usd, block_days=BLOCK_DAYS)`
+- L143 `cell(tab, sel, block_days=BLOCK_DAYS)` — Деньги выборки на равном билете: Σ, на сделку, блоки, худшее.
 - L162 `effect(base, var, whys, sel)` — Что предел сделал со сработавшими сделками: по именам, в пользу и во вред.
 - L180 `verdict(k1_rows, base_open, liq_open)` — К1 по половинам вне события, К2 на всём окне с открытыми — из чисел.
 - L195 `run(closed, side_all, M, X, fund_of, series_of, say=log, now=No…`
@@ -9311,6 +9311,36 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L172 `report(s)`
 - L226 `publish(name)`
 - L231 `main(argv=None)`
+
+## research/s8_loop/short_cap_books.py · 288 строк
+
+Цена предела убытка у шортов книг модели `h24`, `h24r`, `h24rt` (владелец 29.12).
+
+- L41 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L42 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L51 `OUT = os.path.join(HERE, 'out')`
+- L52 `TICKET = HR.TICKET`
+- L55 `HOLD_H = 24` — --- объявлено до прогона ---
+- L56 `REP_MIN = 12`
+- L57 `TOP_PLACE = 20`
+- L58 `LIQ_UP = CAP.LIQ_UP`
+- L59 `COST_SHARE = 0.95`
+- L60 `BLOCK_DAYS = 1`
+- L61 `PEAKS = (0.3, 0.5, 0.95, 2.0)`
+- L62 `MEM_LIMIT_MB = 2500`
+- L63 `BOOKS = (('h24', '24h model, шорты'), ('h24r', …`
+- L66 `log(msg)`
+- L70 `as_entry(t)` — Шорт книги с ценой входа: записанное исполнение, иначе живая цена минус проскальзывание против.
+- L79 `peak_up(t, M, horizon=HOLD_H)` — Наибольший рост цены против шорта за срок, доля от входа; None — пути нет.
+- L103 `verdict(k1_rows, base_open, liq_open, hits)` — К1 по половинам вне монеты события, К2 на всём окне с открытыми — из чисел.
+- L119 `one_book(sel, base, bw, liq, lw, opened)` — Таблицы одной выборки: закрытые по половинам, с открытыми, срабатывания, цена страховки.
+- L140 `run(side_all, M, X, fund_of, series_of, say=log, now=None)`
+- L166 `SAID = {'K1_cost': f'К1 вне монеты события пре…`
+- L168 `HEAD = ['| вариант | сделок | на сделку | Σ | …`
+- L172 `_row(lab, c)`
+- L179 `words(v)` — Вердикт книги словами — из чисел.
+- L188 `report(res, meta)`
+- L236 `main()`
 
 ## research/s8_loop/side_split.py · 324 строк
 
