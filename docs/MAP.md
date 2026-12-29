@@ -4,7 +4,7 @@
 
 Как пользоваться: этот файл отвечает «где что лежит и что делает». Точное место — `docs/MAP-symbols.md` (функции, классы, константы со строками; искать грепом по имени), что закреплено тестами — `docs/MAP-tests.md`. История решений и уроки — `docs/memory/README.md`.
 
-Модулей кода: 748, строк: 284741, каталогов: 90.
+Модулей кода: 749, строк: 285031, каталогов: 90.
 
 
 ## корень — память проекта, идеи, README
@@ -795,6 +795,7 @@
 - `trades.py` · 1885 строк — Сделки модели: выбор + разбор фактом = одна сущность с состоянием.
 - `train.py` · 4466 строк — S8.2: цикл переобучения модели на стакане (спека 08 §5).
 - `train_effect.py` · 321 строк — Что даёт обучение: качество сигнала по НОМЕРУ обучения.
+- `turn_rank_test.py` · 290 строк — Книга `h24r` только на самых оборотных монетах: замер кассой (владелец 29.12).
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
 - тесты: `test_books.py` (288), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_h24_short_repeat.py` (73), `test_repeat_book.py` (214), `test_s8.py` (6101), `test_sheet_supply.py` (117), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64)
 - отчёты в `out/` (18): ASSET-types.md, CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-short-lab.md, H24-short-real.md, H24-short-repeat.md, H24R-judge.md, MIN-order-test.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, negdur-restat-remote.md
@@ -912,7 +913,7 @@
 ## jobs — очередь заданий серверу (файл = задание, done/ = лог)
 
 - документы: `README.md` — Очередь заданий, `queue-state.md` — 
-- заданий `.job`: 1138, логов `done/*.log`: 1140 (в карту не перечисляются — их читают по имени)
+- заданий `.job`: 1139, логов `done/*.log`: 1140 (в карту не перечисляются — их читают по имени)
 
 ## tools — команды сервера, защита коммитов, хуки
 

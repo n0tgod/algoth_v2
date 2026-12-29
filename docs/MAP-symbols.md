@@ -9448,6 +9448,30 @@ S8.2: цикл переобучения модели на стакане (спе
 - L164 `_p(v, d=2)`
 - L168 `main(argv=None)`
 
+## research/s8_loop/turn_rank_test.py · 290 строк
+
+Книга `h24r` только на самых оборотных монетах: замер кассой (владелец 29.12).
+
+- L46 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L47 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L61 `OUT = os.path.join(HERE, 'out')`
+- L62 `BOOK = 'h24r'`
+- L63 `TOPS = (20, 50)`
+- L64 `MIN_HOURS = 12`
+- L65 `DEPOSIT = 6000.0`
+- L66 `SEEDS = 100`
+- L67 `SPLIT = LAB.SPLIT`
+- L68 `DD_SLACK = 0.05`
+- L69 `MEM_LIMIT_MB = 2500`
+- L72 `log(msg)`
+- L76 `rank_before(X, M, sym, hour_label)` — Место имени по обороту за 24 ч СТРОГО до часа сигнала; None — не измерено.
+- L88 `measure(trades, man, hold, fund_of)` — Прогон кассы на наборе ног и его итоги; сделки правятся на месте.
+- L136 `pct(xs, q)`
+- L144 `_p(x, nd=1)`
+- L148 `report(res)`
+- L183 `verdict(own, z, book)`
+- L201 `main()`
+
 ## research/s8_loop/why.py · 141 строк
 
 Почему час не становится сечением — по числам, а не по догадке.
