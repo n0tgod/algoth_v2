@@ -707,7 +707,7 @@
 - L123 `tar_of(members)` — Архив дня, как его пишет выгрузка: {имя члена: байты}.
 - L134 `main()`
 
-## research/b1_book/test_s8_app.py · 729 строк
+## research/b1_book/test_s8_app.py · 742 строк
 
 Книги часового цикла в приложении (`s8_app.py`, владелец 29.12): `h24` и `h24r` отдаются ответом формы свода…
 
@@ -719,13 +719,13 @@
 - L55 `leg(sym, side, arm, opened, state='закрыта', size=100.0, net_bp…` — Сделка в том виде, в каком её отдаёт `_book_view` после кассы.
 - L68 `book()` — Книга: закрытые обеих сторон и рук, ноги без денег, без исхода, открытые.
 - L95 `test_adapter_numbers()`
-- L193 `test_cell_and_summary_shape()`
-- L308 `class B`
-  - L309 `B.__init__(self, px)`
-  - L312 `B.best(self)`
-- L316 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
-- L610 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
-- L695 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
+- L204 `test_cell_and_summary_shape()`
+- L321 `class B`
+  - L322 `B.__init__(self, px)`
+  - L325 `B.best(self)`
+- L329 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
+- L623 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
+- L708 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
 
 ## research/b1_book/test_scan_archive.py · 128 строк
 
@@ -4417,7 +4417,7 @@
 - L229 `test_a_bad_file_drops_candidates_and_names_the_reason()`
 - L276 `main()`
 
-## research/s8_loop/test_buy_repeat_book.py · 389 строк
+## research/s8_loop/test_buy_repeat_book.py · 613 строк
 
 Книга по повтору покупки `h48b`: правило, проход цикла, свой разбор на 48 ч.
 
@@ -4436,12 +4436,17 @@
 - L86 `write(mdir, picks)`
 - L93 `test_rule_counts_buy_signals_strictly_before_the_hour()`
 - L113 `test_flipped_leg_swaps_path_ends_and_keeps_the_rest()`
-- L127 `run_cycle(T, dst, src, k, close, si, grid, logs, book_root=None)`
-- L132 `test_cycle_imports_history_shorts_buy_legs_and_reviews_at_48h()`
-- L265 `test_court_verdict_is_derived_from_numbers()`
-- L289 `test_books_step_block_runs_and_writes_the_manifest()` — Кусок шага книг исполняется как есть: шаг целиком тестом не идёт, и опечатка в имени жила бы до сервера.
-- L339 `test_court_reads_history_import_from_its_own_mark()` — Манифест пишется до переноса: строка отчёта берётся из отметки переноса.
-- L361 `test_book_is_registered_and_wired()`
+- L133 `run_cycle(T, dst, src, k, close, si, grid, logs, book_root=None)`
+- L138 `test_cycle_imports_history_shorts_buy_legs_and_reviews_at_48h()`
+- L291 `CAP_SYMS = ['PUMPUSDT', 'CALMUSDT', 'WICKUSDT', 'L…`
+- L294 `cap_world()` — PUMP: фитиль до 1.96 в часе 21, с часа 30 цена 7.5. WICK: фитиль до 3.95 в часе 50 при цене 2.0. LATE: фитиль…
+- L312 `cap_leg(sym, px=1.0, cap=True)`
+- L319 `cap_picks()`
+- L333 `test_loss_cap_closes_a_leg_at_its_margin()`
+- L446 `test_court_verdict_is_derived_from_numbers()`
+- L470 `test_books_step_block_runs_and_writes_the_manifest()` — Кусок шага книг исполняется как есть: шаг целиком тестом не идёт, и опечатка в имени жила бы до сервера.
+- L563 `test_court_reads_history_import_from_its_own_mark()` — Манифест пишется до переноса: строка отчёта берётся из отметки переноса.
+- L585 `test_book_is_registered_and_wired()`
 
 ## research/s8_loop/test_buy_repeat_cap.py · 152 строк
 

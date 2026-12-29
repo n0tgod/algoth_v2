@@ -66,6 +66,12 @@ ROUND_COST_BP = 11.0
 # владельца: доля «знак угадан» стояла выше 70 % при отрицательном
 # счёте, потому что мелкие плюсы отменённых сигналов считались
 # победами наравне с дошедшими до цели.
+# Нога с пределом убытка (`cap_up` в записи выбора) — шорт 1× с изолированной
+# маржой: при росте цены на `cap_up` от входа биржа забирает маржу ноги, и
+# больше потерять нельзя. Убыток ровно вся маржа, комиссии и funding внутри.
+# Число одно на разбор (`train.raw_review`) и на отметку открытой (`mark`).
+LIQ_LOSS_BP = 10000.0
+LIQ_REASON = "ликвидация"
 LEVEL_EXITS = ("цена прошла обещанный ход против",
                "цена дошла до обещанной цели")
 
@@ -461,8 +467,14 @@ def build(picks, reviews, now=None, hold_h=HOLD_H, px_at=None, books=None):
     # выбор, до которого разбор ещё не дошёл, и выбор, который разбор
     # рассмотрел и ничего не смог посчитать. Первое — ожидание, второе —
     # дефект данных, и путать их нельзя.
+    # Досрочный разбор (`early`: предел убытка закрыл ОДНУ ногу раньше срока)
+    # в счёт «до какого часа дошёл разбор» не идёт: остальные ноги его часа и
+    # все более ранние часы он не рассматривал, и принять его за проход значило
+    # бы назвать ждущие своей очереди сделки «без исхода».
     last_rev = {}
     for rv in reviews or []:
+        if rv.get("early"):
+            continue
         a = rv.get("arm") or "gbm"
         h = rv.get("hour") or ""
         if h > last_rev.get(a, ""):
@@ -475,7 +487,7 @@ def build(picks, reviews, now=None, hold_h=HOLD_H, px_at=None, books=None):
     rev_marks = {}
     for rv in reviews or []:
         h = rv.get("hour") or ""
-        if not h:
+        if not h or rv.get("early"):
             continue
         rev_marks.setdefault(rv.get("arm") or "gbm", []).append(
             (h, rv.get("at_ts") or hour_end(h)))
@@ -558,6 +570,9 @@ def build(picks, reviews, now=None, hold_h=HOLD_H, px_at=None, books=None):
                     # сделок прежних правил, и это правильный ответ —
                     # у них стоп и был на самой линии.
                     "mae_m_bp": p.get("mae_m"),
+                    # Предел убытка ноги: рост цены от входа, на котором
+                    # теряется вся её маржа; пусто — предела нет.
+                    "cap_up": p.get("cap_up"),
                     "stop_of": p.get("adverse_of"),
                     # Ожидаемый ход в ПОЛЬЗУ позиции. У старых записей
                     # его нет, и тогда поле пустое, а не ноль: ноль
@@ -613,6 +628,10 @@ def build(picks, reviews, now=None, hold_h=HOLD_H, px_at=None, books=None):
                             tr["fill"] = got["fill"]
                         if got.get("thru_px") is not None:
                             tr["thru_px"] = got["thru_px"]
+                    # Основа издержек, названная самим разбором (предел
+                    # убытка: −100 % маржи, а не плоский круг).
+                    if got.get("basis"):
+                        tr["cost_basis"] = got["basis"]
                     tr.update(state="закрыта", got_bp=got.get("got"),
                               net_bp=got.get("net"), pnl=got.get("pnl"),
                               pos=got.get("pos"),
@@ -1876,6 +1895,10 @@ def mark(trades, prices, cost_bp=ROUND_COST_BP):
         t["cur_px"] = px1
         t["unreal_bp"] = round(raw if t["side"] == "long" else -raw, 1)
         t["unreal_net_bp"] = round(t["unreal_bp"] - cost_bp, 1)
+        # Нога с пределом убытка больше своей маржи не теряет: между
+        # проходами цикла цена может уйти дальше уровня, отметка — нет.
+        if t.get("cap_up") is not None and t["unreal_net_bp"] < -LIQ_LOSS_BP:
+            t["unreal_net_bp"] = -LIQ_LOSS_BP
         n += 1
     return n
 

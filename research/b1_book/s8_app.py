@@ -152,7 +152,9 @@ META = {
         "plain_en": ("This book trades AGAINST the 24h model. When the model has put the same coin among "
                      "its buy picks at least 12 times within the last 24 hours, the book shorts that coin "
                      "at the hour of the next buy signal. One entry per signal, no averaging, no leverage, "
-                     "exit when the 48-hour term ends. The model's long picks lose money, and the more it "
+                     "exit when the 48-hour term ends. A position cannot lose more than its own margin: "
+                     "if the price rises 95 % above the entry, it is closed as a liquidation at −100 %. "
+                     "The model's long picks lose money, and the more it "
                      "repeats a buy call, the more they lose; this book takes the other side. The rule was "
                      "found on 29 Dec; everything before that day is the same rule recomputed over history "
                      "(“with backtest”), and only later trades are a forward record. "
@@ -164,8 +166,12 @@ META = {
                      "The forward record starts on 29 Dec — switch to “without backtest” to see only that.",
                      "Recomputed trades are priced close to close with a flat 0.11 % round cost; forward "
                      "trades are priced on the recorded order book at entry and exit.",
-                     "There is no stop. In the history one coin rose eightfold within 36 hours of a short "
-                     "and came back by hour 48; a live short would not have survived that."],
+                     "Loss cap, since 29 Dec: each position is an isolated 1× short. When the hourly high "
+                     "reaches entry × 1.95 the position is closed with a loss of exactly its margin "
+                     "(exit “liquidation”). The whole history is recomputed with this cap.",
+                     "The cap costs money in calm cases: on the history 35 positions hit it, 18 of them "
+                     "would have come back by hour 48. It is there for the rare coin that keeps rising: "
+                     "without it eight shorts of one coin cost more than the book had ever earned."],
     },
 }
 
@@ -197,8 +203,11 @@ def _entry_px(t):
 
 
 def _exit_px(t):
+    # `thru_px` — цена уровня у ноги, закрытой пределом убытка: лесенки
+    # выхода у неё нет, а точка выхода на графике нужна.
     return (_num(t.get("exit_px")) or _num(t.get("fill_out"))
-            or _num((t.get("cum_out") or {}).get("mid")))
+            or _num((t.get("cum_out") or {}).get("mid"))
+            or _num(t.get("thru_px")))
 
 
 def _frame(t, since):

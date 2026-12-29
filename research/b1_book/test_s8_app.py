@@ -133,6 +133,17 @@ def test_adapter_numbers():
           and r["exit_px"] == 1.9 and r["exit_ts"] == r["at"] + 86400.0 and r["bt"] is True
           and r["single"] is True and r["walk"][0]["w"] == 1.0
           and abs(r["walk"][0]["qty"] - 125.0 / 2.02) < 1e-9 and "cum_in" not in r, str(r))
+    # нога, закрытая пределом убытка: причина, −100 % своего размера, точка выхода — цена уровня
+    lq = SA.closed_row({"sym": "ZUSDT", "side": "short", "arm": "gbm", "opened_at": 1000.0, "closes_at": 8200.0,
+                        "exit_ts": 8200.0, "size": 40.0, "net_bp": -10000.0, "px": 2.0, "exit_reason": "ликвидация",
+                        "thru_px": 3.9, "state": "закрыта"})
+    check("ликвидация в строке ноги: причина словом, убыток ровно маржа, выход по цене уровня",
+          lq["exit"] == "ликвидация" and lq["pnl_frac"] == -1.0 and lq["usd"] == -40.0 and lq["exit_px"] == 3.9
+          and lq["exit_ts"] == 8200.0, str({k: lq.get(k) for k in ("exit", "pnl_frac", "usd", "exit_px", "exit_ts")}))
+    capped = {"sym": "ZUSDT", "side": "short", "state": "открыта", "entry_px": 1.0, "size": 50.0, "cap_up": 0.95}
+    SA.TR.mark([capped], {"ZUSDT": 7.5})
+    check("открытая нога с пределом в отметке теряет не больше маржи",
+          SA.mark_of(capped) == (-1.0, -50.0), str(SA.mark_of(capped)))
     # книга без `since_ts` (h24): пересчёта нет вовсе
     st24 = SA.state_of("h24", tr, {"horizon_h": 24}, now=ts(2026, 12, 29, 4))
     check("книга без границы записи — вся вперёд",
@@ -229,10 +240,12 @@ def test_cell_and_summary_shape():
           and d48["rules"]["RULER_HOLD_H"] == {"h24": 24, "h24r": 24, "h48b": 48}
           and [x["key"] for x in d48["rulers"]] == ["h24", "h24r", "h48b"], str(d48["rules"]))
     r48 = {x["key"]: x for x in d48["rulers"]}["h48b"]
-    check("книга по повтору покупки названа шортом на 48 ч со своей оговоркой о funding и стопе",
+    check("книга по повтору покупки названа шортом на 48 ч со своей оговоркой о funding и пределе убытка",
           r48["side"] == "short" and "48" in r48["title_en"] and "48-hour" in r48["plain_en"]
           and any("Funding is NOT charged" in n for n in r48["notes_en"])
-          and any("no stop" in n for n in r48["notes_en"]), str(r48["title_en"]))
+          and any("entry × 1.95" in n and "exactly its margin" in n for n in r48["notes_en"])
+          and "cannot lose more than its own margin" in r48["plain_en"]
+          and not any("no stop" in n for n in r48["notes_en"]), str(r48["notes_en"]))
     foc, oth = d["books"]["h24r:6000"], d["books"]["h24:6000"]
     check("сделки — только у ячейки в фокусе",
           len(foc["trades"]) == 5 and foc["trades_total"] == 5 and "trades" not in oth

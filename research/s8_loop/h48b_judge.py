@@ -33,6 +33,7 @@ import buy_repeat_rule as BRR                                 # noqa: E402
 import h24_short_real as HR                                   # noqa: E402
 import h24_short_repeat as REP                                # noqa: E402
 import h24r_judge as J                                        # noqa: E402
+import trades as TR                                           # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 BOOK = "h48b"
@@ -111,8 +112,19 @@ def rule_check(src_picks, own_picks, since_ts, trades):
                 if t.get("side") != BRR.SIDE
                 or (t.get("opened_at") and t.get("closes_at") and not t.get("exit_ts")
                     and abs(float(t["closes_at"]) - float(t["opened_at"]) - hold) > 1.0))
+    # Предел убытка: каждая нога несёт его числом; закрытая сделка не теряет больше маржи;
+    # ликвидация стоит ровно маржу и случается не позже срока.
+    no_cap = sum(1 for p in own_picks for g in p.get(BRR.SIDE) or [] if g.get("cap_up") != BRR.LOSS_CAP_UP)
+    shut = [t for t in trades or [] if t.get("state") == "закрыта" and t.get("net_bp") is not None]
+    liq = [t for t in shut if t.get("exit_reason") == TR.LIQ_REASON]
+    over = sum(1 for t in shut if float(t["net_bp"]) < -TR.LIQ_LOSS_BP - 1e-6)
+    liq_bad = sum(1 for t in liq
+                  if float(t["net_bp"]) != -TR.LIQ_LOSS_BP
+                  or (t.get("opened_at") and t.get("closes_at")
+                      and float(t["closes_at"]) - float(t["opened_at"]) > hold + 1.0))
     return {"own_legs": len(own), "below_min": len(bad), "below_examples": bad[:5], "longs": longs,
-            "not_in_source": alien, "source_passing": should, "missed": missed, "wrong_hold": wrong}
+            "not_in_source": alien, "source_passing": should, "missed": missed, "wrong_hold": wrong,
+            "no_cap": no_cap, "liq": len(liq), "over_cap": over, "liq_bad": liq_bad}
 
 
 def market_base(trades, since_ts, fund_of, say=log):
@@ -197,8 +209,12 @@ def report(res):
          f"- Ног в книге {rc['own_legs']}; с повтором покупки ниже {BRR.MIN}: **{rc['below_min']}**; лонгов в книге: "
          f"**{rc['longs']}**; ног, которых нет среди сигналов источника на покупку: **{rc['not_in_source']}**.",
          f"- Ног источника, прошедших порог с часа заведения: {rc['source_passing']}; не попало в книгу: **{rc['missed']}**.",
-         f"- Сделок не шортом или со сроком не {BRR.HOLD_H} ч: **{rc['wrong_hold']}**.", ""]
-    if rc["below_min"] or rc["longs"] or rc["missed"] or rc["not_in_source"] or rc["wrong_hold"]:
+         f"- Сделок не шортом или со сроком не {BRR.HOLD_H} ч: **{rc['wrong_hold']}**.",
+         f"- Предел убытка (вход × {1 + BRR.LOSS_CAP_UP:.2f}): ног без предела в записи **{rc['no_cap']}**; закрыто "
+         f"пределом {rc['liq']}; из них не ровно −100 % маржи или позже срока: **{rc['liq_bad']}**; закрытых с убытком "
+         f"больше маржи: **{rc['over_cap']}**.", ""]
+    if (rc["below_min"] or rc["longs"] or rc["missed"] or rc["not_in_source"] or rc["wrong_hold"]
+            or rc["no_cap"] or rc["liq_bad"] or rc["over_cap"]):
         L += ["**ВНИМАНИЕ: правило в записи нарушено — числа выше не судятся, пока причина не названа.**", ""]
     return "\n".join(L)
 

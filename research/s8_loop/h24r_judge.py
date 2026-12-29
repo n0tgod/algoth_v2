@@ -22,6 +22,7 @@ import books as BK                                            # noqa: E402
 import repeat_rule as RPT                                     # noqa: E402
 import h24_short_real as HR                                   # noqa: E402
 import h24_short_repeat as REP                                # noqa: E402
+import trades as TR                                           # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 
@@ -110,7 +111,8 @@ def rows_of(trades, fund_of, since_ts, before_ts=None):
         if before_ts and float(t["opened_at"]) >= before_ts:
             continue
         a, e = HR.t_in_of(t), HR.t_out_of(t)
-        fb = fund_of(t["sym"], a, e)
+        # Нога, закрытая пределом убытка, теряет ровно маржу: funding уже внутри.
+        fb = 0.0 if t.get("exit_reason") == TR.LIQ_REASON else fund_of(t["sym"], a, e)
         out.append((t["sym"], t["sym"], float(t["opened_at"]), a, e, float(t["net_bp"]) + (fb or 0.0)))
     return out
 

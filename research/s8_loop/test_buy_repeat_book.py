@@ -116,7 +116,13 @@ def test_flipped_leg_swaps_path_ends_and_keeps_the_rest():
     check("ход против шорта — бывший ход в пользу лонга, и наоборот; имена целей едут с числами",
           (f["mae"], f["adverse_of"], f["mfe"], f["favourable_of"]) == (120.0, "mfe_24h", -90.0, "mae_24h"), str(f))
     check("перевёрнутая нога совпадает с ногой шорта того же имени у источника",
-          f == dict(leg("AAAUSDT", "short"), fwd=40.0), str(f))
+          f == dict(leg("AAAUSDT", "short"), fwd=40.0, cap_up=BRR.LOSS_CAP_UP), str(f))
+    import buy_repeat_cap as CAP
+    import trades as TR
+    check("предел книги — то же число, что в замере, по которому он принят; убыток — вся маржа",
+          BRR.LOSS_CAP_UP == CAP.LIQ_UP == 0.95 and TR.LIQ_LOSS_BP == 10000.0, f"{BRR.LOSS_CAP_UP} {CAP.LIQ_UP}")
+    check("нога несёт предел убытка числом: рост на 95 % от входа",
+          f.get("cap_up") == 0.95 and "cap_up" not in g, str(f.get("cap_up")))
     check("прогноз цены, цена и лесенка входа — дословно; исходная нога не тронута",
           f["fwd"] == 40.0 and f["px"] == 100.0 and f["cum"] == g["cum"] and g["mae"] == -90.0, "")
     bare = BRR.flip_leg({"sym": "X", "fwd": 1.0, "mae": -5.0, "mae_m": -3.0})
@@ -257,8 +263,183 @@ def test_cycle_imports_history_shorts_buy_legs_and_reviews_at_48h():
               and rc["missed"] == 0, str(rc))
         rc = J.rule_check(source(K + 1), own2[:-2], hts(K) + 3600.0, tr)
         check("потерянный час источника виден числом", rc["missed"] == 3, str(rc["missed"]))
+        rc = J.rule_check(source(K + 1), own2, hts(K) + 3600.0, tr)
+        check("сверка предела на чистой книге: у каждой ноги предел, ликвидаций и нарушений нет",
+              (rc["no_cap"], rc["liq"], rc["liq_bad"], rc["over_cap"]) == (0, 0, 0, 0), str(rc))
+        shut = [i for i, t in enumerate(tr) if t.get("state") == "закрыта" and t.get("net_bp") is not None]
+        liq_tr = [dict(t) for t in tr]
+        liq_tr[shut[0]].update(exit_reason="ликвидация", net_bp=-10000.0, exit_ts=liq_tr[shut[0]]["opened_at"] + 7200.0,
+                               closes_at=liq_tr[shut[0]]["opened_at"] + 7200.0)
+        liq_tr[shut[1]].update(exit_reason="ликвидация", net_bp=-9000.0)
+        liq_tr[shut[2]].update(net_bp=-15000.0)
+        nocap = [dict(p, short=[{k: v for k, v in g.items() if k != "cap_up"} for g in p["short"]]) for p in own2[:1]] + own2[1:]
+        rc = J.rule_check(source(K + 1), nocap, hts(K) + 3600.0, liq_tr)
+        check("нарушения предела видны числом: нога без предела, ликвидация не на −100 %, убыток больше маржи",
+              rc["no_cap"] == len(own2[0]["short"]) and rc["liq"] == 2 and rc["liq_bad"] == 1 and rc["over_cap"] == 1
+              and rc["wrong_hold"] == 0, str(rc))
+        fund = lambda *a: -50.0                                # noqa: E731
+        t0, t3 = liq_tr[shut[0]], liq_tr[shut[3]]
+        rows = J.J.rows_of([t0, t3], fund, None)
+        check("суд: ликвидация стоит ровно маржу, funding сверху не идёт; у прочих сделок он есть",
+              len(rows) == 2 and rows[0][5] == -10000.0 and rows[1][5] == float(t3["net_bp"]) - 50.0,
+              str([r[5] for r in rows]))
     finally:
         T.stamp_book = stamp_was
+        shutil.rmtree(d, ignore_errors=True)
+
+
+CAP_SYMS = ["PUMPUSDT", "CALMUSDT", "WICKUSDT", "LATEUSDT", "HOLEUSDT"]
+
+
+def cap_world():
+    """PUMP: фитиль до 1.96 в часе 21, с часа 30 цена 7.5. WICK: фитиль до 3.95 в часе 50
+    при цене 2.0. LATE: фитиль до 2.0 в часе 65. HOLE: цены выхода нет."""
+    close = np.full((len(CAP_SYMS), N_H), 1.0)
+    close[0, 21] = 1.5
+    close[0, 30:] = 7.5
+    close[2, :] = 2.0
+    close[4, 15 + 48] = np.nan
+    high = close.copy()
+    high[0, 10] = 5.0             # максимум часа РЕШЕНИЯ: позиции ещё нет
+    high[0, 11] = 5.0             # максимум часа ВХОДА включает время до входа: судится закрытие
+    high[0, 21] = 1.96
+    high[1, 30] = 1.94            # не дошла до порога
+    high[2, 50] = 3.95
+    high[3, 65] = 2.0
+    return close, high, {s: i for i, s in enumerate(CAP_SYMS)}, [hour(k) for k in range(N_H)]
+
+
+def cap_leg(sym, px=1.0, cap=True):
+    g = {"sym": sym, "fwd": 40.0, "px": px}
+    if cap:
+        g["cap_up"] = BRR.LOSS_CAP_UP
+    return g
+
+
+def cap_picks():
+    def pk(k, arm, legs, back=True, longs=()):
+        r = {"arm": arm, "hour": hour(k), "at_ts": hts(k) + 3900.0, "long": list(longs), "short": legs}
+        if back:
+            r["backfill"] = True
+        return r
+    return [pk(10, "gbm", [cap_leg("PUMPUSDT"), cap_leg("CALMUSDT")]),
+            # нога без предела: как раньше; лонг с числом предела — тоже (фитиль WICK в часе 50 его не касается)
+            pk(10, "nn", [cap_leg("PUMPUSDT", cap=False)], longs=[cap_leg("WICKUSDT", 2.0)]),
+            pk(15, "gbm", [cap_leg("HOLEUSDT")]),                           # исход не измерить
+            pk(40, "gbm", [cap_leg("PUMPUSDT", 7.5), cap_leg("WICKUSDT", 2.0)]),
+            pk(60, "gbm", [cap_leg("LATEUSDT"), cap_leg("CALMUSDT")], back=False)]
+
+
+def test_loss_cap_closes_a_leg_at_its_margin():
+    import train as T
+    import trades as TR
+    close, high, si, grid = cap_world()
+    d = tempfile.mkdtemp()
+    try:
+        write(d, cap_picks())
+        moved = hts(K) + 4000.0
+        with open(os.path.join(d, T.REPEAT_BACKFILL), "w", encoding="utf-8") as f:
+            json.dump({"at": moved}, f)
+        n1 = T.raw_review(d, 48, close, si, grid, K, None, lambda *a: None, now=moved + 60.0, high=high)
+        rv = T._read_jsonl(os.path.join(d, "review.jsonl"))
+        by = {(r["arm"], r["hour"], bool(r.get("early"))): r for r in rv}
+        full = by.get(("gbm", hour(10), False)) or {}
+        rows = {(q["sym"], q["side"]): q for q in full.get("rows") or []}
+        liq = rows.get(("PUMPUSDT", "short")) or {}
+        check("история: нога закрыта пределом в час фитиля, убыток ровно вся маржа, причина — ликвидация",
+              liq.get("net") == -TR.LIQ_LOSS_BP == -10000.0 and liq.get("exit_hour") == hour(21)
+              and liq.get("exit_ts") == hts(22) and liq.get("reason") == "ликвидация" == TR.LIQ_REASON
+              and liq.get("basis") == "ликвидация" and "cum" not in liq and liq.get("got") == 9500.0, str(liq))
+        check("максимумы часа решения и часа входа не судятся: позиции в них ещё не было",
+              liq.get("exit_hour") != hour(10) and liq.get("exit_hour") != hour(11), str(liq.get("exit_hour")))
+        check("разбор истории целиком — пересчёт без момента записи; спокойная нога разобрана сырым ходом",
+              full.get("backfill") is True and "at_ts" not in full and "early" not in full
+              and rows[("CALMUSDT", "short")]["net"] == -11.0 and "exit_hour" not in rows[("CALMUSDT", "short")], str(full))
+        nn = {(q["sym"], q["side"]): q for q in (by.get(("nn", hour(10), False)) or {}).get("rows") or []}
+        check("предел — правило шорта: лонг с тем же числом разобран по сроку",
+              nn.get(("WICKUSDT", "long"), {}).get("net") == -11.0 and "reason" not in nn.get(("WICKUSDT", "long"), {}), str(nn))
+        raw = nn.get(("PUMPUSDT", "short")) or {}
+        check("нога без предела в записи теряет как раньше: шесть с половиной марж",
+              raw.get("net") == round(-(7.5 - 1.0) * 1e4 - 11.0, 1) and "reason" not in raw, str(raw))
+        e40 = by.get(("gbm", hour(40), True)) or {}
+        check("срок не вышел, а предел сработал в истории: досрочный разбор одной ноги, пересчётом",
+              [q["sym"] for q in e40.get("rows") or []] == ["WICKUSDT"] and e40.get("backfill") is True
+              and "at_ts" not in e40 and e40["rows"][0]["exit_hour"] == hour(50) and e40["rows"][0]["net"] == -10000.0
+              and ("gbm", hour(40), False) not in by, str(e40))
+        e60 = by.get(("gbm", hour(60), True)) or {}
+        check("предел у живой ноги: досрочный разбор с моментом записи, не пересчёт",
+              [q["sym"] for q in e60.get("rows") or []] == ["LATEUSDT"] and e60.get("at_ts") == moved + 60.0
+              and "backfill" not in e60 and e60["rows"][0]["exit_hour"] == hour(65), str(e60))
+        check("нога, не дошедшая до порога (максимум 1.94), пределом не закрыта",
+              all(q.get("sym") != "CALMUSDT" or "reason" not in q for r in rv for q in r["rows"]), "")
+        check("записей пять: два разбора часа 10, два досрочных, дыра не разобрана", n1 == 4 and len(rv) == 4
+              and ("gbm", hour(15), False) not in by, f"{n1} {sorted(by)}")
+        n2 = T.raw_review(d, 48, close, si, grid, K, None, lambda *a: None, now=moved + 120.0, high=high)
+        check("повторный проход ничего не дописывает", n2 == 0 and len(T._read_jsonl(os.path.join(d, "review.jsonl"))) == 4, str(n2))
+        picks = T._read_jsonl(os.path.join(d, "picks.jsonl"))
+        tr = TR.build(picks, rv, now=hts(K + 1) + 300.0, hold_h=48)
+        t_of = {(t["arm"], t["hour"], t["sym"], t["side"]): t for t in tr}
+        p = t_of[("gbm", hour(10), "PUMPUSDT", "short")]
+        check("сделка: закрыта в час события ликвидацией, предел едет в сделку",
+              p["state"] == "закрыта" and p["net_bp"] == -10000.0 and p["exit_reason"] == "ликвидация"
+              and p["closes_at"] == hts(22) and p["exit_ts"] == hts(22) and p["cap_up"] == 0.95
+              and p.get("cost_basis") == "ликвидация", str({k: p.get(k) for k in ("state", "net_bp", "exit_reason", "closes_at", "cost_basis")}))
+        h = t_of[("gbm", hour(15), "HOLEUSDT", "short")]
+        check("досрочные разборы поздних часов не делают ждущую сделку «без исхода»",
+              h["state"] == "ждёт разбора", h["state"])
+        w, late = t_of[("gbm", hour(40), "WICKUSDT", "short")], t_of[("gbm", hour(60), "LATEUSDT", "short")]
+        check("досрочно закрытые ноги закрыты, их соседи по выбору открыты",
+              w["state"] == late["state"] == "закрыта" and late["review_at"] == moved + 60.0 and w.get("review_at") is None
+              and t_of[("gbm", hour(40), "PUMPUSDT", "short")]["state"] == "открыта"
+              and t_of[("gbm", hour(60), "CALMUSDT", "short")]["state"] == "открыта", f"{w['state']} {late['state']}")
+        hist, bal = TR.account(tr, "gbm", hold_h=48)
+        a = next(t for t in tr if t is p)
+        check("касса: ликвидация стоит ровно размера ноги, не больше",
+              a.get("size") and abs(a["pnl"] + a["size"]) < 0.01 and a.get("cost_basis") == "ликвидация", f"{a.get('size')} {a.get('pnl')}")
+        op = [t for t in tr if t["state"] == "открыта"]
+        TR.mark(op, {"CALMUSDT": 5.0, "PUMPUSDT": 7.5 * 5})
+        m = {(t["sym"], t["hour"]): t["unreal_net_bp"] for t in op}
+        check("отметка открытой ноги с пределом не уходит ниже всей маржи, сырой ход цены остаётся фактом",
+              m[("CALMUSDT", hour(60))] == -10000.0 and m[("PUMPUSDT", hour(40))] == -10000.0
+              and next(t for t in op if t["sym"] == "CALMUSDT")["unreal_bp"] == -40000.0, str(m))
+        free = [{"state": "открыта", "side": "short", "sym": "CALMUSDT", "entry_px": 1.0}]
+        TR.mark(free, {"CALMUSDT": 5.0})
+        check("отметка ноги без предела — как раньше", free[0]["unreal_net_bp"] == -40011.0, str(free[0]))
+        # --- час 90: срок выбора часа 40 вышел (88), пишется остаток его ног ---
+        n3 = T.raw_review(d, 48, close, si, grid, 90, None, lambda *a: None, now=hts(91) + 1200.0, high=high)
+        rv3 = T._read_jsonl(os.path.join(d, "review.jsonl"))
+        due = [r for r in rv3 if r["hour"] == hour(40) and not r.get("early")]
+        check("в срок разобран остаток выбора: закрытая пределом нога второй раз не пишется",
+              n3 == 1 and len(due) == 1 and [q["sym"] for q in due[0]["rows"]] == ["PUMPUSDT"]
+              and due[0]["rows"][0]["net"] == -11.0 and due[0].get("at_ts") == hts(91) + 1200.0, str(due))
+        tr3 = TR.build(picks, rv3, now=hts(91) + 1300.0, hold_h=48)
+        w3 = next(t for t in tr3 if (t["hour"], t["sym"]) == (hour(40), "WICKUSDT"))
+        check("после разбора в срок ликвидация остаётся ликвидацией", w3["net_bp"] == -10000.0 and w3["closes_at"] == hts(51), str(w3["net_bp"]))
+        h3 = next(t for t in tr3 if (t["hour"], t["sym"]) == (hour(15), "HOLEUSDT"))
+        check("нога без исхода: известно это стало при разборе в срок более позднего часа, а не при досрочном",
+              h3["state"] == "без исхода" and h3.get("no_outcome_at") == hts(91) + 1200.0,
+              f"{h3['state']} {h3.get('no_outcome_at')} {hts(41)} {moved + 60.0}")
+        # --- без часовых максимумов судится закрытие часа ---
+        d2 = tempfile.mkdtemp()
+        try:
+            write(d2, cap_picks()[:1])
+            T.raw_review(d2, 48, close, si, grid, K, None, lambda *a: None, now=moved, high=None)
+            r0 = T._read_jsonl(os.path.join(d2, "review.jsonl"))[0]["rows"]
+            q = next(x for x in r0 if (x["sym"], x["side"]) == ("PUMPUSDT", "short"))
+            check("нет максимумов — предел судится по закрытию часа: час 30, а не 21", q["exit_hour"] == hour(30), str(q))
+        finally:
+            shutil.rmtree(d2, ignore_errors=True)
+        d2 = tempfile.mkdtemp()
+        try:
+            # цена входа ноги 0.5 при закрытиях 1.0: уровень 0.975 пройден закрытием первого же часа
+            write(d2, [{"arm": "gbm", "hour": hour(10), "backfill": True, "long": [], "short": [cap_leg("PUMPUSDT", 0.5)]}])
+            T.raw_review(d2, 48, close, si, grid, K, None, lambda *a: None, now=moved, high=high)
+            q = T._read_jsonl(os.path.join(d2, "review.jsonl"))[0]["rows"][0]
+            check("уровень считается от цены входа ноги, а в часе входа судится его закрытие",
+                  q.get("exit_hour") == hour(11) and q.get("thru_px") == 0.975 and q.get("net") == -10000.0, str(q))
+        finally:
+            shutil.rmtree(d2, ignore_errors=True)
+    finally:
         shutil.rmtree(d, ignore_errors=True)
 
 
@@ -295,7 +476,7 @@ def test_books_step_block_runs_and_writes_the_manifest():
     j = src.index("    # Ситуационная книга: вход когда модель видит ситуацию", i)
     block = textwrap.dedent(src[i:j])
     check("кусок шага книг найден целиком: от каталога до отказа словами",
-          "buy_repeat_cycle(" in block and "сведена: " in block and block.count("try:") == 3, str(len(block)))
+          "buy_repeat_cycle(" in block and "сведена: " in block and block.count("try:") == 4, str(len(block)))
     close, si, grid = world()
     d = tempfile.mkdtemp()
     was = T.MODEL_DIR
@@ -305,7 +486,12 @@ def test_books_step_block_runs_and_writes_the_manifest():
         write(T.book_dir(T.BASKET_H), source(K))
         ns = dict(vars(T))
         ns.update(log_=logs.append, man_b={"hedge": "включён", "trained_at": 1.0, "canary_ic": 0.03},
-                  n_sections=3, syms=SYMS, grid=grid, j_last=K, mats={"mid_close": close}, si=si, book_root=None)
+                  n_sections=3, syms=SYMS, grid=grid, j_last=K, si=si, book_root=None)
+        # Цена входа ног в записи 100: часовой максимум BBB в часе 30 вдвое выше неё — шорты BBB
+        # часов 12…28 теряют маржу; нога часа 29 входит ВНУТРИ часа 30, её судит закрытие часа.
+        high = close.copy()
+        high[1, 30] = 200.0
+        ns["mats"] = {"mid_close": close, "mid_high": high}
         exec(compile(block, "books_step_block", "exec"), ns)          # noqa: S102
         bdir = T.MODEL_DIR + "_h48b"
         check("шаг книг отработал без отказа", not any("не сведена" in x for x in logs), str(logs[-2:]))
@@ -317,6 +503,15 @@ def test_books_step_block_runs_and_writes_the_manifest():
               and man["buy_repeat_hold_h"] == 48 and man["since_ts"] > 0 and man["outcome"] == "raw"
               and man["echo_of"] == "model_h24" and man["anti"] is True, str(man))
         own = T._read_jsonl(os.path.join(bdir, "picks.jsonl"))
+        check("предел убытка — в манифесте и в каждой ноге записи",
+              man.get("buy_repeat_cap_up") == 0.95 == BRR.LOSS_CAP_UP
+              and all(g.get("cap_up") == 0.95 for p in own for g in p["short"]), str(man.get("buy_repeat_cap_up")))
+        liq = [(r["hour"], q) for r in T._read_jsonl(os.path.join(bdir, "review.jsonl")) for q in r["rows"]
+               if q.get("reason") == "ликвидация"]
+        check("шаг книг отдаёт разбору часовые максимумы: шорты BBB часов 12…28 закрыты пределом в часе 30",
+              len(liq) == 17 and {q["sym"] for _, q in liq} == {"BBBUSDT"} and {q["exit_hour"] for _, q in liq} == {hour(30)}
+              and {h for h, _ in liq} == {hour(k) for k in range(12, 29)} and all(q["net"] == -10000.0 for _, q in liq),
+              f"{len(liq)} {sorted({h for h, _ in liq})[:3]}")
         check("книга записана: история, живой час, счета",
               len(own) == 2 * (K - 6 + 1) and os.path.exists(os.path.join(bdir, "account_nn.json")), str(len(own)))
         first = man["since_ts"]
@@ -331,6 +526,35 @@ def test_books_step_block_runs_and_writes_the_manifest():
         import side_split as SS
         check("срок из манифеста читается тем же правилом, что у страниц: 48 ч",
               SS.book_hold(man2) == 48, str(SS.book_hold(man2)))
+        # --- книга, писанная ДО предела (манифест без него), отставляется и начинается заново ---
+        old = {k: v for k, v in man2.items() if k != "buy_repeat_cap_up"}
+        old["since_ts"] = 12345.0
+        with open(os.path.join(bdir, "manifest.json"), "w", encoding="utf-8") as f:
+            json.dump(old, f)
+        with open(os.path.join(bdir, "picks.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"arm": "gbm", "hour": hour(1), "short": [{"sym": "OLDUSDT", "px": 1.0}]}) + "\n")
+        exec(compile(block, "books_step_block", "exec"), ns)          # noqa: S102
+        with open(os.path.join(bdir, "manifest.json"), encoding="utf-8") as f:
+            man3 = json.load(f)
+        arch = [x for x in os.listdir(os.path.dirname(bdir)) if x.startswith(os.path.basename(bdir) + ".rules-v")]
+        new = T._read_jsonl(os.path.join(bdir, "picks.jsonl"))
+        check("книга без предела в манифесте отставлена в архив, а не стёрта",
+              len(arch) == 1 and any("отставлены" in x for x in logs)
+              and any(g.get("sym") == "OLDUSDT" for p in T._read_jsonl(os.path.join(os.path.dirname(bdir), arch[0], "picks.jsonl"))
+                      for g in p.get("short") or []), str(arch))
+        check("новая книга начата заново: свой час заведения, история перенесена с пределом, старой ноги нет",
+              man3["since_ts"] > first and man3["since_ts"] != 12345.0 and man3["buy_repeat_cap_up"] == 0.95
+              and len(new) == len(own) and all(g.get("cap_up") == 0.95 for p in new for g in p["short"])
+              and not any(g.get("sym") == "OLDUSDT" for p in new for g in p["short"])
+              and os.path.exists(os.path.join(bdir, T.REPEAT_BACKFILL))
+              and os.path.exists(os.path.join(os.path.dirname(bdir), arch[0], T.REPEAT_BACKFILL)),
+              f"{len(new)} {man3.get('since_ts')}")
+        n_logs = len(logs)
+        exec(compile(block, "books_step_block", "exec"), ns)          # noqa: S102
+        check("следующий проход новую книгу не трогает",
+              len([x for x in os.listdir(os.path.dirname(bdir)) if ".rules-v" in x]) == 1
+              and not any("отстав" in x for x in logs[n_logs:])
+              and len(T._read_jsonl(os.path.join(bdir, "picks.jsonl"))) == len(new), str(logs[n_logs:]))
     finally:
         T.MODEL_DIR = was
         shutil.rmtree(d, ignore_errors=True)
