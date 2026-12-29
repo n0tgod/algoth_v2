@@ -8832,7 +8832,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L519 `GLOSSARY_BY_KEY = dict(GLOSSARY)`
 - L525 `BILINGUAL = ('title', 'plain', 'reads')` — Поля, которые обязаны быть на обоих языках. Список объявлен здесь и проверяется тестом: приписать семейство и…
 
-## research/s8_loop/h24_long_lab.py · 691 строк
+## research/s8_loop/h24_long_lab.py · 701 строк
 
 Лонги книг моделей: перебор вариантов (владелец 29.12) — только чтение.
 
@@ -8857,36 +8857,38 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L72 `MEM_LIMIT_MB = 2500`
 - L73 `FIELDS = LAB.FIELDS + ('liq_long',)`
 - L77 `SOURCES = [('L24', 'model_h24', 'long', False, 'л…` — (ключ, каталог книги, сторона записи, обратная?, подпись)
-- L87 `FILTERS = [('fr_le0', 'funding', 'funding за час …` — фильтры: (ключ, группа, подпись, признак, условие) — зеркало сетки шортов
-- L140 `COMBO_PLACES = [('top20', 'топ-20', lambda v: v <= 20)…`
-- L144 `KEEP = ('sym', 'side', 'arm', 'state', 'opened…`
-- L148 `log(msg)`
-- L155 `features(trades, side_all, M, X, series_of, crowd_of=None)` — Признаки входа, известные в час сигнала. Общая часть — та же функция, что у сетки шортов; сверху повтор по ВС…
-- L182 `long_exit(t, M, horizon=24, take=None, stop_close=None)` — → (нетто б.п. лонга без funding, момент выхода) по часовому пути; None — не измерено.
-- L221 `as_long(t)` — Шорт книги как лонг: вход по живой цене решения плюс проскальзывание против.
-- L230 `long_fund(fund_of, t, e)` — Funding лонга, б.п.: знак обратен шорту; None — ряд не покрывает.
-- L238 `table_recorded(trades, fund_of)`
-- L244 `table_path(trades, M, fund_of, **kw)`
-- L253 `per_mask(tab, period)`
-- L261 `stats(tab, period)` — Статистика сетки шортов плюс имена и Σ без трёх лучших имён.
-- L276 `class Pool` — Наборы «имя × сутки входа» источника в периоде — нуль отбора сделок.
-  - L282 `Pool.__init__(self, tab, period)`
-  - L295 `Pool.share(self, n, obs, rng)` — Доля случайных наборов того же размера с доходом на сделку не хуже; None — не судится.
-- L308 `cross_excess(tab, M, X)` — Ход имени за срок сделки против всех крипто-монет записи за те же часы.
-- L336 `excess_stats(tab, own, mean, med, period)`
-- L356 `variant(src, kind, key, label, group, tab, pools=None, rng=None…`
-- L368 `is_selected(v)`
-- L377 `check_of(v, k)`
-- L388 `load_side(book_dir, side)` — → (закрытые сделки стороны, все ноги стороны) либо (None, причина).
-- L403 `run(sources, M, X, fund_of, series_of, crowd_of=None, say=log)` — sources: {ключ: (закрытые, все ноги стороны, обратная?, подпись)}.
-- L505 `_p(x, nd=2)`
-- L509 `_u(x)`
-- L513 `_z(x)`
-- L517 `HEAD = ['| вариант | поиск: сделок | на сделку…`
-- L521 `_row(v, with_src=False)`
-- L529 `SAID = {'n': f'сделок ≥ {CHECK_MIN_N}', 'sum_p…`
-- L533 `report(res, meta)`
-- L616 `main()`
+- L89 `LEVEL_BOOKS = ('LSIT', 'LSLO')` — Ситуационные книги входят и выходят по уровням ВНУТРИ часа: ход имени между закрытиями часов сделку не описыв…
+- L90 `NOT_COMPARABLE = 'не сопоставимо'`
+- L93 `FILTERS = [('fr_le0', 'funding', 'funding за час …` — фильтры: (ключ, группа, подпись, признак, условие) — зеркало сетки шортов
+- L146 `COMBO_PLACES = [('top20', 'топ-20', lambda v: v <= 20)…`
+- L150 `KEEP = ('sym', 'side', 'arm', 'state', 'opened…`
+- L154 `log(msg)`
+- L161 `features(trades, side_all, M, X, series_of, crowd_of=None)` — Признаки входа, известные в час сигнала. Общая часть — та же функция, что у сетки шортов; сверху повтор по ВС…
+- L188 `long_exit(t, M, horizon=24, take=None, stop_close=None)` — → (нетто б.п. лонга без funding, момент выхода) по часовому пути; None — не измерено.
+- L227 `as_long(t)` — Шорт книги как лонг: вход по живой цене решения плюс проскальзывание против.
+- L236 `long_fund(fund_of, t, e)` — Funding лонга, б.п.: знак обратен шорту; None — ряд не покрывает.
+- L244 `table_recorded(trades, fund_of)`
+- L250 `table_path(trades, M, fund_of, **kw)`
+- L259 `per_mask(tab, period)`
+- L267 `stats(tab, period)` — Статистика сетки шортов плюс имена и Σ без трёх лучших имён.
+- L282 `class Pool` — Наборы «имя × сутки входа» источника в периоде — нуль отбора сделок.
+  - L288 `Pool.__init__(self, tab, period)`
+  - L301 `Pool.share(self, n, obs, rng)` — Доля случайных наборов того же размера с доходом на сделку не хуже; None — не судится.
+- L314 `cross_excess(tab, M, X)` — Ход имени за срок сделки против всех крипто-монет записи за те же часы.
+- L342 `excess_stats(tab, own, mean, med, period)`
+- L362 `variant(src, kind, key, label, group, tab, pools=None, rng=None…`
+- L374 `is_selected(v)`
+- L383 `check_of(v, k)`
+- L394 `load_side(book_dir, side)` — → (закрытые сделки стороны, все ноги стороны) либо (None, причина).
+- L409 `run(sources, M, X, fund_of, series_of, crowd_of=None, say=log)` — sources: {ключ: (закрытые, все ноги стороны, обратная?, подпись)}.
+- L511 `_p(x, nd=2)`
+- L515 `_u(x)`
+- L519 `_z(x)`
+- L523 `HEAD = ['| вариант | поиск: сделок | на сделку…`
+- L527 `_row(v, with_src=False)`
+- L535 `SAID = {'n': f'сделок ≥ {CHECK_MIN_N}', 'sum_p…`
+- L539 `report(res, meta)`
+- L626 `main()`
 
 ## research/s8_loop/h24_short_lab.py · 712 строк
 

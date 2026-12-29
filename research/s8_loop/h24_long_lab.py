@@ -83,6 +83,12 @@ SOURCES = [
     ("REV", "model_h24", "short", True, "ЛОНГ по шортам `h24` (обратная сторона)"),
 ]
 
+# Ситуационные книги входят и выходят по уровням ВНУТРИ часа: ход имени между
+# закрытиями часов сделку не описывает (первый прогон: брутто −0.12 % при «ходе
+# имени» −0.91 %), и «сверх всех монет» у них не печатается.
+LEVEL_BOOKS = ("LSIT", "LSLO")
+NOT_COMPARABLE = "не сопоставимо"
+
 # фильтры: (ключ, группа, подпись, признак, условие) — зеркало сетки шортов
 FILTERS = [
     ("fr_le0", "funding", "funding за час ≤ 0 (лонгу платят)", "fr_h", lambda v: v <= 0),
@@ -556,17 +562,21 @@ def report(res, meta):
     for key, s in res["sources"].items():
         b = by[(key, "base")]
         a, e = b["all"], s["excess"]["all"]
+        tail = (f"{NOT_COMPARABLE} | {NOT_COMPARABLE} | {NOT_COMPARABLE} | — |" if key in LEVEL_BOOKS else
+                f"{_p(e.get('own_pct'))} | {_p(e.get('cross_mean_pct'))} | {_p(e.get('excess_mean_pct'))} | {_z(e.get('t_day'))} |")
         L.append(f"| {key} · {s['label']} | {a.get('n', 0)} | {_p(s['gross_pct'])} | {_p(a.get('fund_pct'))} | "
                  f"**{_p(a.get('per_trade_pct'))}** | {_p(b['search'].get('per_trade_pct'))} | {_p(b['check'].get('per_trade_pct'))} | "
-                 f"{_z(a.get('t_day'))} | {_z(a.get('names'))} | {_p(e.get('own_pct'))} | {_p(e.get('cross_mean_pct'))} | "
-                 f"{_p(e.get('excess_mean_pct'))} | {_z(e.get('t_day'))} |")
+                 f"{_z(a.get('t_day'))} | {_z(a.get('names'))} | " + tail)
     for key, why in res["skipped"].items():
         L.append(f"| {key} | — | — | — | — | — | — | — | — | — | — | — | — |")
         L.append(f"|   причина: {why} | | | | | | | | | | | | |")
     L += ["", "«Сверх всех монет» — ход купленной монеты за срок сделки минус средний ход всех крипто-монет записи за "
-          "те же часы: есть ли у источника ОТБОР, если убрать движение рынка. Без издержек.", "",
+          "те же часы: есть ли у источника ОТБОР, если убрать движение рынка. Без издержек. У ситуационных книг "
+          f"«{NOT_COMPARABLE}»: вход и выход у них по уровням внутри часа, ход между закрытиями часов сделку не описывает.", "",
           "Сверх всех монет по половинам (среднее сечения / медиана сечения):", ""]
     for key, s in res["sources"].items():
+        if key in LEVEL_BOOKS:
+            continue
         e1, e2 = s["excess"]["search"], s["excess"]["check"]
         L.append(f"- {key}: поиск {_p(e1.get('excess_mean_pct'))} / {_p(e1.get('excess_median_pct'))} (t {_z(e1.get('t_day'))}), "
                  f"проверка {_p(e2.get('excess_mean_pct'))} / {_p(e2.get('excess_median_pct'))} (t {_z(e2.get('t_day'))})")

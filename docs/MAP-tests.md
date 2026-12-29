@@ -4448,6 +4448,21 @@
 - L72 `_write_weights(d, models, seq, skip=None)`
 - L82 `test_frozen_refuses_partial_grid_and_writes_full()`
 
+## research/s8_loop/test_h24_long_lab.py · 196 строк
+
+Проверки перебора лонг-вариантов: путь выхода лонга, знак funding, нуль связками, суд, калибровочная пара.
+
+- L8 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L15 `N_H = 24 * 150`
+- L16 `FAILS = []`
+- L19 `check(name, ok, detail='')`
+- L25 `fake_mats(rng, n=60, planted=False)`
+- L51 `make_longs(M, rng, n=60)`
+- L66 `series_factory(rate=0.0)`
+- L72 `lab(planted, seed=7)`
+- L87 `flat_mats(path)` — Одно имя с заданным путём закрытий; максимум часа на 0.5 % выше закрытия.
+- L100 `main()`
+
 ## research/s8_loop/test_h24_short_lab.py · 147 строк
 
 Проверки перебора вариантов шортов h24: путь выхода, предел на имя, калибровочная пара.
