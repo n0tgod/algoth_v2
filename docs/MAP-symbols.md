@@ -8832,7 +8832,63 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L519 `GLOSSARY_BY_KEY = dict(GLOSSARY)`
 - L525 `BILINGUAL = ('title', 'plain', 'reads')` — Поля, которые обязаны быть на обоих языках. Список объявлен здесь и проверяется тестом: приписать семейство и…
 
-## research/s8_loop/h24_short_lab.py · 711 строк
+## research/s8_loop/h24_long_lab.py · 691 строк
+
+Лонги книг моделей: перебор вариантов (владелец 29.12) — только чтение.
+
+- L45 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L46 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L53 `OUT = os.path.join(HERE, 'out')`
+- L57 `SPLIT = LAB.SPLIT` — --- объявлено до прогона ---------------------------------------------------
+- L58 `SEEDS = 1000`
+- L59 `MIN_N_SEARCH = 300`
+- L60 `CHECK_MIN_N = 150`
+- L61 `T_MIN = 2.0`
+- L62 `NULL_MAX = 0.05`
+- L63 `RANK_CORR_MIN = 0.3`
+- L64 `BOTH_MIN_N = 150`
+- L65 `HORIZONS = (4, 8, 12, 24, 48)`
+- L66 `TAKES = (0.05, 0.1, 0.2)`
+- L67 `STOPS_CLOSE = (0.1, 0.2, 0.3)`
+- L68 `CAPS = (1, 2, 3, 6, 12)`
+- L69 `HEDGE_BETAS = (0.4, 1.0)`
+- L70 `COMBO_REPEATS = (3, 6, 12)`
+- L71 `CROSS_MIN_NAMES = 50`
+- L72 `MEM_LIMIT_MB = 2500`
+- L73 `FIELDS = LAB.FIELDS + ('liq_long',)`
+- L77 `SOURCES = [('L24', 'model_h24', 'long', False, 'л…` — (ключ, каталог книги, сторона записи, обратная?, подпись)
+- L87 `FILTERS = [('fr_le0', 'funding', 'funding за час …` — фильтры: (ключ, группа, подпись, признак, условие) — зеркало сетки шортов
+- L140 `COMBO_PLACES = [('top20', 'топ-20', lambda v: v <= 20)…`
+- L144 `KEEP = ('sym', 'side', 'arm', 'state', 'opened…`
+- L148 `log(msg)`
+- L155 `features(trades, side_all, M, X, series_of, crowd_of=None)` — Признаки входа, известные в час сигнала. Общая часть — та же функция, что у сетки шортов; сверху повтор по ВС…
+- L182 `long_exit(t, M, horizon=24, take=None, stop_close=None)` — → (нетто б.п. лонга без funding, момент выхода) по часовому пути; None — не измерено.
+- L221 `as_long(t)` — Шорт книги как лонг: вход по живой цене решения плюс проскальзывание против.
+- L230 `long_fund(fund_of, t, e)` — Funding лонга, б.п.: знак обратен шорту; None — ряд не покрывает.
+- L238 `table_recorded(trades, fund_of)`
+- L244 `table_path(trades, M, fund_of, **kw)`
+- L253 `per_mask(tab, period)`
+- L261 `stats(tab, period)` — Статистика сетки шортов плюс имена и Σ без трёх лучших имён.
+- L276 `class Pool` — Наборы «имя × сутки входа» источника в периоде — нуль отбора сделок.
+  - L282 `Pool.__init__(self, tab, period)`
+  - L295 `Pool.share(self, n, obs, rng)` — Доля случайных наборов того же размера с доходом на сделку не хуже; None — не судится.
+- L308 `cross_excess(tab, M, X)` — Ход имени за срок сделки против всех крипто-монет записи за те же часы.
+- L336 `excess_stats(tab, own, mean, med, period)`
+- L356 `variant(src, kind, key, label, group, tab, pools=None, rng=None…`
+- L368 `is_selected(v)`
+- L377 `check_of(v, k)`
+- L388 `load_side(book_dir, side)` — → (закрытые сделки стороны, все ноги стороны) либо (None, причина).
+- L403 `run(sources, M, X, fund_of, series_of, crowd_of=None, say=log)` — sources: {ключ: (закрытые, все ноги стороны, обратная?, подпись)}.
+- L505 `_p(x, nd=2)`
+- L509 `_u(x)`
+- L513 `_z(x)`
+- L517 `HEAD = ['| вариант | поиск: сделок | на сделку…`
+- L521 `_row(v, with_src=False)`
+- L529 `SAID = {'n': f'сделок ≥ {CHECK_MIN_N}', 'sum_p…`
+- L533 `report(res, meta)`
+- L616 `main()`
+
+## research/s8_loop/h24_short_lab.py · 712 строк
 
 Перебор вариантов использования шортов `h24` (владелец 28.12) — только чтение.
 
@@ -8862,29 +8918,29 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L103 `PORTRAIT = [('fr_h', 'funding за час', [(-9, -0.00…`
 - L116 `log(msg)`
 - L123 `class Mats` — Часовые сводки по именам: матрица имён × часов на каждое поле.
-  - L126 `Mats.__init__(self, root, names, now=None, say=log)`
-  - L169 `Mats.v(self, fld, sym, k)`
-  - L176 `Mats.window(self, fld, sym, k0, k1)` — Значения поля за часы [k0, k1]; пустой массив — имени нет.
-  - L183 `Mats.market(self, k0, k1)` — Средний ход прокси-имён от закрытия часа k0 к закрытию k1; < 5 имён — None.
-- L193 `fund_interval_h(series, a)` — Шаг начислений на момент входа, ч; None — ряда нет или шаг странный.
-- L205 `features(trades, M, series_of, crowd_of=None)` — Признаки, известные в момент решения: час сигнала s — последний закрытый.
-- L258 `path_exit(t, M, horizon=24, take=None, stop_close=None, short=T…` — → (нетто б.п. без funding, момент выхода) по часовому пути; None — не измерено.
-- L294 `class Table` — Строки варианта: сделка j → (нетто б.п., funding б.п., вход, выход); mask — кто в варианте.
-  - L297 `Table.__init__(self, trades, net, fund, t_exit, mask=None)`
-  - L308 `Table.with_mask(self, mask)`
-- L315 `cap_mask(tab, k)` — Не больше k открытых позиций на имя: решение знает только уже открытое.
-- L330 `period_of(T)`
-- L334 `stats(tab, period)`
-- L362 `null_share(base, mask, period, rng)` — Доля случайных выборок того же размера из того же периода с доходом на сделку не хуже.
-- L376 `spearman(x, y)`
-- L386 `filter_mask(feats, name, cond)`
-- L398 `run(shorts, longs, M, fund_of, feats, say=log)`
-- L569 `_p(x, nd=2)`
-- L573 `_u(x)`
-- L577 `_row(label, s)`
-- L584 `HEAD = ['| вариант | сделок | на сделку | Σ $ …`
-- L588 `report(res, meta)`
-- L647 `main()`
+  - L126 `Mats.__init__(self, root, names, now=None, say=log, fields=None)`
+  - L170 `Mats.v(self, fld, sym, k)`
+  - L177 `Mats.window(self, fld, sym, k0, k1)` — Значения поля за часы [k0, k1]; пустой массив — имени нет.
+  - L184 `Mats.market(self, k0, k1)` — Средний ход прокси-имён от закрытия часа k0 к закрытию k1; < 5 имён — None.
+- L194 `fund_interval_h(series, a)` — Шаг начислений на момент входа, ч; None — ряда нет или шаг странный.
+- L206 `features(trades, M, series_of, crowd_of=None)` — Признаки, известные в момент решения: час сигнала s — последний закрытый.
+- L259 `path_exit(t, M, horizon=24, take=None, stop_close=None, short=T…` — → (нетто б.п. без funding, момент выхода) по часовому пути; None — не измерено.
+- L295 `class Table` — Строки варианта: сделка j → (нетто б.п., funding б.п., вход, выход); mask — кто в варианте.
+  - L298 `Table.__init__(self, trades, net, fund, t_exit, mask=None)`
+  - L309 `Table.with_mask(self, mask)`
+- L316 `cap_mask(tab, k)` — Не больше k открытых позиций на имя: решение знает только уже открытое.
+- L331 `period_of(T)`
+- L335 `stats(tab, period)`
+- L363 `null_share(base, mask, period, rng)` — Доля случайных выборок того же размера из того же периода с доходом на сделку не хуже.
+- L377 `spearman(x, y)`
+- L387 `filter_mask(feats, name, cond)`
+- L399 `run(shorts, longs, M, fund_of, feats, say=log)`
+- L570 `_p(x, nd=2)`
+- L574 `_u(x)`
+- L578 `_row(label, s)`
+- L585 `HEAD = ['| вариант | сделок | на сделку | Σ $ …`
+- L589 `report(res, meta)`
+- L648 `main()`
 
 ## research/s8_loop/h24_short_real.py · 482 строк
 

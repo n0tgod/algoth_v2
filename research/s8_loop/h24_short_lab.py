@@ -123,7 +123,8 @@ hour_ix, day_of = HR.hour_ix, HR.day_of
 class Mats:
     """Часовые сводки по именам: матрица имён × часов на каждое поле."""
 
-    def __init__(self, root, names, now=None, say=log):
+    def __init__(self, root, names, now=None, say=log, fields=None):
+        FIELDS = tuple(fields) if fields else globals()["FIELDS"]   # свой набор полей — замеру другой стороны
         self.n_h = int(((now or time.time()) - BASE) // HOUR) + 2
         allnames = sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)) and d in names)
         self.row = {}
