@@ -1285,7 +1285,9 @@
    },
    "decided_at": 1796457603.4958866,
    "born_at": 1796461200.0,
-   "status": "live"
+   "status": "retired",
+   "retired_at": 1798502431.211313,
+   "retired_why": "архив решением владельца 2026-12-29"
   },
   {
    "id": "m14",
@@ -1353,7 +1355,7 @@
    },
    "decided_at": 1797148803.3559496,
    "born_at": 1797152400.0,
-   "status": "live",
+   "status": "retired",
    "exit_rules": [
     {
      "when": [
@@ -1420,7 +1422,9 @@
    ],
    "exit_since": 1797152400.0,
    "close_rules": [],
-   "close_since": 1797152400.0
+   "close_since": 1797152400.0,
+   "retired_at": 1798502431.211313,
+   "retired_why": "архив решением владельца 2026-12-29"
   },
   {
    "id": "m16",
@@ -1564,7 +1568,7 @@
    },
    "decided_at": 1797840002.9966078,
    "born_at": 1797843600.0,
-   "status": "live",
+   "status": "retired",
    "exit_rules": [
     {
      "when": [
@@ -1636,7 +1640,9 @@
    ],
    "exit_since": 1797843600.0,
    "close_rules": [],
-   "close_since": 1797843600.0
+   "close_since": 1797843600.0,
+   "retired_at": 1798502431.211313,
+   "retired_why": "архив решением владельца 2026-12-29"
   },
   {
    "id": "m18",
@@ -1674,7 +1680,9 @@
    },
    "decided_at": 1797840002.9966078,
    "born_at": 1797843600.0,
-   "status": "live"
+   "status": "retired",
+   "retired_at": 1798502431.211313,
+   "retired_why": "архив решением владельца 2026-12-29"
   },
   {
    "id": "m19",
@@ -1714,7 +1722,7 @@
    },
    "decided_at": 1798444803.2764928,
    "born_at": 1798448400.0,
-   "status": "live",
+   "status": "retired",
    "exit_rules": [
     {
      "when": [
@@ -1791,7 +1799,9 @@
    ],
    "exit_since": 1798448400.0,
    "close_rules": [],
-   "close_since": 1798448400.0
+   "close_since": 1798448400.0,
+   "retired_at": 1798502431.211313,
+   "retired_why": "архив решением владельца 2026-12-29"
   },
   {
    "id": "m20",
@@ -1824,8 +1834,10 @@
    },
    "decided_at": 1798444803.2764928,
    "born_at": 1798448400.0,
-   "status": "live"
+   "status": "retired",
+   "retired_at": 1798502431.211313,
+   "retired_why": "архив решением владельца 2026-12-29"
   }
  ],
- "updated": "2026-12-28T08:00:16Z"
+ "updated": "2026-12-29T00:00:31Z"
 }
