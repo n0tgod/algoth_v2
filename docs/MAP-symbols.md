@@ -10927,6 +10927,17 @@ HTTPS-API приложения Algoth (спека 15 §7, §7a, этап Y0).
 - L229 `test_event(root, acc_id, text=None)` — Пробная строка в пробный журнал аккаунта: вид `test`, `mode: test`.
 - L252 `view(row)` — Запись `trades` для приложения.
 
+## tools/archive_check.py · 156 строк
+
+Сверка архива 28.12 на сервере, только чтение.
+
+- L19 `ROOT = os.path.dirname(os.path.dirname(os.path…`
+- L20 `S8 = os.path.join(ROOT, 'research', 's8_loop…`
+- L24 `OUT = os.path.join(S8, 'out')`
+- L28 `ts(t)`
+- L32 `tail_lines(p, n=4000)`
+- L94 `AG = os.path.join(ROOT, 'research', 'ai_gate…`
+
 ## tools/bars_cache_probe.py · 79 строк
 
 Почему кэш баров не попадает в коротком реплее (15.10, профиль: 3964 read_hour на 68 чтений). Берёт первые ре…
