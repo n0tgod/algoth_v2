@@ -54,6 +54,7 @@ import numpy as np                                        # noqa: E402
 import books as BK                                         # noqa: E402
 import repeat_rule as RPT                                  # noqa: E402
 import turn_rule as TRN                                    # noqa: E402
+import buy_repeat_rule as BRR                              # noqa: E402
 import bookfeat as FB                                      # noqa: E402
 import gbm                                                 # noqa: E402
 import nn                                                  # noqa: E402
@@ -2512,6 +2513,162 @@ def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
     return n_add
 
 
+def _buy_repeat_pick(pk, idx):
+    """Выбор источника как выбор книги по повтору покупки; ни одна нога не прошла — None.
+
+    Берутся ноги источника НА ПОКУПКУ, чьё имя уже ≥ `BRR.MIN` раз стояло
+    в лонгах листа за окно строго до часа решения, и кладутся ШОРТОМ
+    (`BRR.flip_leg`). Одна функция на живой час и на перенос истории.
+    """
+    h0 = RPT.hour_ts(pk.get("hour"))
+    if h0 is None:
+        return None
+    legs = pk.get(BRR.SOURCE_SIDE) or []
+    kept, cnt = [], {}
+    for g in legs:
+        n = BRR.count_at(idx, g.get("sym"), h0) if g.get("sym") else 0
+        if BRR.passes(n):
+            kept.append(BRR.flip_leg(g))
+            cnt[g["sym"]] = n
+    if not kept:
+        return None
+    cp = dict(pk)
+    cp["long"], cp["short"] = [], []
+    cp[BRR.SIDE] = kept
+    cp.pop("backfill", None)
+    # Книга стоит ПРОТИВ прогноза источника — признак в самой записи:
+    # без него шорт с положительным прогнозом читался бы дефектом.
+    cp["anti"] = True
+    # Счёт и число отфильтрованных — в запись: правило проверяется
+    # числом по артефакту, а не доверием.
+    cp["buy_repeat_kept"] = [len(kept), len(legs)]
+    cp["buy_repeat_n"] = cnt
+    return cp
+
+
+def raw_review(mdir, hold_h, close, si, grid, j_last, book_root, log_,
+               now=None):
+    """Разбор книги со СВОИМ сроком: исход — сырой ход цены за `hold_h`.
+
+    Нужен книге, чей срок не совпадает ни с одной целью обучения (цели
+    считаются на `FB.HORIZONS`, а срок этой книги — 48 ч) и чья нога
+    стоит против стороны источника: разбор источника описывает другую
+    сделку. Исход — отношение закрытий часа выхода и часа входа по той
+    же матрице сводки, из которой считаются цели; хеджа нет — книга
+    держит голый шорт, и запись несёт `got_of: raw`.
+
+    Два случая по времени. Выбор, чей срок вышел ДО переноса истории
+    (метка `backfill` у выбора и отметка переноса позже срока), —
+    пересчёт: лесенки выхода нет (запись стакана старше трёх недель
+    лежит в бакете), момент разбора не пишется — касса закрывает такую
+    позицию по плановому сроку; издержки — плоский круг. Всё остальное
+    — запись вперёд: лесенка выхода снимается в момент срока, разбор
+    несёт момент записи, издержки считает касса по лесенкам.
+    """
+    now = time.time() if now is None else float(now)
+    if j_last is None:
+        return 0
+    picks = _read_jsonl(os.path.join(mdir, "picks.jsonl"))
+    seen = {((r.get("arm") or "gbm"), r.get("hour"))
+            for r in _read_jsonl(os.path.join(mdir, "review.jsonl"))}
+    try:
+        with open(os.path.join(mdir, REPEAT_BACKFILL), encoding="utf-8") as f:
+            moved_at = float((json.load(f) or {}).get("at") or 0.0)
+    except (OSError, ValueError, TypeError):
+        moved_at = 0.0
+    j_of = {h: j for j, h in enumerate(grid)}
+    pend = sorted((p for p in picks
+                   if ((p.get("arm") or "gbm"), p.get("hour")) not in seen
+                   and p.get("hour") in j_of),
+                  key=lambda p: p.get("hour") or "")
+    add = []
+    for lp in pend:
+        j = j_of[lp["hour"]]
+        je = j + hold_h
+        if je > j_last:
+            continue
+        rows = []
+        for side in ("long", "short"):
+            for g in lp.get(side) or []:
+                i = si.get(g.get("sym"))
+                if i is None:
+                    continue
+                p0, p1 = float(close[i, j]), float(close[i, je])
+                if not (np.isfinite(p0) and np.isfinite(p1)) or p0 <= 0:
+                    continue
+                got = (p1 / p0 - 1.0) * 1e4
+                rr = {"sym": g["sym"], "side": side,
+                      "expected": (round(g["fwd"], 1)
+                                   if g.get("fwd") is not None else None),
+                      "got": round(got, 1),
+                      "net": round((1 if side == "long" else -1) * got
+                                   - ROUND_COST_BP, 1)}
+                if g.get("odd") is not None:
+                    rr["odd"] = g["odd"]
+                rows.append(rr)
+        if not rows:
+            continue
+        out_ts = TR.hour_end(lp["hour"])
+        out_ts = (out_ts + hold_h * 3600) if out_ts else None
+        rv = {"arm": lp.get("arm") or "gbm", "hour": lp["hour"],
+              "cost_bp": ROUND_COST_BP, "got_of": "raw", "rows": rows}
+        if lp.get("backfill") and out_ts and out_ts < moved_at:
+            rv["backfill"] = True
+        else:
+            bk_out = stamp_book([r["sym"] for r in rows], out_ts,
+                                book_root, log_, "выхода")
+            for r in rows:
+                if r["sym"] in bk_out:
+                    r["cum"] = bk_out[r["sym"]]
+            rv["at_ts"] = round(now, 3)
+        add.append(rv)
+        seen.add((rv["arm"], rv["hour"]))
+    if add:
+        with open(os.path.join(mdir, "review.jsonl"), "a",
+                  encoding="utf-8") as f:
+            for rv in add:
+                f.write(json.dumps(rv, ensure_ascii=False) + "\n")
+    return len(add)
+
+
+def buy_repeat_cycle(mdir, src_dir, cur_hour, log_, *, close, si, grid,
+                     j_last, book_root):
+    """Один проход книги по повтору покупки: шорт против затянувшегося сигнала.
+
+    Решение владельца 2026-12-29. Правило одно и живёт в
+    `buy_repeat_rule.py`: нога источника (`h24`) на покупку берётся
+    ШОРТОМ, только если имя уже ≥ `BRR.MIN` раз стояло в лонгах листа
+    (обе руки) за `BRR.WINDOW_H` часов СТРОГО до часа решения. Срок —
+    `BRR.HOLD_H` часов, вдвое длиннее источника, поэтому разбор у
+    книги свой (`raw_review`), а не копия разбора источника.
+
+    История переносится один раз тем же правилом (`echo_backfill`) и
+    помечается пересчётом; запись ВПЕРЁД идёт с часа заведения
+    (`since_ts` манифеста). Час без единой прошедшей ноги выбора НЕ
+    пишет.
+    """
+    os.makedirs(mdir, exist_ok=True)
+    arms = {a for a, _ in ARMS}
+    src_picks = _read_jsonl(os.path.join(src_dir, "picks.jsonl"))
+    idx = BRR.index(src_picks)
+    echo_backfill(mdir, src_picks, cur_hour, log_,
+                  lambda pk: _buy_repeat_pick(pk, idx),
+                  "книга по повтору покупки")
+    if cur_hour:
+        for pk in src_picks:
+            if pk.get("hour") != cur_hour:
+                continue
+            if (pk.get("arm") or "gbm") not in arms:
+                continue
+            cp = _buy_repeat_pick(pk, idx)
+            if cp is not None:
+                write_pick(mdir, cp)
+    n_add = raw_review(mdir, BRR.HOLD_H, close, si, grid, j_last,
+                       book_root, log_)
+    rebuild_accounts(mdir, BRR.HOLD_H)
+    return n_add
+
+
 def _turn_pick(pk, rank_of):
     """Выбор книги по повтору под фильтром оборота; ни одна нога не прошла — None.
 
@@ -3675,6 +3832,61 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                         BASKET_H, log_, turn_rank_of(mats, syms, grid))
     except Exception as e:                            # noqa: BLE001
         log_(f"книга по обороту {os.path.basename(tdir)} не "
+             f"сведена: {type(e).__name__}: {e}")
+
+    # Книга по повтору покупки (решение владельца 2026-12-29): шорт
+    # монеты в час сигнала книги 24 ч НА ПОКУПКУ, когда имя уже ≥ 12
+    # раз стояло в лонгах листа за сутки; срок 48 ч
+    # (`buy_repeat_rule.py`). Читает выборы книги 24 ч этого часа —
+    # идёт после неё. В лигу, суммы корня и тормоз не входит. Суд —
+    # `h48b_judge.py` по критериям, объявленным в журнале до старта.
+    bdir = MODEL_DIR + BK.suffix("h48b")
+    try:
+        b_rules = {"buy_repeat_min": BRR.MIN,
+                   "buy_repeat_window_h": BRR.WINDOW_H,
+                   "buy_repeat_source_side": BRR.SOURCE_SIDE,
+                   "buy_repeat_side": BRR.SIDE,
+                   "buy_repeat_hold_h": BRR.HOLD_H}
+        fresh_sit_on_rules_change(bdir, log_, version=1, rules=b_rules)
+        os.makedirs(bdir, exist_ok=True)
+        bmp = os.path.join(bdir, "manifest.json")
+        try:
+            with open(bmp, encoding="utf-8") as f:
+                b_since = (json.load(f) or {}).get("since_ts")
+        except (OSError, ValueError):
+            b_since = None
+        try:
+            with open(os.path.join(bdir, REPEAT_BACKFILL),
+                      encoding="utf-8") as f:
+                b_back = json.load(f)
+        except (OSError, ValueError):
+            b_back = None
+        bm = {"version": MODEL_VERSION, "horizon_h": BRR.HOLD_H,
+              "hedge": man_b.get("hedge"),
+              # Исход ЭТОЙ книги — сырой ход цены (`raw_review`), а не
+              # остаток к волне: хеджа у голого шорта нет.
+              "outcome": "raw",
+              "trained_at": man_b.get("trained_at"),
+              "sections": n_sections, "symbols": len(syms),
+              "canary_ic": man_b.get("canary_ic"),
+              "echo_of": "model_h24", "repeat_filter": True,
+              "anti": True,
+              # Час заведения: с него запись книги — вперёд. Пишется
+              # один раз и переживает перезапись манифеста.
+              "since_ts": b_since or time.time(),
+              "backfill": b_back,
+              "target": f"сырой ход цены за {BRR.HOLD_H} ч",
+              "probe": PROBE, "pretest": PRETEST}
+        bm.update(b_rules)
+        with open(bmp + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(bm, f, ensure_ascii=False, indent=1)
+        os.replace(bmp + ".tmp", bmp)
+        buy_repeat_cycle(bdir, book_dir(BASKET_H),
+                         entry_hour(bdir, grid, j_last), log_,
+                         close=mats["mid_close"], si=si, grid=grid,
+                         j_last=j_last, book_root=book_root)
+    except Exception as e:                            # noqa: BLE001
+        log_(f"книга по повтору покупки {os.path.basename(bdir)} не "
              f"сведена: {type(e).__name__}: {e}")
 
     # Ситуационная книга: вход когда модель видит ситуацию, выход когда

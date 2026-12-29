@@ -707,7 +707,7 @@
 - L123 `tar_of(members)` — Архив дня, как его пишет выгрузка: {имя члена: байты}.
 - L134 `main()`
 
-## research/b1_book/test_s8_app.py · 714 строк
+## research/b1_book/test_s8_app.py · 729 строк
 
 Книги часового цикла в приложении (`s8_app.py`, владелец 29.12): `h24` и `h24r` отдаются ответом формы свода…
 
@@ -720,12 +720,12 @@
 - L68 `book()` — Книга: закрытые обеих сторон и рук, ноги без денег, без исхода, открытые.
 - L95 `test_adapter_numbers()`
 - L193 `test_cell_and_summary_shape()`
-- L293 `class B`
-  - L294 `B.__init__(self, px)`
-  - L297 `B.best(self)`
-- L301 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
-- L595 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
-- L680 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
+- L308 `class B`
+  - L309 `B.__init__(self, px)`
+  - L312 `B.best(self)`
+- L316 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
+- L610 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
+- L695 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
 
 ## research/b1_book/test_scan_archive.py · 128 строк
 
@@ -4398,7 +4398,7 @@
   - L167 `TestVolFloor.test_high_vol_tail_is_not_trimmed(self)` — Подавлять волатильные имена и есть смысл правила — верхний хвост подрезать нельзя.
   - L175 `TestVolFloor.test_still_downweights_the_volatile_name(self)`
 
-## research/s8_loop/test_books.py · 291 строк
+## research/s8_loop/test_books.py · 294 строк
 
 Проверки реестра книг.
 
@@ -4406,16 +4406,41 @@
 - L29 `FAILED = []`
 - L32 `check(name, ok, got='')`
 - L40 `SNAPSHOT = (('h4', 'model', '4 h · per σ', 'timer'…` — Снимок на день заведения реестра: ключ, каталог, подпись, семья, горизонт, торгуемая, эхо, согласная, кнопка.
-- L68 `FIELDS = ('key', 'dir', 'label', 'family', 'hori…`
-- L72 `test_registry_matches_the_snapshot()`
-- L88 `test_registry_is_self_consistent()`
-- L131 `_web_book_list()` — BOOK_LIST со страницы — разбором ТОГО ЖЕ куска JS, что уезжает в браузер. Копию списка на стороне питона здес…
-- L148 `_web_hz_keys()` — Список законных ключей на СТРАНИЦЕ — его там быть не должно.
-- L156 `test_readers_agree_with_the_registry()`
-- L193 `_extras(rows)`
-- L201 `test_factory_books_come_from_a_file()`
-- L226 `test_a_bad_file_drops_candidates_and_names_the_reason()`
-- L273 `main()`
+- L70 `FIELDS = ('key', 'dir', 'label', 'family', 'hori…`
+- L74 `test_registry_matches_the_snapshot()`
+- L90 `test_registry_is_self_consistent()`
+- L134 `_web_book_list()` — BOOK_LIST со страницы — разбором ТОГО ЖЕ куска JS, что уезжает в браузер. Копию списка на стороне питона здес…
+- L151 `_web_hz_keys()` — Список законных ключей на СТРАНИЦЕ — его там быть не должно.
+- L159 `test_readers_agree_with_the_registry()`
+- L196 `_extras(rows)`
+- L204 `test_factory_books_come_from_a_file()`
+- L229 `test_a_bad_file_drops_candidates_and_names_the_reason()`
+- L276 `main()`
+
+## research/s8_loop/test_buy_repeat_book.py · 367 строк
+
+Книга по повтору покупки `h48b`: правило, проход цикла, свой разбор на 48 ч.
+
+- L26 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L32 `FAILS = []`
+- L33 `N_H = 130`
+- L34 `K = 70`
+- L35 `SYMS = ['AAAUSDT', 'BBBUSDT', 'CCCUSDT', 'DDDU…`
+- L36 `HOLE = 20 + 48`
+- L39 `check(name, ok, detail='')`
+- L45 `hour(k)`
+- L49 `hts(k)`
+- L53 `world()`
+- L60 `leg(sym, side='long')`
+- L70 `source(k_last)`
+- L86 `write(mdir, picks)`
+- L93 `test_rule_counts_buy_signals_strictly_before_the_hour()`
+- L113 `test_flipped_leg_swaps_path_ends_and_keeps_the_rest()`
+- L127 `run_cycle(T, dst, src, k, close, si, grid, logs, book_root=None)`
+- L132 `test_cycle_imports_history_shorts_buy_legs_and_reviews_at_48h()`
+- L265 `test_court_verdict_is_derived_from_numbers()`
+- L289 `test_books_step_block_runs_and_writes_the_manifest()` — Кусок шага книг исполняется как есть: шаг целиком тестом не идёт, и опечатка в имени жила бы до сервера.
+- L339 `test_book_is_registered_and_wired()`
 
 ## research/s8_loop/test_cycle_health.py · 234 строк
 

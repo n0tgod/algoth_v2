@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Книги часового цикла (`h24`, `h24r`, `h24rt`) в ФОРМЕ свода Ladder — для приложения.
+"""Книги часового цикла (`h24`, `h24r`, `h24rt`, `h48b`) в ФОРМЕ свода Ladder — для приложения.
 
 Решение владельца 29.12: «добавь h24 и h24r в приложение». Экран книги в
 приложении читает свод Ladder (`/dca`): линейки, депозиты, ячейки
@@ -38,7 +38,7 @@ import book_stats as BS                                       # noqa: E402
 import rules as R                                             # noqa: E402
 
 # Книги, которые видит приложение (владелец 29.12). Новая — его решением.
-BOOKS = ("h24", "h24r", "h24rt")
+BOOKS = ("h24", "h24r", "h24rt", "h48b")
 FAMILY = "s8"
 # Депозиты и форматы размера — те же, что у книг Ladder (владелец 29.12:
 # «чтобы депозит подстраивался под переключатели сверху»): один список на
@@ -140,6 +140,32 @@ META = {
                      "starts on 29 Dec — switch to “without backtest” to see only that.",
                      "Most traded today does not mean large: the top-20 list changes every hour and "
                      "is mostly coins that are trading wildly right now."],
+    },
+    # Книга по повтору покупки (владелец 29.12: «Завести книгу»): шорт монеты,
+    # которую модель ≥ 12 раз за сутки звала покупать; срок 48 ч. Правило —
+    # `s8_loop/buy_repeat_rule.py`.
+    "h48b": {
+        "title": "48 ч · шорт · повтор покупки", "title_en": "24h model · buy repeat · 48h",
+        "side": "short",
+        "branch_en": "short against a repeated buy signal · 48 h",
+        "plain_en_short": "short a coin the 24h model has called a buy ≥ 12 times in 24 h · 48 h term",
+        "plain_en": ("This book trades AGAINST the 24h model. When the model has put the same coin among "
+                     "its buy picks at least 12 times within the last 24 hours, the book shorts that coin "
+                     "at the hour of the next buy signal. One entry per signal, no averaging, no leverage, "
+                     "exit when the 48-hour term ends. The model's long picks lose money, and the more it "
+                     "repeats a buy call, the more they lose; this book takes the other side. The rule was "
+                     "found on 29 Dec; everything before that day is the same rule recomputed over history "
+                     "(“with backtest”), and only later trades are a forward record. "
+                     "It is judged on the forward record about 28 Jan."),
+        "notes_en": ["Funding is NOT charged in this book’s money; fees and slippage are. "
+                     "In the 29 Dec measurement funding cost this short about 0.4 % per trade.",
+                     "The threshold and the 48-hour term were FOUND on this same history, so the "
+                     "“with backtest” number is in-sample: it shows what was found, not what to expect. "
+                     "The forward record starts on 29 Dec — switch to “without backtest” to see only that.",
+                     "Recomputed trades are priced close to close with a flat 0.11 % round cost; forward "
+                     "trades are priced on the recorded order book at entry and exit.",
+                     "There is no stop. In the history one coin rose eightfold within 36 hours of a short "
+                     "and came back by hour 48; a live short would not have survived that."],
     },
 }
 
@@ -406,6 +432,12 @@ def state_of(key, trades, man, now=None, deposit=None, sizing=SIZING, balances=N
     }
 
 
+def hold_common(one, keys):
+    """Срок позиции, общий для всех книг ответа; сроки разные — None."""
+    got = {one[k].get("hold_h") for k in keys if one[k].get("hold_h")}
+    return got.pop() if len(got) == 1 else None
+
+
 def canon_of(key, trades, man, cap=None):
     """Записанная книга — на капитале манифеста, как её посчитал сборщик.
 
@@ -580,8 +612,12 @@ def summary(states, errors=None, age_h=None, now=None, focus=None, full=None, bu
            "rulers": [ruler(k) for k in keys],
            "deposits": deps,
            "rules": {"RULES": TR.CASH_RULES_VERSION,
-                     "HOLD_H": next((one[k]["hold_h"] for k in keys
-                                     if one[k].get("hold_h")), None),
+                     # Срок общий, пока он у всех книг один; разный — общего
+                     # числа нет, и срок каждой книги едет в `RULER_HOLD_H`
+                     # (с `h48b` сроки 24 и 48 ч: одно число на всех врало бы).
+                     "HOLD_H": hold_common(one, keys),
+                     "RULER_HOLD_H": {k: one[k]["hold_h"] for k in keys
+                                      if one[k].get("hold_h")},
                      "RULER_SINCE": {k: _day(one[k]["since"])
                                      for k in keys if one[k]["since"]},
                      # начало истории и начало пересчёта — по первому входу

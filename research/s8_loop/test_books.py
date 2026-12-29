@@ -62,6 +62,8 @@ SNAPSHOT = (
      True, True, False, True),
     ("h24rt", "model_h24rt", "24 h · short · repeat · top-20", "timer", 24,
      True, True, False, True),
+    ("h48b", "model_h48b", "48 h · short · buy repeat", "timer", 48,
+     True, True, False, True),
     ("sit_obs", "model_sit_obs", "situational · any RR", "situational", None,
      False, False, False, False),
 )
@@ -109,14 +111,15 @@ def test_registry_is_self_consistent():
               "z", "h24a", "h24za", "sit_obs")}, str(gone))
     check("в суммах и кнопках остались только живые",
           BK.traded() == (("h24", "model_h24"), ("h24r", "model_h24r"),
-                          ("h24rt", "model_h24rt"))
-          and tuple(k for k, _ in BK.menu()) == ("h24", "h24r", "h24rt"),
+                          ("h24rt", "model_h24rt"), ("h48b", "model_h48b"))
+          and tuple(k for k, _ in BK.menu()) == ("h24", "h24r", "h24rt", "h48b"),
           f"{BK.traded()} {BK.menu()}")
     check("снятая книга остаётся в карте каталогов",
           set(gone) <= set(BK.dirs()), str(sorted(BK.dirs())))
     check("день снятия читается функцией",
           BK.removed("sit") == "2026-12-28" and BK.removed("h24") is None
-          and BK.removed("h24r") is None and BK.removed("h24rt") is None, "")
+          and BK.removed("h24r") is None and BK.removed("h24rt") is None
+          and BK.removed("h48b") is None, "")
     try:
         BK.removed("h24x")
         bad = False

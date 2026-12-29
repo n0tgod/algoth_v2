@@ -90,15 +90,15 @@ def test_pages_name_archived_books_and_offer_only_live_ones():
         m = re.search(r"const %s = (.*?);\n" % name, js)
         return json.loads(m.group(1)) if m else None
     live, names, arch = const("BOOK_LIST"), const("BOOK_NAMES"), const("BOOK_ARCHIVED")
-    check("кнопки — только у живых книг", [x[0] for x in live] == ["h24", "h24r", "h24rt"], str(live))
+    check("кнопки — только у живых книг", [x[0] for x in live] == ["h24", "h24r", "h24rt", "h48b"], str(live))
     check("имена — у всех книг с кнопкой, снятые включая",
-          {x[0] for x in names} >= {"h4", "sit", "sit_lo", "h24", "h24r", "h24rt"} and len(names) == len(live) + len(arch),
+          {x[0] for x in names} >= {"h4", "sit", "sit_lo", "h24", "h24r", "h24rt", "h48b"} and len(names) == len(live) + len(arch),
           f"{len(names)} {len(live)} {len(arch)}")
     check("имя снятой книги — прежнее, из реестра",
           dict(map(tuple, names))["h4"] == BK.by_key("h4")["label"], str(dict(map(tuple, names)).get("h4")))
     check("снятые названы днём архива, живых среди них нет",
           arch.get("h4") == "2026-12-28" and arch.get("sit_lo") == "2026-12-28"
-          and "h24" not in arch and "h24r" not in arch and "h24rt" not in arch, str(arch))
+          and "h24" not in arch and "h24r" not in arch and "h24rt" not in arch and "h48b" not in arch, str(arch))
     check("вкладка снятой книги, открытой по адресу, собирается из имён",
           "function bookTabs(cur)" in js and "archived" in js, "")
     src = open(os.path.join(HERE, "web.py"), encoding="utf-8").read()
@@ -106,7 +106,7 @@ def test_pages_name_archived_books_and_offer_only_live_ones():
           src.count("BOOK_NAMES.find(") >= 3 and "BOOK_LIST.find(" not in src,
           f"{src.count('BOOK_NAMES.find(')} {src.count('BOOK_LIST.find(')}")
     check("в счёте по книгам у сборщика — только живые торгуемые",
-          tuple(k for k, _d in C.Collector.BOOKS) == ("h24", "h24r", "h24rt"), str(C.Collector.BOOKS))
+          tuple(k for k, _d in C.Collector.BOOKS) == ("h24", "h24r", "h24rt", "h48b"), str(C.Collector.BOOKS))
     check("снятая книга читается по адресу: каталог на месте",
           C.Collector.BOOK_DIRS.get("h4") == BK.by_key("h4")["dir"] and "sit_lo" in C.Collector.BOOK_DIRS, "")
 

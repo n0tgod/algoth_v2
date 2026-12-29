@@ -218,6 +218,21 @@ def test_cell_and_summary_shape():
     check("день начала записи вперёд — в правилах свода",
           d["rules"]["RULER_SINCE"] == {"h24r": "2026-12-28"} and d["rules"]["HOLD_H"] == 24,
           str(d["rules"]))
+    check("срок у книг один — он общий и стоит у каждой книги",
+          d["rules"]["RULER_HOLD_H"] == {"h24": 24, "h24r": 24}, str(d["rules"].get("RULER_HOLD_H")))
+    two = dict(states)
+    st48 = SA.state_of("h48b", tr, {"horizon_h": 48, "since_ts": ts(2026, 12, 29, 21)}, now=now)
+    two["h48b"] = {st48["cell"]: st48}
+    d48 = SA.summary(two, age_h=0.4, now=now, focus="h48b:6000")
+    check("сроки разные — общего числа нет, срок едет по книгам: одно число на всех врало бы",
+          d48["rules"]["HOLD_H"] is None
+          and d48["rules"]["RULER_HOLD_H"] == {"h24": 24, "h24r": 24, "h48b": 48}
+          and [x["key"] for x in d48["rulers"]] == ["h24", "h24r", "h48b"], str(d48["rules"]))
+    r48 = {x["key"]: x for x in d48["rulers"]}["h48b"]
+    check("книга по повтору покупки названа шортом на 48 ч со своей оговоркой о funding и стопе",
+          r48["side"] == "short" and "48" in r48["title_en"] and "48-hour" in r48["plain_en"]
+          and any("Funding is NOT charged" in n for n in r48["notes_en"])
+          and any("no stop" in n for n in r48["notes_en"]), str(r48["title_en"]))
     foc, oth = d["books"]["h24r:6000"], d["books"]["h24:6000"]
     check("сделки — только у ячейки в фокусе",
           len(foc["trades"]) == 5 and foc["trades_total"] == 5 and "trades" not in oth
@@ -371,7 +386,7 @@ def test_collector_on_real_files():
               str(sorted(d["books"])))
         # `h24rt` есть в реестре, а каталога нет: цикл её ещё не писал
         check("книга из реестра, которую цикл ещё не писал, — ожидание, а не ошибка",
-              d["not_started"] == ["h24rt"] and [r["key"] for r in d["rulers"]] == ["h24", "h24r"],
+              d["not_started"] == ["h24rt", "h48b"] and [r["key"] for r in d["rulers"]] == ["h24", "h24r"],
               str(d.get("not_started")))
         wm0 = col.s8_marks("h24rt", dep="10000", sizing="compound")
         check("отметки незаведённой книги — «не известно» и словами почему",
@@ -585,8 +600,8 @@ def test_collector_on_real_files():
         check("после фоновой сборки — те же числа, что у сборки в запросе",
               w2["present"] is True and w2["building"] == [] and w2["errors"] == []
               and w2["books"][K]["all"] == c3["all"], str(w2.get("errors")))
-        check("список книг приложения — решения владельца 29.12: три", SA.BOOKS == ("h24", "h24r", "h24rt"),
-              str(SA.BOOKS))
+        check("список книг приложения — решения владельца 29.12: четыре",
+              SA.BOOKS == ("h24", "h24r", "h24rt", "h48b"), str(SA.BOOKS))
     finally:
         C.HERE = was
         shutil.rmtree(dtmp, ignore_errors=True)

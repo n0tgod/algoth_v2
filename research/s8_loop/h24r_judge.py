@@ -116,17 +116,19 @@ def rows_of(trades, fund_of, since_ts, before_ts=None):
 
 
 def judge(own, base, days, min_trades=MIN_TRADES, base_name="шортов 24 ч",
-          base_words="обычных шортов"):
+          base_words="обычных шортов", t_key="t_day", t_name="С3 t дней"):
     """→ (вердикт словами, критерии). Вердикт выводится из чисел.
 
     Умолчания — суд `h24r`. Суд книги по обороту (`h24rt_judge.py`) зовёт
     ту же функцию со своим порогом сделок и своей базой сравнения: второй
-    копии правила вердикта быть не должно.
+    копии правила вердикта быть не должно. Суд книги со сроком 48 ч
+    (`h48b_judge.py`) называет ещё и меру значимости — по блокам срока:
+    её сделки перекрываются, и t по дням был бы завышен.
     """
     c4 = f"С4 выше {base_name}"
     c = {"С1 сделок": own.get("n", 0) >= min_trades,
          "С2 Σ > 0": (own.get("usd") or 0) > 0,
-         "С3 t дней": (own.get("t_day") or 0) >= T_MIN,
+         t_name: (own.get(t_key) or 0) >= T_MIN,
          c4: (own.get("per_trade_pct") is not None and base.get("per_trade_pct") is not None
               and own["per_trade_pct"] > base["per_trade_pct"]),
          "С5 без 3 лучших имён": (own.get("wo_top3_names") or 0) > 0}
