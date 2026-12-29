@@ -4,3 +4,17 @@
 запускаю: .venv/bin/python tools/app_api/restart.py 
 порт 443: слушает
 конец: 2026-12-29T04:26:01Z, код 0
+ВНИМАНИЕ: 2026-12-29T04:26:02Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc122.done                | 1 +
+ jobs/done/nc122.log                 | 6 ++++++
+ jobs/done/nc123.done                | 1 +
+ jobs/done/nc123.log                 | 6 ++++++
+ jobs/poke.log                       | 4 ++++
+ jobs/queue-state.md                 | 2 +-
+ research/s8_loop/out/day_brake.json | 2 +-
+ 7 files changed, 20 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   525a006e5f..54f91d8ac6  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
