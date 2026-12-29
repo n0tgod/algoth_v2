@@ -1650,7 +1650,7 @@ A3 — кандидаты в пары на момент окна.
 - L217 `compare(seeded, was_close)` — Сопоставить пересчитанные сделки с их записанными исходами.
 - L242 `main()`
 
-## research/b1_book/s8_app.py · 537 строк
+## research/b1_book/s8_app.py · 567 строк
 
 Книги часового цикла (`h24`, `h24r`) в ФОРМЕ свода Ladder — для приложения.
 
@@ -1660,43 +1660,45 @@ A3 — кандидаты в пары на момент окна.
 - L49 `DEPOSITS = tuple(R.DEPOSITS)` — Депозиты и форматы размера — те же, что у книг Ladder (владелец 29.12: «чтобы депозит подстраивался под перек…
 - L50 `SIZINGS = tuple(R.SIZINGS)`
 - L51 `SIZING = R.DEFAULT_SIZING`
-- L55 `BELOW_MIN_WARN = 0.1` — Доля ног мельче минимального ордера площадки, с которой ячейка несёт предупреждение словами (порог объявлен д…
-- L56 `TAIL = 200`
-- L61 `FULL_MAX = 3000` — Предел списка «целиком». У `h24` 24.5 тыс. закрытых ног: все разом — это 11 МБ ответа раз в минуту на телефон…
-- L66 `CUT_TAIL = 50` — Ноги «без исхода» (разбор не смог оценить выход) строками — только последние: у `h24` их 1874 с августа (свер…
-- L67 `STALE_H = 3.0`
-- L68 `ARMS = ('gbm', 'nn')`
-- L70 `FUNDING_NOTE = 'Funding is NOT charged in this book’s …`
-- L73 `META = {'h24': {'title': '24 ч · модель', 'tit…`
-- L103 `CUT_WHY = 'the hourly review could not price the …`
-- L105 `WAIT_WHY = 'term ended, waiting for the hourly rev…`
-- L108 `_num(x)`
-- L115 `_day(ts)`
-- L119 `sized(t)` — Нога с деньгами: касса дала ей размер. Нулевой размер — отказ кассы.
-- L124 `_entry_px(t)`
-- L130 `_exit_px(t)`
-- L135 `_frame(t, since)` — Общая часть строки ноги — поля, которые читает карточка позиции.
-- L159 `money_of(t)` — Деньги закрытой ноги — ТЕМ ЖЕ выражением, что у кассы, до округления.
-- L172 `closed_row(t, since=None)` — Закрытая нога с деньгами — строка списка и строка статистики разом.
-- L190 `mark_of(t)` — (доля, доллары) отметки открытой ноги либо (None, None).
-- L198 `open_row(t, since=None, now=None)`
-- L210 `cut_row(t, since=None)`
-- L220 `OPEN_KEYS = ('state', 'side', 'sym', 'arm', 'tid', …` — Поля открытой ноги, которые читают `open_row`, `mark_of` и переоценка кассы (`trades.mark`): в кеше сборщика…
-- L225 `slim(t)`
-- L229 `split(trades)` — Ноги книги по состояниям; без денег — счётом, а не строками.
-- L249 `_sides(rows)` — Деньги и число ног по сторонам — сумма полей кассы, без новой меры.
-- L261 `stats_of(rows, deposit)`
-- L268 `recash(trades, man, deposit, sizing=SIZING, hold=None)` — Прогон КАССЫ книги на другом депозите и формате размера.
-- L290 `state_of(key, trades, man, now=None, deposit=None, sizing=SIZIN…` — Состояние ячейки для кеша сборщика: строки и статистика закрытых.
-- L351 `canon_of(key, trades, man, cap=None)` — Записанная книга — на капитале манифеста, как её посчитал сборщик.
-- L369 `build_cells(key, trades, man, hold=None, now=None)` — Все ячейки книги: депозит × формат, каждая — своим прогоном кассы.
-- L380 `open_block(state, now=None, lite=False)` — Открытые ноги книги с отметкой — блок `open` ячейки.
-- L401 `warn_of(state)` — Предупреждение ячейки словами: (длинное, короткое) либо (None, None).
-- L413 `cell(state, now=None, focus=True, full=False)` — Ячейка свода: та же форма, что `books[...]` у Ladder.
-- L453 `ruler(key)`
-- L464 `BUILDING_EN = 'The model books are being rebuilt afte…`
-- L468 `summary(states, errors=None, age_h=None, now=None, focus=None, …` — Весь ответ `/s8`: линейки, депозиты, ячейки — как у `/dca`.
-- L524 `marks(state, now=None)` — Ответ `/s8_marks`: отметка открытых одной ячейки — как `/dca_marks`.
+- L58 `MIN_SIZE = float(R.MIN_NOTIONAL)` — Минимальный ордер площадки в кассе ЯЧЕЕК (владелец 29.12: «если сделка меньше $5, добавляем маржу, чтобы было…
+- L59 `MIN_RULE_EN = f'Exchange minimum order ${MIN_SIZE:g}:…`
+- L64 `BELOW_MIN_WARN = 0.1` — Доля выборов, не открытых из-за пола площадки, с которой ячейка несёт оговорку словами (порог объявлен до про…
+- L65 `TAIL = 200`
+- L70 `FULL_MAX = 3000` — Предел списка «целиком». У `h24` 24.5 тыс. закрытых ног: все разом — это 11 МБ ответа раз в минуту на телефон…
+- L75 `CUT_TAIL = 50` — Ноги «без исхода» (разбор не смог оценить выход) строками — только последние: у `h24` их 1874 с августа (свер…
+- L76 `STALE_H = 3.0`
+- L77 `ARMS = ('gbm', 'nn')`
+- L79 `FUNDING_NOTE = 'Funding is NOT charged in this book’s …`
+- L82 `META = {'h24': {'title': '24 ч · модель', 'tit…`
+- L112 `CUT_WHY = 'the hourly review could not price the …`
+- L114 `WAIT_WHY = 'term ended, waiting for the hourly rev…`
+- L117 `_num(x)`
+- L124 `_day(ts)`
+- L128 `sized(t)` — Нога с деньгами: касса дала ей размер. Нулевой размер — отказ кассы.
+- L133 `_entry_px(t)`
+- L139 `_exit_px(t)`
+- L144 `_frame(t, since)` — Общая часть строки ноги — поля, которые читает карточка позиции.
+- L168 `money_of(t)` — Деньги закрытой ноги — ТЕМ ЖЕ выражением, что у кассы, до округления.
+- L181 `closed_row(t, since=None)` — Закрытая нога с деньгами — строка списка и строка статистики разом.
+- L199 `mark_of(t)` — (доля, доллары) отметки открытой ноги либо (None, None).
+- L207 `open_row(t, since=None, now=None)`
+- L219 `cut_row(t, since=None)`
+- L229 `OPEN_KEYS = ('state', 'side', 'sym', 'arm', 'tid', …` — Поля открытой ноги, которые читают `open_row`, `mark_of` и переоценка кассы (`trades.mark`): в кеше сборщика…
+- L234 `slim(t)`
+- L238 `split(trades)` — Ноги книги по состояниям; без денег — счётом, а не строками.
+- L258 `_sides(rows)` — Деньги и число ног по сторонам — сумма полей кассы, без новой меры.
+- L270 `stats_of(rows, deposit)`
+- L277 `recash(trades, man, deposit, sizing=SIZING, hold=None)` — Прогон КАССЫ книги на другом депозите и формате размера.
+- L301 `state_of(key, trades, man, now=None, deposit=None, sizing=SIZIN…` — Состояние ячейки для кеша сборщика: строки и статистика закрытых.
+- L370 `canon_of(key, trades, man, cap=None)` — Записанная книга — на капитале манифеста, как её посчитал сборщик.
+- L388 `build_cells(key, trades, man, hold=None, now=None)` — Все ячейки книги: депозит × формат, каждая — своим прогоном кассы.
+- L399 `open_block(state, now=None, lite=False)` — Открытые ноги книги с отметкой — блок `open` ячейки.
+- L420 `note_of(state)` — Оговорка ячейки словами: (длинная, короткая) либо (None, None).
+- L436 `cell(state, now=None, focus=True, full=False)` — Ячейка свода: та же форма, что `books[...]` у Ladder.
+- L483 `ruler(key)`
+- L494 `BUILDING_EN = 'The model books are being rebuilt afte…`
+- L498 `summary(states, errors=None, age_h=None, now=None, focus=None, …` — Весь ответ `/s8`: линейки, депозиты, ячейки — как у `/dca`.
+- L554 `marks(state, now=None)` — Ответ `/s8_marks`: отметка открытых одной ячейки — как `/dca_marks`.
 
 ## research/b1_book/signals.py · 808 строк
 
@@ -9112,7 +9114,7 @@ S8.1, этап 1: запись стакана → почасовая сводк�
 - L34 `HERE = os.path.dirname(os.path.abspath(__file_…`
 - L40 `write_summaries(d, S=36, D=260, seed=5, start='2026-08-01-00')` — Разложить синтетические сводки по каталогу `d`.
 
-## research/s8_loop/trades.py · 1855 строк
+## research/s8_loop/trades.py · 1877 строк
 
 Сделки модели: выбор + разбор фактом = одна сущность с состоянием.
 
@@ -9156,22 +9158,22 @@ S8.1, этап 1: запись стакана → почасовая сводк�
 - L872 `read_day_brake(path, now_ts, stale_sec=DAY_BRAKE_STALE_SEC)` — Состояние тормоза из файла единственного писателя (сборщик).
 - L890 `day_brake_active(st, now_ts, stale_sec=DAY_BRAKE_STALE_SEC)` — Действует ли тормоз СЕЙЧАС. Одно правило на файл и на память сборщика — две реализации однажды разошлись бы.…
 - L904 `account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=…` — Счёт ОДНОГО капитала: экспозиция не превышает его.
-- L1150 `dd_money(trades, deposit=START_BALANCE)` — Просадку — в деньгах и в долях ДЕПОЗИТА, а не позиции.
-- L1180 `merge_adds(trades)` — Слитая позиция для ПОКАЗА: долив — не отдельная сделка.
-- L1306 `summary(trades, arm=None, capital=None, start=None)` — Сводка: закрытые — фактом, открытые — переоценкой.
-- L1434 `_dd(rows, out)` — Просадка по сделкам: худшая, медианная и сколько их измерено.
-- L1475 `_unreal(rows, out, capital)` — Переоценка открытых — отдельными полями, не смешивая с фактом.
-- L1516 `hour_rows(sum_dir, pairs)` — Цена часа из почасовых сводок: `{(символ, час): {c, hi, lo}}`.
-- L1559 `entry_prices(sum_dir, pairs)` — Цены входа: `{(символ, час): цена}` — закрытие часа сигнала.
-- L1569 `live_hours(t, hold_h=HOLD_H, now=None)` — Часы, которые позиция прожила: от `час+1` до часа закрытия.
-- L1597 `excursion(trades, rows, hold_h=HOLD_H, now=None)` — Худший ход ПРОТИВ позиции за время удержания, в б.п.
-- L1643 `equity(trades, arm, rows, start=START_BALANCE, hold_h=HOLD_H, c…` — Почасовая кривая счёта С УЧЁТОМ открытых позиций.
-- L1702 `worst_open(curve, deposit=START_BALANCE)` — Худший момент по КНИГЕ: все открытые позиции разом.
-- L1728 `thin(curve, cap=600)` — Кривая для показа: не длиннее `cap` точек, без потери провалов.
-- L1754 `merge(curves)` — Общая кривая нескольких счетов: сумма по часам.
-- L1793 `max_dd(curve)` — Максимальная просадка кривой: доля от достигнутого максимума.
-- L1825 `mark(trades, prices, cost_bp=ROUND_COST_BP)` — Проставить открытым сделкам нереализованный результат.
-- L1853 `by_symbol(trades, sym)` — Сделки одной монеты — для меток на её графике.
+- L1172 `dd_money(trades, deposit=START_BALANCE)` — Просадку — в деньгах и в долях ДЕПОЗИТА, а не позиции.
+- L1202 `merge_adds(trades)` — Слитая позиция для ПОКАЗА: долив — не отдельная сделка.
+- L1328 `summary(trades, arm=None, capital=None, start=None)` — Сводка: закрытые — фактом, открытые — переоценкой.
+- L1456 `_dd(rows, out)` — Просадка по сделкам: худшая, медианная и сколько их измерено.
+- L1497 `_unreal(rows, out, capital)` — Переоценка открытых — отдельными полями, не смешивая с фактом.
+- L1538 `hour_rows(sum_dir, pairs)` — Цена часа из почасовых сводок: `{(символ, час): {c, hi, lo}}`.
+- L1581 `entry_prices(sum_dir, pairs)` — Цены входа: `{(символ, час): цена}` — закрытие часа сигнала.
+- L1591 `live_hours(t, hold_h=HOLD_H, now=None)` — Часы, которые позиция прожила: от `час+1` до часа закрытия.
+- L1619 `excursion(trades, rows, hold_h=HOLD_H, now=None)` — Худший ход ПРОТИВ позиции за время удержания, в б.п.
+- L1665 `equity(trades, arm, rows, start=START_BALANCE, hold_h=HOLD_H, c…` — Почасовая кривая счёта С УЧЁТОМ открытых позиций.
+- L1724 `worst_open(curve, deposit=START_BALANCE)` — Худший момент по КНИГЕ: все открытые позиции разом.
+- L1750 `thin(curve, cap=600)` — Кривая для показа: не длиннее `cap` точек, без потери провалов.
+- L1776 `merge(curves)` — Общая кривая нескольких счетов: сумма по часам.
+- L1815 `max_dd(curve)` — Максимальная просадка кривой: доля от достигнутого максимума.
+- L1847 `mark(trades, prices, cost_bp=ROUND_COST_BP)` — Проставить открытым сделкам нереализованный результат.
+- L1875 `by_symbol(trades, sym)` — Сделки одной монеты — для меток на её графике.
 
 ## research/s8_loop/train.py · 4466 строк
 

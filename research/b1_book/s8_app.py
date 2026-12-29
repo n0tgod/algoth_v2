@@ -49,9 +49,18 @@ FAMILY = "s8"
 DEPOSITS = tuple(R.DEPOSITS)
 SIZINGS = tuple(R.SIZINGS)
 SIZING = R.DEFAULT_SIZING
-# Доля ног мельче минимального ордера площадки, с которой ячейка несёт
-# предупреждение словами (порог объявлен до прогона; само число печатается
-# всегда, плиткой).
+# Минимальный ордер площадки в кассе ЯЧЕЕК (владелец 29.12: «если сделка
+# меньше $5, добавляем маржу, чтобы было $5, чтобы она открылась»): нога
+# мельче пола поднимается до пола; не помещается в свободные деньги или в
+# потолок имени — не открывается (`trades.account(min_size=)`). Записанная
+# книга на капитале манифеста этим правилом НЕ считается: по ней идёт суд
+# `h24r`, и её кассу до суда не трогают.
+MIN_SIZE = float(R.MIN_NOTIONAL)
+MIN_RULE_EN = (f"Exchange minimum order ${MIN_SIZE:g}: a leg the cash sized smaller is raised to "
+               f"${MIN_SIZE:g}; a pick whose ${MIN_SIZE:g} does not fit the free cash or the 10 % "
+               "name cap is not opened.")
+# Доля выборов, не открытых из-за пола площадки, с которой ячейка несёт
+# оговорку словами (порог объявлен до прогона; числа печатаются всегда).
 BELOW_MIN_WARN = 0.10
 TAIL = 200                     # хвост списка закрытых, как у свода Ladder
 # Предел списка «целиком». У `h24` 24.5 тыс. закрытых ног: все разом — это
@@ -279,11 +288,13 @@ def recash(trades, man, deposit, sizing=SIZING, hold=None):
     """
     start = float(deposit) / len(ARMS)
     for t in trades:
-        t.pop("name_capped", None)
+        for k in ("name_capped", "min_bumped", "below_min"):
+            t.pop(k, None)
     return {a: TR.account(trades, a, hold_h=hold or TR.HOLD_H,
                           slots=(man or {}).get("slots"),
                           sizing=(man or {}).get("sizing"), start=start,
-                          compound=(sizing != R.SIZING_FIXED))[1]
+                          compound=(sizing != R.SIZING_FIXED),
+                          min_size=MIN_SIZE)[1]
             for a in ARMS}
 
 
@@ -325,6 +336,9 @@ def state_of(key, trades, man, now=None, deposit=None, sizing=SIZING, balances=N
             if abs(got - want) > 0.02:
                 errors.append(f"{R.cell_key(key, deposit, sizing)}: рука {a}: сумма ног "
                               f"{got:.2f} $ не равна итогу кассы {want:.2f} $")
+    if balances and any(v < MIN_SIZE - 1e-9 for v in sizes):
+        errors.append(f"{R.cell_key(key, deposit, sizing)}: после правила пола остались ноги "
+                      f"мельче {MIN_SIZE:g} $")
     return {
         "history_since": _day(min(ats)) if ats else None,
         "backtest_since": _day(min(bts)) if bts else None,
@@ -341,7 +355,12 @@ def state_of(key, trades, man, now=None, deposit=None, sizing=SIZING, balances=N
         "skipped": sp["skipped"], "unpriced": sp["unpriced"],
         "legs": len(trades),
         "size_med": (round(sizes[len(sizes) // 2], 4) if sizes else None),
-        "below_min": sum(1 for v in sizes if v < R.MIN_NOTIONAL),
+        # после правила пола таких быть не должно — число остаётся проверкой
+        "below_min": sum(1 for v in sizes if v < R.MIN_NOTIONAL - 1e-9),
+        # поднятые до пола — среди ног с деньгами; не открытые из-за пола —
+        # среди ВСЕХ выборов книги (они без размера и в `skipped`)
+        "bumped": sum(1 for t in trades if t.get("min_bumped") and sized(t)),
+        "unplaced": sum(1 for t in trades if t.get("below_min")),
         "thin": sum(1 for t in sp["closed"] if t.get("filled") is False),
         "errors": errors,
         "hold_h": (man or {}).get("horizon_h"),
@@ -398,23 +417,27 @@ def open_block(state, now=None, lite=False):
     return out
 
 
-def warn_of(state):
-    """Предупреждение ячейки словами: (длинное, короткое) либо (None, None)."""
-    n = state["n_rows"]
-    if not n or state["below_min"] / n < BELOW_MIN_WARN:
+def note_of(state):
+    """Оговорка ячейки словами: (длинная, короткая) либо (None, None).
+
+    Не открытые из-за пола площадки выборы — доля от ВСЕХ выборов книги:
+    при большой доле ячейка торгует не тем составом, что записанная книга.
+    """
+    n = state["legs"]
+    if not n or state["unplaced"] / n < BELOW_MIN_WARN:
         return None, None
-    pct = round(100.0 * state["below_min"] / n)
-    return ((f"At this deposit {state['below_min']} of {n} legs ({pct} %) are smaller than the "
-             f"exchange minimum order of ${R.MIN_NOTIONAL:g}: they could not have been placed. "
-             "This cell is the cash arithmetic of the book, not a tradable record."),
-            f"{pct} % of legs below ${R.MIN_NOTIONAL:g} minimum order")
+    pct = round(100.0 * state["unplaced"] / n)
+    return ((f"At this deposit {state['unplaced']} of {n} picks ({pct} %) were not opened: the "
+             f"${MIN_SIZE:g} exchange minimum did not fit the free cash or the 10 % name cap. "
+             "This cell trades fewer names than the recorded book."),
+            f"{pct} % of picks not opened: ${MIN_SIZE:g} minimum order did not fit")
 
 
 def cell(state, now=None, focus=True, full=False):
     """Ячейка свода: та же форма, что `books[...]` у Ladder."""
     rows = state["rows"]
     n = state["n_rows"]
-    warn, warn_short = warn_of(state)
+    note, note_short = note_of(state)
     out = {
         "deposit": state["deposit"], "ruler": state["key"],
         "ruler_title": META[state["key"]]["title"],
@@ -436,8 +459,15 @@ def cell(state, now=None, focus=True, full=False):
         "skipped": {"no_size": state["skipped"], "unpriced": state["unpriced"],
                     "no_outcome": state["cut_n"], "legs": state["legs"]},
         "legs": {"size_med": state["size_med"], "below_min": state["below_min"],
-                 "min_notional": R.MIN_NOTIONAL, "thin_book": state["thin"], "n": n},
-        "warn_en": warn, "warn_short_en": warn_short,
+                 "min_notional": R.MIN_NOTIONAL, "thin_book": state["thin"], "n": n,
+                 "bumped": state["bumped"], "unplaced": state["unplaced"],
+                 "picks": state["legs"]},
+        # Прежние поля оговорки (`warn_*`: «ноги мельче ордера — не выставить»)
+        # пусты: сборка приложения 203–204 дописывала к ним «not tradable», а с
+        # правилом пола это неправда. Новая оговорка — своими полями.
+        "warn_en": None, "warn_short_en": None,
+        "note_en": note, "note_short_en": note_short,
+        "min_rule_en": MIN_RULE_EN,
         "single": True,
     }
     if focus:
@@ -504,7 +534,7 @@ def summary(states, errors=None, age_h=None, now=None, focus=None, full=None, bu
                                        if one[k]["history_since"]},
                      "BACKTEST_SINCE": {k: one[k]["backtest_since"] for k in keys
                                         if one[k]["backtest_since"]},
-                     "MIN_NOTIONAL": R.MIN_NOTIONAL,
+                     "MIN_NOTIONAL": R.MIN_NOTIONAL, "MIN_RULE_EN": MIN_RULE_EN,
                      "FAMILY_SINCE": {}, "RULER_ORDER": keys},
            "books": {}}
     if not keys:

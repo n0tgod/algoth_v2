@@ -707,7 +707,7 @@
 - L123 `tar_of(members)` — Архив дня, как его пишет выгрузка: {имя члена: байты}.
 - L134 `main()`
 
-## research/b1_book/test_s8_app.py · 606 строк
+## research/b1_book/test_s8_app.py · 659 строк
 
 Книги часового цикла в приложении (`s8_app.py`, владелец 29.12): `h24` и `h24r` отдаются ответом формы свода…
 
@@ -720,12 +720,12 @@
 - L68 `book()` — Книга: закрытые обеих сторон и рук, ноги без денег, без исхода, открытые.
 - L95 `test_adapter_numbers()`
 - L193 `test_cell_and_summary_shape()`
-- L289 `class B`
-  - L290 `B.__init__(self, px)`
-  - L293 `B.best(self)`
-- L297 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
-- L536 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
-- L572 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
+- L293 `class B`
+  - L294 `B.__init__(self, px)`
+  - L297 `B.best(self)`
+- L301 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
+- L558 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
+- L625 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
 
 ## research/b1_book/test_scan_archive.py · 128 строк
 

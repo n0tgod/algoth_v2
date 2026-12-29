@@ -229,8 +229,12 @@ def test_cell_and_summary_shape():
     check("ячейка несёт капитал руки и меры размера ноги",
           foc["arms"] == 2 and foc["arm_start"] == 3000.0 and foc["sizing"] == "compound"
           and foc["legs"] == {"size_med": 125.0, "below_min": 0, "min_notional": 5.0,
-                              "thin_book": 0, "n": 5}
-          and foc["warn_en"] is None and foc["warn_short_en"] is None, str(foc["legs"]))
+                              "thin_book": 0, "n": 5, "bumped": 0, "unplaced": 0,
+                              "picks": foc["skipped"]["legs"]}
+          and foc["warn_en"] is None and foc["warn_short_en"] is None
+          and foc["note_en"] is None and foc["note_short_en"] is None
+          and "raised to $5" in foc["min_rule_en"]
+          and d["rules"]["MIN_RULE_EN"] == foc["min_rule_en"], str(foc["legs"]))
     check("издержки названы применёнными, funding — словом, не нулём",
           foc["costs"]["applied"] == 5 and foc["costs"]["funding"] == "not charged"
           and foc["live_known"] is True and foc["single"] is True
@@ -381,20 +385,26 @@ def test_collector_on_real_files():
               and cellv["deposit"] == 10000.0 and cellv["arm_start"] == 5000.0
               and cellv["all"]["final"] == round(cellv["all"]["usd"] / 10000.0, 4),
               f"{cellv['all']['usd']} {want}")
-        small, big = d["books"]["h24:100"], d["books"]["h24:100000"]
-        check("доход в долях одинаков на любом депозите, когда лесенок нет",
-              small["all"]["final"] == cellv["all"]["final"] == big["all"]["final"]
-              and abs(big["all"]["usd"] - 10 * cellv["all"]["usd"]) < 0.06,
-              f"{small['all']['final']} {cellv['all']['final']} {big['all']['final']}")
+        small, mid, big = d["books"]["h24:100"], d["books"]["h24:1000"], d["books"]["h24:100000"]
+        check("доход в долях одинаков на депозитах, где пол площадки не вмешался",
+              mid["all"]["final"] == cellv["all"]["final"] == big["all"]["final"]
+              and abs(big["all"]["usd"] - 10 * cellv["all"]["usd"]) < 0.06
+              and mid["legs"]["bumped"] == 0 == cellv["legs"]["bumped"],
+              f"{mid['all']['final']} {cellv['all']['final']} {big['all']['final']}")
+        # Правило владельца 29.12: нога мельче 5 $ поднимается до 5 $. На 100 $
+        # рука 50 $, 48 слотов — касса отводит 1.04 $; все четыре ноги подняты.
+        # Деньги: 5 $ × (−51 + 200 − 100 + 300) б.п. = 0.1745 $.
+        check("на мелком депозите нога поднята до минимального ордера, а не мельче него",
+              # поднятых пять: четыре закрытые и открытая нога gbm
+              small["legs"]["bumped"] == 5 and small["legs"]["below_min"] == 0
+              and small["legs"]["size_med"] == 5.0 and small["legs"]["unplaced"] == 0
+              and small["legs"]["n"] == 4 and abs(small["all"]["usd"] - 0.17) < 0.006
+              and small["all"]["final"] > cellv["all"]["final"]
+              and small["note_en"] is None and small["warn_en"] is None
+              and d["rules"]["MIN_NOTIONAL"] == 5.0, f"{small['legs']} {small['all']['usd']}")
         check("деньги мелкого депозита не округлены в ноль",
-              abs(small["all"]["usd"] - cellv["all"]["usd"] / 100.0) < 0.006
-              and small["all"]["usd"] != 0.0, str(small["all"]["usd"]))
-        check("мелкий депозит назван: ноги мельче минимального ордера площадки",
-              small["legs"]["below_min"] == 4 and small["legs"]["n"] == 4
-              and small["legs"]["size_med"] < 5.0 and "minimum order" in (small["warn_en"] or "")
-              and "100 %" in small["warn_short_en"]
-              and cellv["legs"]["below_min"] == 0 and cellv["warn_en"] is None
-              and d["rules"]["MIN_NOTIONAL"] == 5.0, str(small["legs"]))
+              [round(r["usd"], 4) for r in col.s8_app(focus="h24:100")["books"]["h24:100"]["trades"]]
+              == [-0.0255, 0.1, -0.05, 0.15], str(small["all"]["usd"]))
         sd = cellv["all"]["sides"]
         check("стороны книги разнесены", sd["long"]["n"] == 1 and sd["long"]["usd"] < 0
               and sd["short"]["n"] == 3, str(sd))
@@ -429,6 +439,17 @@ def test_collector_on_real_files():
         check("прогон кассы на 6000 $ даёт итог записанной книги",
               round(sum(bal6.values()), 2) == d["canon"]["h24"]["balance"] == round(sum(v6["cap"].values()), 2),
               f"{bal6} {d['canon']['h24']}")
+        # Пол не помещается в потолок имени (рука 30 $ — потолок 3 $): выборы
+        # не открыты вовсе, и это сказано числом и словами, а не крошками.
+        v60 = real(mdir, {"horizon_h": 24}, lite=True)
+        b60 = SA.recash(v60["trades"], {"horizon_h": 24}, 60.0, "compound", v60.get("hold"))
+        s60 = SA.state_of("h24", v60["trades"], {"horizon_h": 24}, deposit=60.0, balances=b60)
+        c60 = SA.cell(s60)
+        check("пол не помещается в потолок имени — выбор не открыт, и это названо",
+              s60["n_rows"] == 0 and s60["unplaced"] == s60["legs"] == 5 and b60 == {"gbm": 30.0, "nn": 30.0}
+              and s60["errors"] == [] and "100 % of picks not opened" in c60["note_short_en"]
+              and "name cap" in c60["note_en"] and c60["legs"]["unplaced"] == 5
+              and c60["skipped"]["no_size"] == 5, f"{s60['unplaced']} {s60['legs']} {b60}")
         # сверка «сумма ног = итог кассы» обязана уметь краснеть
         st_bad = SA.state_of("h24", v6["trades"], {"horizon_h": 24}, deposit=6000.0,
                              balances={"gbm": bal6["gbm"] + 1.0, "nn": bal6["nn"]})
@@ -447,9 +468,10 @@ def test_collector_on_real_files():
               mk["known"] is True and mk["book"] == K and mk["n"] == 1
               and mk["mark_usd"] == d2["books"][K]["open"]["mark_usd"], str(mk))
         mkf = col.s8_marks("h24", dep="100", sizing="fixed")
-        check("отметки другой ячейки — своего размера",
+        check("отметки другой ячейки — своего размера (нога поднята до 5 $)",
               mkf["book"] == "h24:100:fixed" and mkf["n"] == 1
-              and 0 < mkf["mark_usd"] < mk["mark_usd"] / 50.0, str(mkf))
+              and abs(mkf["mark_usd"] - mk["mark_usd"] * 5.0 / mc) < 0.006
+              and 0 < mkf["mark_usd"] < mk["mark_usd"], f"{mkf} {mk['mark_usd']} {mc}")
         col.books["DUSDT"] = B(21.0)
         mk2 = col.s8_marks("h24", dep="10000", sizing="compound")
         check("отметка живая: цена ушла против шорта — знак сменился",
@@ -564,9 +586,40 @@ def test_fixed_ticket_in_cash_core():
     sf, _ = run(win, compound=False)
     check("потолок на имя у билета — от стартового капитала",
           sc == [100.0, 0.1 * 1010.0] and sf == [100.0, 100.0], f"{sc} {sf}")
+    # Минимальный ордер (владелец 29.12): мельче пола — поднять до пола;
+    # не помещается в свободные деньги или потолок имени — не открывать.
+    def run3(rows, **kw):
+        rows = copy.deepcopy(rows)
+        _h, bal = TR.account(rows, "gbm", start=1000.0, slots=400, **kw)
+        return ([r["size"] for r in rows], [bool(r.get("min_bumped")) for r in rows],
+                [bool(r.get("below_min")) for r in rows], bal)
+    sz, bm, lo, bal = run3(win, min_size=5.0)
+    check("нога мельче пола поднята ровно до пола, деньги — от поднятого размера",
+          sz == [5.0, 5.0] and bm == [True, True] and lo == [False, False] and bal == 1001.0,
+          f"{sz} {bm} {bal}")
+    sz0, bm0, lo0, _ = run3(win)
+    check("без аргумента правила пола нет — размер прежний",
+          sz0 == [2.5, 1000.25 / 400] and not any(bm0) and not any(lo0), str(sz0))
+    two = [t("A", 0, 100, 0.0, "h0"), t("A", 10, 100, 0.0, "h1"), t("B", 20, 100, 0.0, "h2")]
+    sz, bm, lo, _ = run3(two, min_size=5.0, name_cap=0.008)        # потолок имени 8 $
+    check("пол не помещается в остаток потолка имени — нога не открыта, забор цел",
+          sz == [5.0, 0.0, 5.0] and lo == [False, True, False], f"{sz} {lo}")
+
+    def run4(rows, **kw):
+        rows = copy.deepcopy(rows)
+        TR.account(rows, "gbm", start=12.0, slots=400, name_cap=1.0, **kw)
+        return [r["size"] for r in rows], [bool(r.get("below_min")) for r in rows]
+    sz, lo = run4(two, min_size=5.0)
+    check("пол не помещается в свободные деньги — нога не открыта, плеча нет",
+          sz == [5.0, 5.0, 0.0] and lo == [False, False, True], f"{sz} {lo}")
+    big_ = [t("A", 0, 100, 0.0, "h0")]
+    rows = copy.deepcopy(big_)
+    TR.account(rows, "gbm", start=1000.0, slots=2, name_cap=1.0, min_size=5.0)
+    check("нога крупнее пола правилом не тронута", rows[0]["size"] == 500.0
+          and not rows[0].get("min_bumped"), str(rows[0]["size"]))
     same = run(win, name_cap=1.0, compound=True)
     check("умолчание — сложный процент, числа прежние", run(win, name_cap=1.0) == same
-          and TR.account.__defaults__[-1] is True, str(same))
+          and TR.account.__defaults__[-2:] == (True, None), str(same))
 
 
 def test_routes_are_public_and_narrow():
