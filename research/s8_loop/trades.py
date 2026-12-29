@@ -903,7 +903,7 @@ def day_brake_active(st, now_ts, stale_sec=DAY_BRAKE_STALE_SEC):
 
 def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
             slots=None, sizing=None, name_cap=None, compound=True,
-            min_size=None):
+            min_size=None, min_over_cap=False, min_bump=True):
     """Счёт ОДНОГО капитала: экспозиция не превышает его.
 
     Прежняя модель считала каждый час независимо — весь баланс делился
@@ -946,6 +946,12 @@ def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
     остаток потолка имени, нога не открывается вовсе (`below_min`) —
     крошку мельче ордера площадка не примет, а доложить нечем. Без
     аргумента правила нет, числа прежние.
+
+    Две ручки ЗАМЕРА этого правила (владелец 29.12: «затестим, что
+    лучше»); умолчания — правило как выше. `min_over_cap=True`: потолок
+    на имя не ниже одного минимального ордера, то есть один ордер на имя
+    разрешён и там, где 10 % счёта меньше минимума. `min_bump=False`:
+    нога мельче минимума не поднимается, а пропускается.
 
     Возвращает `(история, баланс)` и проставляет каждой сделке `size` —
     сумму, которая в ней стоит.
@@ -1100,8 +1106,10 @@ def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
             # их предмет — очередь денег во времени, и потолок, отменяя
             # голодание кассы в их маленьких фикстурах, прятал бы ровно
             # то, что они проверяют. Боевые вызовы аргумент не передают.
-            room = ((NAME_CAP_SHARE if name_cap is None else name_cap)
-                    * base - name_busy.get(t["sym"], 0.0))
+            cap = (NAME_CAP_SHARE if name_cap is None else name_cap) * base
+            if min_size and min_over_cap:
+                cap = max(cap, float(min_size))
+            room = cap - name_busy.get(t["sym"], 0.0)
             if want > room + 1e-9:
                 t["name_capped"] = True
             want = min(want, max(0.0, room))
@@ -1114,7 +1122,7 @@ def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
                 # забора и тех же свободных денег: `can` — сколько нога
                 # вообще вправе занять.
                 can = min(max(0.0, room), cash)
-                if can >= min_size:
+                if min_bump and can >= min_size:
                     size = float(min_size)
                     t["min_bumped"] = True
                 else:

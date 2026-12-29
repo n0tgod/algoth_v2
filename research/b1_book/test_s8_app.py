@@ -622,9 +622,27 @@ def test_fixed_ticket_in_cash_core():
     TR.account(rows, "gbm", start=1000.0, slots=2, name_cap=1.0, min_size=5.0)
     check("нога крупнее пола правилом не тронута", rows[0]["size"] == 500.0
           and not rows[0].get("min_bumped"), str(rows[0]["size"]))
+    # Две ручки замера (владелец 29.12: «затестим, что лучше»).
+    sz, bm, lo, _ = run3(two, min_size=5.0, name_cap=0.004)        # потолок имени 4 $ < пола
+    check("потолок имени ниже пола: действующим правилом не открыто ничего",
+          sz == [0.0, 0.0, 0.0] and lo == [True, True, True], f"{sz} {lo}")
+    sz, bm, lo, _ = run3(two, min_size=5.0, name_cap=0.004, min_over_cap=True)
+    check("«ордер сверх потолка»: ровно один минимальный ордер на имя, второй отказан",
+          sz == [5.0, 0.0, 5.0] and bm == [True, False, True] and lo == [False, True, False],
+          f"{sz} {bm} {lo}")
+    sz, bm, lo, _ = run3(two, min_size=5.0, name_cap=0.008, min_over_cap=True)
+    check("«ордер сверх потолка» не трогает потолок, который выше пола",
+          sz == [5.0, 0.0, 5.0] and lo == [False, True, False], f"{sz} {lo}")
+    sz, bm, lo, bal = run3(win, min_size=5.0, min_bump=False)
+    check("«пропуск»: нога мельче пола не поднята и не открыта, денег нет",
+          sz == [0.0, 0.0] and not any(bm) and lo == [True, True] and bal == 1000.0,
+          f"{sz} {bm} {lo} {bal}")
+    rows = copy.deepcopy(big_)
+    TR.account(rows, "gbm", start=1000.0, slots=2, name_cap=1.0, min_size=5.0, min_bump=False)
+    check("«пропуск» ногу крупнее пола не трогает", rows[0]["size"] == 500.0, str(rows[0]["size"]))
     same = run(win, name_cap=1.0, compound=True)
     check("умолчание — сложный процент, числа прежние", run(win, name_cap=1.0) == same
-          and TR.account.__defaults__[-2:] == (True, None), str(same))
+          and TR.account.__defaults__[-4:] == (True, None, False, True), str(same))
 
 
 def test_routes_are_public_and_narrow():

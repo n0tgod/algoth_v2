@@ -280,7 +280,7 @@ def stats_of(rows, deposit):
     return st
 
 
-def recash(trades, man, deposit, sizing=SIZING, hold=None):
+def recash(trades, man, deposit, sizing=SIZING, hold=None, **core):
     """Прогон КАССЫ книги на другом депозите и формате размера.
 
     Касса — чистая функция от сделок и стартового капитала, поэтому
@@ -291,6 +291,10 @@ def recash(trades, man, deposit, sizing=SIZING, hold=None):
 
     Возвращает баланс по рукам. Касса правит сделки на месте — прежний
     срез `name_capped` снимается здесь, иначе он пережил бы прогон.
+
+    `core` — ручки ядра для ЗАМЕРОВ правила минимального ордера
+    (`min_size`, `min_over_cap`, `min_bump`); ячейки приложения их не
+    передают и считаются действующим правилом.
     """
     start = float(deposit) / len(ARMS)
     for t in trades:
@@ -300,7 +304,7 @@ def recash(trades, man, deposit, sizing=SIZING, hold=None):
                           slots=(man or {}).get("slots"),
                           sizing=(man or {}).get("sizing"), start=start,
                           compound=(sizing != R.SIZING_FIXED),
-                          min_size=MIN_SIZE)[1]
+                          **{"min_size": MIN_SIZE, **core})[1]
             for a in ARMS}
 
 
