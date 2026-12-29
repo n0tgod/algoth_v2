@@ -809,7 +809,7 @@
 - `turn_rule.py` · 71 строк — Правило книги `h24rt`: шорт книги по повтору берётся только на самых оборотных монетах.
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
 - тесты: `test_books.py` (294), `test_buy_repeat_book.py` (613), `test_buy_repeat_cap.py` (152), `test_cap_wick_check.py` (101), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_long_lab.py` (196), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_h24_short_repeat.py` (73), `test_repeat_book.py` (214), `test_s8.py` (6101), `test_sheet_supply.py` (117), `test_short_cap_books.py` (139), `test_short_guard_lab.py` (261), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64), `test_turn_book.py` (259)
-- отчёты в `out/` (27): ASSET-types.md, BUY-repeat-cap.md, CAP-wick-check.md, CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-long-lab.md, H24-short-lab.md, H24-short-real.md, H24-short-repeat.md, H24R-judge.md, H24RT-judge.md, H48B-judge.md, LONG-repeat-h48.md, LONG-repeat-short.md, MIN-order-test.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SHORT-cap-books.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, TURN-rank-test.md, negdur-restat-remote.md
+- отчёты в `out/` (28): ASSET-types.md, BUY-repeat-cap.md, CAP-wick-check.md, CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-long-lab.md, H24-short-lab.md, H24-short-real.md, H24-short-repeat.md, H24R-judge.md, H24RT-judge.md, H48B-judge.md, LONG-repeat-h48.md, LONG-repeat-short.md, MIN-order-test.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SHORT-cap-books.md, SHORT-guard-lab.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, TURN-rank-test.md, negdur-restat-remote.md
 
 ## research/s9_sweep — S9 — перебор правил ситуационной книги по журналу листов
 
@@ -924,7 +924,7 @@
 ## jobs — очередь заданий серверу (файл = задание, done/ = лог)
 
 - документы: `README.md` — Очередь заданий, `queue-state.md` — 
-- заданий `.job`: 1161, логов `done/*.log`: 1162 (в карту не перечисляются — их читают по имени)
+- заданий `.job`: 1161, логов `done/*.log`: 1163 (в карту не перечисляются — их читают по имени)
 
 ## tools — команды сервера, защита коммитов, хуки
 
