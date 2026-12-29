@@ -5131,12 +5131,19 @@ class Collector:
     # `h24` и `h24r` отдаются приложению ответом той же формы, что свод
     # Ladder (`s8_app.py`): экран книги один, и вторая его копия под другую
     # форму ответа разошлась бы с первой. Сделки и деньги — тем же
-    # `_book_view`, что у страниц сборщика.
-    # Сборка `h24` — 6–7 с процессора (сверка 29.12: 26.6 тыс. ног), а
-    # файлы книги меняются дважды в час. Срок жизни кеша — запас на случай
-    # позиции, чей срок вышел без новой строки; отметку открытых он не
-    # старит — она переоценивается на каждом ответе.
+    # `_book_view`, что у страниц сборщика; ячейки «депозит × формат» —
+    # повторным прогоном той же кассы (`s8_app.recash`).
+    #
+    # Сборка `h24` — десятки секунд процессора (26.6 тыс. ног, восемь
+    # прогонов кассы), а файлы книги меняются дважды в час. Поэтому она
+    # идёт ФОНОМ: запрос отдаёт прошлое состояние и запускает пересборку,
+    # а не ждёт её — ожидание упёрлось бы в предел запроса приложения
+    # (30 с), и экран показал бы отказ вместо чисел. Срок жизни кеша —
+    # запас на случай позиции, чей срок вышел без новой строки; отметку
+    # открытых он не старит — она переоценивается на каждом ответе.
     S8APP_TTL = 1800.0
+    S8APP_RETRY = 120.0        # после отказа сборки — не чаще
+    S8APP_SYNC = False         # тестам: сборка в потоке запроса
     S8APP_FILES = ("picks.jsonl", "review.jsonl", "books.jsonl",
                    "manifest.json")
 
@@ -5147,25 +5154,63 @@ class Collector:
         return os.path.join(os.path.dirname(HERE), "s8_loop", "out",
                             rec["dir"])
 
+    def _s8app_box(self):
+        return self.__dict__.setdefault("_s8app", {
+            "lock": threading.Lock(), "build": threading.Lock(),
+            "cells": {}, "busy": {}, "fail": {}})
+
+    def _s8app_build(self, key, mdir, sig):
+        """Сборка всех ячеек книги; итог — в кеш, отказ — словами туда же.
+
+        Строят по одному (замок `build`): две книги разом удвоили бы пик
+        памяти сборщика. Отказ НЕ стирает прошлое состояние: оно отдаётся
+        дальше, а причина едет рядом — пустой экран вместо чисел читался
+        бы как «книги нет».
+        """
+        import s8_app as SA
+        box = self._s8app_box()
+        t0 = time.time()
+        why, cells, canon = None, None, None
+        try:
+            with box["build"]:
+                try:
+                    with open(os.path.join(mdir, "manifest.json"),
+                              encoding="utf-8") as f:
+                        mman = json.load(f) or {}
+                except (OSError, ValueError) as e:
+                    why = f"{key}: манифест не читается: {e}"
+                else:
+                    v = self._book_view(mdir, mman, lite=True)
+                    # мерка — ДО прогонов ячеек: они правят сделки на месте
+                    canon = SA.canon_of(key, v["trades"], mman, v.get("cap"))
+                    cells = SA.build_cells(key, v["trades"], mman,
+                                           hold=v.get("hold"),
+                                           now=time.time())
+        except Exception as e:                        # noqa: BLE001
+            why = f"{key}: {type(e).__name__}: {e}"
+        with box["lock"]:
+            box["busy"].pop(key, None)
+            if cells is not None:
+                box["cells"][key] = {"sig": sig, "at": time.time(),
+                                     "cells": cells, "canon": canon,
+                                     "took": round(time.time() - t0, 1)}
+                box["fail"].pop(key, None)
+            else:
+                box["fail"][key] = {"why": why, "at": time.time(),
+                                    "sig": sig}
+
     def _s8app_state(self, key):
-        """Состояние книги для приложения: (состояние или None, причина).
+        """Ячейки книги для приложения: (ячейки или None, причина, строится ли).
 
-        Строится при СМЕНЕ файлов книги (выборы и разборы пишет часовой
-        цикл) либо раз в `S8APP_TTL` — у позиции срок истекает и без
-        новых строк. Между сменами ответ собирается из кеша: приложение
-        спрашивает раз в минуту с каждого устройства, а книга `h24` — это
-        тысячи ног с лесенками стакана (тот же урок, что у `dca_paper`:
-        периодический читатель не вправе пересобирать всё на каждый такт).
-        Строят по одному (замок): два запроса разом удвоили бы пик памяти.
-
-        Отказ сборки НЕ стирает прошлое состояние: оно отдаётся дальше, а
-        причина едет рядом словами — пустой экран вместо чисел читался бы
-        как «книги нет».
+        Свежее состояние отдаётся сразу. Устаревшее (файлы книги
+        сменились либо вышел срок) отдаётся тоже — и запускает
+        пересборку фоном; книги без состояния (первый запрос после
+        перезапуска) нет до конца сборки, и это сказано словами.
         """
         import s8_app as SA
         mdir = self._s8app_dir(key) if key in SA.BOOKS else None
         if mdir is None:
-            return None, f"{key}: книги нет среди торгуемых"
+            return None, f"{key}: книги нет среди торгуемых", False
         sig = []
         for name in self.S8APP_FILES:
             try:
@@ -5174,42 +5219,51 @@ class Collector:
             except OSError:
                 sig.append(None)
         sig = tuple(sig)
-        lock = self.__dict__.setdefault("_s8app_lock", threading.Lock())
-        cache = self.__dict__.setdefault("_s8app", {})
-        with lock:
+        box = self._s8app_box()
+        with box["lock"]:
             now = time.time()
-            hit = cache.get(key)
-            if (hit and hit["sig"] == sig
-                    and now - hit["state"]["built_at"] < self.S8APP_TTL):
-                return hit["state"], None
-            old = hit["state"] if hit else None
-            try:
-                with open(os.path.join(mdir, "manifest.json"),
-                          encoding="utf-8") as f:
-                    mman = json.load(f) or {}
-            except (OSError, ValueError) as e:
-                return old, f"{key}: манифест не читается: {e}"
-            try:
-                v = self._book_view(mdir, mman, lite=True)
-                state = SA.state_of(key, v["trades"], mman, now=now)
-            except Exception as e:                    # noqa: BLE001
-                return old, f"{key}: {type(e).__name__}: {e}"
-            cache[key] = {"sig": sig, "state": state}
-            return state, None
+            hit = box["cells"].get(key)
+            fail = box["fail"].get(key)
+            fresh = bool(hit and hit["sig"] == sig
+                         and now - hit["at"] < self.S8APP_TTL)
+            if fail and fail["sig"] == sig \
+                    and now - fail["at"] < self.S8APP_RETRY:
+                # та же подпись только что не собралась: не молотить
+                return (hit["cells"] if hit else None), fail["why"], False
+            start = not fresh and key not in box["busy"]
+            if start:
+                box["busy"][key] = now
+        if start:
+            if self.S8APP_SYNC:
+                self._s8app_build(key, mdir, sig)
+            else:
+                threading.Thread(target=self._s8app_build,
+                                 args=(key, mdir, sig), daemon=True,
+                                 name=f"s8app-{key}").start()
+        with box["lock"]:
+            hit = box["cells"].get(key)
+            fail = box["fail"].get(key)
+            return ((hit["cells"] if hit else None),
+                    (fail["why"] if fail else None),
+                    key in box["busy"])
 
-    def _s8app_remark(self, state):
+    def _s8app_remark(self, cells):
         """Живая отметка открытых ног — той же `TR.mark`, что у страниц.
 
         Имя без живой цены (стакан пуст на переподключении шарда) держит
         ПРОШЛУЮ отметку, а не теряет её: сумма открытых иначе прыгала бы,
         теряя имя на полминуты (урок 19.10 у `dca_marks`).
         """
-        op = state.get("open_trades") or []
-        if not op or not getattr(self, "books", None):
+        if not cells or not getattr(self, "books", None):
             return
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), "s8_loop"))
         import trades as TR
-        TR.mark(op, self.marks(op))
+        prices = {}
+        for st in cells.values():
+            prices.update(self.marks(st.get("open_trades") or []))
+        for st in cells.values():
+            if st.get("open_trades"):
+                TR.mark(st["open_trades"], prices)
 
     def _s8app_age(self):
         """Возраст записи цикла в часах: свежайший файл выборов или разборов
@@ -5230,31 +5284,50 @@ class Collector:
     def s8_app(self, focus=None, full=None):
         """Свод книг часового цикла для приложения — ответ `/s8`."""
         import s8_app as SA
-        states, errors = {}, []
+        states, errors, building = {}, [], []
         for key in SA.BOOKS:
-            st, why = self._s8app_state(key)
-            if st is not None:
-                states[key] = st
+            cells, why, busy = self._s8app_state(key)
+            if busy:
+                building.append(key)
+            if cells:
+                states[key] = cells
                 try:
-                    self._s8app_remark(st)
+                    self._s8app_remark(cells)
                 except Exception as e:                # noqa: BLE001
                     errors.append(f"{key}: переоценка: "
                                   f"{type(e).__name__}: {e}")
             if why:
                 errors.append(why)
-        return SA.summary(states, errors=errors, age_h=self._s8app_age(),
-                          focus=focus, full=full)
+        box = self._s8app_box()
+        with box["lock"]:
+            canon = {k: v.get("canon") for k, v in box["cells"].items()}
+            took = {k: v.get("took") for k, v in box["cells"].items()}
+        out = SA.summary(states, errors=errors, age_h=self._s8app_age(),
+                         focus=focus, full=full, building=building,
+                         canon=canon)
+        out["build_s"] = took
+        return out
 
-    def s8_marks(self, ruler=None):
-        """Отметка открытых одной книги — частый опрос, ответ `/s8_marks`."""
+    def s8_marks(self, ruler=None, dep=None, sizing=None):
+        """Отметка открытых одной ячейки — частый опрос, ответ `/s8_marks`."""
         import s8_app as SA
         if ruler not in SA.BOOKS:
             return {"error": f"книги {ruler!r} в приложении нет",
                     "known": False, "rows": []}
-        st, why = self._s8app_state(ruler)
+        cells, why, busy = self._s8app_state(ruler)
+        if not cells:
+            return {"error": why or SA.BUILDING_EN, "known": False,
+                    "rows": [], "building": bool(busy)}
+        try:
+            ck = SA.R.cell_key(ruler, float(dep), sizing
+                               if sizing in SA.SIZINGS else SA.SIZING)
+        except (TypeError, ValueError):
+            ck = None
+        st = cells.get(ck)
         if st is None:
-            return {"error": why, "known": False, "rows": []}
-        self._s8app_remark(st)
+            return {"error": f"ячейки {ruler}:{dep}:{sizing} в своде нет",
+                    "known": False, "rows": []}
+        self._s8app_remark({ck: st})
         return SA.marks(st)
 
     def market_vol(self):

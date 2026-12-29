@@ -12707,7 +12707,9 @@ def serve(collector, port, token, log):
                     "application/json; charset=utf-8")
             if u.path == "/s8_marks":
                 return self._ok(json.dumps(
-                    collector.s8_marks(q.get("ruler", [None])[0]),
+                    collector.s8_marks(q.get("ruler", [None])[0],
+                                       dep=q.get("dep", [None])[0],
+                                       sizing=q.get("sizing", [None])[0]),
                     ensure_ascii=False).encode("utf-8"),
                     "application/json; charset=utf-8")
             if u.path == "/dca-page":

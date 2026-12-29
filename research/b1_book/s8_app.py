@@ -35,11 +35,24 @@ for _p in (os.path.join(os.path.dirname(HERE), "s8_loop"),
         sys.path.insert(0, _p)
 import trades as TR                                           # noqa: E402
 import book_stats as BS                                       # noqa: E402
+import rules as R                                             # noqa: E402
 
 # Книги, которые видит приложение (владелец 29.12). Новая — его решением.
 BOOKS = ("h24", "h24r")
 FAMILY = "s8"
-SIZING = "compound"
+# Депозиты и форматы размера — те же, что у книг Ladder (владелец 29.12:
+# «чтобы депозит подстраивался под переключатели сверху»): один список на
+# оба семейства, иначе переключатель каталога попадал бы в пустую ячейку.
+# Депозит книги делится между руками модели поровну; каждая ячейка — СВОЙ
+# прогон кассы (`recash`), а не умножение чисел: исполнение крупной ноги по
+# лесенке дороже, потолок на имя и нехватка кассы режут по-разному.
+DEPOSITS = tuple(R.DEPOSITS)
+SIZINGS = tuple(R.SIZINGS)
+SIZING = R.DEFAULT_SIZING
+# Доля ног мельче минимального ордера площадки, с которой ячейка несёт
+# предупреждение словами (порог объявлен до прогона; само число печатается
+# всегда, плиткой).
+BELOW_MIN_WARN = 0.10
 TAIL = 200                     # хвост списка закрытых, как у свода Ladder
 # Предел списка «целиком». У `h24` 24.5 тыс. закрытых ног: все разом — это
 # 11 МБ ответа раз в минуту на телефон (свод Ladder на 71 МБ уже клал
@@ -128,7 +141,7 @@ def _frame(t, since):
     row = {
         "at": at, "sym": t.get("sym"), "side": t.get("side"),
         "arm": t.get("arm") or "gbm", "tid": t.get("tid"),
-        "lev": 1.0, "margin": round(size, 2),
+        "lev": 1.0, "margin": round(size, 4),
         "entry_px": px, "avg": px, "depth": 1,
         "fills": [[at, px, 1.0]],
         "walk": [{"at": at, "px": px, "w": 1.0, "avg": px, "dq": qty, "qty": qty}],
@@ -143,15 +156,28 @@ def _frame(t, since):
     return row
 
 
+def money_of(t):
+    """Деньги закрытой ноги — ТЕМ ЖЕ выражением, что у кассы, до округления.
+
+    Касса пишет в сделку копию, округлённую до цента (`pnl`), а счёт ведёт
+    по неокруглённой: `size × net_bp / 1e4`. На депозите 100 $ нога стоит
+    десятки центов, и её деньги округлились бы в ноль — статистика по
+    округлённым копиям показала бы пустую книгу. Здесь то же выражение на
+    тех же полях кассы; расхождение с кассой ловит `recash` числом: сумма
+    по руке обязана дать её итоговый баланс.
+    """
+    return (_num(t.get("size")) or 0.0) * (_num(t.get("net_bp")) or 0.0) / 1e4
+
+
 def closed_row(t, since=None):
     """Закрытая нога с деньгами — строка списка и строка статистики разом."""
     row = _frame(t, since)
     size = _num(t.get("size")) or 0.0
-    usd = _num(t.get("pnl")) or 0.0
+    usd = money_of(t)
     nb = _num(t.get("net_bp"))
     row.update({
         "exit_ts": _num(TR.money_ts(t)),
-        "usd": round(usd, 4),
+        "usd": round(usd, 6),
         # доля своего размера: нетто кассы в б.п.; у строки без него — деньги к размеру
         "pnl_frac": (round(nb / 1e4, 6) if nb is not None
                      else (round(usd / size, 6) if size else None)),
@@ -166,7 +192,7 @@ def mark_of(t):
     nb, size = _num(t.get("unreal_net_bp")), _num(t.get("size")) or 0.0
     if nb is None or not size or t.get("state") != "открыта":
         return None, None
-    return round(nb / 1e4, 6), round(size * nb / 1e4, 4)
+    return round(nb / 1e4, 6), round(size * nb / 1e4, 6)
 
 
 def open_row(t, since=None, now=None):
@@ -239,16 +265,44 @@ def stats_of(rows, deposit):
     return st
 
 
-def state_of(key, trades, man, now=None):
-    """Состояние книги для кеша сборщика: строки и статистика закрытых.
+def recash(trades, man, deposit, sizing=SIZING, hold=None):
+    """Прогон КАССЫ книги на другом депозите и формате размера.
 
-    Строится при смене файлов книги; открытые держатся СДЕЛКАМИ кассы — их
-    переоценивает сборщик живой ценой на каждом ответе (`open_block`).
+    Касса — чистая функция от сделок и стартового капитала, поэтому
+    ячейка «депозит × формат» есть её повторный прогон на тех же сделках,
+    а не пересчёт чисел здесь. Аргументы — те же, с какими книгу считает
+    сборщик (`_book_view`): слоты и правило размера из манифеста. Депозит
+    делится между руками поровну.
+
+    Возвращает баланс по рукам. Касса правит сделки на месте — прежний
+    срез `name_capped` снимается здесь, иначе он пережил бы прогон.
+    """
+    start = float(deposit) / len(ARMS)
+    for t in trades:
+        t.pop("name_capped", None)
+    return {a: TR.account(trades, a, hold_h=hold or TR.HOLD_H,
+                          slots=(man or {}).get("slots"),
+                          sizing=(man or {}).get("sizing"), start=start,
+                          compound=(sizing != R.SIZING_FIXED))[1]
+            for a in ARMS}
+
+
+def state_of(key, trades, man, now=None, deposit=None, sizing=SIZING, balances=None):
+    """Состояние ячейки для кеша сборщика: строки и статистика закрытых.
+
+    Сделки — как их оставил прогон кассы ЭТОЙ ячейки (`recash`); без
+    `deposit` — как посчитал сборщик, на капитале манифеста. Открытые
+    держатся сделками кассы: их переоценивает сборщик живой ценой на
+    каждом ответе (`open_block`). Строк в состоянии — только хвост
+    (`FULL_MAX`): статистика считается здесь по всем, а держать все ноги
+    всех ячеек в памяти сборщика незачем.
     """
     now = time.time() if now is None else float(now)
     since = _num((man or {}).get("since_ts"))
-    start = TR.start_of(man or {})
-    deposit = float(len(ARMS)) * float(start)
+    if deposit is None:
+        deposit = float(len(ARMS)) * float(TR.start_of(man or {}))
+    deposit = float(deposit)
+    start = deposit / len(ARMS)
     sp = split(trades)
     rows = sorted((closed_row(t, since) for t in sp["closed"]),
                   key=lambda r: (r["exit_ts"] or 0.0, r["at"] or 0.0))
@@ -258,20 +312,69 @@ def state_of(key, trades, man, now=None):
     # а это день начала записи ВПЕРЁД). День — по первому ВХОДУ, UTC.
     ats = [r["at"] for r in rows if r.get("at")]
     bts = [r["at"] for r in rows if r["bt"] and r.get("at")]
+    # Размер ноги против пола площадки и против записанной лесенки: обе
+    # меры — поля кассы, здесь только счёт. Нога мельче минимального ордера
+    # не могла бы быть выставлена; нога крупнее записанной глубины оценена
+    # по неполной лесенке (`filled: false`) — цена исполнения оптимистична.
+    sizes = sorted(_num(t.get("size")) or 0.0 for t in sp["closed"])
+    errors = []
+    if balances:
+        for a in ARMS:
+            got = sum(money_of(t) for t in sp["closed"] if (t.get("arm") or "gbm") == a)
+            want = float(balances.get(a, start)) - start
+            if abs(got - want) > 0.02:
+                errors.append(f"{R.cell_key(key, deposit, sizing)}: рука {a}: сумма ног "
+                              f"{got:.2f} $ не равна итогу кассы {want:.2f} $")
     return {
         "history_since": _day(min(ats)) if ats else None,
         "backtest_since": _day(min(bts)) if bts else None,
         "key": key, "built_at": now, "since": since, "start": start, "deposit": deposit,
-        "rows": rows,
+        "sizing": sizing, "cell": R.cell_key(key, deposit, sizing),
+        "rows": rows[-FULL_MAX:], "n_rows": len(rows),
         "all": stats_of(rows, deposit),
         "forward": stats_of(fwd, deposit),
         "n_forward": len(fwd), "n_restored": len(rows) - len(fwd),
         "open_trades": [slim(t) for t in sp["open"]],
-        "cut": sorted((cut_row(t, since) for t in sp["cut"]), key=lambda r: r["at"] or 0.0),
+        "cut": sorted((cut_row(t, since) for t in sp["cut"]),
+                      key=lambda r: r["at"] or 0.0)[-CUT_TAIL:],
+        "cut_n": len(sp["cut"]),
         "skipped": sp["skipped"], "unpriced": sp["unpriced"],
         "legs": len(trades),
+        "size_med": (round(sizes[len(sizes) // 2], 4) if sizes else None),
+        "below_min": sum(1 for v in sizes if v < R.MIN_NOTIONAL),
+        "thin": sum(1 for t in sp["closed"] if t.get("filled") is False),
+        "errors": errors,
         "hold_h": (man or {}).get("horizon_h"),
     }
+
+
+def canon_of(key, trades, man, cap=None):
+    """Записанная книга — на капитале манифеста, как её посчитал сборщик.
+
+    Не ячейка, а мерка: её деньги — сумма копий кассы (`pnl`, центы), та
+    же, что у страниц сборщика (`book_days`). Свод несёт её рядом с
+    ячейками, чтобы «ячейки считаны с тех же сделок, что страница» можно
+    было сверить числом, а не поверить.
+    """
+    sp = split(trades)
+    start = float(TR.start_of(man or {}))
+    out = {"deposit": float(len(ARMS)) * start, "n": len(sp["closed"]),
+           "usd": round(sum(_num(t.get("pnl")) or 0.0 for t in sp["closed"]), 2)}
+    if cap:
+        vals = [cap.get(a) for a in ARMS]
+        out["balance"] = (round(sum(vals), 2) if all(v is not None for v in vals) else None)
+    return out
+
+
+def build_cells(key, trades, man, hold=None, now=None):
+    """Все ячейки книги: депозит × формат, каждая — своим прогоном кассы."""
+    out = {}
+    for sizing in SIZINGS:
+        for dep in DEPOSITS:
+            bal = recash(trades, man, dep, sizing, hold)
+            st = state_of(key, trades, man, now=now, deposit=dep, sizing=sizing, balances=bal)
+            out[st["cell"]] = st
+    return out
 
 
 def open_block(state, now=None, lite=False):
@@ -280,11 +383,14 @@ def open_block(state, now=None, lite=False):
     pos = sorted((open_row(t, state["since"], now) for t in state["open_trades"]),
                  key=lambda r: r["at"] or 0.0)
     priced = [p for p in pos if p["mark_usd"] is not None]
-    out = {"positions": pos, "cut": [] if lite else state["cut"][-CUT_TAIL:],
-           "cut_n": len(state["cut"]),
+    # У ячейки не в фокусе позиции строками не едут (у `h24` их под двести на
+    # каждую из восьми ячеек) — число `n` и сумма отметок остаются.
+    out = {"positions": [] if lite else pos, "n": len(pos),
+           "cut": [] if lite else state["cut"],
+           "cut_n": state["cut_n"],
            # Сумма — только по ПЕРЕОЦЕНЁННЫМ, и их число рядом
            "mark_usd": (round(sum(p["mark_usd"] for p in priced), 2) if priced else None),
-           "priced": len(priced), "at": round(now, 1), "sizing": SIZING}
+           "priced": len(priced), "at": round(now, 1), "sizing": state["sizing"]}
     if priced:
         w = min(priced, key=lambda p: p["mark_frac"])
         out.update({"worst_frac": w["mark_frac"], "worst_sym": w["sym"],
@@ -292,18 +398,28 @@ def open_block(state, now=None, lite=False):
     return out
 
 
-def cell_key(key, deposit):
-    return f"{key}:{int(deposit)}"
+def warn_of(state):
+    """Предупреждение ячейки словами: (длинное, короткое) либо (None, None)."""
+    n = state["n_rows"]
+    if not n or state["below_min"] / n < BELOW_MIN_WARN:
+        return None, None
+    pct = round(100.0 * state["below_min"] / n)
+    return ((f"At this deposit {state['below_min']} of {n} legs ({pct} %) are smaller than the "
+             f"exchange minimum order of ${R.MIN_NOTIONAL:g}: they could not have been placed. "
+             "This cell is the cash arithmetic of the book, not a tradable record."),
+            f"{pct} % of legs below ${R.MIN_NOTIONAL:g} minimum order")
 
 
 def cell(state, now=None, focus=True, full=False):
     """Ячейка свода: та же форма, что `books[...]` у Ladder."""
     rows = state["rows"]
-    n = len(rows)
+    n = state["n_rows"]
+    warn, warn_short = warn_of(state)
     out = {
         "deposit": state["deposit"], "ruler": state["key"],
         "ruler_title": META[state["key"]]["title"],
-        "sizing": SIZING, "slots": None, "ticket": None, "parts": None,
+        "sizing": state["sizing"], "slots": None, "ticket": None, "parts": None,
+        "arms": len(ARMS), "arm_start": state["start"],
         "all": state["all"], "forward": state["forward"],
         "forward_since": state["since"],
         "history_since": state["history_since"],
@@ -318,11 +434,14 @@ def cell(state, now=None, focus=True, full=False):
         "n_journal": n,
         "trades_total": n,
         "skipped": {"no_size": state["skipped"], "unpriced": state["unpriced"],
-                    "no_outcome": len(state["cut"]), "legs": state["legs"]},
+                    "no_outcome": state["cut_n"], "legs": state["legs"]},
+        "legs": {"size_med": state["size_med"], "below_min": state["below_min"],
+                 "min_notional": R.MIN_NOTIONAL, "thin_book": state["thin"], "n": n},
+        "warn_en": warn, "warn_short_en": warn_short,
         "single": True,
     }
     if focus:
-        shown = rows[-FULL_MAX:] if full else rows[-TAIL:]
+        shown = rows if full else rows[-TAIL:]
         out["trades"] = shown
         out["trades_shown"] = len(shown)
         out["trades_cap"] = FULL_MAX
@@ -331,7 +450,7 @@ def cell(state, now=None, focus=True, full=False):
     return out
 
 
-def ruler(key, state=None):
+def ruler(key):
     m = META[key]
     return {"key": key, "family": FAMILY, "rule": "single", "single": True,
             "title": m["title"], "title_en": m["title_en"], "side": m["side"],
@@ -339,62 +458,80 @@ def ruler(key, state=None):
             "notes_en": list(m["notes_en"]),
             "branch": {"base": key, "rule": "single", "value": None, "default": True,
                        "title_en": m["branch_en"]},
-            "capital": (state or {}).get("deposit"),
-            "arms": len(ARMS), "start": (state or {}).get("start")}
+            "arms": len(ARMS)}
 
 
-def summary(states, errors=None, age_h=None, now=None, focus=None, full=None):
+BUILDING_EN = ("The model books are being rebuilt after a server restart; "
+               "this takes about a minute.")
+
+
+def summary(states, errors=None, age_h=None, now=None, focus=None, full=None, building=None,
+            canon=None):
     """Весь ответ `/s8`: линейки, депозиты, ячейки — как у `/dca`.
 
-    `states` — словарь ключ → состояние книги; книги, которой нет (не
-    построилась), в нём нет, и её причина стоит в `errors` словами.
+    `states` — словарь ключ книги → {ключ ячейки → состояние}; книги,
+    которой нет (не построилась), в нём нет, и её причина стоит в `errors`
+    словами. `building` — книги, чьи ячейки сейчас строятся: без прошлого
+    состояния их нет вовсе, и это сказано словами, а не пустым списком.
     """
     now = time.time() if now is None else float(now)
     errors = list(errors or [])
-    keys = [k for k in BOOKS if k in states]
+    building = [k for k in (building or []) if k in BOOKS]
+    keys = [k for k in BOOKS if states.get(k)]
+    for k in keys:
+        for st in states[k].values():
+            errors.extend(st.get("errors") or [])
+    one = {k: next(iter(states[k].values())) for k in keys}
+    deps = sorted({st["deposit"] for k in keys for st in states[k].values()})
+    sizs = [z for z in SIZINGS if any(st["sizing"] == z for k in keys for st in states[k].values())]
     out = {"present": bool(keys), "journal_present": True, "source": FAMILY,
-           "sizings": [SIZING], "at": round(now, 1), "errors": errors,
+           "sizings": sizs or [SIZING], "at": round(now, 1), "errors": errors,
+           "building": building,
+           # записанная книга на своём капитале — мерка для сверки со страницей
+           "canon": {k: v for k, v in (canon or {}).items() if k in keys},
            "age_h": (None if age_h is None else round(age_h, 1)),
            # «не измерено» ≠ свежо: возраст неизвестен — флаг молчит, а причина в `errors`
            "stale": bool(age_h is not None and age_h > STALE_H),
-           "rulers": [ruler(k, states[k]) for k in keys],
-           "deposits": sorted({states[k]["deposit"] for k in keys}),
+           "rulers": [ruler(k) for k in keys],
+           "deposits": deps,
            "rules": {"RULES": TR.CASH_RULES_VERSION,
-                     "HOLD_H": next((states[k]["hold_h"] for k in keys
-                                     if states[k].get("hold_h")), None),
-                     "RULER_SINCE": {k: _day(states[k]["since"])
-                                     for k in keys if states[k]["since"]},
+                     "HOLD_H": next((one[k]["hold_h"] for k in keys
+                                     if one[k].get("hold_h")), None),
+                     "RULER_SINCE": {k: _day(one[k]["since"])
+                                     for k in keys if one[k]["since"]},
                      # начало истории и начало пересчёта — по первому входу
-                     "HISTORY_SINCE": {k: states[k]["history_since"] for k in keys
-                                       if states[k]["history_since"]},
-                     "BACKTEST_SINCE": {k: states[k]["backtest_since"] for k in keys
-                                        if states[k]["backtest_since"]},
+                     "HISTORY_SINCE": {k: one[k]["history_since"] for k in keys
+                                       if one[k]["history_since"]},
+                     "BACKTEST_SINCE": {k: one[k]["backtest_since"] for k in keys
+                                        if one[k]["backtest_since"]},
+                     "MIN_NOTIONAL": R.MIN_NOTIONAL,
                      "FAMILY_SINCE": {}, "RULER_ORDER": keys},
            "books": {}}
     if not keys:
-        out["why"] = ("the model books could not be built: " + "; ".join(errors)
-                      if errors else "the model books are not on this machine")
+        out["why"] = (BUILDING_EN if building and not errors
+                      else ("the model books could not be built: " + "; ".join(errors)
+                            if errors else "the model books are not on this machine"))
         return out
     for k in keys:
-        ck = cell_key(k, states[k]["deposit"])
-        out["books"][ck] = cell(states[k], now, focus=(focus is None or focus == ck),
-                                full=(full == ck))
+        for ck, st in states[k].items():
+            out["books"][ck] = cell(st, now, focus=(focus is None or focus == ck),
+                                    full=(full == ck))
     if focus:
         out["focus"] = focus
     return out
 
 
 def marks(state, now=None):
-    """Ответ `/s8_marks`: отметка открытых одной книги — как `/dca_marks`.
+    """Ответ `/s8_marks`: отметка открытых одной ячейки — как `/dca_marks`.
 
     Строка несёт `at` и `arm`: имя у этих книг НЕ ключ позиции (две руки и
     несколько часов держат одно имя разом), и отметка по одному имени легла
     бы не на ту ногу.
     """
-    blk = open_block(state, now, lite=True)
+    blk = open_block(state, now)
     rows = [{"sym": p["sym"], "at": p["at"], "arm": p["arm"],
              "mark_frac": p["mark_frac"], "mark_usd": p["mark_usd"]}
             for p in blk["positions"]]
-    return {"book": cell_key(state["key"], state["deposit"]), "at": blk["at"],
+    return {"book": state["cell"], "at": blk["at"],
             "known": True, "rows": rows, "n": len(rows), "priced": blk["priced"],
             "mark_usd": blk["mark_usd"]}

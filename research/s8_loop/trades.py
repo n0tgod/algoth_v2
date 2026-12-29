@@ -902,7 +902,7 @@ def day_brake_active(st, now_ts, stale_sec=DAY_BRAKE_STALE_SEC):
 
 
 def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
-            slots=None, sizing=None, name_cap=None):
+            slots=None, sizing=None, name_cap=None, compound=True):
     """Счёт ОДНОГО капитала: экспозиция не превышает его.
 
     Прежняя модель считала каждый час независимо — весь баланс делился
@@ -929,6 +929,13 @@ def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
     `slots` — фиксированное число слотов кассы: у ситуационной книги
     одновременных позиций не больше объявленного числа, и делить
     капитал на «имена × горизонт» там не на что — горизонта нет.
+
+    `compound=False` — «фиксированный билет» (владелец 29.12: книги
+    часового цикла в приложении под переключателем compound / fixed, как
+    у Ladder): размер и потолок на имя считаются от СТАРТОВОГО капитала,
+    а не от текущего счёта, — результат не реинвестируется, в просадке
+    билет не сжимается. Больше свободных денег в позицию по-прежнему не
+    положить. Умолчание прежнее: сложный процент, числа бит в бит.
 
     Возвращает `(история, баланс)` и проставляет каждой сделке `size` —
     сумму, которая в ней стоит.
@@ -1059,6 +1066,10 @@ def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
         if kind == 1:
             n_slots = slots or max(1, len(per_hour[t["hour"]])
                                    * max(1, hold_h or 1))
+            # База размера: текущий счёт либо стартовый капитал
+            # (`compound=False`). Одна переменная на размер и на потолок
+            # имени — две базы разошлись бы.
+            base = (cash + busy) if compound else start
             if sizing == "fixed_risk":
                 # Равный доллар риска: размер обратен исполняемому
                 # стопу. Стоп — та же величина, которой гейт считает
@@ -1067,10 +1078,10 @@ def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
                 # Сделка без стопа размера не получает: неизмеримый
                 # риск не есть нулевой (урок замороженных рядов).
                 r = abs(t.get("mae_bp") or 0.0)
-                want = ((cash + busy) * FIXED_RISK_SHARE
+                want = (base * FIXED_RISK_SHARE
                         / (r / 1e4) if r > 0 else 0.0)
             else:
-                want = (cash + busy) / n_slots * w_map.get(id(t), 1.0)
+                want = base / n_slots * w_map.get(id(t), 1.0)
             # Забор: суммарная позиция по имени не выше потолка. Срез
             # виден полем — молчаливое уменьшение читалось бы как
             # пропажа денег, урок «0.25× выглядит поломкой».
@@ -1079,7 +1090,7 @@ def account(trades, arm, start=START_BALANCE, hold_h=HOLD_H, table=None,
             # голодание кассы в их маленьких фикстурах, прятал бы ровно
             # то, что они проверяют. Боевые вызовы аргумент не передают.
             room = ((NAME_CAP_SHARE if name_cap is None else name_cap)
-                    * (cash + busy) - name_busy.get(t["sym"], 0.0))
+                    * base - name_busy.get(t["sym"], 0.0))
             if want > room + 1e-9:
                 t["name_capped"] = True
             want = min(want, max(0.0, room))

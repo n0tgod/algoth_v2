@@ -707,24 +707,25 @@
 - L123 `tar_of(members)` — Архив дня, как его пишет выгрузка: {имя члена: байты}.
 - L134 `main()`
 
-## research/b1_book/test_s8_app.py · 423 строк
+## research/b1_book/test_s8_app.py · 606 строк
 
 Книги часового цикла в приложении (`s8_app.py`, владелец 29.12): `h24` и `h24r` отдаются ответом формы свода…
 
-- L32 `HERE = os.path.dirname(os.path.abspath(__file_…`
-- L33 `ROOT = os.path.dirname(os.path.dirname(HERE))`
-- L37 `FAILS = []`
-- L40 `check(name, ok, detail='')`
-- L46 `ts(y, mo, d, h, mi=0)`
-- L50 `leg(sym, side, arm, opened, state='закрыта', size=100.0, net_bp…` — Сделка в том виде, в каком её отдаёт `_book_view` после кассы.
-- L63 `book()` — Книга: закрытые обеих сторон и рук, ноги без денег, без исхода, открытые.
-- L90 `test_adapter_numbers()`
-- L179 `test_cell_and_summary_shape()`
-- L257 `class B`
-  - L258 `B.__init__(self, px)`
-  - L261 `B.best(self)`
-- L265 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
-- L391 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
+- L37 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L38 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L42 `FAILS = []`
+- L45 `check(name, ok, detail='')`
+- L51 `ts(y, mo, d, h, mi=0)`
+- L55 `leg(sym, side, arm, opened, state='закрыта', size=100.0, net_bp…` — Сделка в том виде, в каком её отдаёт `_book_view` после кассы.
+- L68 `book()` — Книга: закрытые обеих сторон и рук, ноги без денег, без исхода, открытые.
+- L95 `test_adapter_numbers()`
+- L193 `test_cell_and_summary_shape()`
+- L289 `class B`
+  - L290 `B.__init__(self, px)`
+  - L293 `B.best(self)`
+- L297 `test_collector_on_real_files()` — Настоящая касса на файлах книги: итог ячейки обязан совпасть с `book_days`.
+- L536 `test_fixed_ticket_in_cash_core()` — `compound=False` в ядре кассы: размер и потолок — от стартового капитала.
+- L572 `test_routes_are_public_and_narrow()` — Публичный адрес принимает только свои параметры (`tools/app_api`).
 
 ## research/b1_book/test_scan_archive.py · 128 строк
 

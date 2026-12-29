@@ -13,7 +13,12 @@
   * отметка открытых: сумма равна `unreal_pnl` кассы (`trades.summary`);
   * отметка адресуется ногой (время и рука), а не именем;
   * фокус, хвост и «целиком»; отказ сборки не стирает прошлый ответ;
-  * кеш сборщика: без смены файлов книга не пересобирается.
+  * кеш сборщика: без смены файлов книга не пересобирается;
+  * ячейки «депозит × формат» (владелец 29.12): каждая — прогон кассы на
+    своём капитале, сумма ног каждой руки равна итогу кассы; фиксированный
+    билет не растёт от прибыли; мелкий депозит назван — ноги мельче
+    минимального ордера площадки;
+  * сборка фоном: первый запрос после перезапуска отвечает словами.
 
 Отрицательные контроли — в самом файле: фильтр размера и граница «вперёд»
 подменяются, и названная проверка обязана перестать сходиться.
@@ -117,6 +122,10 @@ def test_adapter_numbers():
     f = st["forward"]
     check("вперёд — с `since_ts` манифеста", f["n"] == 1 and f["usd"] == 2.5 and st["n_forward"] == 1
           and st["n_restored"] == 4 and a["n_bt"] == 4 and f["n_bt"] == 0, f"{f['n']} {a['n_bt']}")
+    check("в состоянии — счёт всех ног и меры размера",
+          st["n_rows"] == 5 and st["cut_n"] == 1 and st["below_min"] == 0
+          and st["size_med"] == 125.0 and st["thin"] == 0 and st["errors"] == []
+          and st["sizing"] == "compound" and st["cell"] == "h24r:6000", str(st["size_med"]))
     r = st["rows"][0]
     check("строка ноги несёт поля карточки позиции",
           r["sym"] == "AUSDT" and r["lev"] == 1.0 and r["margin"] == 125.0 and r["usd"] == 12.5
@@ -160,6 +169,11 @@ def test_adapter_numbers():
     check("ответ отметок — формы `/dca_marks`",
           mk["known"] is True and mk["book"] == "h24r:6000" and mk["n"] == 5 and mk["priced"] == 3
           and mk["mark_usd"] == -1.0, str({k: v for k, v in mk.items() if k != "rows"}))
+    # деньги ноги — выражение кассы до округления: копейки мелкого депозита не теряются
+    tiny = leg("AUSDT", "short", "gbm", ts(2026, 12, 26, 10), size=0.2083, net_bp=137.0, pnl=0.0)
+    check("деньги мелкой ноги не округляются в ноль",
+          abs(SA.closed_row(tiny)["usd"] - 0.2083 * 137.0 / 1e4) < 1e-6
+          and SA.closed_row(tiny)["usd"] != 0.0, str(SA.closed_row(tiny)["usd"]))
 
     # --- отрицательные контроли: подмена обязана ломать названную проверку
     was = SA.sized
@@ -180,9 +194,10 @@ def test_cell_and_summary_shape():
     import s8_app as SA
     tr = book()
     now = ts(2026, 12, 29, 4)
-    states = {"h24": SA.state_of("h24", tr, {"horizon_h": 24}, now=now),
-              "h24r": SA.state_of("h24r", tr, {"horizon_h": 24, "since_ts": ts(2026, 12, 28, 22, 47)},
-                                  now=now)}
+    one = {"h24": SA.state_of("h24", tr, {"horizon_h": 24}, now=now),
+           "h24r": SA.state_of("h24r", tr, {"horizon_h": 24, "since_ts": ts(2026, 12, 28, 22, 47)},
+                               now=now)}
+    states = {k: {v["cell"]: v} for k, v in one.items()}
     d = SA.summary(states, age_h=0.4, now=now, focus="h24r:6000")
     check("свод той же формы, что у Ladder",
           d["present"] is True and d["deposits"] == [6000.0] and d["sizings"] == ["compound"]
@@ -192,7 +207,7 @@ def test_cell_and_summary_shape():
     check("линейка несёт сторону, имя, слова и оговорку о funding",
           r["h24"]["side"] == "both" and r["h24r"]["side"] == "short" and r["h24r"]["family"] == "s8"
           and r["h24r"]["branch"]["rule"] == "single" and r["h24r"]["branch"]["default"] is True
-          and r["h24"]["title_en"] and r["h24"]["plain_en"]
+          and r["h24"]["title_en"] and r["h24"]["plain_en"] and r["h24"]["arms"] == 2
           and any("Funding is NOT charged" in n for n in r["h24r"]["notes_en"]), str(r["h24r"]))
     check("начало истории и начало пересчёта названы днём первого входа",
           d["rules"]["BACKTEST_SINCE"] == {"h24r": "2026-12-26"}
@@ -207,8 +222,15 @@ def test_cell_and_summary_shape():
     check("сделки — только у ячейки в фокусе",
           len(foc["trades"]) == 5 and foc["trades_total"] == 5 and "trades" not in oth
           and oth["trades_omitted"] is True and oth["all"]["n"] == 5
-          and len(oth["open"]["positions"]) == 5 and oth["open"]["cut"] == []
-          and oth["open"]["cut_n"] == 1, str({k: type(v).__name__ for k, v in oth.items()}))
+          and oth["open"]["positions"] == [] and oth["open"]["n"] == 5
+          and oth["open"]["mark_usd"] == foc["open"]["mark_usd"] and oth["open"]["cut"] == []
+          and oth["open"]["cut_n"] == 1 and len(foc["open"]["positions"]) == 5
+          and foc["open"]["n"] == 5, str({k: type(v).__name__ for k, v in oth.items()}))
+    check("ячейка несёт капитал руки и меры размера ноги",
+          foc["arms"] == 2 and foc["arm_start"] == 3000.0 and foc["sizing"] == "compound"
+          and foc["legs"] == {"size_med": 125.0, "below_min": 0, "min_notional": 5.0,
+                              "thin_book": 0, "n": 5}
+          and foc["warn_en"] is None and foc["warn_short_en"] is None, str(foc["legs"]))
     check("издержки названы применёнными, funding — словом, не нулём",
           foc["costs"]["applied"] == 5 and foc["costs"]["funding"] == "not charged"
           and foc["live_known"] is True and foc["single"] is True
@@ -217,9 +239,9 @@ def test_cell_and_summary_shape():
     wasc = SA.CUT_TAIL
     try:
         SA.CUT_TAIL = 1
-        many = dict(states["h24r"])
-        many["cut"] = states["h24r"]["cut"] * 3
-        cc = SA.cell(many, now)
+        cutty = book() + [leg("EUSDT", "short", "gbm", ts(2026, 12, 27, 10) + 3600 * i,
+                              state="без исхода", size=80.0) for i in (1, 2)]
+        cc = SA.cell(SA.state_of("h24r", cutty, {"horizon_h": 24}, now=now), now)
     finally:
         SA.CUT_TAIL = wasc
     check("ноги без исхода: строками хвост, числом все",
@@ -234,14 +256,20 @@ def test_cell_and_summary_shape():
         wasm = SA.FULL_MAX
         try:
             SA.FULL_MAX = 3
-            capd = SA.summary(states, now=now, focus="h24r:6000", full="h24r:6000")["books"]["h24r:6000"]
+            # предел действует при СБОРКЕ состояния: держать все ноги незачем
+            st3 = SA.state_of("h24r", tr, {"horizon_h": 24, "since_ts": ts(2026, 12, 28, 22, 47)},
+                              now=now)
+            capd = SA.summary({"h24r": {st3["cell"]: st3}}, now=now, focus="h24r:6000",
+                              full="h24r:6000")["books"]["h24r:6000"]
         finally:
             SA.FULL_MAX = wasm
     finally:
         SA.TAIL = was
     check("предел «целиком» назван полем и статистику не трогает",
           capd["trades_shown"] == 3 and capd["trades_cap"] == 3 and capd["trades_total"] == 5
-          and capd["all"]["n"] == 5 and full["trades_cap"] == SA.FULL_MAX, str(capd["trades_shown"]))
+          and capd["all"]["n"] == 5 and capd["n_journal"] == 5
+          and capd["trades"][-1]["sym"] == "DUSDT" and full["trades_cap"] == SA.FULL_MAX,
+          str(capd["trades_shown"]))
     check("хвост — последние по времени закрытия, «целиком» — все",
           tail["trades_shown"] == 2 and tail["trades_total"] == 5 and full["trades_shown"] == 5
           and tail["trades"][-1]["sym"] == "DUSDT", f"{tail['trades_shown']} {full['trades_shown']}")
@@ -251,6 +279,10 @@ def test_cell_and_summary_shape():
     none = SA.summary({}, errors=["h24: манифест не читается"], now=now)
     check("книг нет — отказ словами, а не пустой свод",
           none["present"] is False and "манифест" in none["why"] and none["books"] == {}, str(none))
+    wait = SA.summary({}, now=now, building=["h24", "h24r"])
+    check("книги строятся — сказано словами, а не «книг нет»",
+          wait["present"] is False and wait["why"] == SA.BUILDING_EN
+          and wait["building"] == ["h24", "h24r"], str(wait.get("why")))
     check("ответ сериализуется", bool(json.dumps(d, ensure_ascii=False)), "json")
 
 
@@ -312,6 +344,7 @@ def test_collector_on_real_files():
         col._px_cache = {}
         col._jsonl_cache = {}
         col.books = {"DUSDT": B(19.0)}
+        col.S8APP_SYNC = True                 # сборка в потоке запроса: тест читает итог сразу
         calls = []
         real = col._book_view
 
@@ -320,18 +353,48 @@ def test_collector_on_real_files():
             return real(mdir_, mman, **kw)
         col._book_view = counted
 
-        d = col.s8_app(focus="h24:6000")
-        cellv = d["books"]["h24:6000"]
+        K = "h24:10000"
+        d = col.s8_app(focus=K)
+        cellv = d["books"][K]
         days = col.book_days("h24")
         check("книга собралась настоящей кассой", d["present"] is True and d["errors"] == []
-              and cellv["all"] is not None, str(d.get("errors")))
-        check("итог ячейки равен итогу `book_days` (другая дорога к тем же деньгам)",
-              cellv["all"]["usd"] == days["totals"]["all"]["pnl"]
-              and cellv["all"]["n"] == days["totals"]["all"]["trades"] == 4,
-              f"{cellv['all']['usd']} {days['totals']['all']}")
-        check("доход — к капиталу двух рук", cellv["deposit"] == 2 * TR.START_BALANCE
-              and cellv["all"]["final"] == round(cellv["all"]["usd"] / cellv["deposit"], 4),
-              str(cellv["deposit"]))
+              and cellv["all"] is not None and d["building"] == [], str(d.get("errors")))
+        check("ячейки — депозиты и форматы Ladder, у обеих книг",
+              d["deposits"] == [100.0, 1000.0, 10000.0, 100000.0]
+              and d["sizings"] == ["compound", "fixed"] and len(d["books"]) == 16
+              and all(f"{b}:{n}{z}" in d["books"] for b in SA.BOOKS
+                      for n in (100, 1000, 10000, 100000) for z in ("", ":fixed")),
+              str(sorted(d["books"])))
+        check("записанная книга (капитал манифеста) равна `book_days` — другая дорога к тем же деньгам",
+              d["canon"]["h24"]["usd"] == days["totals"]["all"]["pnl"]
+              and d["canon"]["h24"]["n"] == days["totals"]["all"]["trades"] == 4
+              and d["canon"]["h24"]["deposit"] == 2 * TR.START_BALANCE
+              # баланс копит неокруглённые деньги, `usd` — сумма центовых копий
+              and abs(d["canon"]["h24"]["balance"] - 6000.0 - d["canon"]["h24"]["usd"]) < 0.021,
+              f"{d['canon']} {days['totals']['all']}")
+        # Фикстура без лесенок стакана: издержки плоские, и касса сложного
+        # процента обязана быть ПРОПОРЦИОНАЛЬНА депозиту — так ячейка
+        # привязана к записанной книге числом (6000 → 10 000 есть ×5/3).
+        want = d["canon"]["h24"]["usd"] * 10000.0 / 6000.0
+        check("ячейка 10 000 $ — та же касса на другом капитале",
+              abs(cellv["all"]["usd"] - want) < 0.02 and cellv["all"]["n"] == 4
+              and cellv["deposit"] == 10000.0 and cellv["arm_start"] == 5000.0
+              and cellv["all"]["final"] == round(cellv["all"]["usd"] / 10000.0, 4),
+              f"{cellv['all']['usd']} {want}")
+        small, big = d["books"]["h24:100"], d["books"]["h24:100000"]
+        check("доход в долях одинаков на любом депозите, когда лесенок нет",
+              small["all"]["final"] == cellv["all"]["final"] == big["all"]["final"]
+              and abs(big["all"]["usd"] - 10 * cellv["all"]["usd"]) < 0.06,
+              f"{small['all']['final']} {cellv['all']['final']} {big['all']['final']}")
+        check("деньги мелкого депозита не округлены в ноль",
+              abs(small["all"]["usd"] - cellv["all"]["usd"] / 100.0) < 0.006
+              and small["all"]["usd"] != 0.0, str(small["all"]["usd"]))
+        check("мелкий депозит назван: ноги мельче минимального ордера площадки",
+              small["legs"]["below_min"] == 4 and small["legs"]["n"] == 4
+              and small["legs"]["size_med"] < 5.0 and "minimum order" in (small["warn_en"] or "")
+              and "100 %" in small["warn_short_en"]
+              and cellv["legs"]["below_min"] == 0 and cellv["warn_en"] is None
+              and d["rules"]["MIN_NOTIONAL"] == 5.0, str(small["legs"]))
         sd = cellv["all"]["sides"]
         check("стороны книги разнесены", sd["long"]["n"] == 1 and sd["long"]["usd"] < 0
               and sd["short"]["n"] == 3, str(sd))
@@ -340,28 +403,64 @@ def test_collector_on_real_files():
               len(op["positions"]) == 1 and op["positions"][0]["sym"] == "DUSDT"
               and op["priced"] == 1 and op["mark_usd"] is not None and op["mark_usd"] > 0,
               str(op))
-        r24 = d["books"]["h24r:6000"]
+        r24 = d["books"]["h24r:10000"]
         check("у `h24r` нога до часа заведения — пересчёт, вперёд пусто",
               r24["all"]["n"] == 2 and r24["all"]["n_bt"] == 2 and r24["forward"] is None
               and r24["n_forward"] == 0 and d["rules"]["RULER_SINCE"].get("h24r"), str(r24["all"]["n_bt"]))
         check("возраст записи цикла измерен", d["age_h"] is not None and d["age_h"] < 0.1
               and d["stale"] is False, str(d["age_h"]))
 
+        # Фиксированный билет: размер и потолок — от СТАРТОВОГО капитала.
+        # Открытая нога gbm вошла ПОСЛЕ прибыли руки: у сложного процента
+        # она крупнее ровно на заработанное, у фиксированного — билет.
+        fx = col.s8_app(focus=K + ":fixed")["books"][K + ":fixed"]
+        gain = sum(r["usd"] for r in cellv["trades"] if r["arm"] == "gbm")
+        mc, mf = op["positions"][0]["margin"], fx["open"]["positions"][0]["margin"]
+        check("фиксированный билет не растёт от прибыли, сложный процент растёт",
+              gain > 0 and abs(mf - 5000.0 / 24) < 1e-3 and abs(mc - (5000.0 + gain) / 24) < 1e-3
+              and fx["sizing"] == "fixed" and fx["open"]["sizing"] == "fixed",
+              f"{mf} {mc} {gain}")
+        check("первые ноги руки у форматов равны — различие только после результата",
+              [r["margin"] for r in fx["trades"] if r["arm"] == "gbm"]
+              == [r["margin"] for r in cellv["trades"] if r["arm"] == "gbm"], "margins")
+        # прогон кассы на капитале манифеста воспроизводит записанную книгу
+        v6 = real(mdir, {"horizon_h": 24}, lite=True)
+        bal6 = SA.recash(v6["trades"], {"horizon_h": 24}, 6000.0, "compound", v6.get("hold"))
+        check("прогон кассы на 6000 $ даёт итог записанной книги",
+              round(sum(bal6.values()), 2) == d["canon"]["h24"]["balance"] == round(sum(v6["cap"].values()), 2),
+              f"{bal6} {d['canon']['h24']}")
+        # сверка «сумма ног = итог кассы» обязана уметь краснеть
+        st_bad = SA.state_of("h24", v6["trades"], {"horizon_h": 24}, deposit=6000.0,
+                             balances={"gbm": bal6["gbm"] + 1.0, "nn": bal6["nn"]})
+        st_ok = SA.state_of("h24", v6["trades"], {"horizon_h": 24}, deposit=6000.0, balances=bal6)
+        check("расхождение суммы ног с итогом кассы названо ошибкой, совпадение — нет",
+              st_ok["errors"] == [] and len(st_bad["errors"]) == 1 and "gbm" in st_bad["errors"][0],
+              str(st_bad["errors"]))
+
         n0 = len(calls)
-        d2 = col.s8_app(focus="h24:6000")
-        mk = col.s8_marks("h24")
+        d2 = col.s8_app(focus=K)
+        mk = col.s8_marks("h24", dep="10000", sizing="compound")
         check("без смены файлов книга не пересобирается", len(calls) == n0 and n0 == 2,
               f"{n0} {len(calls)}")
-        check("ответ из кеша тот же", d2["books"]["h24:6000"]["all"] == cellv["all"], "all")
-        check("отметки — той же книги и той же суммы",
-              mk["known"] is True and mk["book"] == "h24:6000" and mk["n"] == 1
-              and mk["mark_usd"] == d2["books"]["h24:6000"]["open"]["mark_usd"], str(mk))
+        check("ответ из кеша тот же", d2["books"][K]["all"] == cellv["all"], "all")
+        check("отметки — той же ячейки и той же суммы",
+              mk["known"] is True and mk["book"] == K and mk["n"] == 1
+              and mk["mark_usd"] == d2["books"][K]["open"]["mark_usd"], str(mk))
+        mkf = col.s8_marks("h24", dep="100", sizing="fixed")
+        check("отметки другой ячейки — своего размера",
+              mkf["book"] == "h24:100:fixed" and mkf["n"] == 1
+              and 0 < mkf["mark_usd"] < mk["mark_usd"] / 50.0, str(mkf))
         col.books["DUSDT"] = B(21.0)
-        mk2 = col.s8_marks("h24")
+        mk2 = col.s8_marks("h24", dep="10000", sizing="compound")
         check("отметка живая: цена ушла против шорта — знак сменился",
               mk2["mark_usd"] < 0 < mk["mark_usd"] and len(calls) == n0, f"{mk['mark_usd']} {mk2['mark_usd']}")
         check("чужая книга отметок не получает", col.s8_marks("h4").get("known") is False
               and "error" in col.s8_marks("h4"), str(col.s8_marks("h4")))
+        bad = col.s8_marks("h24", dep="6000", sizing="compound")
+        none = col.s8_marks("h24")
+        check("ячейки, которой нет, отметки не получают — словами, не чужой ячейкой",
+              bad.get("known") is False and "6000" in bad["error"]
+              and none.get("known") is False, f"{bad} {none}")
 
         # новый разбор — файл сменился, книга пересобрана, нога закрылась
         time.sleep(0.01)
@@ -369,23 +468,105 @@ def test_collector_on_real_files():
             f.write(json.dumps({"arm": "gbm", "hour": h_new, "cost_bp": 11.0,
                                 "rows": [{"sym": "DUSDT", "side": "short", "got": -61.0,
                                           "net": 50.0}]}) + "\n")
-        d3 = col.s8_app(focus="h24:6000")
-        c3 = d3["books"]["h24:6000"]
+        d3 = col.s8_app(focus=K)
+        c3 = d3["books"][K]
         check("смена файла книги — пересборка", len(calls) == n0 + 1 and c3["all"]["n"] == 5
               and c3["open"]["positions"] == [], f"{len(calls)} {c3['all']['n']}")
+        f3 = d3["books"][K + ":fixed"]
+        uc = next(r["usd"] for r in c3["trades"] if r["sym"] == "DUSDT")
+        f3t = col.s8_app(focus=K + ":fixed")["books"][K + ":fixed"]["trades"]
+        uf = next(r["usd"] for r in f3t if r["sym"] == "DUSDT")
+        check("после закрытой ноги форматы расходятся деньгами, и в нужную сторону",
+              d3["errors"] == [] and f3["all"]["n"] == 5
+              and abs(uf - 5000.0 / 24 * 0.005) < 1e-5 and 0 < uc - uf < 0.01
+              and abs(uc - (5000.0 + gain) / 24 * 0.005) < 1e-5, f"{uc} {uf}")
 
         # отказ сборки: прошлые числа остаются, причина названа
         with open(os.path.join(mdir, "manifest.json"), "w", encoding="utf-8") as f:
             f.write("{не json")
-        d4 = col.s8_app(focus="h24:6000")
+        d4 = col.s8_app(focus=K)
         check("отказ сборки не стирает прошлый ответ и назван словами",
-              d4["books"]["h24:6000"]["all"] == c3["all"]
+              d4["books"][K]["all"] == c3["all"]
               and any("манифест" in e for e in d4["errors"]), str(d4["errors"]))
+        n4 = len(calls)
+        col.s8_app(focus=K)
+        check("та же сломанная подпись не пересобирается на каждом запросе", len(calls) == n4,
+              f"{n4} {len(calls)}")
+
+        # Сборка ФОНОМ (боевой режим): первый запрос после перезапуска не
+        # ждёт — отвечает словами, что книги строятся; после сборки — числа.
+        import threading
+        with open(os.path.join(mdir, "manifest.json"), "w", encoding="utf-8") as f:
+            json.dump({"horizon_h": 24}, f)
+        col2 = C.Collector.__new__(C.Collector)
+        col2.log = lambda m: None
+        col2._px_cache = {}
+        col2._jsonl_cache = {}
+        col2.books = {}
+        gate = threading.Event()
+        real2 = col2._book_view
+
+        def slow(mdir_, mman, **kw):
+            gate.wait(20.0)
+            return real2(mdir_, mman, **kw)
+        col2._book_view = slow
+        t0 = time.time()
+        w = col2.s8_app()
+        check("первый запрос не ждёт сборку и говорит словами, что книги строятся",
+              time.time() - t0 < 2.0 and w["present"] is False and w["why"] == SA.BUILDING_EN
+              and w["building"] == ["h24", "h24r"] and w["books"] == {}, str(w.get("why")))
+        wm = col2.s8_marks("h24", dep="10000", sizing="compound")
+        check("отметки во время сборки — «не известно», не ноль",
+              wm.get("known") is False and wm.get("building") is True and wm["rows"] == [], str(wm))
+        gate.set()
+        for th in list(threading.enumerate()):
+            if th.name.startswith("s8app-"):
+                th.join(30.0)
+        w2 = col2.s8_app(focus=K)
+        check("после фоновой сборки — те же числа, что у сборки в запросе",
+              w2["present"] is True and w2["building"] == [] and w2["errors"] == []
+              and w2["books"][K]["all"] == c3["all"], str(w2.get("errors")))
         check("список книг приложения — решение владельца: две", SA.BOOKS == ("h24", "h24r"),
               str(SA.BOOKS))
     finally:
         C.HERE = was
         shutil.rmtree(dtmp, ignore_errors=True)
+
+
+def test_fixed_ticket_in_cash_core():
+    """`compound=False` в ядре кассы: размер и потолок — от стартового капитала."""
+    import copy
+    import trades as TR
+
+    def t(sym, opened, closed, net_bp, hour):
+        return {"arm": "gbm", "sym": sym, "side": "long", "hour": hour, "state": "закрыта",
+                "opened_at": float(opened), "closes_at": float(closed),
+                "review_at": float(closed), "net_bp": float(net_bp)}
+
+    def run(rows, **kw):
+        rows = copy.deepcopy(rows)
+        _h, bal = TR.account(rows, "gbm", start=1000.0, slots=2, **kw)
+        return [r["size"] for r in rows], bal
+
+    win = [t("A", 0, 100, 1000.0, "h0"), t("B", 200, 300, 1000.0, "h1")]
+    sc, bc = run(win, name_cap=1.0)
+    sf, bf = run(win, name_cap=1.0, compound=False)
+    check("после прибыли: сложный процент растит размер, билет стоит на месте",
+          sc == [500.0, 525.0] and bc == 1102.5 and sf == [500.0, 500.0] and bf == 1100.0,
+          f"{sc} {bc} {sf} {bf}")
+    lose = [t("A", 0, 100, -5000.0, "h0"), t("B", 200, 300, 0.0, "h1"), t("C", 210, 300, 0.0, "h1")]
+    sc, bc = run(lose, name_cap=1.0)
+    sf, bf = run(lose, name_cap=1.0, compound=False)
+    check("после убытка: билет не сжимается, но больше свободных денег не кладёт",
+          sc == [500.0, 375.0, 375.0] and sf == [500.0, 500.0, 250.0] and bc == bf == 750.0,
+          f"{sc} {sf} {bc} {bf}")
+    sc, _ = run(win)
+    sf, _ = run(win, compound=False)
+    check("потолок на имя у билета — от стартового капитала",
+          sc == [100.0, 0.1 * 1010.0] and sf == [100.0, 100.0], f"{sc} {sf}")
+    same = run(win, name_cap=1.0, compound=True)
+    check("умолчание — сложный процент, числа прежние", run(win, name_cap=1.0) == same
+          and TR.account.__defaults__[-1] is True, str(same))
 
 
 def test_routes_are_public_and_narrow():
@@ -399,20 +580,22 @@ def test_routes_are_public_and_narrow():
     ok, why = S.pub_query("s8", {"focus": ["h24r:6000"], "full": ["h24r:6000"]})
     check("свод: фокус и «целиком» приняты", why is None and ok == {"focus": "h24r:6000",
                                                                   "full": "h24r:6000"}, str(why))
-    ok, why = S.pub_query("s8_marks", {"ruler": ["h24r"], "dep": ["6000"], "sizing": ["compound"]})
+    ok, why = S.pub_query("s8_marks", {"ruler": ["h24r"], "dep": ["10000"], "sizing": ["fixed"]})
     check("отметки: линейка, депозит и формат приняты", why is None, str(why))
     ok, why = S.pub_query("s8", {"k": ["x"]})
     check("чужой параметр отклонён словами", ok is None and "not accepted" in (why or ""), str(why))
     with open(os.path.join(HERE, "web.py"), encoding="utf-8") as f:
         web = f.read()
-    check("страница сборщика знает оба адреса",
-          'u.path == "/s8"' in web and 'u.path == "/s8_marks"' in web, "web.py")
+    check("страница сборщика знает оба адреса и передаёт ячейку отметкам",
+          'u.path == "/s8"' in web and 'u.path == "/s8_marks"' in web
+          and 'dep=q.get("dep"' in web and 'sizing=q.get("sizing"' in web, "web.py")
 
 
 if __name__ == "__main__":
     test_adapter_numbers()
     test_cell_and_summary_shape()
     test_collector_on_real_files()
+    test_fixed_ticket_in_cash_core()
     test_routes_are_public_and_narrow()
     print()
     if FAILS:
