@@ -1650,7 +1650,7 @@ A3 — кандидаты в пары на момент окна.
 - L217 `compare(seeded, was_close)` — Сопоставить пересчитанные сделки с их записанными исходами.
 - L242 `main()`
 
-## research/b1_book/s8_app.py · 591 строк
+## research/b1_book/s8_app.py · 599 строк
 
 Книги часового цикла (`h24`, `h24r`) в ФОРМЕ свода Ladder — для приложения.
 
@@ -1661,44 +1661,45 @@ A3 — кандидаты в пары на момент окна.
 - L50 `SIZINGS = tuple(R.SIZINGS)`
 - L51 `SIZING = R.DEFAULT_SIZING`
 - L58 `MIN_SIZE = float(R.MIN_NOTIONAL)` — Минимальный ордер площадки в кассе ЯЧЕЕК (владелец 29.12: «если сделка меньше $5, добавляем маржу, чтобы было…
-- L59 `MIN_RULE_EN = f'Exchange minimum order ${MIN_SIZE:g}:…`
-- L70 `BELOW_MIN_WARN = 0.1` — Доля ног, ПОДНЯТЫХ до пола площадки, с которой ячейка несёт оговорку словами. Порог 10 % объявлен до прогона;…
-- L71 `TAIL = 200`
-- L76 `FULL_MAX = 3000` — Предел списка «целиком». У `h24` 24.5 тыс. закрытых ног: все разом — это 11 МБ ответа раз в минуту на телефон…
-- L81 `CUT_TAIL = 50` — Ноги «без исхода» (разбор не смог оценить выход) строками — только последние: у `h24` их 1874 с августа (свер…
-- L82 `STALE_H = 3.0`
-- L83 `ARMS = ('gbm', 'nn')`
-- L85 `FUNDING_NOTE = 'Funding is NOT charged in this book’s …`
-- L88 `META = {'h24': {'title': '24 ч · модель', 'tit…`
-- L118 `CUT_WHY = 'the hourly review could not price the …`
-- L120 `WAIT_WHY = 'term ended, waiting for the hourly rev…`
-- L123 `_num(x)`
-- L130 `_day(ts)`
-- L134 `sized(t)` — Нога с деньгами: касса дала ей размер. Нулевой размер — отказ кассы.
-- L139 `_entry_px(t)`
-- L145 `_exit_px(t)`
-- L150 `_frame(t, since)` — Общая часть строки ноги — поля, которые читает карточка позиции.
-- L174 `money_of(t)` — Деньги закрытой ноги — ТЕМ ЖЕ выражением, что у кассы, до округления.
-- L187 `closed_row(t, since=None)` — Закрытая нога с деньгами — строка списка и строка статистики разом.
-- L205 `mark_of(t)` — (доля, доллары) отметки открытой ноги либо (None, None).
-- L213 `open_row(t, since=None, now=None)`
-- L225 `cut_row(t, since=None)`
-- L235 `OPEN_KEYS = ('state', 'side', 'sym', 'arm', 'tid', …` — Поля открытой ноги, которые читают `open_row`, `mark_of` и переоценка кассы (`trades.mark`): в кеше сборщика…
-- L240 `slim(t)`
-- L244 `split(trades)` — Ноги книги по состояниям; без денег — счётом, а не строками.
-- L264 `_sides(rows)` — Деньги и число ног по сторонам — сумма полей кассы, без новой меры.
-- L276 `stats_of(rows, deposit)`
-- L283 `recash(trades, man, deposit, sizing=SIZING, hold=None, **core)` — Прогон КАССЫ книги на другом депозите и формате размера.
-- L311 `state_of(key, trades, man, now=None, deposit=None, sizing=SIZIN…` — Состояние ячейки для кеша сборщика: строки и статистика закрытых.
-- L380 `canon_of(key, trades, man, cap=None)` — Записанная книга — на капитале манифеста, как её посчитал сборщик.
-- L398 `build_cells(key, trades, man, hold=None, now=None)` — Все ячейки книги: депозит × формат, каждая — своим прогоном кассы.
-- L409 `open_block(state, now=None, lite=False)` — Открытые ноги книги с отметкой — блок `open` ячейки.
-- L430 `note_of(state)` — Оговорка ячейки словами: (длинная, короткая) либо (None, None).
-- L457 `cell(state, now=None, focus=True, full=False)` — Ячейка свода: та же форма, что `books[...]` у Ladder.
-- L507 `ruler(key)`
-- L518 `BUILDING_EN = 'The model books are being rebuilt afte…`
-- L522 `summary(states, errors=None, age_h=None, now=None, focus=None, …` — Весь ответ `/s8`: линейки, депозиты, ячейки — как у `/dca`.
-- L578 `marks(state, now=None)` — Ответ `/s8_marks`: отметка открытых одной ячейки — как `/dca_marks`.
+- L64 `MIN_OVER_CAP = True` — Потолок имени не ниже ОДНОГО минимального ордера (решение владельца 29.12 после замера `s8_loop/min_order_tes…
+- L65 `MIN_RULE_EN = f'Exchange minimum order ${MIN_SIZE:g}:…`
+- L77 `BELOW_MIN_WARN = 0.1` — Доля ног, ПОДНЯТЫХ до пола площадки, с которой ячейка несёт оговорку словами. Порог 10 % объявлен до прогона;…
+- L78 `TAIL = 200`
+- L83 `FULL_MAX = 3000` — Предел списка «целиком». У `h24` 24.5 тыс. закрытых ног: все разом — это 11 МБ ответа раз в минуту на телефон…
+- L88 `CUT_TAIL = 50` — Ноги «без исхода» (разбор не смог оценить выход) строками — только последние: у `h24` их 1874 с августа (свер…
+- L89 `STALE_H = 3.0`
+- L90 `ARMS = ('gbm', 'nn')`
+- L92 `FUNDING_NOTE = 'Funding is NOT charged in this book’s …`
+- L95 `META = {'h24': {'title': '24 ч · модель', 'tit…`
+- L125 `CUT_WHY = 'the hourly review could not price the …`
+- L127 `WAIT_WHY = 'term ended, waiting for the hourly rev…`
+- L130 `_num(x)`
+- L137 `_day(ts)`
+- L141 `sized(t)` — Нога с деньгами: касса дала ей размер. Нулевой размер — отказ кассы.
+- L146 `_entry_px(t)`
+- L152 `_exit_px(t)`
+- L157 `_frame(t, since)` — Общая часть строки ноги — поля, которые читает карточка позиции.
+- L181 `money_of(t)` — Деньги закрытой ноги — ТЕМ ЖЕ выражением, что у кассы, до округления.
+- L194 `closed_row(t, since=None)` — Закрытая нога с деньгами — строка списка и строка статистики разом.
+- L212 `mark_of(t)` — (доля, доллары) отметки открытой ноги либо (None, None).
+- L220 `open_row(t, since=None, now=None)`
+- L232 `cut_row(t, since=None)`
+- L242 `OPEN_KEYS = ('state', 'side', 'sym', 'arm', 'tid', …` — Поля открытой ноги, которые читают `open_row`, `mark_of` и переоценка кассы (`trades.mark`): в кеше сборщика…
+- L247 `slim(t)`
+- L251 `split(trades)` — Ноги книги по состояниям; без денег — счётом, а не строками.
+- L271 `_sides(rows)` — Деньги и число ног по сторонам — сумма полей кассы, без новой меры.
+- L283 `stats_of(rows, deposit)`
+- L290 `recash(trades, man, deposit, sizing=SIZING, hold=None, **core)` — Прогон КАССЫ книги на другом депозите и формате размера.
+- L319 `state_of(key, trades, man, now=None, deposit=None, sizing=SIZIN…` — Состояние ячейки для кеша сборщика: строки и статистика закрытых.
+- L388 `canon_of(key, trades, man, cap=None)` — Записанная книга — на капитале манифеста, как её посчитал сборщик.
+- L406 `build_cells(key, trades, man, hold=None, now=None)` — Все ячейки книги: депозит × формат, каждая — своим прогоном кассы.
+- L417 `open_block(state, now=None, lite=False)` — Открытые ноги книги с отметкой — блок `open` ячейки.
+- L438 `note_of(state)` — Оговорка ячейки словами: (длинная, короткая) либо (None, None).
+- L465 `cell(state, now=None, focus=True, full=False)` — Ячейка свода: та же форма, что `books[...]` у Ladder.
+- L515 `ruler(key)`
+- L526 `BUILDING_EN = 'The model books are being rebuilt afte…`
+- L530 `summary(states, errors=None, age_h=None, now=None, focus=None, …` — Весь ответ `/s8`: линейки, депозиты, ячейки — как у `/dca`.
+- L586 `marks(state, now=None)` — Ответ `/s8_marks`: отметка открытых одной ячейки — как `/dca_marks`.
 
 ## research/b1_book/signals.py · 808 строк
 
@@ -8928,7 +8929,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L148 `report(res)`
 - L172 `main()`
 
-## research/s8_loop/min_order_test.py · 333 строк
+## research/s8_loop/min_order_test.py · 335 строк
 
 Замер правила минимального ордера 5 $ на малом депозите (владелец 29.12).
 
@@ -8941,23 +8942,23 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L64 `SIZINGS = ('compound', 'fixed')`
 - L65 `SEEDS = 30`
 - L66 `VARIANTS = (('skip', 'мельче 5 $ не открывается', …`
-- L71 `ALIVE_LAST_DAYS = 3.0`
-- L72 `ALIVE_MIN_OPEN = 5.0`
-- L73 `DD_SLACK = 0.05`
-- L74 `MEM_LIMIT_MB = 1500`
-- L77 `log(msg)`
-- L81 `mem_mb()`
-- L85 `pct(xs, q)`
-- L95 `light(trades, balances, deposit, t0, t1)` — Итог одного прогона кассы: деньги, половины окна, жизнь ячейки.
-- L133 `run_cell(key, trades, man, hold, deposit, sizing, core, t0, t1,…`
-- L147 `alive(r)`
-- L152 `band(runs, field='final')`
-- L157 `verdict(nat, seeds)` — Вердикт ячейки из П1–П3: (слова, критерии).
-- L184 `_p(x, nd=1)`
-- L188 `_s(x, nd=0)` — Доля без знака (порог, а не движение).
-- L193 `_f(x, nd=1)`
-- L197 `report(res)`
-- L254 `main()`
+- L73 `ALIVE_LAST_DAYS = 3.0`
+- L74 `ALIVE_MIN_OPEN = 5.0`
+- L75 `DD_SLACK = 0.05`
+- L76 `MEM_LIMIT_MB = 1500`
+- L79 `log(msg)`
+- L83 `mem_mb()`
+- L87 `pct(xs, q)`
+- L97 `light(trades, balances, deposit, t0, t1)` — Итог одного прогона кассы: деньги, половины окна, жизнь ячейки.
+- L135 `run_cell(key, trades, man, hold, deposit, sizing, core, t0, t1,…`
+- L149 `alive(r)`
+- L154 `band(runs, field='final')`
+- L159 `verdict(nat, seeds)` — Вердикт ячейки из П1–П3: (слова, критерии).
+- L186 `_p(x, nd=1)`
+- L190 `_s(x, nd=0)` — Доля без знака (порог, а не движение).
+- L195 `_f(x, nd=1)`
+- L199 `report(res)`
+- L256 `main()`
 
 ## research/s8_loop/negdur_restat.py · 200 строк
 

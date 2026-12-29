@@ -442,19 +442,35 @@ def test_collector_on_real_files():
         check("прогон кассы на 6000 $ даёт итог записанной книги",
               round(sum(bal6.values()), 2) == d["canon"]["h24"]["balance"] == round(sum(v6["cap"].values()), 2),
               f"{bal6} {d['canon']['h24']}")
-        # Пол не помещается в потолок имени (рука 30 $ — потолок 3 $): выборы
-        # не открыты вовсе, и это сказано числом и словами, а не крошками.
+        # Потолок имени ниже пола (рука 30 $ — 10 % это 3 $): один минимальный
+        # ордер на имя разрешён всё равно (владелец 29.12, после замера).
         v60 = real(mdir, {"horizon_h": 24}, lite=True)
         b60 = SA.recash(v60["trades"], {"horizon_h": 24}, 60.0, "compound", v60.get("hold"))
         s60 = SA.state_of("h24", v60["trades"], {"horizon_h": 24}, deposit=60.0, balances=b60)
         c60 = SA.cell(s60)
-        check("пол не помещается в потолок имени — выбор не открыт, и это названо",
-              s60["n_rows"] == 0 and s60["unplaced"] == s60["legs"] == 5 and b60 == {"gbm": 30.0, "nn": 30.0}
-              # ни одной ноги с деньгами: сказано словами и числом в `skipped`
-              and s60["errors"] == [] and "no pick could be opened" in c60["note_short_en"]
-              and "none of the 5 picks" in c60["note_en"]
-              and c60["skipped"]["no_size"] == 5 and c60["skipped"]["legs"] == 5
-              and c60["all"] is None, f"{s60['unplaced']} {s60['legs']} {b60}")
+        check("потолок имени ниже пола — один минимальный ордер на имя открыт",
+              s60["n_rows"] == 4 and s60["unplaced"] == 0 and s60["bumped"] == 5
+              and s60["errors"] == [] and c60["skipped"]["no_size"] == 0
+              and c60["legs"]["size_med"] == 5.0
+              and "100 % of legs raised to $5 minimum" in c60["note_short_en"]
+              and "always allowed" in c60["min_rule_en"], f"{s60['n_rows']} {s60['unplaced']} {b60}")
+        # прежнее правило (ручка замера) на том же депозите не открывает ничего
+        b60o = SA.recash(v60["trades"], {"horizon_h": 24}, 60.0, "compound", v60.get("hold"),
+                         min_over_cap=False)
+        check("без «ордера сверх потолка» тот же депозит не открывает ничего",
+              b60o == {"gbm": 30.0, "nn": 30.0}
+              and all(not SA.sized(t) for t in v60["trades"]), str(b60o))
+        # Пол не помещается в свободные деньги (рука 4 $): выборы не открыты
+        # вовсе, и это сказано числом и словами, а не крошками.
+        b8 = SA.recash(v60["trades"], {"horizon_h": 24}, 8.0, "compound", v60.get("hold"))
+        s8_ = SA.state_of("h24", v60["trades"], {"horizon_h": 24}, deposit=8.0, balances=b8)
+        c8 = SA.cell(s8_)
+        check("пол не помещается в свободные деньги — выбор не открыт, и это названо",
+              s8_["n_rows"] == 0 and s8_["unplaced"] == s8_["legs"] == 5 and b8 == {"gbm": 4.0, "nn": 4.0}
+              and s8_["errors"] == [] and "no pick could be opened" in c8["note_short_en"]
+              and "none of the 5 picks" in c8["note_en"] and "name cap" not in c8["note_en"]
+              and c8["skipped"]["no_size"] == 5 and c8["skipped"]["legs"] == 5
+              and c8["all"] is None, f"{s8_['unplaced']} {s8_['legs']} {b8}")
         # сверка «сумма ног = итог кассы» обязана уметь краснеть
         st_bad = SA.state_of("h24", v6["trades"], {"horizon_h": 24}, deposit=6000.0,
                              balances={"gbm": bal6["gbm"] + 1.0, "nn": bal6["nn"]})

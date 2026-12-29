@@ -56,9 +56,16 @@ SIZING = R.DEFAULT_SIZING
 # книга на капитале манифеста этим правилом НЕ считается: по ней идёт суд
 # `h24r`, и её кассу до суда не трогают.
 MIN_SIZE = float(R.MIN_NOTIONAL)
+# Потолок имени не ниже ОДНОГО минимального ордера (решение владельца 29.12
+# после замера `s8_loop/min_order_test.py`: «включаю минимальный ордер на
+# имя сверх лимита 10 %»). Без этого рука на сложном проценте, чей счёт
+# упал ниже 50 $, переставала торговать навсегда: 10 % счёта меньше 5 $.
+# От 1000 $ правило не меняет ни цента.
+MIN_OVER_CAP = True
 MIN_RULE_EN = (f"Exchange minimum order ${MIN_SIZE:g}: a leg the cash sized smaller is raised to "
-               f"${MIN_SIZE:g}; a pick whose ${MIN_SIZE:g} does not fit the free cash or the 10 % "
-               "name cap is not opened.")
+               f"${MIN_SIZE:g}. One ${MIN_SIZE:g} order per name is always allowed, even where "
+               f"10 % of the account is less than ${MIN_SIZE:g}; a pick whose ${MIN_SIZE:g} does "
+               "not fit the free cash is not opened.")
 # Доля ног, ПОДНЯТЫХ до пола площадки, с которой ячейка несёт оговорку
 # словами. Порог 10 % объявлен до прогона; мера сменена 29.12 после первого
 # взгляда, и причина записана: прежняя («выборы, не открытые из-за пола»)
@@ -294,7 +301,7 @@ def recash(trades, man, deposit, sizing=SIZING, hold=None, **core):
 
     `core` — ручки ядра для ЗАМЕРОВ правила минимального ордера
     (`min_size`, `min_over_cap`, `min_bump`); ячейки приложения их не
-    передают и считаются действующим правилом.
+    передают и считаются действующим правилом (`MIN_SIZE`, `MIN_OVER_CAP`).
     """
     start = float(deposit) / len(ARMS)
     for t in trades:
@@ -304,7 +311,8 @@ def recash(trades, man, deposit, sizing=SIZING, hold=None, **core):
                           slots=(man or {}).get("slots"),
                           sizing=(man or {}).get("sizing"), start=start,
                           compound=(sizing != R.SIZING_FIXED),
-                          **{"min_size": MIN_SIZE, **core})[1]
+                          **{"min_size": MIN_SIZE, "min_over_cap": MIN_OVER_CAP,
+                             **core})[1]
             for a in ARMS}
 
 
@@ -441,7 +449,7 @@ def note_of(state):
         # Ни одной ноги с деньгами — доли считать не от чего, но молчать
         # нельзя: это самый тяжёлый случай, а не отсутствие оговорки.
         return ((f"At this deposit none of the {picks} picks could be opened: the ${MIN_SIZE:g} "
-                 "exchange minimum does not fit the free cash or the 10 % name cap."),
+                 "exchange minimum does not fit the free cash."),
                 f"no pick could be opened: ${MIN_SIZE:g} minimum does not fit this deposit")
     if funded <= 0 or state["bumped"] / funded < BELOW_MIN_WARN:
         return None, None
