@@ -8767,7 +8767,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L302 `extras(path=None)` — Книги фабрики с диска: (список, причина отказа или None).
 - L383 `load(path=None)` — Все книги: ядро плюс кандидаты фабрики, и причина отказа.
 
-## research/s8_loop/buy_repeat_cap.py · 353 строк
+## research/s8_loop/buy_repeat_cap.py · 354 строк
 
 Предел убытка у шорта по повтору покупки: ликвидация изолированной маржи 1× (владелец 29.12).
 
@@ -8782,20 +8782,20 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L60 `MEM_LIMIT_MB = 2500`
 - L64 `log(msg)`
 - L68 `walk(t, M, horizon=MAIN_H, liq=None, stop_close=None, open_ok=F…` — → (нетто б.п. без funding, момент выхода, причина) по часовому пути шорта; None — не измерено.
-- L115 `table(trades, M, fund_of, now=None, **kw)` — → (таблица варианта, причины выхода). У сработавшего предела funding внутри −100 %.
-- L135 `blocks(exit_ts, usd, block_days=BLOCK_DAYS)`
-- L143 `cell(tab, sel, block_days=BLOCK_DAYS)` — Деньги выборки на равном билете: Σ, на сделку, блоки, худшее.
-- L162 `effect(base, var, whys, sel)` — Что предел сделал со сработавшими сделками: по именам, в пользу и во вред.
-- L180 `verdict(k1_rows, base_open, liq_open)` — К1 по половинам вне события, К2 на всём окне с открытыми — из чисел.
-- L195 `run(closed, side_all, M, X, fund_of, series_of, say=log, now=No…`
-- L236 `_p(x, nd=2)`
-- L240 `_u(x)`
-- L244 `_z(x)`
-- L248 `SAID = {'K1_cost': f'К1 вне события предел ост…`
-- L250 `HEAD = ['| вариант | сделок | на сделку | Σ | …`
-- L254 `_row(lab, c)`
-- L261 `report(res, meta)`
-- L302 `main()`
+- L116 `table(trades, M, fund_of, now=None, **kw)` — → (таблица варианта, причины выхода). У сработавшего предела funding внутри −100 %.
+- L136 `blocks(exit_ts, usd, block_days=BLOCK_DAYS)`
+- L144 `cell(tab, sel, block_days=BLOCK_DAYS)` — Деньги выборки на равном билете: Σ, на сделку, блоки, худшее.
+- L163 `effect(base, var, whys, sel)` — Что предел сделал со сработавшими сделками: по именам, в пользу и во вред.
+- L181 `verdict(k1_rows, base_open, liq_open)` — К1 по половинам вне события, К2 на всём окне с открытыми — из чисел.
+- L196 `run(closed, side_all, M, X, fund_of, series_of, say=log, now=No…`
+- L237 `_p(x, nd=2)`
+- L241 `_u(x)`
+- L245 `_z(x)`
+- L249 `SAID = {'K1_cost': f'К1 вне события предел ост…`
+- L251 `HEAD = ['| вариант | сделок | на сделку | Σ | …`
+- L255 `_row(lab, c)`
+- L262 `report(res, meta)`
+- L303 `main()`
 
 ## research/s8_loop/buy_repeat_rule.py · 75 строк
 
@@ -9368,6 +9368,59 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L179 `words(v)` — Вердикт книги словами — из чисел.
 - L188 `report(res, meta)`
 - L236 `main()`
+
+## research/s8_loop/short_guard_lab.py · 522 строк
+
+Форматы ограничения убытка у шортов книг модели: сетка связок, касса, вердикт (29.12).
+
+- L25 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L26 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L38 `OUT = os.path.join(HERE, 'out')`
+- L40 `DEPOSIT = 1000.0`
+- L41 `BOOK_CAP = TR.NAME_CAP_SHARE`
+- L42 `LVL = CAP.LIQ_UP`
+- L43 `REP_MIN = 12`
+- L44 `TOP_PLACE = 20`
+- L45 `KEEP_SHARE = 0.95`
+- L46 `SEEDS = 200`
+- L47 `NULL_Q = 0.95`
+- L48 `MEM_LIMIT_MB = 2500`
+- L49 `HITS = (CAP.WHY_LIQ, CAP.WHY_STOP)`
+- L50 `SAMPLES = (('h24r', 'repeat: шорт, повтор ≥ 12, 2…`
+- L54 `CAT = 'h48b'`
+- L57 `log(msg)`
+- L61 `X(m=None, s=None)`
+- L65 `P(key, group, label, exits, cap=BOOK_CAP, ban_h=None, skip_up=N…`
+- L69 `_m(m)`
+- L73 `policies()` — Сетка, объявленная до прогона: книга как есть и 27 связок.
+- L98 `bound_pct(p)` — Предел убытка на монету, % счёта: потолок × средний m; нет уровня хоть у одной части — None.
+- L106 `companion(p)` — Та же связка без прореживания входов: с ней сравнивается К4.
+- L113 `walk_kw(e)`
+- L122 `path_ups(t, M, horizon)` — → (первый час, рост цены против шорта по часам срока, доли входа); час входа — закрытие, дальше максимум.
+- L141 `prior_up(t, M)` — Рост монеты за 24 ч до часа сигнала; None — не измерено.
+- L150 `ban_keep(idx, tab, whys, ban_h)` — Пауза монеты: нога не берётся, если вход попал в ban_h часов ПОСЛЕ события уже взятой ноги.
+- L167 `class Sample` — Ноги выборки с путями и таблицами выходов; таблица (m, стоп) считается один раз.
+  - L170 `Sample.__init__(self, key, trades, sel, horizon, M, fund_of, now)`
+  - L180 `Sample.tab(self, e)`
+  - L187 `Sample.prior(self)`
+  - L192 `Sample.legs(self, p)` — Ноги связки для кассы: [(j, часть, m, вход, выход, итог б.п., причина)].
+- L211 `cash(sample, legs, cap, deposit=DEPOSIT)` — Касса ядра на ногах связки: фиксированный билет, депозит поровну на руки. → сделки с размером и pnl.
+- L225 `measure(sample, tr, deposit=DEPOSIT, split=None)` — Числа связки из сделок кассы: доход, половины, худший день, худший момент по открытым, просадка.
+- L263 `run_policy(sample, p)`
+- L267 `income_pct(sample, legs, cap, deposit=DEPOSIT)` — Только доход кассы, % депозита: для нулей, где прочие числа не нужны.
+- L272 `null_cut(sample, p, rng, seeds=SEEDS)` — К4: доход связки с прореживанием против случайного снятия того же числа ног у связки-спутника.
+- L291 `verdict(p, row, base, cat_row=None, cat_base=None, null=None)` — К0–К4 из чисел; «не измерено» — критерий не выполнен.
+- L313 `monotone(rows)` — Группа A: доля дохода не убывает с ростом m.
+- L319 `pick(pols, verds, rows)` — Первая среди прошедших: наименьший предел на монету, затем больший доход первой половины.
+- L326 `run(sets, M, fund_of, say=log, now=None, seeds=SEEDS)` — sets: {ключ: (ноги, маска выборки, срок)} → числа всех связок по выборкам и вердикты главных.
+- L363 `_f(x, nd=1, unit=' %')`
+- L367 `_share(v, b)`
+- L371 `_yn(v)`
+- L375 `words(v)` — Вывод словами — из критериев.
+- L386 `table_main(res, key)`
+- L404 `table_side(res, key)`
+- L419 `report(res, meta)`
+- L462 `main()`
 
 ## research/s8_loop/side_split.py · 324 строк
 

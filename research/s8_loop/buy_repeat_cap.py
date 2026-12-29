@@ -65,11 +65,12 @@ def log(msg):
     print(f"[{time.strftime('%H:%M:%S', time.gmtime())}] {msg}", flush=True)
 
 
-def walk(t, M, horizon=MAIN_H, liq=None, stop_close=None, open_ok=False, now=None):
+def walk(t, M, horizon=MAIN_H, liq=None, stop_close=None, open_ok=False, now=None, liq_loss_bp=1e4):
     """→ (нетто б.п. без funding, момент выхода, причина) по часовому пути шорта; None — не измерено.
 
     Без предела, стопа и открытых — те же числа, что `LAB.path_exit` (держит тест).
     `open_ok`: сделка, чей срок ещё не вышел, отмечается по последнему закрытию часа.
+    `liq_loss_bp`: потеря на жёстком уровне `liq`; умолчание — вся маржа 1× (стенд форматов задаёт m билетов).
     """
     i = M.row.get(t["sym"])
     p0 = HR.entry_px(t)
@@ -98,7 +99,7 @@ def walk(t, M, horizon=MAIN_H, liq=None, stop_close=None, open_ok=False, now=Non
                 if hi == hi and hi > top:
                     top = hi
             if top >= p0 * (1.0 + liq):
-                return -1e4, end, WHY_LIQ
+                return -float(liq_loss_bp), end, WHY_LIQ
         if stop_close is not None and c >= p0 * (1.0 + stop_close):
             return -(c / p0 - 1.0) * 1e4 - fee - slip - LAB.STRESS_BP, end, WHY_STOP
     if is_open:

@@ -4722,6 +4722,28 @@
 - L73 `test_three_books_on_one_path()` — PUMP растёт в 4 раза на часах 30…60; шорты PUMP: два с повтором (один в топ-20), один без повтора.
 - L129 `main()`
 
+## research/s8_loop/test_short_guard_lab.py · 261 строк
+
+Проверки стенда `short_guard_lab.py`: сетка, уровни, пауза без будущего, касса ядра, вердикт.
+
+- L8 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L16 `FAILS = []`
+- L18 `NOW = BASE + 290 * HOUR`
+- L21 `check(name, ok, detail='')`
+- L27 `class M`
+  - L28 `M.v(self, fld, sym, k)`
+- L36 `trade(sym, k, arm='gbm')`
+- L42 `fund0(*_a)`
+- L46 `test_grid()`
+- L67 `test_level_m()`
+- L78 `test_path_and_prior()`
+- L90 `test_ban_has_no_future()`
+- L115 `world()` — PUMP: +150 % на часах 30…40 и возврат; CALM падает на 10 % — шорт в плюсе.
+- L125 `test_cash_is_the_core()`
+- L177 `test_verdict_and_words()`
+- L221 `test_run_and_report()`
+- L251 `main()`
+
 ## research/s8_loop/test_side_split.py · 173 строк
 
 Проверки `side_split.py`: сделки собираются ядром кассы, стороны не смешиваются, вердикт держит порог и полов…
