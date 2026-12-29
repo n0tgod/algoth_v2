@@ -4417,7 +4417,7 @@
 - L229 `test_a_bad_file_drops_candidates_and_names_the_reason()`
 - L276 `main()`
 
-## research/s8_loop/test_buy_repeat_book.py · 367 строк
+## research/s8_loop/test_buy_repeat_book.py · 389 строк
 
 Книга по повтору покупки `h48b`: правило, проход цикла, свой разбор на 48 ч.
 
@@ -4440,7 +4440,8 @@
 - L132 `test_cycle_imports_history_shorts_buy_legs_and_reviews_at_48h()`
 - L265 `test_court_verdict_is_derived_from_numbers()`
 - L289 `test_books_step_block_runs_and_writes_the_manifest()` — Кусок шага книг исполняется как есть: шаг целиком тестом не идёт, и опечатка в имени жила бы до сервера.
-- L339 `test_book_is_registered_and_wired()`
+- L339 `test_court_reads_history_import_from_its_own_mark()` — Манифест пишется до переноса: строка отчёта берётся из отметки переноса.
+- L361 `test_book_is_registered_and_wired()`
 
 ## research/s8_loop/test_cycle_health.py · 234 строк
 

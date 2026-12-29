@@ -336,6 +336,28 @@ def test_books_step_block_runs_and_writes_the_manifest():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def test_court_reads_history_import_from_its_own_mark():
+    """Манифест пишется до переноса: строка отчёта берётся из отметки переноса."""
+    import h48b_judge as HJ
+    import train as T
+    check("имя отметки переноса у суда то же, что у цикла", HJ.BACKFILL_MARK == T.REPEAT_BACKFILL,
+          HJ.BACKFILL_MARK)
+    d = tempfile.mkdtemp()
+    try:
+        check("отметки нет и сделок до заведения нет: перенос не делался",
+              "не делался" in HJ.backfill_words(d, {}, 0), HJ.backfill_words(d, {}, 0))
+        w = HJ.backfill_words(d, {}, 2834)
+        check("отметки нет, а сделки до заведения есть: отчёт не говорит «истории нет»",
+              "не делался" not in w and "2834" in w, w)
+        with open(os.path.join(d, T.REPEAT_BACKFILL), "w", encoding="utf-8") as f:
+            json.dump({"picks": 7, "legs": 9, "before_hour": "2026-12-29-21"}, f)
+        w = HJ.backfill_words(d, {}, 2834)
+        check("отметка есть, манифест ещё без неё: числа переноса из отметки",
+              "выборов 7" in w and "ног 9" in w and "2026-12-29-21" in w, w)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def test_book_is_registered_and_wired():
     import books as BK
     import train as T

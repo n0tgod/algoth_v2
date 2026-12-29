@@ -45,6 +45,7 @@ T_MIN = J.T_MIN               # С3: 2.0, по блокам срока
 BLOCK_DAYS = BRR.HOLD_H // 24
 BASE_NAME = "шорта средней монеты"
 MEM_LIMIT_MB = 2500
+BACKFILL_MARK = "backfill.json"   # = train.REPEAT_BACKFILL; цикл сюда не импортируется (тяжёлый), равенство держит тест
 
 log = J.log
 
@@ -156,6 +157,26 @@ def _line(label, s):
             f"{s['t_day']} | {s['names']} | {_u(s['wo_top3_names'])} | {_u(s['worst_day'])} | {s['worst_trade_pct']:+.0f} % |")
 
 
+def backfill_words(own_dir, man, n_back):
+    """Строка отчёта о переносе истории — по отметке переноса, а не по манифесту.
+
+    Манифест пишется ДО переноса: в первый час книги поля `backfill` в нём
+    ещё нет, и отчёт 29.12 сказал «истории в книге нет» рядом с 2834
+    сделками пересчёта. Отметку (`backfill.json`) кладёт сам перенос.
+    """
+    bf = None
+    try:
+        with open(os.path.join(own_dir, BACKFILL_MARK), encoding="utf-8") as f:
+            bf = json.load(f)
+    except (OSError, ValueError):
+        bf = man.get("backfill")
+    if isinstance(bf, dict):
+        return f"выборов {bf.get('picks')}, ног {bf.get('legs')}, до часа {bf.get('before_hour')}"
+    if n_back:
+        return f"отметки переноса нет, а сделок до заведения {n_back} — отметка не прочитана"
+    return "не делался — истории в книге нет"
+
+
 def report(res):
     v, c = res["verdict"], res["criteria"]
     rc, mb = res["rule_check"], res["market"]
@@ -223,9 +244,7 @@ def main():
         market = market_base(own_tr, since, fund_of)
     except Exception as e:                                    # noqa: BLE001
         market = {"n": 0, "per_trade_pct": None, "why": f"{type(e).__name__}: {e}"}
-    bf = man.get("backfill")
-    backfill = (f"выборов {bf.get('picks')}, ног {bf.get('legs')}, до часа {bf.get('before_hour')}"
-                if isinstance(bf, dict) else "не делался — истории в книге нет")
+    backfill = backfill_words(own_dir, man, own_back.get("n"))
     v, crit = verdict(own, market, days)
     money = []
     for arm in ("gbm", "nn"):

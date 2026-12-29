@@ -9068,7 +9068,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L114 `money_of(mdir)`
 - L126 `main()`
 
-## research/s8_loop/h48b_judge.py · 255 строк
+## research/s8_loop/h48b_judge.py · 274 строк
 
 Суд книги по повтору покупки `h48b` и сверка её правила числом — только чтение.
 
@@ -9083,15 +9083,17 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L45 `BLOCK_DAYS = BRR.HOLD_H // 24`
 - L46 `BASE_NAME = 'шорта средней монеты'`
 - L47 `MEM_LIMIT_MB = 2500`
-- L52 `block_t(exit_ts, usd, days=BLOCK_DAYS)` — t по суммам блоков длиной в срок сделки → (t | None, число блоков).
-- L62 `stats(rows)` — Сводка суда: `h24_short_repeat.stats` плюс t по блокам срока.
-- L70 `verdict(own, base, days)` — → (вердикт словами, критерии): общая функция судов со своей мерой значимости и базой.
-- L76 `rule_check(src_picks, own_picks, since_ts, trades)` — Правило числом: ноги — шорты имён с повтором покупки ≥ порога, срок 48 ч, прошедшие ноги не потеряны.
-- L117 `market_base(trades, since_ts, fund_of, say=log)` — Шорт средней крипто-монеты записи за часы жизни сделок записи вперёд → {n, per_trade_pct}.
-- L148 `_u(x)`
-- L152 `_line(label, s)`
-- L159 `report(res)`
-- L185 `main()`
+- L48 `BACKFILL_MARK = 'backfill.json'`
+- L53 `block_t(exit_ts, usd, days=BLOCK_DAYS)` — t по суммам блоков длиной в срок сделки → (t | None, число блоков).
+- L63 `stats(rows)` — Сводка суда: `h24_short_repeat.stats` плюс t по блокам срока.
+- L71 `verdict(own, base, days)` — → (вердикт словами, критерии): общая функция судов со своей мерой значимости и базой.
+- L77 `rule_check(src_picks, own_picks, since_ts, trades)` — Правило числом: ноги — шорты имён с повтором покупки ≥ порога, срок 48 ч, прошедшие ноги не потеряны.
+- L118 `market_base(trades, since_ts, fund_of, say=log)` — Шорт средней крипто-монеты записи за часы жизни сделок записи вперёд → {n, per_trade_pct}.
+- L149 `_u(x)`
+- L153 `_line(label, s)`
+- L160 `backfill_words(own_dir, man, n_back)` — Строка отчёта о переносе истории — по отметке переноса, а не по манифесту.
+- L180 `report(res)`
+- L206 `main()`
 
 ## research/s8_loop/long_repeat_h48.py · 250 строк
 
