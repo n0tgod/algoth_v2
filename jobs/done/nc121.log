@@ -94,3 +94,14 @@
   DCA-pair.json: изменён 12-29 00:01
   DCA-short.json: изменён 12-29 01:30
 конец: 2026-12-29T01:40:42Z, код 0
+ВНИМАНИЕ: 2026-12-29T01:40:43Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc121.done |  1 +
+ jobs/done/nc121.log  | 96 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/poke.log        |  3 ++
+ jobs/queue-state.md  |  2 +-
+ 4 files changed, 101 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   8b3fc0010d..ae67be2e95  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
