@@ -99,6 +99,10 @@ def _num(x):
         return None
 
 
+def _day(ts):
+    return time.strftime("%Y-%m-%d", time.gmtime(float(ts)))
+
+
 def sized(t):
     """Нога с деньгами: касса дала ей размер. Нулевой размер — отказ кассы."""
     return (_num(t.get("size")) or 0.0) > 0.0
@@ -249,7 +253,14 @@ def state_of(key, trades, man, now=None):
     rows = sorted((closed_row(t, since) for t in sp["closed"]),
                   key=lambda r: (r["exit_ts"] or 0.0, r["at"] or 0.0))
     fwd = [r for r in rows if not r["bt"]]
+    # С какого дня идёт история книги и с какого — её пересчёт (владелец
+    # 29.12: метка «from 2026-12-28» у `h24r` читалась как начало бэктеста,
+    # а это день начала записи ВПЕРЁД). День — по первому ВХОДУ, UTC.
+    ats = [r["at"] for r in rows if r.get("at")]
+    bts = [r["at"] for r in rows if r["bt"] and r.get("at")]
     return {
+        "history_since": _day(min(ats)) if ats else None,
+        "backtest_since": _day(min(bts)) if bts else None,
         "key": key, "built_at": now, "since": since, "start": start, "deposit": deposit,
         "rows": rows,
         "all": stats_of(rows, deposit),
@@ -295,6 +306,8 @@ def cell(state, now=None, focus=True, full=False):
         "sizing": SIZING, "slots": None, "ticket": None, "parts": None,
         "all": state["all"], "forward": state["forward"],
         "forward_since": state["since"],
+        "history_since": state["history_since"],
+        "backtest_since": state["backtest_since"],
         "n_forward": state["n_forward"], "n_restored": state["n_restored"],
         # Комиссия и проскальзывание вычтены кассой у каждой ноги; funding —
         # нет, и это названо словами (`notes_en`), а не нулём в издержках.
@@ -349,8 +362,13 @@ def summary(states, errors=None, age_h=None, now=None, focus=None, full=None):
            "rules": {"RULES": TR.CASH_RULES_VERSION,
                      "HOLD_H": next((states[k]["hold_h"] for k in keys
                                      if states[k].get("hold_h")), None),
-                     "RULER_SINCE": {k: time.strftime("%Y-%m-%d", time.gmtime(states[k]["since"]))
+                     "RULER_SINCE": {k: _day(states[k]["since"])
                                      for k in keys if states[k]["since"]},
+                     # начало истории и начало пересчёта — по первому входу
+                     "HISTORY_SINCE": {k: states[k]["history_since"] for k in keys
+                                       if states[k]["history_since"]},
+                     "BACKTEST_SINCE": {k: states[k]["backtest_since"] for k in keys
+                                        if states[k]["backtest_since"]},
                      "FAMILY_SINCE": {}, "RULER_ORDER": keys},
            "books": {}}
     if not keys:

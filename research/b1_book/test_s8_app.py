@@ -194,6 +194,12 @@ def test_cell_and_summary_shape():
           and r["h24r"]["branch"]["rule"] == "single" and r["h24r"]["branch"]["default"] is True
           and r["h24"]["title_en"] and r["h24"]["plain_en"]
           and any("Funding is NOT charged" in n for n in r["h24r"]["notes_en"]), str(r["h24r"]))
+    check("начало истории и начало пересчёта названы днём первого входа",
+          d["rules"]["BACKTEST_SINCE"] == {"h24r": "2026-12-26"}
+          and d["rules"]["HISTORY_SINCE"] == {"h24": "2026-12-26", "h24r": "2026-12-26"}
+          and d["books"]["h24r:6000"]["backtest_since"] == "2026-12-26"
+          and d["books"]["h24:6000"]["backtest_since"] is None
+          and d["books"]["h24:6000"]["history_since"] == "2026-12-26", str(d["rules"]))
     check("день начала записи вперёд — в правилах свода",
           d["rules"]["RULER_SINCE"] == {"h24r": "2026-12-28"} and d["rules"]["HOLD_H"] == 24,
           str(d["rules"]))
