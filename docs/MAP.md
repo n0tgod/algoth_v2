@@ -4,7 +4,7 @@
 
 Как пользоваться: этот файл отвечает «где что лежит и что делает». Точное место — `docs/MAP-symbols.md` (функции, классы, константы со строками; искать грепом по имени), что закреплено тестами — `docs/MAP-tests.md`. История решений и уроки — `docs/memory/README.md`.
 
-Модулей кода: 763, строк: 289608, каталогов: 90.
+Модулей кода: 765, строк: 290008, каталогов: 90.
 
 
 ## корень — память проекта, идеи, README
@@ -772,6 +772,7 @@
 - `books.py` · 391 строк — Реестр книг: ОДНО место, где записано, какие книги существуют.
 - `buy_repeat_cap.py` · 353 строк — Предел убытка у шорта по повтору покупки: ликвидация изолированной маржи 1× (владелец 29.12).
 - `buy_repeat_rule.py` · 75 строк — Правило книги `h48b`: шорт монеты, которую модель слишком долго зовёт покупать.
+- `cap_wick_check.py` · 299 строк — Сработавший предел убытка против цены маркировки биржи: фитиль ряда или ликвидация (29.12).
 - `cycle_health.py` · 324 строк — Бюджет часового цикла: укладывается ли он в час и куда уходит время.
 - `diag_books.py` · 68 строк — Диагностика шага книг: каталоги model_h24*, хвост журнала цикла.
 - `edge_review.py` · 416 строк — Разбор «есть ли эдж» по книгам S8 (28.12, владелец) — только чтение.
@@ -806,7 +807,7 @@
 - `turn_rank_test.py` · 289 строк — Книга `h24r` только на самых оборотных монетах: замер кассой (владелец 29.12).
 - `turn_rule.py` · 71 строк — Правило книги `h24rt`: шорт книги по повтору берётся только на самых оборотных монетах.
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
-- тесты: `test_books.py` (294), `test_buy_repeat_book.py` (613), `test_buy_repeat_cap.py` (152), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_long_lab.py` (196), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_h24_short_repeat.py` (73), `test_repeat_book.py` (214), `test_s8.py` (6101), `test_sheet_supply.py` (117), `test_short_cap_books.py` (139), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64), `test_turn_book.py` (259)
+- тесты: `test_books.py` (294), `test_buy_repeat_book.py` (613), `test_buy_repeat_cap.py` (152), `test_cap_wick_check.py` (101), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_long_lab.py` (196), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_h24_short_repeat.py` (73), `test_repeat_book.py` (214), `test_s8.py` (6101), `test_sheet_supply.py` (117), `test_short_cap_books.py` (139), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64), `test_turn_book.py` (259)
 - отчёты в `out/` (26): ASSET-types.md, BUY-repeat-cap.md, CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-long-lab.md, H24-short-lab.md, H24-short-real.md, H24-short-repeat.md, H24R-judge.md, H24RT-judge.md, H48B-judge.md, LONG-repeat-h48.md, LONG-repeat-short.md, MIN-order-test.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SHORT-cap-books.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, TURN-rank-test.md, negdur-restat-remote.md
 
 ## research/s9_sweep — S9 — перебор правил ситуационной книги по журналу листов
@@ -922,7 +923,7 @@
 ## jobs — очередь заданий серверу (файл = задание, done/ = лог)
 
 - документы: `README.md` — Очередь заданий, `queue-state.md` — 
-- заданий `.job`: 1159, логов `done/*.log`: 1161 (в карту не перечисляются — их читают по имени)
+- заданий `.job`: 1160, логов `done/*.log`: 1161 (в карту не перечисляются — их читают по имени)
 
 ## tools — команды сервера, защита коммитов, хуки
 

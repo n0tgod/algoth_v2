@@ -8813,6 +8813,33 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L50 `passes(n)`
 - L54 `flip_leg(leg)` — Нога источника на покупку — как нога ШОРТА этой книги.
 
+## research/s8_loop/cap_wick_check.py · 299 строк
+
+Сработавший предел убытка против цены маркировки биржи: фитиль ряда или ликвидация (29.12).
+
+- L30 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L31 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L42 `OUT = os.path.join(HERE, 'out')`
+- L44 `TICKET = HR.TICKET`
+- L45 `LIQ_UP = CAP.LIQ_UP`
+- L46 `REP_MIN = 12`
+- L47 `ALIGN_MAX = 0.01`
+- L48 `PAUSE_S = 0.12`
+- L49 `MEM_LIMIT_MB = 2500`
+- L50 `URLS = {'mark': 'https://api.bybit.com/v5/mark…`
+- L52 `SAMPLES = (('h24r', 'repeat: шорт, повтор ≥ 12, 2…`
+- L55 `log(msg)`
+- L59 `fetch(kind, sym, k0, k1)` — {номер часа: (максимум, закрытие)} свечей Bybit за часы k0…k1; отказ или пусто — {}.
+- L76 `hit_hour(bars, p0, h0, last, liq=LIQ_UP)` — Первый час срока, где ряд дошёл до предела: в час входа судится закрытие. → час | None; нет свечей — "нет".
+- L91 `judge(trig, M, get=fetch, pause=PAUSE_S)` — trig: [(сделка, срок ч, база $, час срабатывания по сводке)] → строки и расхождения закрытий.
+- L131 `tally(rows, base_all_usd)` — Счёт выборки: подтверждено маркировкой, не подтверждено, не измерено; деньги трёх прочтений.
+- L149 `sample(trades, feats, M, fund_of, horizon, now)` — → (сработавшие [(сделка, срок, база $, час)], Σ базы выборки $, сделок выборки).
+- L162 `_u(x)`
+- L166 `_pc(x)`
+- L170 `words(t, align_ok)` — Вывод словами — из чисел.
+- L186 `report(res, meta)`
+- L230 `main()`
+
 ## research/s8_loop/cycle_health.py · 324 строк
 
 Бюджет часового цикла: укладывается ли он в час и куда уходит время.

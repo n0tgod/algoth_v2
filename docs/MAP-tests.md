@@ -4467,6 +4467,17 @@
 - L111 `test_table_and_effect()`
 - L130 `test_verdict_comes_from_numbers()`
 
+## research/s8_loop/test_cap_wick_check.py · 101 строк
+
+Проверки `cap_wick_check.py`: час срабатывания по свечам, счёт выборки, вывод словами.
+
+- L6 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L12 `FAILS = []`
+- L16 `check(name, ok, detail='')`
+- L22 `test_hit_hour()`
+- L38 `test_judge_and_tally()`
+- L92 `main()`
+
 ## research/s8_loop/test_cycle_health.py · 234 строк
 
 Проверки замера бюджета цикла.
