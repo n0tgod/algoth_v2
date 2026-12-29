@@ -1,0 +1,72 @@
+== задание nc126 ==
+строка: run tools/app_api/diag.py
+начало: 2026-12-29T09:35:39Z
+запускаю: .venv/bin/python tools/app_api/diag.py 
+порт 443: слушает
+status.json: {"started": 1798518358.7921917, "port": 443, "pid": 1996743, "host": "ubuntu-8gb-nbg1-2", "exec_root": "/root/algoth_v2/bot/out/dca", "push": {"configured": true, "key_id": "TD766D55Y7", "team_id": "VKK\u2026", "topic": "algoth", "saved": 1791633054.8924236}}
+журнал запросов: строк 210062, последние 40:
+  2026-12-29T09:34:16Z 46.125.138.140 GET /api/v1/pub/dca "GET /api/v1/pub/dca?focus=aggr_h_c10:10000 HTTP/1.1" 200 -
+  2026-12-29T09:34:23Z 46.125.138.140 GET /api/v1/pub/dca_marks "GET /api/v1/pub/dca_marks?dep=10000&ruler=aggr_h_c10&sizing=compound HTTP/1.1" 200 -
+  2026-12-29T09:34:29Z 46.125.138.140 GET /api/v1/pub/dca "GET /api/v1/pub/dca?focus=aggr_h_c10:10000 HTTP/1.1" 200 -
+  ----------------------------------------
+  Exception occurred during processing of request from ('46.125.138.140', 12437)
+  Traceback (most recent call last):
+    File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+      self.finish_request(request, client_address)
+    File "/root/algoth_v2/tools/app_api/server.py", line 2080, in finish_request
+      super().finish_request(conn, client_address)
+    File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+      self.RequestHandlerClass(request, client_address, self)
+    File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+      self.handle()
+    File "/usr/lib/python3.12/http/server.py", line 436, in handle
+      self.handle_one_request()
+    File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+      method()
+    File "/root/algoth_v2/tools/app_api/server.py", line 2045, in do_GET
+      self._route("GET")
+    File "/root/algoth_v2/tools/app_api/server.py", line 1954, in _route
+      return self._pub(rest[1], q)
+             ^^^^^^^^^^^^^^^^^^^^^
+    File "/root/algoth_v2/tools/app_api/server.py", line 1884, in _pub
+      return self._send_raw(body, enc if gz else None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/root/algoth_v2/tools/app_api/server.py", line 1869, in _send_raw
+      self.wfile.write(body)
+    File "/usr/lib/python3.12/socketserver.py", line 840, in write
+      self._sock.sendall(b)
+    File "/usr/lib/python3.12/ssl.py", line 1224, in sendall
+      v = self.send(byte_view[count:])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/usr/lib/python3.12/ssl.py", line 1193, in send
+      return self._sslobj.write(data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  ssl.SSLEOFError: EOF occurred in violation of protocol (_ssl.c:2418)
+  ----------------------------------------
+  2026-12-29T09:34:33Z 46.125.138.140 GET /api/v1/pub/dca_marks "GET /api/v1/pub/dca_marks?dep=10000&ruler=aggr_h_c10&sizing=compound HTTP/1.1" 200 -
+  2026-12-29T09:35:01Z 127.0.0.1 GET /api/v1/health "GET /api/v1/health HTTP/1.1" 200 -
+accounts: 1
+sessions: 7
+exchange_keys: 1
+subscriptions: 4
+events: 52
+аккаунты (без секретов):
+   ('acc_05bccaa551a6df40', 'operator', 1, 'active', '2026-10-09 17:05:46')
+последние события:
+   ('2026-11-08 19:19:43', 'acc_05bccaa551a6df40', 'subscription', 'subscription safe closed')
+   ('2026-11-08 19:19:36', 'acc_05bccaa551a6df40', 'live', 'manual close RPLUSDT (safe)')
+   ('2026-10-23 21:55:46', 'acc_05bccaa551a6df40', 'live', 'subscription safe 100 $ is now LIVE')
+   ('2026-10-23 21:55:30', 'acc_05bccaa551a6df40', 'live', 'account check safe')
+   ('2026-10-23 21:55:24', 'acc_05bccaa551a6df40', 'subscription', 'subscribed: safe, deposit 100 $, fixed (dry run)')
+   ('2026-10-23 09:26:17', 'acc_05bccaa551a6df40', 'subscription', 'subscription pair_optimal closed')
+   ('2026-10-16 21:39:39', 'acc_05bccaa551a6df40', 'auth', 'signed in with Apple')
+   ('2026-10-16 17:28:33', 'acc_05bccaa551a6df40', 'auth', 'signed in with Apple')
+   ('2026-10-15 21:56:30', 'acc_05bccaa551a6df40', 'auth', 'signed in with Apple')
+   ('2026-10-15 18:56:44', 'acc_05bccaa551a6df40', 'live', 'subscription pair_optimal 100 $ is now LIVE')
+   ('2026-10-15 18:56:26', 'acc_05bccaa551a6df40', 'live', 'account check pair_optimal')
+   ('2026-10-15 18:56:14', 'acc_05bccaa551a6df40', 'subscription', 'subscribed: pair_optimal, deposit 100 $, compound (dry run)')
+   ('2026-10-15 18:55:55', 'acc_05bccaa551a6df40', 'subscription', 'subscription optimal closed')
+   ('2026-10-15 18:54:36', 'acc_05bccaa551a6df40', 'live', 'manual close AMZUUSDT (optimal)')
+   ('2026-10-15 18:54:33', 'acc_05bccaa551a6df40', 'live', 'manual close SHOPUSDT (optimal)')
+LIVE_ENABLED: True
+конец: 2026-12-29T09:35:40Z, код 0
