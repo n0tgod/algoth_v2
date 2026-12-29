@@ -4443,6 +4443,25 @@
 - L339 `test_court_reads_history_import_from_its_own_mark()` — Манифест пишется до переноса: строка отчёта берётся из отметки переноса.
 - L361 `test_book_is_registered_and_wired()`
 
+## research/s8_loop/test_buy_repeat_cap.py · 152 строк
+
+Проверки замера предела убытка `buy_repeat_cap.py`: путь, предел, открытые, вердикт.
+
+- L8 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L14 `FAILS = []`
+- L16 `N_H = 400`
+- L17 `NOW = BASE + 300 * HOUR`
+- L20 `check(name, ok, detail='')`
+- L26 `class M` — Подставные матрицы: одно имя на строку, цены задаёт тест.
+  - L29 `M.__init__(self, paths)`
+- L41 `trade(sym, k, px=1.0)` — Шорт, решённый на 17-й минуте часа k; сделка «открыта» с начала часа k + 1.
+- L47 `flat(k0, k1, px, bumps=None, highs=None)`
+- L53 `test_plain_walk_matches_the_lab_path()`
+- L73 `test_cap_takes_the_whole_margin_and_no_more()`
+- L96 `test_open_trade_is_marked_only_when_asked()`
+- L111 `test_table_and_effect()`
+- L130 `test_verdict_comes_from_numbers()`
+
 ## research/s8_loop/test_cycle_health.py · 234 строк
 
 Проверки замера бюджета цикла.

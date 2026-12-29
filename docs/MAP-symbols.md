@@ -8767,6 +8767,36 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L302 `extras(path=None)` — Книги фабрики с диска: (список, причина отказа или None).
 - L383 `load(path=None)` — Все книги: ядро плюс кандидаты фабрики, и причина отказа.
 
+## research/s8_loop/buy_repeat_cap.py · 353 строк
+
+Предел убытка у шорта по повтору покупки: ликвидация изолированной маржи 1× (владелец 29.12).
+
+- L40 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L41 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L51 `OUT = os.path.join(HERE, 'out')`
+- L52 `TICKET = HR.TICKET`
+- L56 `LIQ_UP = 0.95`
+- L57 `STOPS = (0.3, 0.5)`
+- L58 `COST_SHARE = 0.95`
+- L59 `BLOCK_DAYS = 2`
+- L60 `MEM_LIMIT_MB = 2500`
+- L64 `log(msg)`
+- L68 `walk(t, M, horizon=MAIN_H, liq=None, stop_close=None, open_ok=F…` — → (нетто б.п. без funding, момент выхода, причина) по часовому пути шорта; None — не измерено.
+- L115 `table(trades, M, fund_of, now=None, **kw)` — → (таблица варианта, причины выхода). У сработавшего предела funding внутри −100 %.
+- L135 `blocks(exit_ts, usd)`
+- L143 `cell(tab, sel)` — Деньги выборки на равном билете: Σ, на сделку, блоки, худшее.
+- L162 `effect(base, var, whys, sel)` — Что предел сделал со сработавшими сделками: по именам, в пользу и во вред.
+- L180 `verdict(k1_rows, base_open, liq_open)` — К1 по половинам вне события, К2 на всём окне с открытыми — из чисел.
+- L195 `run(closed, side_all, M, X, fund_of, series_of, say=log, now=No…`
+- L236 `_p(x, nd=2)`
+- L240 `_u(x)`
+- L244 `_z(x)`
+- L248 `SAID = {'K1_cost': f'К1 вне события предел ост…`
+- L250 `HEAD = ['| вариант | сделок | на сделку | Σ | …`
+- L254 `_row(lab, c)`
+- L261 `report(res, meta)`
+- L302 `main()`
+
 ## research/s8_loop/buy_repeat_rule.py · 67 строк
 
 Правило книги `h48b`: шорт монеты, которую модель слишком долго зовёт покупать.
