@@ -1,0 +1,7 @@
+== задание nc156 ==
+строка: run tools/loggrep.py --file train --pattern train --days 1 --last 8
+начало: 2026-12-29T21:34:57Z
+запускаю: .venv/bin/python tools/loggrep.py --file train --pattern train --days 1 --last 8
+== research/s8_loop/out/train.log по образцу /train/ за 1 сут ==
+  совпадений 0
+конец: 2026-12-29T21:34:58Z, код 0
