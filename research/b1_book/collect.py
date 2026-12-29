@@ -4530,14 +4530,25 @@ class Collector:
             # по деньгам нетто, здесь только сводятся — позиция один раз.
             # Сведённое не дублируется во вкладках семейств.
             mb = getattr(DR, "merge_best", None)
-            out["best"] = (mb([art.get("best"), sh.pop("best", None), pr.pop("best", None)])
+            # Семейство в архиве (28.12) в топ не идёт: витрина показывает
+            # лучшие сделки книг, которые считаются, а не снятых.
+            sh_best, pr_best = sh.pop("best", None), pr.pop("best", None)
+            out["best"] = (mb([None if sit_arch else art.get("best"),
+                               None if sh.get("archived") else sh_best,
+                               None if pr.get("archived") else pr_best])
                            if mb else None)
             # Слежение за счётом всех трёх семейств — ОДНИМ блоком: находки
             # суток списком с ячейкой у каждой, по семействам — время и отказ.
             try:
                 import account_watch as AW
-                out["watch"] = AW.merge([("sit", art.get("watch")), ("h24", sh.get("watch")),
-                                         ("pair", pr.get("watch"))])
+                # слежение снятого семейства замерло вместе с прогоном:
+                # его находки суток давно не «сутки» — в свод не идут
+                out["watch"] = AW.merge(
+                    [(f, w) for f, w, gone in (
+                        ("sit", art.get("watch"), sit_arch),
+                        ("h24", sh.get("watch"), sh.get("archived")),
+                        ("pair", pr.get("watch"), pr.get("archived")))
+                     if not gone])
             except Exception as e:                            # noqa: BLE001
                 out["watch"] = {"errors": [f"сведение слежения: {e}"], "items": [],
                                 "families": {}, "n": 0}
