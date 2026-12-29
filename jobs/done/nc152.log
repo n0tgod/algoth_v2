@@ -1,0 +1,7 @@
+== задание nc152 ==
+строка: run tools/loggrep.py --file train --pattern h48b --days 1 --last 20
+начало: 2026-12-29T21:29:06Z
+запускаю: .venv/bin/python tools/loggrep.py --file train --pattern h48b --days 1 --last 20
+== research/s8_loop/out/train.log по образцу /h48b/ за 1 сут ==
+  совпадений 0
+конец: 2026-12-29T21:29:06Z, код 0
