@@ -70,3 +70,21 @@ events: 52
    ('2026-10-15 18:54:33', 'acc_05bccaa551a6df40', 'live', 'manual close SHOPUSDT (optimal)')
 LIVE_ENABLED: True
 конец: 2026-12-29T09:35:40Z, код 0
+ВНИМАНИЕ: 2026-12-29T09:35:40Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc126.done                     |  1 +
+ jobs/done/nc126.log                      | 72 ++++++++++++++++++++++++++++++++
+ jobs/poke.log                            |  3 ++
+ jobs/queue-state.md                      |  2 +-
+ research/ai_gate/out/latest.json         |  2 +-
+ research/dca_paper/out/DCA-short.json    |  2 +-
+ research/dca_paper/out/DCA-short.md      | 12 +++---
+ research/dca_paper/out/watch/h24.json    |  2 +-
+ research/dca_paper/out/watch/latest.json |  2 +-
+ research/dca_paper/out/watch/log.jsonl   | 14 +++----
+ research/s8_loop/out/day_brake.json      |  2 +-
+ 11 files changed, 95 insertions(+), 19 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   6c51374ffa..3dd72a06ce  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
