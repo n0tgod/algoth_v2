@@ -8638,6 +8638,55 @@ S1 — книга carry с управлением риском. Прогон.
 - L122 `carry_seq(seq_from, into, log=print)` — Продолжить нумерацию обучений, а не начать её заново.
 - L156 `main(argv=None)`
 
+## research/s8_loop/asset_types.py · 562 строк
+
+На каких типах активов работают книги `h24` и `h24r` (владелец 29.12).
+
+- L52 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L53 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L61 `OUT = os.path.join(HERE, 'out')`
+- L62 `INSTRUMENTS = os.path.join(os.path.dirname(HERE), 'a1…`
+- L63 `NON_CRYPTO = ('stock', 'ETF', 'commodity', 'forex')`
+- L64 `TICKET = HR.TICKET`
+- L65 `SPLIT = LAB.SPLIT`
+- L66 `HOUR = 3600.0`
+- L67 `REPEAT_MIN = 12`
+- L68 `MIN_N = 200`
+- L69 `MIN_N_R = 100`
+- L70 `SEEDS = 200`
+- L71 `NAME_SEEDS = 300`
+- L73 `T_MIN = 2.0`
+- L74 `MONO_MIN = 0.8`
+- L75 `MONO_BUCKET_N = 50`
+- L76 `PERSIST_MIN_N = 20`
+- L77 `MEM_LIMIT_MB = 2500`
+- L78 `INF = float('inf')`
+- L79 `M1 = 1000000.0`
+- L81 `DIMS = [('turn_24', 'оборот за 24 ч', True, [(…`
+- L120 `NAME_DIMS = ('sector', 'innov', 'kpref')`
+- L123 `log(msg)`
+- L127 `mem_mb()`
+- L132 `instruments()`
+- L141 `class Cross` — Сечения по всем монетам: оборот за 24 ч, его ранг, ход рынка.
+  - L144 `Cross.__init__(self, M, inst)`
+  - L170 `Cross.rank(self, i, k)`
+- L178 `features(trades, M, X, inst, series_of)`
+- L231 `class Book` — Набор сделок: деньги на сделку (б.п. с funding), моменты, имена, кластеры.
+  - L234 `Book.__init__(self, key, label, trades, feats, fund_of, long_side=Fa…`
+  - L263 `Book.vals(self, key)`
+  - L266 `Book.null(self, h, n, obs, rng)` — Доля случайных наборов «имя × сутки» того же размера с доходом на сделку не хуже.
+- L280 `tstat_days(exit_ts, usd)`
+- L290 `bucket_stats(B, m, rng, base)`
+- L320 `verdict(r, base, min_n)`
+- L334 `name_null(B, vals, lo, hi, rng)` — Перестановка меток между именами: доля перестановок с доходом на сделку не хуже.
+- L353 `base_of(B)`
+- L365 `analyse(B)`
+- L417 `_p(x, nd=2)`
+- L421 `_z(x)`
+- L425 `table(d, name_dim=False)`
+- L442 `report(res, meta)`
+- L482 `main()`
+
 ## research/s8_loop/backfill.py · 380 строк
 
 Дописать старым сделкам книгу входа и выхода из записи стакана.
@@ -9025,6 +9074,17 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L35 `index(picks, side=SIDE)` — {имя: [начала часов по возрастанию]} — по одному на (руку, час, имя).
 - L55 `count_at(idx, sym, hour, window_h=WINDOW_H)` — Сколько раз имя стояло в листе за `window_h` часов СТРОГО до часа.
 - L64 `keep(picks, hour, idx=None)` — {имя: счёт} для имён, проходящих правило в этот час.
+
+## research/s8_loop/sectors.py · 83 строк
+
+Сектора монет для разбора по типам активов (`asset_types.py`).
+
+- L17 `SECTORS = {'major': ('крупные', 'BTC ETH SOL BNB …`
+- L64 `LABEL = {k: v[0] for k, v in SECTORS.items()}`
+- L65 `ORDER = list(SECTORS)`
+- L68 `_index()`
+- L78 `BY_COIN = _index()`
+- L81 `of(base_coin)` — Сектор монеты либо None — «не размечено».
 
 ## research/s8_loop/sheet_supply.py · 256 строк
 
