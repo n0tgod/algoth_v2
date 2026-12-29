@@ -19,3 +19,14 @@ Already up to date.
 == перезапускаю циклы обучения ==
   не запущен: s8_loop/train.py --pretest
   остановлен, сторож поднимет: s8_loop/train.py$
+ВНИМАНИЕ: 2026-12-29T11:40:04Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc131.log             | 17 +++++++++++++++++
+ jobs/done/nc132.done            |  1 +
+ jobs/done/nc132.log             | 21 +++++++++++++++++++++
+ jobs/poke.log                   |  3 +++
+ jobs/queue-state.md             |  4 ++--
+ research/news/out/NEWS-state.md |  2 +-
+ research/news/out/latest.json   |  2 +-
+ 7 files changed, 46 insertions(+), 4 deletions(-)
+fatal: cannot lock ref 'HEAD': is at 7788dfda7de181d4d36f0e16ab15596b8870c46e but expected 98b5f4e8f1b2b9adc48504405d2de4fa24d05c06
