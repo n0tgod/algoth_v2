@@ -1,0 +1,1 @@
+run tools/loggrep.py --file train --pattern 12-29.21.0 --days 3 --last 60
