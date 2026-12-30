@@ -11694,6 +11694,21 @@ HTTPS-API приложения Algoth (спека 15 §7, §7a, этап Y0).
 - L45 `check(paths, pct=PCT, asks_out=ASKS_OUT, statvfs=os.statvfs, no…` — Возвращает список путей над порогом; просьба пишется один раз.
 - L78 `main(argv=None, asks_out=ASKS_OUT, paths=None)`
 
+## tools/env_flags.py · 93 строк
+
+Рычаги деплоя в ОКРУЖЕНИИ живых процессов — только чтение (30.12).
+
+- L21 `ROOT = os.path.dirname(os.path.dirname(os.path…`
+- L22 `NAMES = ('FORCE_CYCLE', 'TRAIN_BUSY_MB')`
+- L23 `PROCS = (('сборщик', 'b1_book/collect.py'), ('ц…`
+- L25 `FLAG = os.path.join(ROOT, 'research', 's8_loop…`
+- L28 `pick(environ_bytes, names=NAMES)` — {имя: значение} названных переменных из сырого `/proc/<pid>/environ`.
+- L39 `words(found, names=NAMES)`
+- L43 `pids_of(pattern)`
+- L48 `proc_line(pid)`
+- L64 `flag_line(path=FLAG, alive=None)` — Флаг обучения: «нет», «pid N жив — идёт или ждёт» или «pid N мёртв — мусор».
+- L79 `main()`
+
 ## tools/exit_probe.py · 81 строк
 
 Зонд: почему исполнитель Ladder закрыл позиции — записи намерений `exit` и событий исполнителя по именам за п…
