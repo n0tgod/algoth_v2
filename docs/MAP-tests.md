@@ -4571,7 +4571,7 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
-## research/s8_loop/test_long_shot_lab.py · 437 строк
+## research/s8_loop/test_long_shot_lab.py · 472 строк
 
 Стенд связок лонгов `long_shot_lab.py`: ядро пути, признаки, отбор и калибровочная пара.
 
@@ -4594,10 +4594,12 @@
 - L287 `RES = {}`
 - L290 `cal(plant)`
 - L297 `test_calibration_noise_is_silent()`
-- L319 `test_calibration_planted_effect_is_found_in_the_low_bucket()`
-- L356 `test_selection_and_confirmation_thresholds()`
-- L376 `test_stats_arithmetic()`
-- L405 `test_null_share_is_uniform_for_random_entries()`
+- L321 `test_calibration_planted_effect_is_found_in_the_low_bucket()`
+- L359 `test_selection_and_confirmation_thresholds()`
+- L379 `test_noise_meter_ignores_market_drift()`
+- L399 `test_first_premise_needs_both_halves()`
+- L411 `test_stats_arithmetic()`
+- L440 `test_null_share_is_uniform_for_random_entries()`
 
 ## research/s8_loop/test_repeat_book.py · 217 строк
 

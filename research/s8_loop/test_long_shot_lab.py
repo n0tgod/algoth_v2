@@ -301,12 +301,14 @@ def test_calibration_noise_is_silent():
           str(len(res["cells"])))
     pr = res["premise"]
     check("шум: никто не стреляет — П1 нет: ноль против нуля не «чаще»",
-          not pr["P1_shoot_more"] and pr["rows"]["B4"]["shots"]["0.3"] == 0.0, str(pr["rows"]["B4"]["shots"]))
+          not pr["P1_shoot_more"] and pr["rows"]["B4"]["shots"]["0.3"] == 0.0 and pr["rows"]["B4"]["shot_check"] == 0.0,
+          str(pr["rows"]["B4"]["shots"]))
+    check("П1 судится по обеим половинам: числа половин лежат в ответе", "shot_search" in pr["rows"]["B1"] and "shot_check" in pr["rows"]["B1"], "")
     check("шум: лонг корзины сам по себе после издержек не зарабатывает (П3 — нет)",
           pr["measured"] and not pr["P3_low_positive"] and pr["rows"]["B4"]["search"]["mean_pct"] < 0, str(pr["rows"]["B4"]["search"]))
     w = " ".join(L.words(res))
     check("шум: слова выведены из чисел — посылка «зарабатывает» НЕТ, подтверждённых нет",
-          "зарабатывает сам по себе» (срок 72 ч, после издержек): НЕТ" in w and "ПОДТВЕРЖД" not in w.upper().replace("ПОДТВЕРЖДЕНО: 0", ""), w[:300])
+          "зарабатывает сам по себе» (срок 72 ч, после издержек): НЕТ" in w and "стреляют чаще» (не меньше чем в 1.5 раза в обеих половинах): НЕТ" in w and "ПОДТВЕРЖД" not in w.upper().replace("ПОДТВЕРЖДЕНО: 0", ""), w[:300])
     check("funding не покрывает пять имён — названо числом, а не посчитано нулём",
           all(v > 0 for v in res["no_funding"].values()), str(res["no_funding"]))
     any_b1 = next(c for c in res["cells"] if c["key"] == "ANY/B1/X24")
@@ -334,8 +336,9 @@ def test_calibration_planted_effect_is_found_in_the_low_bucket():
     pr = res["premise"]
     check("подсадка: посылки П2 и П3 — да (низколиквидные лучше оборотных и в плюсе в обеих половинах)",
           pr["P2_low_beats_top"] and pr["P3_low_positive"], str({k: pr[k] for k in ("P2_low_beats_top", "P3_low_positive")}))
-    check("подсадка: П1 — да: подсаженные имена стреляют, оборотные — нет",
-          pr["P1_shoot_more"] and pr["rows"]["B4"]["shots"]["0.3"] > 0.01 and pr["rows"]["B1"]["shots"]["0.3"] == 0.0,
+    check("подсадка: П1 — да в обеих половинах: подсаженные имена стреляют, оборотные — нет",
+          pr["P1_shoot_more"] and pr["rows"]["B4"]["shot_search"] > 0.01 and pr["rows"]["B4"]["shot_check"] > 0.01
+          and pr["rows"]["B1"]["shots"]["0.3"] == 0.0,
           str((pr["rows"]["B4"]["shots"], pr["rows"]["B1"]["shots"])))
     nz = res["noise"]
     check("подсадка: мера шума видит связь поиска с проверкой", nz["corr"] is not None and nz["corr"] > 0.5, str(nz))
@@ -371,6 +374,38 @@ def test_selection_and_confirmation_thresholds():
           and L.check_of({"check": dict(v), "null": 0.011}, 4)["null"], "")
     check("проверка: нуль не посчитан — нет", not L.check_of({"check": dict(v), "null": None}, 1)["null"], "")
     check("проверка: сделок нет — все критерии нет", not any(L.check_of({"check": {"n": 0}}, 1).values()), "")
+
+
+def test_noise_meter_ignores_market_drift():
+    rng = np.random.default_rng(9)
+    cells = []
+    for x in range(60):
+        drift = (x % 5) * 2.0                                    # пять выходов: ход рынка за срок одинаков в обеих половинах
+        cells.append({"trigger": "IGN5", "search": {"n": 500, "mean_pct": drift + rng.normal(0, 0.1), "ex_mean_pct": rng.normal(0, 0.3)},
+                      "check": {"n": 200, "mean_pct": drift + rng.normal(0, 0.1), "ex_mean_pct": rng.normal(0, 0.3)}})
+    nz = L.noise_of(cells)
+    check("мера шума: общий ход рынка по выходам связью не считается", nz["corr"] is not None and abs(nz["corr"]) < 0.3, str(nz))
+    for c in cells:
+        c["check"]["ex_mean_pct"] = c["search"]["ex_mean_pct"] + rng.normal(0, 0.05)
+    check("мера шума: настоящая связь превышений видна", L.noise_of(cells)["corr"] > 0.8, str(L.noise_of(cells)))
+    cells[0]["search"]["ex_mean_pct"] = None
+    check("мера шума: ячейка без измеренного превышения в счёт не идёт", L.noise_of(cells)["cells"] == 59, "")
+    check("мера шума: ANY и малые ячейки в счёт не идут",
+          L.noise_of([dict(c, trigger="ANY") for c in cells])["cells"] == 0
+          and L.noise_of([dict(c, search=dict(c["search"], n=99)) for c in cells])["cells"] == 0, "")
+    check("мера шума: меньше пяти ячеек — не измерена", L.noise_of(cells[1:4])["corr"] is None, "")
+
+
+def test_first_premise_needs_both_halves():
+    lo, hi = {"shot_search": 0.05, "shot_check": 0.04}, {"shot_search": 0.01, "shot_check": 0.02}
+    check("П1: больше в обеих половинах — да", L.shoots_more(lo, hi), "")
+    check("П1: больше только в поиске — нет", not L.shoots_more(dict(lo, shot_check=0.02), hi), "")
+    check("П1: больше только в проверке — нет", not L.shoots_more(dict(lo, shot_search=0.01), hi), "")
+    check("П1: чуть больше — нет, ровно в полтора раза — да",
+          not L.shoots_more({"shot_search": 0.1087, "shot_check": 0.1069}, {"shot_search": 0.1050, "shot_check": 0.1053})
+          and L.shoots_more({"shot_search": 0.03, "shot_check": 0.03}, {"shot_search": 0.02, "shot_check": 0.02}), "")
+    check("П1: ноль против нуля — нет", not L.shoots_more({"shot_search": 0.0, "shot_check": 0.0}, {"shot_search": 0.0, "shot_check": 0.0}), "")
+    check("П1: половина не измерена — нет", not L.shoots_more(dict(lo, shot_check=None), hi) and not L.shoots_more(lo, {}), "")
 
 
 def test_stats_arithmetic():

@@ -59,6 +59,7 @@ CROSS_MIN = 20                    # имён в корзине в час, что
 NOISE_MIN_S, NOISE_MIN_C = 100, 50
 SHOT_H = 72
 SHOTS = (0.30, 0.50, 1.00)
+SHOT_RATIO = 1.5                  # «стреляют чаще» — не меньше чем в полтора раза: 10.9 % против 10.5 % есть шум
 WORDS_TOP = 6                     # сколько подтверждённых назвать в выводе словами; остальные — числом
 MEM_LIMIT_MB = 2500
 FIELDS = ("mid_close", "mid_high", "mid_low", "buy", "sell", "spread_bp", "oi_usd", "liq_short")
@@ -440,16 +441,28 @@ def spearman(a, b):
 
 
 def noise_of(cells):
-    """Отличим ли перебор от шума: связь поиска с проверкой по ячейкам (ANY не в счёт)."""
+    """Отличим ли перебор от шума: связь поиска с проверкой по ячейкам (ANY не в счёт).
+
+    Мера — ПРЕВЫШЕНИЕ над своей корзиной в тот же час, а не сама сделка: ход
+    рынка, помноженный на срок выхода, одинаков у половин и связывает ячейки
+    сам по себе (на случайном блуждании со сносом сырая связь +0.55).
+    """
     use = [c for c in cells if c["trigger"] != BASELINE and c["search"].get("n", 0) >= NOISE_MIN_S
-           and c["check"].get("n", 0) >= NOISE_MIN_C]
+           and c["check"].get("n", 0) >= NOISE_MIN_C and c["search"].get("ex_mean_pct") is not None
+           and c["check"].get("ex_mean_pct") is not None]
     if len(use) < 5:
         return {"cells": len(use), "corr": None}
-    s = np.array([c["search"]["mean_pct"] for c in use])
-    k = np.array([c["check"]["mean_pct"] for c in use])
+    s = np.array([c["search"]["ex_mean_pct"] for c in use])
+    k = np.array([c["check"]["ex_mean_pct"] for c in use])
     ps, pc = float(np.mean(s > 0)), float(np.mean(k > 0))
     return {"cells": len(use), "corr": spearman(s, k), "pos_search": int((s > 0).sum()), "pos_check": int((k > 0).sum()),
             "pos_both": int(((s > 0) & (k > 0)).sum()), "pos_both_expected": round(len(use) * ps * pc, 1)}
+
+
+def shoots_more(lo, hi):
+    """П1: доля часов перед выстрелом у нижней корзины больше, чем у верхней, не меньше чем в `SHOT_RATIO` раз — в ОБЕИХ половинах."""
+    pairs = [(lo.get("shot_" + p), hi.get("shot_" + p)) for p in ("search", "check")]
+    return all(a is not None and b is not None and a > 0 and a >= SHOT_RATIO * b for a, b in pairs)
 
 
 def premise(F, masks, cells):
@@ -470,10 +483,11 @@ def premise(F, masks, cells):
         for per, pm in (("search", t_in < SPLIT), ("check", t_in >= SPLIT)):
             c = any_of.get((key, PREMISE_EXIT))
             row[per] = (c or {}).get(per, {"n": 0})
+            okp = ok & pm
+            row["shot_" + per] = float(np.mean(up[okp] >= SHOTS[0])) if okp.any() else None
         rows[key] = row
     lo, hi = rows[LOW], rows[TOP]
-    s0 = str(SHOTS[0])
-    p1 = (lo["shots"][s0] is not None and hi["shots"][s0] is not None and lo["shots"][s0] > hi["shots"][s0])
+    p1 = shoots_more(lo, hi)
     have = all(rows[b][p].get("n", 0) > 0 for b in (LOW, TOP) for p in ("search", "check"))
     p2 = have and all(rows[LOW][p]["mean_pct"] > rows[TOP][p]["mean_pct"] for p in ("search", "check"))
     p3 = have and all(rows[LOW][p]["mean_pct"] > 0 for p in ("search", "check"))
@@ -564,9 +578,10 @@ def words(res):
         L.append("Посылка не измерена: в одной из корзин или половин нет сделок.")
     else:
         lo, hi = pr["rows"][LOW], pr["rows"][TOP]
-        s0 = str(SHOTS[0])
-        L.append(f"Посылка «низколиквидные стреляют чаще»: {'ДА' if pr['P1_shoot_more'] else 'НЕТ'} — рост на ≥ {SHOTS[0] * 100:.0f} % "
-                 f"за {SHOT_H} ч после {_s(lo['shots'][s0])} часов у корзины «{lo['label']}» против {_s(hi['shots'][s0])} у «{hi['label']}».")
+        L.append(f"Посылка «низколиквидные стреляют чаще» (не меньше чем в {SHOT_RATIO:g} раза в обеих половинах): "
+                 f"{'ДА' if pr['P1_shoot_more'] else 'НЕТ'} — рост на ≥ "
+                 f"{SHOTS[0] * 100:.0f} % за {SHOT_H} ч следует за {_s(lo['shot_search'])} часов в поиске и {_s(lo['shot_check'])} в проверке "
+                 f"у корзины «{lo['label']}» против {_s(hi['shot_search'])} и {_s(hi['shot_check'])} у «{hi['label']}».")
         L.append(f"Посылка «лонг на низколиквидных зарабатывает сам по себе» ({XNAME[PREMISE_EXIT]}, после издержек): "
                  f"{'ДА' if pr['P3_low_positive'] else 'НЕТ'} — на сделку {_p(lo['search']['mean_pct'])} в поиске и "
                  f"{_p(lo['check']['mean_pct'])} в проверке; у самых оборотных {_p(hi['search']['mean_pct'])} и {_p(hi['check']['mean_pct'])}. "
@@ -587,8 +602,9 @@ def words(res):
     if nz.get("corr") is None:
         L.append(f"Мера шума не измерена: ячеек с достаточным числом сделок {nz['cells']}.")
     else:
-        L.append(f"Мера шума: ранговая связь поиска с проверкой по {nz['cells']} ячейкам {nz['corr']:+.2f}; в плюсе в обеих половинах "
-                 f"{nz['pos_both']} ячеек при ожидаемых {nz['pos_both_expected']} у независимых половин.")
+        L.append(f"Мера шума (превышение над своей корзиной): ранговая связь поиска с проверкой по {nz['cells']} ячейкам "
+                 f"{nz['corr']:+.2f}; выше корзины в обеих половинах {nz['pos_both']} ячеек при ожидаемых {nz['pos_both_expected']} "
+                 f"у независимых половин.")
     return L
 
 
@@ -629,7 +645,8 @@ def report(res, meta):
               f"разрешение доли {res['null_floor']:.4f}.", ""]
     by = {(c["trigger"], c["bucket"], c["exit"]): c for c in res["cells"]}
     L += ["## Карта сетки: на сделку в поиске / в проверке", "",
-          f"Пусто — меньше {NOISE_MIN_S} сделок в поиске или {NOISE_MIN_C} в проверке. Это описание, не отбор.", ""]
+          f"Пусто — меньше {NOISE_MIN_S} сделок в поиске или {NOISE_MIN_C} в проверке. Это описание, не отбор. В скобках — "
+          "превышение над своей корзиной в тот же час: сама сделка несёт ход рынка за срок, превышение — нет.", ""]
     for ex in EXITS:
         L += [f"### {ex['label']}", "", "| триггер | " + " | ".join(lab for _, lab, _, _ in BUCKETS) + " |",
               "|---|" + "--:|" * len(BUCKETS)]
@@ -640,7 +657,9 @@ def report(res, meta):
                 if c["search"].get("n", 0) < NOISE_MIN_S or c["check"].get("n", 0) < NOISE_MIN_C:
                     row.append("")
                 else:
-                    row.append(f"{c['search']['mean_pct']:+.2f} / {c['check']['mean_pct']:+.2f}")
+                    e = "" if c["search"].get("ex_mean_pct") is None or c["check"].get("ex_mean_pct") is None else \
+                        f" ({c['search']['ex_mean_pct']:+.2f} / {c['check']['ex_mean_pct']:+.2f})"
+                    row.append(f"{c['search']['mean_pct']:+.2f} / {c['check']['mean_pct']:+.2f}{e}")
             L.append(f"| {tlab} | " + " | ".join(row) + " |")
         L.append("")
     L += ["## Чего здесь нет", "",
