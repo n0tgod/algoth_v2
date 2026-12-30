@@ -13,3 +13,12 @@
 [08:05:01] сводки: 600/880 имён, 77 с
 [08:05:16] сводки: 700/880 имён, 92 с
 конец: 2026-12-30T08:05:45Z, код 0
+ВНИМАНИЕ: 2026-12-30T08:05:46Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc185.log | 1 +
+ jobs/queue-state.md | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   7be320e059..fdd3411e0c  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
