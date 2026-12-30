@@ -9692,7 +9692,7 @@ S8.1, этап 1: запись стакана → почасовая сводк�
 - L1901 `mark(trades, prices, cost_bp=ROUND_COST_BP)` — Проставить открытым сделкам нереализованный результат.
 - L1934 `by_symbol(trades, sym)` — Сделки одной монеты — для меток на её графике.
 
-## research/s8_loop/train.py · 5117 строк
+## research/s8_loop/train.py · 5122 строк
 
 S8.2: цикл переобучения модели на стакане (спека 08 §5).
 
@@ -9861,9 +9861,9 @@ S8.2: цикл переобучения модели на стакане (спе
 - L3606 `candidate_books(log_)` — Кандидаты фабрики → живые книги. Возвращает список записей.
 - L3665 `run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, el…` — Шаг книг: разбор, выборы, лист сканера и счета всех книг.
 - L4444 `cycle(sum_dir, log_, book_root=SM.BOOK_ROOT)`
-- L4926 `stale_summary()` — Отстал ли последний прогон от закрывшегося часа.
-- L4946 `demo()` — Полный вывод цикла на синтетике — ответ на «что я буду видеть».
-- L4992 `main()`
+- L4931 `stale_summary()` — Отстал ли последний прогон от закрывшегося часа.
+- L4951 `demo()` — Полный вывод цикла на синтетике — ответ на «что я буду видеть».
+- L4997 `main()`
 
 ## research/s8_loop/train_effect.py · 321 строк
 
@@ -11628,11 +11628,12 @@ HTTPS-API приложения Algoth (спека 15 §7, §7a, этап Y0).
 
 - L11 `ROOT = os.path.dirname(os.path.dirname(os.path…`
 
-## tools/deploy_force_cycle.py · 21 строк
+## tools/deploy_force_cycle.py · 28 строк
 
 Деплой с перезапуском цикла обучения S8 даже во время обучения (03.12).
 
-- L15 `ROOT = os.path.dirname(os.path.dirname(os.path…`
+- L21 `ROOT = os.path.dirname(os.path.dirname(os.path…`
+- L22 `ENV = {k: v for k, v in os.environ.items() if…`
 
 ## tools/diag_cycle.py · 302 строк
 
@@ -11951,7 +11952,7 @@ HTTPS-API приложения Algoth (спека 15 §7, §7a, этап Y0).
 Свести конфликт на ГЕНЕРИРУЕМОЙ карте кода — и только на ней.
 
 
-## tools/restart_book.sh · 161 строк
+## tools/restart_book.sh · 209 строк
 
 Перезапуск сборщика стакана — одной командой и без тихих отказов.
 

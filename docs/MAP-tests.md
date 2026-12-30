@@ -1784,7 +1784,7 @@
 - L120 `test_ratio_is_per_sample_not_a_ratio_of_medians()` — Доход на просадку считается НА КАЖДОЙ выборке.
 - L142 `test_probe_writes_nothing_into_the_book_journal()` — Замер — проба: журнал книг он не трогает ни строкой.
 
-## research/dca_paper/test_paper.py · 3356 строк
+## research/dca_paper/test_paper.py · 3380 строк
 
 Проверки бумажных DCA-книг. Прогон: .venv/bin/python …/test_paper.py
 
@@ -1810,91 +1810,91 @@
 - L583 `test_fixed_ticket_is_a_sister_book_in_its_own_journal()` — Два формата размера у каждой ячейки (решение владельца 2026-10-09).
 - L652 `test_rows_carry_executor_levels_from_the_rules()` — Строка журнала и открытая позиция несут уровни исполнителя (спека 15 Y1): цель от плавающей средней, ликвидац…
 - L683 `test_deploy_does_not_kill_a_running_training()` — Деплой (`restart_book.sh`) не трогает цикл, пока тот обучается (10.10: три деплоя подряд убили почти закончен…
-- L722 `test_journal_appends_only_new()` — Строка write-ahead не переписывается: момент записи подвинуть нельзя.
-- L743 `test_report_names_what_is_not_modelled()` — Отчёт обязан сказать, чего в числах нет, а не подразумевать.
-- L753 `table_shape(txt, needle)` — Форма markdown-таблицы, в шапке которой стоит `needle`.
-- L772 `test_day_concentration_is_measured_and_not_faked()` — Один эпизод раздаёт деньги многим именам — колонка по именам слепа.
-- L817 `test_day_says_what_each_side_brought()` — День делится по СТОРОНАМ, и сторона без сделок — прочерк.
-- L868 `test_drawdown_says_whether_one_day_made_it()` — Просадка одним днём и просадка месяцем сползания — разные книги.
-- L913 `test_short_record_says_not_measured_not_zero()` — Три дня из трёх вычитать нечем: прочерк, а не ноль.
-- L933 `test_two_rulers_are_two_books_and_optimal_is_untouched()` — Одно решение живёт в ОБЕИХ книгах, и вторая не читается повтором.
-- L979 `test_aggressive_gate_takes_only_levered_entries()` — Третий режим = та же линейка глубины плюс ГЕЙТ по плечу.
-- L1028 `test_declared_peak_is_checked_against_the_measured_one()` — Объявленный пик обязан быть не ниже измеренного, иначе крик.
-- L1058 `test_legacy_row_reads_as_the_ruler_it_was_written_with()` — Строка без поля `ruler` писана глубиной — и обязана попасть к ней.
-- L1078 `test_cash_refusals_reach_the_report_and_survive_restat()` — Отказы кассы — прямой ответ «что покупает депозит», и их нельзя терять пересборкой свода: `--restat` ничего н…
-- L1143 `_cache_run(cache_seed, legs, td)` — Настоящий `main` с подставным дорогим проходом.
-- L1199 `test_journal_path_is_resolved_at_call_time()` — Прогон с подменённым журналом не смеет писать в НАСТОЯЩИЙ.
-- L1230 `test_cache_replays_new_and_open_but_not_closed()` — Кэш реплея законен ровно для ЗАКРЫТЫХ позиций.
-- L1271 `test_cache_of_other_rules_is_refused_out_loud()` — Кэш чужих правил не чинится молча.
-- L1304 `test_rules_change_starts_a_fresh_record()` — Смена правил (билета) начинает запись заново, а не дописывает.
-- L1334 `test_open_dd_forward_is_the_window_not_the_whole_book()` — Просадка открытых у среза «вперёд» — по часам с начала записи.
-- L1375 `_control_open_dd_forward_copies_the_whole_book()` — Свод, отдающий срезу число всей книги, — то, от чего защищаемся.
-- L1396 `_control_no_split()` — Свод, складывающий наблюдение с пересчётом, — то, ради чего split.
-- L1410 `_control_ticket_below_floor()` — Билет ниже пола биржи — часть сигналов физически неисполнима.
-- L1424 `_control_one_per_name_off()` — Без правила биржи повтор по имени попадает в книгу.
-- L1438 `_control_journal_overwrites()` — Журнал, переписывающий строку, позволяет подвинуть момент записи.
-- L1459 `_control_day_concentration_by_one_day()` — Контроль: вычесть ОДИН лучший день вместо трёх — проверка обязана пасть.
-- L1484 `_control_dedup_without_ruler()` — Контроль: дедуп без линейки — вторая книга не пишется вовсе.
-- L1498 `_control_legacy_reads_as_safe()` — Контроль: прежняя строка объявлена безопасной — книга подменена.
-- L1512 `_control_restat_drops_the_counts()` — Контроль: пересборка молча выбрасывает числа счётного прогона.
-- L1530 `_control_dedup_without_rules_version()` — Контроль: дедуп БЕЗ версии правил — прежнее поведение дословно.
-- L1560 `_control_contracts_are_money_not_coins()` — Контроль: контракты посчитаны ДЕНЬГАМИ рунга, а не монетами.
-- L1591 `_control_walk_ignores_side()` — Контроль: ступени цели считаются без стороны (длинная геометрия).
-- L1614 `_control_row_side_ignores_book()` — Контроль: сторона артефактной записи берётся умолчанием `ruler_of`, а не переданной книгой — короткая книга ч…
-- L1633 `_control_gate_is_gone()` — Гейта нет вовсе: третий режим молча становится копией второй книги.
-- L1653 `_control_gate_on_every_ruler()` — Порог назначен всем режимам: книга без поля теряет свои входы.
-- L1667 `test_shape_counts_positions_not_days()` — Доля прибыльных СДЕЛОК и среднее время в сделке — свои меры.
-- L1712 `test_worst_open_is_measured_and_missing_is_not_zero()` — Худшая ОТКРЫТАЯ позиция считается сервером, а пустое — прочерк.
-- L1737 `test_journal_rotates_by_day_and_reader_takes_every_part()` — Ротация: запись идёт в СУТОЧНЫЙ файл по метке решения, а чтение берёт все куски и снимает перекрытие.
-- L1802 `_wd_block(src, marker)` — Блок сторожа от своего заголовка до СЛЕДУЮЩЕГО заголовка «# --- », в каком бы порядке блоки ни стояли (15.10:…
-- L1811 `test_watchdog_runs_the_book_hourly_and_asks_when_it_last_counte…` — Сторож ведёт книгу САМ, и вопрос он задаёт правильный.
-- L1836 `test_retired_books_stop_trading_but_keep_their_record()` — Снятая книга не торгует и не показывается, но её ЗАПИСЬ цела.
-- L1869 `test_replay_signature_ignores_books_that_do_not_replay()` — Подпись кэша реплея описывает то, что реплей СЧИТАЕТ.
-- L1900 `test_rules_snapshot_carries_only_living_books()` — Свод несёт ДЕЙСТВУЮЩИЙ список книг — тем же кодом, что и прогон.
-- L1924 `test_watchdog_runs_short_books_by_the_same_rule()` — Короткие книги семейства h24 поднимаются тем же правилом: по метке «когда считали», раз в час, кроме часов об…
-- L1959 `_run_watchdog_cases(block, art_name='DCA-paper.json', fresh_age…`
-- L2071 `_run_pair_cases(block)` — Блок общего счёта: считает, когда ОБА источника свежее его самого.
-- L2144 `test_tail_marks_outcomes_and_refuses_an_entry_from_a_quote()` — Правило хвоста держит ОБЕ границы, и они про разное.
-- L2187 `test_tail_reaches_the_core_and_the_replay_signature()` — Дорога правила до ядра и до кэша — отдельный предмет.
-- L2220 `test_cut_position_gets_a_named_reason()` — Оборванная позиция получает ПРИЧИНУ, и причин три разных.
-- L2266 `test_contracts_walk_matches_the_simulation()` — Контракты позиции = то, что купила симуляция, а не второй счёт.
-- L2308 `test_short_books_are_declared_as_a_mirror()` — Реестр несёт шесть книг, и у коротких сторона объявлена полем.
-- L2338 `test_take_rule_mirrors_the_promise_side()` — Цель шорта берётся у обещания ВНИЗ; лонг считается прежним числом.
-- L2353 `test_short_legs_go_only_into_short_books()` — Нога идёт в книгу СВОЕЙ стороны, и обе стороны считаются одним проходом.
-- L2393 `test_record_end_comes_from_the_source_not_from_the_replayed_sub…` — Позиция, чьи бары кончились давно, не «открыта» из-за тихой книги.
-- L2456 `test_venue_cap_is_in_the_replay_signature()` — Предел плеча площадки входит в ПОДПИСЬ реплея.
-- L2468 `test_venue_leverage_cap_reaches_the_fence()` — Предел плеча ПЛОЩАДКИ доезжает до забора, а не остаётся правилом.
-- L2517 `test_replay_cache_asks_only_for_its_own_side()` — Кэш спрашивают парой СВОЕЙ стороны — иначе пересчёт вечен.
-- L2538 `_smooth_rows(pairs, mode='optimal', dep=10000.0)` — Журнал из пар «(деньги лонга, деньги шорта)» по суткам.
-- L2552 `test_smoothing_finds_it_and_stays_silent_without_it()` — Калибровка меры: находит сглаживание и молчит на его отсутствии.
-- L2580 `test_journal_shard_rolls_over_by_size()` — Часть суточного файла ограничена по РАЗМЕРУ, и читатель видит все.
-- L2616 `test_journal_reader_parses_only_changed_parts()` — Читатель журнала разбирает кусок ОДИН раз, пока кусок не менялся.
-- L2713 `test_repack_splits_an_oversized_day()` — Перепаковка режет переросшие сутки и не теряет ни одного решения.
-- L2752 `test_smoothing_reads_the_journal_pair()` — Дорога замера до журнала, а не только его формула.
-- L2778 `test_smoothing_splits_the_capital_of_two_books()` — У пары книг капитал ВДВОЕ: их проценты не складываются в один.
-- L2796 `TESTS = [test_net_rides_the_summary_with_reason…`
-- L2854 `_control_journal_path_frozen()` — Путь журнала снова берётся значением по умолчанию: прогон с подменённым журналом пишет в настоящую запись кни…
-- L2877 `_control_cache_reuses_open()` — Состояние в кэше не читается: открытая позиция берётся вчерашней.
-- L2905 `_control_cache_sig_ignored()` — Подпись правил не сверяется: кэш чужой геометрии молча идёт в дело, и книга новых правил считалась бы наполов…
-- L2937 `_control_floor_one_for_everyone()` — Пол назначен один на всех: режим с гейтом не может взять мелкий билет, и на $1k у него остаётся вчетверо мень…
-- L2953 `_control_peak_from_the_pool()` — Пик берётся общий (прежнее поведение): режим с гейтом снова стоит недогруженным — ровно тот дефект, ради кото…
-- L2968 `_control_state_ignored()` — Состояние позиции не читается: живая попадает в журнал закрытой — ровно тот дефект, ради которого состояние и…
-- L2993 `_control_win_counts_days()` — Доля прибыльных считается по ДНЯМ, а не по сделкам: день с двумя плюсами и одним минусом объявляется целиком…
-- L3014 `_control_missing_mark_reads_as_zero()` — Позиция без отметки читается ровной: «не измерено» подменяется нулём — ровно тот класс, от которого защищает…
-- L3035 `_control_watchdog_asks_mtime()` — Сторож снова смотрит на mtime файла вместо метки счёта.
-- L3058 `_poison_run_paper(lit, repl, probe)` — Прогнать `probe` на ИСПОРЧЕННОМ `run_paper.py` и вернуть файл.
-- L3093 `_control_shard_ignores_size()` — Ротация только суточная — часть перерастает порог.
-- L3111 `_control_repack_drops_the_tail()` — Перепаковка пишет только первую часть — решения теряются.
-- L3134 `_control_smoothing_takes_the_pair_as_rows()` — Пара взята целиком за строки — дорога обязана упасть.
-- L3159 `_control_tail_never_reaches_the_core()` — Хвост построен, но в дорогой проход не подан.
-- L3171 `_control_tail_out_of_the_replay_signature()` — Подпись реплея не знает хвоста: кэш прежних правил взялся бы молча.
-- L3178 `_control_venue_cap_out_of_the_replay_signature()` — Подпись реплея не знает предела площадки: кэш, посчитанный забором без предела, взялся бы молча — и книга ост…
-- L3187 `_control_tail_entry_from_a_quote_allowed()` — Граница входа снята: хвост заводит сделки, которых у книги не было.
-- L3211 `_control_cut_reason_is_one_for_all()` — Причина обрыва одна на всех: «книги нет вовсе» приписывается и тому имени, у которого книга дотянулась дальше…
-- L3227 `_control_cut_reason_by_symbol_not_position()` — Причина берётся ПО ИМЕНИ: книга, дотянувшаяся у соседнего окна, объявляется дотянувшейся и здесь. Тогда «книг…
-- L3249 `_control_venue_cap_not_passed()` — Забор зовут без предела площадки — дорога обязана упасть.
-- L3293 `CONTROLS = [('хвост не доезжает до ядра', _control…`
-- L3346 `main()`
+- L746 `test_journal_appends_only_new()` — Строка write-ahead не переписывается: момент записи подвинуть нельзя.
+- L767 `test_report_names_what_is_not_modelled()` — Отчёт обязан сказать, чего в числах нет, а не подразумевать.
+- L777 `table_shape(txt, needle)` — Форма markdown-таблицы, в шапке которой стоит `needle`.
+- L796 `test_day_concentration_is_measured_and_not_faked()` — Один эпизод раздаёт деньги многим именам — колонка по именам слепа.
+- L841 `test_day_says_what_each_side_brought()` — День делится по СТОРОНАМ, и сторона без сделок — прочерк.
+- L892 `test_drawdown_says_whether_one_day_made_it()` — Просадка одним днём и просадка месяцем сползания — разные книги.
+- L937 `test_short_record_says_not_measured_not_zero()` — Три дня из трёх вычитать нечем: прочерк, а не ноль.
+- L957 `test_two_rulers_are_two_books_and_optimal_is_untouched()` — Одно решение живёт в ОБЕИХ книгах, и вторая не читается повтором.
+- L1003 `test_aggressive_gate_takes_only_levered_entries()` — Третий режим = та же линейка глубины плюс ГЕЙТ по плечу.
+- L1052 `test_declared_peak_is_checked_against_the_measured_one()` — Объявленный пик обязан быть не ниже измеренного, иначе крик.
+- L1082 `test_legacy_row_reads_as_the_ruler_it_was_written_with()` — Строка без поля `ruler` писана глубиной — и обязана попасть к ней.
+- L1102 `test_cash_refusals_reach_the_report_and_survive_restat()` — Отказы кассы — прямой ответ «что покупает депозит», и их нельзя терять пересборкой свода: `--restat` ничего н…
+- L1167 `_cache_run(cache_seed, legs, td)` — Настоящий `main` с подставным дорогим проходом.
+- L1223 `test_journal_path_is_resolved_at_call_time()` — Прогон с подменённым журналом не смеет писать в НАСТОЯЩИЙ.
+- L1254 `test_cache_replays_new_and_open_but_not_closed()` — Кэш реплея законен ровно для ЗАКРЫТЫХ позиций.
+- L1295 `test_cache_of_other_rules_is_refused_out_loud()` — Кэш чужих правил не чинится молча.
+- L1328 `test_rules_change_starts_a_fresh_record()` — Смена правил (билета) начинает запись заново, а не дописывает.
+- L1358 `test_open_dd_forward_is_the_window_not_the_whole_book()` — Просадка открытых у среза «вперёд» — по часам с начала записи.
+- L1399 `_control_open_dd_forward_copies_the_whole_book()` — Свод, отдающий срезу число всей книги, — то, от чего защищаемся.
+- L1420 `_control_no_split()` — Свод, складывающий наблюдение с пересчётом, — то, ради чего split.
+- L1434 `_control_ticket_below_floor()` — Билет ниже пола биржи — часть сигналов физически неисполнима.
+- L1448 `_control_one_per_name_off()` — Без правила биржи повтор по имени попадает в книгу.
+- L1462 `_control_journal_overwrites()` — Журнал, переписывающий строку, позволяет подвинуть момент записи.
+- L1483 `_control_day_concentration_by_one_day()` — Контроль: вычесть ОДИН лучший день вместо трёх — проверка обязана пасть.
+- L1508 `_control_dedup_without_ruler()` — Контроль: дедуп без линейки — вторая книга не пишется вовсе.
+- L1522 `_control_legacy_reads_as_safe()` — Контроль: прежняя строка объявлена безопасной — книга подменена.
+- L1536 `_control_restat_drops_the_counts()` — Контроль: пересборка молча выбрасывает числа счётного прогона.
+- L1554 `_control_dedup_without_rules_version()` — Контроль: дедуп БЕЗ версии правил — прежнее поведение дословно.
+- L1584 `_control_contracts_are_money_not_coins()` — Контроль: контракты посчитаны ДЕНЬГАМИ рунга, а не монетами.
+- L1615 `_control_walk_ignores_side()` — Контроль: ступени цели считаются без стороны (длинная геометрия).
+- L1638 `_control_row_side_ignores_book()` — Контроль: сторона артефактной записи берётся умолчанием `ruler_of`, а не переданной книгой — короткая книга ч…
+- L1657 `_control_gate_is_gone()` — Гейта нет вовсе: третий режим молча становится копией второй книги.
+- L1677 `_control_gate_on_every_ruler()` — Порог назначен всем режимам: книга без поля теряет свои входы.
+- L1691 `test_shape_counts_positions_not_days()` — Доля прибыльных СДЕЛОК и среднее время в сделке — свои меры.
+- L1736 `test_worst_open_is_measured_and_missing_is_not_zero()` — Худшая ОТКРЫТАЯ позиция считается сервером, а пустое — прочерк.
+- L1761 `test_journal_rotates_by_day_and_reader_takes_every_part()` — Ротация: запись идёт в СУТОЧНЫЙ файл по метке решения, а чтение берёт все куски и снимает перекрытие.
+- L1826 `_wd_block(src, marker)` — Блок сторожа от своего заголовка до СЛЕДУЮЩЕГО заголовка «# --- », в каком бы порядке блоки ни стояли (15.10:…
+- L1835 `test_watchdog_runs_the_book_hourly_and_asks_when_it_last_counte…` — Сторож ведёт книгу САМ, и вопрос он задаёт правильный.
+- L1860 `test_retired_books_stop_trading_but_keep_their_record()` — Снятая книга не торгует и не показывается, но её ЗАПИСЬ цела.
+- L1893 `test_replay_signature_ignores_books_that_do_not_replay()` — Подпись кэша реплея описывает то, что реплей СЧИТАЕТ.
+- L1924 `test_rules_snapshot_carries_only_living_books()` — Свод несёт ДЕЙСТВУЮЩИЙ список книг — тем же кодом, что и прогон.
+- L1948 `test_watchdog_runs_short_books_by_the_same_rule()` — Короткие книги семейства h24 поднимаются тем же правилом: по метке «когда считали», раз в час, кроме часов об…
+- L1983 `_run_watchdog_cases(block, art_name='DCA-paper.json', fresh_age…`
+- L2095 `_run_pair_cases(block)` — Блок общего счёта: считает, когда ОБА источника свежее его самого.
+- L2168 `test_tail_marks_outcomes_and_refuses_an_entry_from_a_quote()` — Правило хвоста держит ОБЕ границы, и они про разное.
+- L2211 `test_tail_reaches_the_core_and_the_replay_signature()` — Дорога правила до ядра и до кэша — отдельный предмет.
+- L2244 `test_cut_position_gets_a_named_reason()` — Оборванная позиция получает ПРИЧИНУ, и причин три разных.
+- L2290 `test_contracts_walk_matches_the_simulation()` — Контракты позиции = то, что купила симуляция, а не второй счёт.
+- L2332 `test_short_books_are_declared_as_a_mirror()` — Реестр несёт шесть книг, и у коротких сторона объявлена полем.
+- L2362 `test_take_rule_mirrors_the_promise_side()` — Цель шорта берётся у обещания ВНИЗ; лонг считается прежним числом.
+- L2377 `test_short_legs_go_only_into_short_books()` — Нога идёт в книгу СВОЕЙ стороны, и обе стороны считаются одним проходом.
+- L2417 `test_record_end_comes_from_the_source_not_from_the_replayed_sub…` — Позиция, чьи бары кончились давно, не «открыта» из-за тихой книги.
+- L2480 `test_venue_cap_is_in_the_replay_signature()` — Предел плеча площадки входит в ПОДПИСЬ реплея.
+- L2492 `test_venue_leverage_cap_reaches_the_fence()` — Предел плеча ПЛОЩАДКИ доезжает до забора, а не остаётся правилом.
+- L2541 `test_replay_cache_asks_only_for_its_own_side()` — Кэш спрашивают парой СВОЕЙ стороны — иначе пересчёт вечен.
+- L2562 `_smooth_rows(pairs, mode='optimal', dep=10000.0)` — Журнал из пар «(деньги лонга, деньги шорта)» по суткам.
+- L2576 `test_smoothing_finds_it_and_stays_silent_without_it()` — Калибровка меры: находит сглаживание и молчит на его отсутствии.
+- L2604 `test_journal_shard_rolls_over_by_size()` — Часть суточного файла ограничена по РАЗМЕРУ, и читатель видит все.
+- L2640 `test_journal_reader_parses_only_changed_parts()` — Читатель журнала разбирает кусок ОДИН раз, пока кусок не менялся.
+- L2737 `test_repack_splits_an_oversized_day()` — Перепаковка режет переросшие сутки и не теряет ни одного решения.
+- L2776 `test_smoothing_reads_the_journal_pair()` — Дорога замера до журнала, а не только его формула.
+- L2802 `test_smoothing_splits_the_capital_of_two_books()` — У пары книг капитал ВДВОЕ: их проценты не складываются в один.
+- L2820 `TESTS = [test_net_rides_the_summary_with_reason…`
+- L2878 `_control_journal_path_frozen()` — Путь журнала снова берётся значением по умолчанию: прогон с подменённым журналом пишет в настоящую запись кни…
+- L2901 `_control_cache_reuses_open()` — Состояние в кэше не читается: открытая позиция берётся вчерашней.
+- L2929 `_control_cache_sig_ignored()` — Подпись правил не сверяется: кэш чужой геометрии молча идёт в дело, и книга новых правил считалась бы наполов…
+- L2961 `_control_floor_one_for_everyone()` — Пол назначен один на всех: режим с гейтом не может взять мелкий билет, и на $1k у него остаётся вчетверо мень…
+- L2977 `_control_peak_from_the_pool()` — Пик берётся общий (прежнее поведение): режим с гейтом снова стоит недогруженным — ровно тот дефект, ради кото…
+- L2992 `_control_state_ignored()` — Состояние позиции не читается: живая попадает в журнал закрытой — ровно тот дефект, ради которого состояние и…
+- L3017 `_control_win_counts_days()` — Доля прибыльных считается по ДНЯМ, а не по сделкам: день с двумя плюсами и одним минусом объявляется целиком…
+- L3038 `_control_missing_mark_reads_as_zero()` — Позиция без отметки читается ровной: «не измерено» подменяется нулём — ровно тот класс, от которого защищает…
+- L3059 `_control_watchdog_asks_mtime()` — Сторож снова смотрит на mtime файла вместо метки счёта.
+- L3082 `_poison_run_paper(lit, repl, probe)` — Прогнать `probe` на ИСПОРЧЕННОМ `run_paper.py` и вернуть файл.
+- L3117 `_control_shard_ignores_size()` — Ротация только суточная — часть перерастает порог.
+- L3135 `_control_repack_drops_the_tail()` — Перепаковка пишет только первую часть — решения теряются.
+- L3158 `_control_smoothing_takes_the_pair_as_rows()` — Пара взята целиком за строки — дорога обязана упасть.
+- L3183 `_control_tail_never_reaches_the_core()` — Хвост построен, но в дорогой проход не подан.
+- L3195 `_control_tail_out_of_the_replay_signature()` — Подпись реплея не знает хвоста: кэш прежних правил взялся бы молча.
+- L3202 `_control_venue_cap_out_of_the_replay_signature()` — Подпись реплея не знает предела площадки: кэш, посчитанный забором без предела, взялся бы молча — и книга ост…
+- L3211 `_control_tail_entry_from_a_quote_allowed()` — Граница входа снята: хвост заводит сделки, которых у книги не было.
+- L3235 `_control_cut_reason_is_one_for_all()` — Причина обрыва одна на всех: «книги нет вовсе» приписывается и тому имени, у которого книга дотянулась дальше…
+- L3251 `_control_cut_reason_by_symbol_not_position()` — Причина берётся ПО ИМЕНИ: книга, дотянувшаяся у соседнего окна, объявляется дотянувшейся и здесь. Тогда «книг…
+- L3273 `_control_venue_cap_not_passed()` — Забор зовут без предела площадки — дорога обязана упасть.
+- L3317 `CONTROLS = [('хвост не доезжает до ядра', _control…`
+- L3370 `main()`
 
 ## research/dca_paper/test_path_screen.py · 247 строк
 
@@ -4631,7 +4631,7 @@
 - L133 `test_history_is_imported_once_by_the_same_rule_and_marked()` — CCC проходит порог с часа 6; книгу заводят на часе 9 — часы 6…8 переносятся пересчётом.
 - L184 `test_judge_verdict_comes_from_numbers_and_rule_check_counts()`
 
-## research/s8_loop/test_s8.py · 6101 строк
+## research/s8_loop/test_s8.py · 6111 строк
 
 Тесты S8.1. Главные — заглядывание (один тест на ВСЕ признаки, правило M1) и правильность пути (MFE/MAE): на…
 
@@ -4706,38 +4706,38 @@
 - L3786 `test_a_strategy_keeps_its_own_deposit()` — Депозит стратегии — 1000 $ на руку, и счёт строится на нём.
 - L3859 `test_candidate_books_are_not_written_by_a_sandbox_run()` — Песочный прогон боевой состав книг НЕ переписывает.
 - L3883 `test_train_cycle_end_to_end()`
-- L4115 `test_flat_name_never_reaches_the_scanner_sheet()` — Плоское имя не доезжает до ЛИСТА сканера, а не только до rows_m.
-- L4180 `test_low_rr_book_is_declared_with_a_ceiling()` — Книга низкого RR объявлена листом и манифестом (владелец, 2026-08-22).
-- L4234 `test_books_run_before_training_on_prev_weights()` — Книги идут ДО обучения, на весах прошлого часа (правка SCRTUSDT).
-- L4321 `test_nn_zpack_bit_for_bit()` — Вход сети без лишних копий равен прежней формуле бит в бит.
-- L4363 `test_nn_learns_and_sees_missing()` — Сеть учится и видит пропуск флагом, а не затиркой.
-- L4416 `test_think_words()` — Мысли — чистая функция от чисел; слова обязаны следовать за числами, а не украшать их.
-- L4445 `test_load_matrices_grid_is_continuous()`
-- L4463 `_load_matrices_reference(sum_dir)` — Прежний `load_matrices` (до 28.09) — эталон для сверки бит в бит.
-- L4517 `_write_summary_fixture(d, n_syms=1, hours=None, seed=7)` — Сводки с живыми особенностями записи.
-- L4560 `test_load_matrices_streams_bit_for_bit()` — Потоковый `load_matrices` даёт прежний результат и не держит строки.
-- L4619 `test_sigma_targets_exist_on_every_horizon()` — Порядок сечения нельзя задать целью, которой не существует.
-- L4649 `test_book_archives_when_the_order_changes()` — Книга, упорядоченная иначе, — ДРУГАЯ книга.
-- L4734 `test_repair_returns_the_model_and_leaves_the_book()` — Разбор последствий: модель возвращается, книга остаётся в архиве.
-- L4800 `test_adopting_the_same_book_keeps_its_history()` — Книга, которой главная СТАЛА, уже существовала — её и продолжаем.
-- L4894 `test_non_crypto_split_by_book_kind()` — Не-крипто: часовые книги не видят, ситуационная вправе.
-- L4930 `test_entry_floor_gates_the_main_book()` — Пол входа: тихий час не торгуется, смена пола отставляет книгу.
-- L4992 `test_books_order_by_their_own_sigma()` — Порядок сечения — свойство книги, и он один на весь цикл.
-- L5014 `test_fixed_risk_sizing_equalises_dollar_risk()` — Рука равного риска: стоп всегда −R, тейк при RR r — +r·R.
-- L5061 `test_no_outcome_returns_principal()` — Деньги сделки «без исхода» возвращаются принципалом.
-- L5111 `test_basket_echo_books()` — Корзинные книги-эхо: копия выборов, порог суммы, закрытие разом.
-- L5237 `test_basket_only_book()` — h24c: ни одного отдельного выхода — таймерные разборы источника не копируются вовсе, закрывает только корзина…
-- L5348 `test_fresh_sit_version_for_echo_books()` — `version=1` у эха: решает словарь правил, а не версия v13.
-- L5390 `test_sit_absorb_lives_in_one_module()` — Поглощение живых событий: и сборщик, и цикл зовут один код.
-- L5462 `test_trade_ids_are_stable()` — Id сделки: выводится из полей записи и переживает пересборку.
-- L5498 `test_day_brake_math_and_activation()` — Арифметика дневного тормоза и правило «действует сейчас».
-- L5533 `test_mem_holders_are_named_when_training_is_deferred()` — При откладывании обучения по памяти лог называет держателей.
-- L5557 `test_training_runs_on_a_cadence_not_every_hour()` — Обучение ушло из ЧАСОВОГО пути на объявленную каденцию.
-- L5701 `test_day_brake_blocks_entries_not_reviews()` — Сквозной цикл: тормоз закрывает ВХОДЫ часовых книг, не разбор.
-- L5768 `test_agree_echo_book()` — Согласное эхо: у источника остаётся ровно пересечение рук.
-- L5895 `test_archived_books_take_no_entries()` — Архив 28.12: снятая книга входов не берёт, живая идёт как шла.
-- L5967 `test_train_window_keeps_last_days_by_hour_label()` — Окно обучения (03.12): по меткам часов сетки — последние `days` суток, виды без копий, срез одинаков у призна…
-- L5992 `main()`
+- L4125 `test_flat_name_never_reaches_the_scanner_sheet()` — Плоское имя не доезжает до ЛИСТА сканера, а не только до rows_m.
+- L4190 `test_low_rr_book_is_declared_with_a_ceiling()` — Книга низкого RR объявлена листом и манифестом (владелец, 2026-08-22).
+- L4244 `test_books_run_before_training_on_prev_weights()` — Книги идут ДО обучения, на весах прошлого часа (правка SCRTUSDT).
+- L4331 `test_nn_zpack_bit_for_bit()` — Вход сети без лишних копий равен прежней формуле бит в бит.
+- L4373 `test_nn_learns_and_sees_missing()` — Сеть учится и видит пропуск флагом, а не затиркой.
+- L4426 `test_think_words()` — Мысли — чистая функция от чисел; слова обязаны следовать за числами, а не украшать их.
+- L4455 `test_load_matrices_grid_is_continuous()`
+- L4473 `_load_matrices_reference(sum_dir)` — Прежний `load_matrices` (до 28.09) — эталон для сверки бит в бит.
+- L4527 `_write_summary_fixture(d, n_syms=1, hours=None, seed=7)` — Сводки с живыми особенностями записи.
+- L4570 `test_load_matrices_streams_bit_for_bit()` — Потоковый `load_matrices` даёт прежний результат и не держит строки.
+- L4629 `test_sigma_targets_exist_on_every_horizon()` — Порядок сечения нельзя задать целью, которой не существует.
+- L4659 `test_book_archives_when_the_order_changes()` — Книга, упорядоченная иначе, — ДРУГАЯ книга.
+- L4744 `test_repair_returns_the_model_and_leaves_the_book()` — Разбор последствий: модель возвращается, книга остаётся в архиве.
+- L4810 `test_adopting_the_same_book_keeps_its_history()` — Книга, которой главная СТАЛА, уже существовала — её и продолжаем.
+- L4904 `test_non_crypto_split_by_book_kind()` — Не-крипто: часовые книги не видят, ситуационная вправе.
+- L4940 `test_entry_floor_gates_the_main_book()` — Пол входа: тихий час не торгуется, смена пола отставляет книгу.
+- L5002 `test_books_order_by_their_own_sigma()` — Порядок сечения — свойство книги, и он один на весь цикл.
+- L5024 `test_fixed_risk_sizing_equalises_dollar_risk()` — Рука равного риска: стоп всегда −R, тейк при RR r — +r·R.
+- L5071 `test_no_outcome_returns_principal()` — Деньги сделки «без исхода» возвращаются принципалом.
+- L5121 `test_basket_echo_books()` — Корзинные книги-эхо: копия выборов, порог суммы, закрытие разом.
+- L5247 `test_basket_only_book()` — h24c: ни одного отдельного выхода — таймерные разборы источника не копируются вовсе, закрывает только корзина…
+- L5358 `test_fresh_sit_version_for_echo_books()` — `version=1` у эха: решает словарь правил, а не версия v13.
+- L5400 `test_sit_absorb_lives_in_one_module()` — Поглощение живых событий: и сборщик, и цикл зовут один код.
+- L5472 `test_trade_ids_are_stable()` — Id сделки: выводится из полей записи и переживает пересборку.
+- L5508 `test_day_brake_math_and_activation()` — Арифметика дневного тормоза и правило «действует сейчас».
+- L5543 `test_mem_holders_are_named_when_training_is_deferred()` — При откладывании обучения по памяти лог называет держателей.
+- L5567 `test_training_runs_on_a_cadence_not_every_hour()` — Обучение ушло из ЧАСОВОГО пути на объявленную каденцию.
+- L5711 `test_day_brake_blocks_entries_not_reviews()` — Сквозной цикл: тормоз закрывает ВХОДЫ часовых книг, не разбор.
+- L5778 `test_agree_echo_book()` — Согласное эхо: у источника остаётся ровно пересечение рук.
+- L5905 `test_archived_books_take_no_entries()` — Архив 28.12: снятая книга входов не берёт, живая идёт как шла.
+- L5977 `test_train_window_keeps_last_days_by_hour_label()` — Окно обучения (03.12): по меткам часов сетки — последние `days` суток, виды без копий, срез одинаков у призна…
+- L6002 `main()`
 
 ## research/s8_loop/test_sheet_supply.py · 117 строк
 
@@ -5565,6 +5565,14 @@ X1: исполнитель против подставной биржи.
 - L18 `check(name, cond, detail='')`
 - L25 `main()`
 
+## tools/test_env_flags.py · 53 строк
+
+Проверка `tools/env_flags.py`: из окружения процесса наружу идут ТОЛЬКО названные имена; флаг обучения читает…
+
+- L14 `FAILS = []`
+- L17 `check(name, cond, got='')`
+- L23 `main()`
+
 ## tools/test_git_guard.sh · 45 строк
 
 Охрана git (20.10): мёртвый замок индекса (старше предела, живого git нет)
@@ -5641,12 +5649,13 @@ X1: исполнитель против подставной биржи.
 
 - L16 `check()`
 
-## tools/test_restart_book.sh · 83 строк
+## tools/test_restart_book.sh · 161 строк
 
 Проверка `tools/restart_book.sh --keep-cycle`: перезапуск сборщика по
 
-- L44 `check()`
-- L45 `run()`
+- L51 `check()`
+- L53 `run()`
+- L63 `killed()`
 
 ## tools/test_safety.sh · 110 строк
 

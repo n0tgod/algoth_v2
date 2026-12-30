@@ -3895,14 +3895,23 @@ def test_train_cycle_end_to_end():
     # (`eval_previous`) не считается вовсе. Каденция по умолчанию —
     # предмет отдельного теста.
     was_every = T.TRAIN_EVERY_H
+    was_flag = T.TRAIN_WAIT_FLAG
     T.TRAIN_EVERY_H = 0
     try:
         d = tempfile.mkdtemp()
         sd = os.path.join(d, "summary")
         _write_summaries(sd, D=260)
         T.MODEL_DIR = os.path.join(d, "model")
+        # Флаг обучения — в свой каталог: первый цикл идёт БЕЗ раннего
+        # шага книг, гейт памяти не зовётся, и до 30.12 такое обучение
+        # флага не поднимало — деплой счёл бы его простоем.
+        T.TRAIN_WAIT_FLAG = os.path.join(d, "train_wait.flag")
         ok = T.cycle(sd, lambda m: None, book_root=None)
         check("цикл прошёл", ok)
+        flag_rows = (open(T.TRAIN_WAIT_FLAG).read().split()
+                     if os.path.exists(T.TRAIN_WAIT_FLAG) else [])
+        check("обучение без раннего шага книг поднимает флаг со своим pid",
+              flag_rows[:1] == [str(os.getpid())], str(flag_rows[:1]))
         man = json.load(open(os.path.join(T.MODEL_DIR, "manifest.json")))
         check("манифест с версией и границей обучения",
               man["version"] == T.MODEL_VERSION
@@ -4107,6 +4116,7 @@ def test_train_cycle_end_to_end():
               any("новизна выбора" in t for t in th), str(th[-2:]))
     finally:
         T.TRAIN_EVERY_H = was_every
+        T.TRAIN_WAIT_FLAG = was_flag
         T.gbm.fit = orig_fit
         T.nn.fit = orig_nn
         T.ARMS = (("gbm", T.gbm.fit), ("nn", T.nn.fit))

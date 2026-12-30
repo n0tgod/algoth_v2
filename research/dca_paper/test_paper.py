@@ -683,14 +683,19 @@ def test_rows_carry_executor_levels_from_the_rules():
 def test_deploy_does_not_kill_a_running_training():
     """Деплой (`restart_book.sh`) не трогает цикл, пока тот обучается
     (10.10: три деплоя подряд убили почти законченные обучения). Признак —
-    память процесса цикла выше порога; FORCE_CYCLE=1 — сознательно."""
+    флаг цикла `train_wait.flag` с pid живого цикла, а не память (30.12:
+    цикл держит 4.2 ГБ и на матрице каждого часа); принудить — аргумент
+    `--force-cycle`, переменная окружения FORCE_CYCLE не читается: 29.12
+    она, унаследованная через сборщик, остановила идущее обучение."""
     wd = os.path.abspath(os.path.join(HERE, os.pardir, os.pardir, "tools", "restart_book.sh"))
     src = open(wd, encoding="utf-8").read()
     a = src.index("# --- идущее обучение не убивается деплоем")
     b = src.index("# --- конец защиты обучения")
-    block = src[a:b] + 'echo "ДАЛЬШЕ: перезапускаю циклы"\n'
+    tail = 'echo "ДАЛЬШЕ: перезапускаю циклы"\n'
     d = tempfile.mkdtemp()
     os.makedirs(os.path.join(d, "stubs"))
+    os.makedirs(os.path.join(d, "research", "s8_loop", "out"))
+    flag = os.path.join(d, "research", "s8_loop", "out", "train_wait.flag")
 
     def stub(name, body):
         p = os.path.join(d, "stubs", name)
@@ -698,25 +703,44 @@ def test_deploy_does_not_kill_a_running_training():
             f.write(body)
         os.chmod(p, 0o755)
 
-    def run(rss_mb, pids="4242", env_extra=None):
+    def run(rss_mb, pids="4242", flag_pid="4242", force=0, env_extra=None):
         stub("pgrep", f'#!/bin/sh\n[ -n "{pids}" ] && echo "{pids}" && exit 0; exit 1\n')
         stub("ps", f"#!/bin/sh\necho {rss_mb * 1024}\n")
+        if flag_pid is None:
+            if os.path.exists(flag):
+                os.unlink(flag)
+        else:
+            with open(flag, "w") as f:
+                f.write(f"{flag_pid}\n2026-12-29T20:19:32+00:00\n")
         env = dict(os.environ, PATH=os.path.join(d, "stubs") + os.pathsep + os.environ["PATH"])
+        env.pop("FORCE_CYCLE", None)
         env.update(env_extra or {})
-        r = subprocess.run(["bash", "-c", block], cwd=d, env=env, capture_output=True, text=True)
+        r = subprocess.run(["bash", "-c", f"FORCE={force}\n" + src[a:b] + tail],
+                           cwd=d, env=env, capture_output=True, text=True)
         return r.returncode, r.stdout
-    rc, out = run(3300)
-    assert rc == 0 and "НЕ трогаю" in out and "3300 МБ" in out and "ДАЛЬШЕ" not in out, out
-    rc, out = run(900)
+    rc, out = run(4300)
+    assert rc == 0 and "НЕ трогаю" in out and "pid 4242" in out and "4300 МБ" in out \
+        and "ДАЛЬШЕ" not in out, out
+    # случай 29.12: наследство FORCE_CYCLE=1 в окружении обучение больше не снимает
+    rc, out = run(4300, env_extra={"FORCE_CYCLE": "1"})
+    assert "НЕ трогаю" in out and "ДАЛЬШЕ" not in out, out
+    rc, out = run(4300, force=1)
+    assert "ДАЛЬШЕ" in out and "ПРИНУДИТЕЛЬНО" in out and "НЕ трогаю" not in out, out
+    # случай 28.12: матрица часа, 4.2 ГБ, флага нет — это не обучение
+    rc, out = run(4200, flag_pid=None)
+    assert "ДАЛЬШЕ" in out and "обучения нет: флага" in out and "НЕ трогаю" not in out, out
+    rc, out = run(900, flag_pid=None)
     assert "ДАЛЬШЕ" in out and "НЕ трогаю" not in out, out
-    rc, out = run(3300, env_extra={"FORCE_CYCLE": "1"})
-    assert "ДАЛЬШЕ" in out, out
-    rc, out = run(3300, pids="")
+    # флаг упавшего цикла: pid не тот; часть чужого pid совпадением не считается
+    rc, out = run(4300, flag_pid="777")
+    assert "ДАЛЬШЕ" in out and "мусор" in out, out
+    rc, out = run(4300, flag_pid="42")
+    assert "ДАЛЬШЕ" in out and "НЕ трогаю" not in out, out
+    rc, out = run(4300, pids="", flag_pid="4242")
     assert "ДАЛЬШЕ" in out, out                        # цикла нет — защищать нечего
-    # контроль: порог, задранный выше любого обучения, защиту снимает
-    rc, out = run(3300, env_extra={"TRAIN_BUSY_MB": "9000"})
-    assert "ДАЛЬШЕ" in out, out
-    print("ok  деплой не убивает идущее обучение: порог памяти, FORCE_CYCLE — сознательно")
+    rc, out = run(4300, pids="4100 4242", flag_pid="4242")
+    assert "НЕ трогаю" in out and "ДАЛЬШЕ" not in out, out
+    print("ok  деплой не убивает идущее обучение: флаг цикла, рычаг — аргумент, не окружение")
 
 
 def test_journal_appends_only_new():
