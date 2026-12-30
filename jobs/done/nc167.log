@@ -188,3 +188,12 @@ branch 'main' set up to track 'origin/main'.
 - Мера шума (превышение над своей корзиной): ранговая связь поиска с проверкой по 340 ячейкам -0.24; выше корзины в обеих половинах 60 ячеек при ожидаемых 63.5 у независимых половин.
 полный отчёт: research/s8_loop/out/LONG-shot-lab-size.md; готово за 162 с, пик памяти 1146 МБ
 конец: 2026-12-30T01:23:00Z, код 0
+ВНИМАНИЕ: 2026-12-30T01:23:01Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc167.log | 29 +++++++++++++++++++++++++++++
+ jobs/queue-state.md |  2 +-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   1e59d4b98f..0ce1b70623  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
