@@ -9,3 +9,19 @@
   [12-30 08:01:25] книга по обороту: история перенесена пересчётом — выборов 1886, ног 2242, до часа 2026-12-30-05
   [12-30 08:01:32] книга по повтору покупки: история перенесена пересчётом — выборов 2183, ног 2909, до часа 2026-12-30-05
 конец: 2026-12-30T08:05:20Z, код 0
+ВНИМАНИЕ: 2026-12-30T08:05:21Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc185.log  |  1 +
+ jobs/done/nc187.done |  1 +
+ jobs/done/nc187.log  | 11 +++++++++++
+ jobs/done/nc188.done |  1 +
+ jobs/done/nc188.log  | 24 ++++++++++++++++++++++++
+ jobs/done/nc189.done |  1 +
+ jobs/done/nc189.log  |  4 ++++
+ jobs/poke.log        |  2 ++
+ jobs/queue-state.md  |  6 +++---
+ 9 files changed, 48 insertions(+), 3 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   9541ad6c1e..affbd1f2b0  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
