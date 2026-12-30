@@ -4571,6 +4571,15 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
+## research/s8_loop/test_h48b_cap_legs.py · 63 строк
+
+Проверки разбора `h48b_cap_legs.split`: вклады сходятся с разницей, каждая нога в своей корзине.
+
+- L5 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L13 `check(name, cond)`
+- L23 `leg(arm, sym, h, net=None, liq=False, side='short')`
+- L32 `FUND = lambda s, a, b: 10.0`
+
 ## research/s8_loop/test_long_shot_lab.py · 542 строк
 
 Стенд связок лонгов `long_shot_lab.py`: ядро пути, признаки, отбор и калибровочная пара.

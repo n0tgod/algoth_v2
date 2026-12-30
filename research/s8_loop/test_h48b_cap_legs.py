@@ -1,0 +1,63 @@
+"""Проверки разбора `h48b_cap_legs.split`: вклады сходятся с разницей, каждая нога в своей корзине."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import h48b_cap_legs as M                                     # noqa: E402
+import trades as TR                                           # noqa: E402
+
+OK = FAIL = 0
+
+
+def check(name, cond):
+    global OK, FAIL
+    if cond:
+        OK += 1
+        print("ok  ", name)
+    else:
+        FAIL += 1
+        print("FAIL", name)
+
+
+def leg(arm, sym, h, net=None, liq=False, side="short"):
+    t = {"arm": arm, "sym": sym, "opened_at": 1_700_000_000 + h * 3600, "side": side,
+         "state": "закрыта" if net is not None else "открыта", "net_bp": net,
+         "closes_at": 1_700_000_000 + (h + 48) * 3600}
+    if liq:
+        t["exit_reason"] = TR.LIQ_REASON
+    return t
+
+
+FUND = lambda s, a, b: 10.0                                    # noqa: E731  +10 б.п. каждой ноге
+
+old = [leg("gbm", "AAA", 0, 500.0), leg("gbm", "BBB", 1, -22800.0), leg("nn", "MAG", 2),
+       leg("gbm", "CCC", 3, 300.0), leg("gbm", "DDD", 4), leg("gbm", "EEE", 5, 100.0),
+       leg("gbm", "LNG", 6, 900.0, side="long")]
+new = [leg("gbm", "AAA", 0, 500.0), leg("gbm", "BBB", 1, -10000.0, liq=True),
+       leg("nn", "MAG", 2, -10000.0, liq=True), leg("gbm", "CCC", 3, -10000.0, liq=True),
+       leg("gbm", "DDD", 4, 250.0), leg("gbm", "EEE", 5, 140.0), leg("nn", "NEW", 7, -10000.0, liq=True),
+       leg("gbm", "LNG", 6, 900.0, side="long")]
+r = M.split(new, old, FUND)
+check("лонги в разбор не входят", r["legs_new"] == 7 and r["legs_old"] == 6)
+check("нога без пары посчитана", r["only_new"] == 1 and r["only_old"] == 0)
+check("предел на прежде закрытых: две ноги", sorted(x[1] for x in r["cap_was_closed"]) == ["BBB", "CCC"])
+check("предел на прежде открытой: одна нога", [x[1] for x in r["cap_was_open"]] == ["MAG"])
+check("предел без пары: одна нога", [x[1] for x in r["cap_no_pair"]] == ["NEW"])
+check("закрыта сроком теперь: одна нога", [x[1] for x in r["term_now_closed"]] == ["DDD"])
+check("смена исхода без предела поймана", [x[1] for x in r["changed_other"]] == ["EEE"])
+check("у ликвидации funding внутри: ровно −100 $", all(abs(x[4] + 100.0) < 1e-9 for x in r["cap_was_closed"]))
+check("у срочной ноги funding прибавлен", abs(r["term_now_closed"][0][4] - 2.6) < 1e-9)
+parts = sum(x[4] - (x[3] or 0.0) for k in ("cap_was_closed", "cap_was_open", "cap_no_pair", "term_now_closed",
+                                            "changed_other") for x in r[k])
+check("вклады сходятся с разницей сумм", abs(parts - (r["sum_new"] - r["sum_old"])) < 1e-9)
+check("Σ архива считает только закрытые", abs(r["sum_old"] - (5.1 - 227.9 + 3.1 + 1.1)) < 1e-9)
+same = M.split(old, old, FUND)
+check("книга против самой себя: разницы нет",
+      not any(same[k] for k in ("cap_was_closed", "cap_was_open", "cap_no_pair", "term_now_closed", "changed_other"))
+      and abs(same["sum_new"] - same["sum_old"]) < 1e-9)
+bs = M.by_sym(r["cap_was_closed"])
+check("по именам: хуже сверху", bs[0][0] == "CCC" and bs[-1][0] == "BBB")
+
+print(f"\nитог: {OK} ok, {FAIL} fail")
+sys.exit(1 if FAIL else 0)
