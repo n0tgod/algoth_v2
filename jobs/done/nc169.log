@@ -63,3 +63,16 @@ train.log: строк 158651, изменён 12-30 04:51 UTC
   [12-30 04:51:17] память 4283 МБ, пик 6363 (gbm/fwd_1h_z обучена, строк 1177173)
   [12-30 04:51:17] gbm/fwd_1h_z: обучена на 1,177,173 строках за 1895 с; топ: basis_bp 0.1046, beta 0.0821, turn_rel 0.0794
 конец: 2026-12-30T05:16:31Z, код 0
+ВНИМАНИЕ: 2026-12-30T05:16:32Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc168.done |  1 +
+ jobs/done/nc168.log  | 11 +++++++++
+ jobs/done/nc169.done |  1 +
+ jobs/done/nc169.log  | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/poke.log        |  4 ++++
+ jobs/queue-state.md  |  2 +-
+ 6 files changed, 83 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   3b05706635..5ad6366922  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
