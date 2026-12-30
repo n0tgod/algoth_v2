@@ -63,3 +63,15 @@ train.log: строк 158740, изменён 12-30 07:07 UTC
   [12-30 07:07:25]   сводка: 361/880 символов, новых часов 3105
   [12-30 07:07:58]   сводка: 369/880 символов, новых часов 3177
 конец: 2026-12-30T07:08:07Z, код 0
+ВНИМАНИЕ: 2026-12-30T07:08:08Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc175.done                |  1 +
+ jobs/done/nc175.log                 | 65 +++++++++++++++++++++++++++++++++++++
+ jobs/poke.log                       |  3 ++
+ jobs/queue-state.md                 |  2 +-
+ research/s8_loop/out/day_brake.json |  2 +-
+ 5 files changed, 71 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   02403fd8da..1cd33ae27d  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
