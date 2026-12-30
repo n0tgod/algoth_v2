@@ -8,3 +8,22 @@
   [12-30 06:33:00] цикл закончен за 33779 с, веса v2 до часа 2026-12-29-20
   [12-30 07:46:54] матрица: 880 символов × 3662 часов, сечений с ≥30 именами: 3447, признаков 50
 конец: 2026-12-30T07:51:47Z, код 0
+ВНИМАНИЕ: 2026-12-30T07:51:48Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc176.done                     |  1 +
+ jobs/done/nc176.log                      | 10 +++++
+ jobs/done/nc177.done                     |  1 +
+ jobs/done/nc177.log                      | 65 ++++++++++++++++++++++++++++++++
+ jobs/poke.log                            |  4 ++
+ jobs/queue-state.md                      |  4 +-
+ research/ai_gate/out/latest.json         |  2 +-
+ research/dca_paper/out/DCA-short.json    |  2 +-
+ research/dca_paper/out/DCA-short.md      | 12 +++---
+ research/dca_paper/out/watch/h24.json    |  2 +-
+ research/dca_paper/out/watch/latest.json |  2 +-
+ research/s8_loop/out/day_brake.json      |  2 +-
+ 12 files changed, 94 insertions(+), 13 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   ba359984aa..113b6d488e  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
