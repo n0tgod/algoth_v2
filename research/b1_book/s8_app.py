@@ -127,7 +127,7 @@ META = {
                      "per pick, no averaging, no leverage, exit when the 24-hour term ends. The rule "
                      "was found on 28 Dec; everything before that day is the same rule recomputed "
                      "over history (“with backtest”), and only later trades are a forward record. "
-                     "It is judged on the forward record about 30 Jan."),
+                     "It is judged on the forward record about 29 Jan."),
         "notes_en": [FUNDING_NOTE,
                      "The rule was FOUND on this same history, so the “with backtest” number is "
                      "in-sample: it shows what was found, not what to expect. The forward record "
@@ -148,7 +148,7 @@ META = {
                      "no leverage, exit when the 24-hour term ends. The rule was found on 29 Dec; "
                      "everything before that day is the same rule recomputed over history "
                      "(“with backtest”), and only later trades are a forward record. "
-                     "It is judged on the forward record about 30 Jan."),
+                     "It is judged on the forward record about 29 Jan."),
         "notes_en": [FUNDING_NOTE,
                      "The top-20 cut was FOUND on this same history, so the “with backtest” number "
                      "is in-sample: it shows what was found, not what to expect. The forward record "
@@ -175,20 +175,23 @@ META = {
                      "repeats a buy call, the more they lose; this book takes the other side. The rule was "
                      "found on 29 Dec; everything before that day is the same rule recomputed over history "
                      "(“with backtest”), and only later trades are a forward record. "
-                     "It is judged on the forward record about 28 Jan."),
+                     "It is judged on the forward record about 29 Jan."),
         "notes_en": ["Funding is NOT charged in this book’s money; fees and slippage are. "
                      "In the 29 Dec measurement funding cost this short about 0.4 % per trade.",
                      "The threshold and the 48-hour term were FOUND on this same history, so the "
                      "“with backtest” number is in-sample: it shows what was found, not what to expect. "
-                     "The forward record starts on 29 Dec — switch to “without backtest” to see only that.",
+                     "The forward record restarted on 30 Dec with the loss cap — switch to “without backtest” "
+                     "to see only that.",
                      "Recomputed trades are priced close to close with a flat 0.11 % round cost; forward "
                      "trades are priced on the recorded order book at entry and exit.",
-                     "Loss cap, since 29 Dec: each position is an isolated 1× short. When the hourly high "
+                     "Loss cap, since 30 Dec: each position is an isolated 1× short. When the hourly high "
                      "reaches entry × 1.95 the position is closed with a loss of exactly its margin "
-                     "(exit “liquidation”). The whole history is recomputed with this cap.",
-                     "The cap costs money in calm cases: on the history 35 positions hit it, 18 of them "
-                     "would have come back by hour 48. It is there for the rare coin that keeps rising: "
-                     "without it eight shorts of one coin cost more than the book had ever earned."],
+                     "(exit “liquidation”). The entry here is the close of the signal hour. "
+                     "The whole history is recomputed with this cap.",
+                     "The cap costs money in calm cases: on the history 50 positions hit it. 41 of them had "
+                     "run to the 48-hour term before the cap, and there it turned a loss of 2 699 $ into "
+                     "4 100 $ (100 $ tickets, 30 Dec recount). It is there for the rare coin that keeps "
+                     "rising: without it eight shorts of one coin cost more than the book had ever earned."],
     },
 }
 

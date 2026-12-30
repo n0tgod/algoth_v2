@@ -1650,7 +1650,7 @@ A3 — кандидаты в пары на момент окна.
 - L217 `compare(seeded, was_close)` — Сопоставить пересчитанные сделки с их записанными исходами.
 - L242 `main()`
 
-## research/b1_book/s8_app.py · 684 строк
+## research/b1_book/s8_app.py · 687 строк
 
 Книги часового цикла (`h24`, `h24r`, `h24rt`, `h48b`) в ФОРМЕ свода Ladder — для приложения.
 
@@ -1674,37 +1674,37 @@ A3 — кандидаты в пары на момент окна.
 - L102 `GUARD_NOTE_BACK = 'The whole history is recomputed with t…`
 - L105 `FUNDING_NOTE = 'Funding is NOT charged in this book’s …`
 - L108 `META = {'h24': {'title': '24 ч · модель', 'tit…`
-- L195 `CUT_WHY = 'the hourly review could not price the …`
-- L197 `WAIT_WHY = 'term ended, waiting for the hourly rev…`
-- L200 `_num(x)`
-- L207 `_day(ts)`
-- L211 `sized(t)` — Нога с деньгами: касса дала ей размер. Нулевой размер — отказ кассы.
-- L216 `_entry_px(t)`
-- L222 `_exit_px(t)`
-- L230 `_frame(t, since)` — Общая часть строки ноги — поля, которые читает карточка позиции.
-- L254 `money_of(t)` — Деньги закрытой ноги — ТЕМ ЖЕ выражением, что у кассы, до округления.
-- L267 `closed_row(t, since=None)` — Закрытая нога с деньгами — строка списка и строка статистики разом.
-- L285 `mark_of(t)` — (доля, доллары) отметки открытой ноги либо (None, None).
-- L293 `open_row(t, since=None, now=None)`
-- L305 `cut_row(t, since=None)`
-- L315 `OPEN_KEYS = ('state', 'side', 'sym', 'arm', 'tid', …` — Поля открытой ноги, которые читают `open_row`, `mark_of` и переоценка кассы (`trades.mark`): в кеше сборщика…
-- L320 `slim(t)`
-- L324 `split(trades)` — Ноги книги по состояниям; без денег — счётом, а не строками.
-- L344 `_sides(rows)` — Деньги и число ног по сторонам — сумма полей кассы, без новой меры.
-- L356 `stats_of(rows, deposit)`
-- L363 `recash(trades, man, deposit, sizing=SIZING, hold=None, **core)` — Прогон КАССЫ книги на другом депозите и формате размера.
-- L392 `state_of(key, trades, man, now=None, deposit=None, sizing=SIZIN…` — Состояние ячейки для кеша сборщика: строки и статистика закрытых.
-- L461 `hold_common(one, keys)` — Срок позиции, общий для всех книг ответа; сроки разные — None.
-- L467 `canon_of(key, trades, man, cap=None)` — Записанная книга — на капитале манифеста, как её посчитал сборщик.
-- L485 `build_cells(key, trades, man, hold=None, now=None)` — Все ячейки книги: депозит × формат, каждая — своим прогоном кассы.
-- L496 `open_block(state, now=None, lite=False)` — Открытые ноги книги с отметкой — блок `open` ячейки.
-- L517 `note_of(state)` — Оговорка ячейки словами: (длинная, короткая) либо (None, None).
-- L544 `cell(state, now=None, focus=True, full=False)` — Ячейка свода: та же форма, что `books[...]` у Ladder.
-- L594 `ruler(key)`
-- L605 `BUILDING_EN = 'The model books are being rebuilt afte…`
-- L607 `NOT_STARTED_EN = 'This book is registered, but the hourl…`
-- L611 `summary(states, errors=None, age_h=None, now=None, focus=None, …` — Весь ответ `/s8`: линейки, депозиты, ячейки — как у `/dca`.
-- L671 `marks(state, now=None)` — Ответ `/s8_marks`: отметка открытых одной ячейки — как `/dca_marks`.
+- L198 `CUT_WHY = 'the hourly review could not price the …`
+- L200 `WAIT_WHY = 'term ended, waiting for the hourly rev…`
+- L203 `_num(x)`
+- L210 `_day(ts)`
+- L214 `sized(t)` — Нога с деньгами: касса дала ей размер. Нулевой размер — отказ кассы.
+- L219 `_entry_px(t)`
+- L225 `_exit_px(t)`
+- L233 `_frame(t, since)` — Общая часть строки ноги — поля, которые читает карточка позиции.
+- L257 `money_of(t)` — Деньги закрытой ноги — ТЕМ ЖЕ выражением, что у кассы, до округления.
+- L270 `closed_row(t, since=None)` — Закрытая нога с деньгами — строка списка и строка статистики разом.
+- L288 `mark_of(t)` — (доля, доллары) отметки открытой ноги либо (None, None).
+- L296 `open_row(t, since=None, now=None)`
+- L308 `cut_row(t, since=None)`
+- L318 `OPEN_KEYS = ('state', 'side', 'sym', 'arm', 'tid', …` — Поля открытой ноги, которые читают `open_row`, `mark_of` и переоценка кассы (`trades.mark`): в кеше сборщика…
+- L323 `slim(t)`
+- L327 `split(trades)` — Ноги книги по состояниям; без денег — счётом, а не строками.
+- L347 `_sides(rows)` — Деньги и число ног по сторонам — сумма полей кассы, без новой меры.
+- L359 `stats_of(rows, deposit)`
+- L366 `recash(trades, man, deposit, sizing=SIZING, hold=None, **core)` — Прогон КАССЫ книги на другом депозите и формате размера.
+- L395 `state_of(key, trades, man, now=None, deposit=None, sizing=SIZIN…` — Состояние ячейки для кеша сборщика: строки и статистика закрытых.
+- L464 `hold_common(one, keys)` — Срок позиции, общий для всех книг ответа; сроки разные — None.
+- L470 `canon_of(key, trades, man, cap=None)` — Записанная книга — на капитале манифеста, как её посчитал сборщик.
+- L488 `build_cells(key, trades, man, hold=None, now=None)` — Все ячейки книги: депозит × формат, каждая — своим прогоном кассы.
+- L499 `open_block(state, now=None, lite=False)` — Открытые ноги книги с отметкой — блок `open` ячейки.
+- L520 `note_of(state)` — Оговорка ячейки словами: (длинная, короткая) либо (None, None).
+- L547 `cell(state, now=None, focus=True, full=False)` — Ячейка свода: та же форма, что `books[...]` у Ladder.
+- L597 `ruler(key)`
+- L608 `BUILDING_EN = 'The model books are being rebuilt afte…`
+- L610 `NOT_STARTED_EN = 'This book is registered, but the hourl…`
+- L614 `summary(states, errors=None, age_h=None, now=None, focus=None, …` — Весь ответ `/s8`: линейки, депозиты, ячейки — как у `/dca`.
+- L674 `marks(state, now=None)` — Ответ `/s8_marks`: отметка открытых одной ячейки — как `/dca_marks`.
 
 ## research/b1_book/signals.py · 808 строк
 
@@ -9092,7 +9092,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L185 `report(res, meta)`
 - L209 `main()`
 
-## research/s8_loop/h24r_judge.py · 273 строк
+## research/s8_loop/h24r_judge.py · 296 строк
 
 Суд книги по повтору `h24r` и сверка её правила числом — только чтение.
 
@@ -9110,14 +9110,16 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L97 `guard_bad(g)`
 - L101 `guard_line(g)`
 - L106 `history_agreement(src_picks, src_trades)` — Совпадает ли правило по выборам с признаком замера (счёт по сделкам листа) на истории источника.
-- L124 `rows_of(trades, fund_of, since_ts, before_ts=None)` — Закрытые шорты со входом в [since_ts, before_ts): запись вперёд либо пересчёт до заведения.
-- L141 `judge(own, base, days, min_trades=MIN_TRADES, base_name='шортов…` — → (вердикт словами, критерии). Вердикт выводится из чисел.
-- L169 `_u(x)`
-- L173 `_line(label, s)`
-- L180 `report(res)`
-- L205 `main()`
+- L124 `BACKFILL_MARK = 'backfill.json'`
+- L127 `backfill_words(own_dir, man, n_back)` — Строка отчёта о переносе истории — по отметке переноса, а не по манифесту.
+- L149 `rows_of(trades, fund_of, since_ts, before_ts=None)` — Закрытые шорты со входом в [since_ts, before_ts): запись вперёд либо пересчёт до заведения.
+- L166 `judge(own, base, days, min_trades=MIN_TRADES, base_name='шортов…` — → (вердикт словами, критерии). Вердикт выводится из чисел.
+- L194 `_u(x)`
+- L198 `_line(label, s)`
+- L205 `report(res)`
+- L230 `main()`
 
-## research/s8_loop/h24rt_judge.py · 197 строк
+## research/s8_loop/h24rt_judge.py · 195 строк
 
 Суд книги по обороту `h24rt` и сверка её правила числом — только чтение.
 
@@ -9151,7 +9153,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L137 `by_sym(rows)`
 - L147 `main()`
 
-## research/s8_loop/h48b_judge.py · 290 строк
+## research/s8_loop/h48b_judge.py · 273 строк
 
 Суд книги по повтору покупки `h48b` и сверка её правила числом — только чтение.
 
@@ -9166,7 +9168,7 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L46 `BLOCK_DAYS = BRR.HOLD_H // 24`
 - L47 `BASE_NAME = 'шорта средней монеты'`
 - L48 `MEM_LIMIT_MB = 2500`
-- L49 `BACKFILL_MARK = 'backfill.json'`
+- L49 `BACKFILL_MARK = J.BACKFILL_MARK`
 - L54 `block_t(exit_ts, usd, days=BLOCK_DAYS)` — t по суммам блоков длиной в срок сделки → (t | None, число блоков).
 - L64 `stats(rows)` — Сводка суда: `h24_short_repeat.stats` плюс t по блокам срока.
 - L72 `verdict(own, base, days)` — → (вердикт словами, критерии): общая функция судов со своей мерой значимости и базой.
@@ -9174,9 +9176,8 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L130 `market_base(trades, since_ts, fund_of, say=log)` — Шорт средней крипто-монеты записи за часы жизни сделок записи вперёд → {n, per_trade_pct}.
 - L161 `_u(x)`
 - L165 `_line(label, s)`
-- L172 `backfill_words(own_dir, man, n_back)` — Строка отчёта о переносе истории — по отметке переноса, а не по манифесту.
-- L192 `report(res)`
-- L222 `main()`
+- L175 `report(res)`
+- L205 `main()`
 
 ## research/s8_loop/long_repeat_h48.py · 250 строк
 

@@ -560,6 +560,13 @@ def test_books_step_block_runs_and_writes_the_manifest():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def _broken_mark_words(RJ, d):
+    import train as T
+    with open(os.path.join(d, T.REPEAT_BACKFILL), "w", encoding="utf-8") as f:
+        f.write("{не json")
+    return RJ.backfill_words(d, {"backfill": {"picks": 3, "legs": 4, "before_hour": "h"}}, 10)
+
+
 def test_court_reads_history_import_from_its_own_mark():
     """Манифест пишется до переноса: строка отчёта берётся из отметки переноса."""
     import h48b_judge as HJ
@@ -578,6 +585,16 @@ def test_court_reads_history_import_from_its_own_mark():
         w = HJ.backfill_words(d, {}, 2834)
         check("отметка есть, манифест ещё без неё: числа переноса из отметки",
               "выборов 7" in w and "ног 9" in w and "2026-12-29-21" in w, w)
+        import h24r_judge as RJ
+        import h24rt_judge as TJ
+        import inspect
+        check("суды repeat и top-20 берут строку переноса той же функцией, не из манифеста",
+              HJ.backfill_words is RJ.backfill_words
+              and "backfill_words(own_dir" in inspect.getsource(RJ.main)
+              and "J.backfill_words(own_dir" in inspect.getsource(TJ.main)
+              and 'man.get("backfill")' not in inspect.getsource(RJ.main) + inspect.getsource(TJ.main))
+        check("отметка битая — строка берётся из манифеста",
+              "выборов 3" in _broken_mark_words(RJ, d))
     finally:
         shutil.rmtree(d, ignore_errors=True)
 

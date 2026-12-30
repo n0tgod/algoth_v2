@@ -121,6 +121,31 @@ def history_agreement(src_picks, src_trades):
             "only_rule": only_rule, "only_measure": only_meas}
 
 
+BACKFILL_MARK = "backfill.json"   # = train.REPEAT_BACKFILL; цикл сюда не импортируется (тяжёлый), равенство держит тест
+
+
+def backfill_words(own_dir, man, n_back):
+    """Строка отчёта о переносе истории — по отметке переноса, а не по манифесту.
+
+    Манифест пишется ДО переноса: в первый час книги поля `backfill` в нём
+    ещё нет, и отчёт 29.12 сказал «истории в книге нет» рядом с 2834
+    сделками пересчёта. Отметку (`backfill.json`) кладёт сам перенос.
+    Одна функция на три суда (30.12): суды `h24r` и `h24rt` читали манифест
+    и после перезапуска книг повторили ту же фразу рядом с 4038 сделками.
+    """
+    bf = None
+    try:
+        with open(os.path.join(own_dir, BACKFILL_MARK), encoding="utf-8") as f:
+            bf = json.load(f)
+    except (OSError, ValueError):
+        bf = man.get("backfill")
+    if isinstance(bf, dict):
+        return f"выборов {bf.get('picks')}, ног {bf.get('legs')}, до часа {bf.get('before_hour')}"
+    if n_back:
+        return f"отметки переноса нет, а сделок до заведения {n_back} — отметка не прочитана"
+    return "не делался — истории в книге нет"
+
+
 def rows_of(trades, fund_of, since_ts, before_ts=None):
     """Закрытые шорты со входом в [since_ts, before_ts): запись вперёд либо пересчёт до заведения."""
     out = []
@@ -239,9 +264,7 @@ def main():
     base = REP.stats(rows_of(src_tr, fund_of, since))
     own_back = REP.stats(rows_of(own_tr, fund_of, None, before_ts=since))
     base_back = REP.stats(rows_of(src_tr, fund_of, None, before_ts=since))
-    bf = man.get("backfill")
-    backfill = (f"выборов {bf.get('picks')}, ног {bf.get('legs')}, до часа {bf.get('before_hour')}"
-                if isinstance(bf, dict) else "не делался — истории в книге нет")
+    backfill = backfill_words(own_dir, man, own_back.get("n"))
     verdict, crit = judge(own, base, days)
     money = []
     for arm in ("gbm", "nn"):

@@ -170,9 +170,7 @@ def main():
     base = J.REP.stats(J.rows_of(src_tr, fund_of, since))
     own_back = J.REP.stats(J.rows_of(own_tr, fund_of, None, before_ts=since))
     base_back = J.REP.stats(J.rows_of(src_tr, fund_of, None, before_ts=since))
-    bf = man.get("backfill")
-    backfill = (f"выборов {bf.get('picks')}, ног {bf.get('legs')}, до часа {bf.get('before_hour')}"
-                if isinstance(bf, dict) else "не делался — истории в книге нет")
+    backfill = J.backfill_words(own_dir, man, own_back.get("n"))
     verdict, crit = J.judge(own, base, days, min_trades=MIN_TRADES, base_name=BASE_NAME,
                             base_words=BASE_NAME)
     res = {"computed_at": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
