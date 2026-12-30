@@ -119,6 +119,21 @@ def in_measure(new, src):
     return out
 
 
+def top_rise(close, high, h1, hold, px):
+    """Наибольший рост от входа за срок: в часе входа `h1` — закрытие, дальше максимум часа. None — пути нет."""
+    best = None
+    for k in range(max(h1, 0), min(h1 + hold, len(close))):
+        c = float(close[k])
+        top = c if c == c else None
+        if k > h1:
+            hi = float(high[k])
+            if hi == hi and (top is None or hi > top):
+                top = hi
+        if top is not None and (best is None or top > best):
+            best = top
+    return None if best is None else best / px - 1.0
+
+
 def by_sym(rows):
     d = {}
     for _a, s, _h, uo, u in rows:
@@ -203,6 +218,38 @@ def main():
             print(f"  {t['sym']} {t.get('arm') or 'gbm'} {t.get('hour')}: вход {HR.entry_px(t)}, предел в {t.get('exit_hour')}; "
                   f"источник: {q.get('state') or 'нет'}, задержка {lag}, вход {HR.entry_px(q) if q else None}, "
                   f"итог {q.get('net_bp')}")
+        # Независимая проверка срабатывания: путь из сводок загрузчиком замера (не матрицей цикла)
+        # и вердикт самого замера `buy_repeat_cap.walk` по той же ноге источника.
+        import buy_repeat_cap as CAP                          # noqa: E402
+        import h24_short_lab as LAB                           # noqa: E402
+        M = LAB.Mats(HR.SUMMARY_DIR, {t["sym"] for t in caps}, say=lambda *a: None)
+        low, miss, same, differ = [], 0, 0, []
+        for t in caps:
+            q = sx.get((t.get("arm") or "gbm", t.get("sym"), t.get("hour"))) or {}
+            i, px, he = M.row.get(t["sym"]), HR.entry_px(t), TR.hour_end(t["hour"])
+            if i is None or not px or he is None:
+                miss += 1
+                continue
+            h1 = LAB.hour_ix(he + 1.0)                        # час входа: в нём судится закрытие
+            top = top_rise(M.m["mid_close"][i], M.m["mid_high"][i], h1, BRR.HOLD_H, px)
+            if top is None:
+                miss += 1
+            elif top < BRR.LOSS_CAP_UP:
+                low.append((t["sym"], t.get("arm"), t.get("hour"), round(top * 100, 1)))
+            if q.get("state") == "закрыта" and HR.entry_px(q):
+                w = CAP.walk(q, M, horizon=BRR.HOLD_H, liq=BRR.LOSS_CAP_UP, open_ok=True)
+                if w is not None and w[2] == CAP.WHY_LIQ:
+                    same += 1
+                else:
+                    differ.append((t["sym"], t.get("arm"), t.get("hour"), None if w is None else w[2],
+                                   None if top is None else round(top * 100, 1)))
+        print(f"\nпроверка срабатывания по сводкам загрузчиком замера: ног {len(caps)}, не измерено {miss}, "
+              f"рост за срок ниже {BRR.LOSS_CAP_UP * 100:.0f} % у {len(low)} (ожидание 0)")
+        for x in low[:TOP]:
+            print(f"  НЕ ДОШЛА: {x}")
+        print(f"вердикт замера по той же ноге источника: предел у {same}, иначе у {len(differ)}")
+        for x in differ[:TOP]:
+            print(f"  замер: {x[0]} {x[1]} {x[2]} — {x[3]}, рост за срок {x[4]} %")
     print("конец сверки")
 
 

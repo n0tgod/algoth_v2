@@ -4571,7 +4571,7 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
-## research/s8_loop/test_h48b_cap_legs.py · 89 строк
+## research/s8_loop/test_h48b_cap_legs.py · 100 строк
 
 Проверки разбора `h48b_cap_legs.split`: вклады сходятся с разницей, каждая нога в своей корзине.
 
