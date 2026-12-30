@@ -26,3 +26,16 @@
   MAGMAUSDT: ног 9, было +0 $, стало -900 $
 конец сверки
 конец: 2026-12-30T08:08:43Z, код 0
+ВНИМАНИЕ: 2026-12-30T08:08:44Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc185.log                 |  9 +++++++++
+ jobs/done/nc190.done                |  1 +
+ jobs/done/nc190.log                 | 28 ++++++++++++++++++++++++++++
+ jobs/poke.log                       |  3 +++
+ jobs/queue-state.md                 |  2 +-
+ research/s8_loop/out/day_brake.json |  2 +-
+ 6 files changed, 43 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   d89ab3fdc2..9ca81fd89e  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
