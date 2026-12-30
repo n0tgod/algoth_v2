@@ -1,0 +1,51 @@
+== задание nc163 ==
+строка: status
+начало: 2026-12-30T00:13:26Z
+--- диск ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       150G   94G   51G  66% /
+/dev/sdb        147G   60G   80G  43% /mnt/HC_Volume_106683528
+--- процессы (возраст с) ---
+2335307   11258 .venv/bin/python research/b1_book/collect.py --http 8765
+2335933   11004 .venv/bin/python research/s8_loop/train.py
+--- убийства ядра по памяти за сутки ---
+0 (подробно: run tools/memtop.py)
+--- обучение S8 ---
+обучение S8: веса от 2026-12-28 19:29 UTC, 28.7 ч назад (каденция 24, тревога с 36 ч); последний цикл 19:17 UTC: весам 23.8 ч при каденции 24
+--- идущие прогоны ---
+2408902 bash -c              nice -n 15 .venv/bin/python research/market_state/collect.py                 >> research/market_state/out/collect.log 2>&1
+2408904 .venv/bin/python research/market_state/collect.py
+--- статус сбора ---
+{"t": 1798589605.2, "uptime_sec": 11256.1, "rss_mb": 2993, "mem_guard": {"drops": 0, "dies": 0, "max_rss_mb": 3009}, "messages": 43019802, "trades": 3520554, "resets": 0, "last_msg_age_sec": 0.0, "snapshots": 8956847, "snapshot_errors": 0, "last_snap_age_sec": 0.2, "snap_pass_sec": 1.249, "net_minute": {"lag_max_s": 1.81, "stall_max_s": 0.23, "drops": 0, "ready": 840, "books": 840, "at": 1798589572.0}, "drops": 75, "stalls_over_5s": 0, "writes": {"trades": 3520541, "book": 8956847, "raw": 129995, "liq": 1117, "metrics": 31080}, "write_age_sec": {"trades": 0.2, "book": 0.2, "raw": 0.1, "liq": 17.0, "metrics": 75.0}, "symbols": {"0GUSDT": {"ready": true, "bid": 0.0677, "ask": 0.0678, "resets":
+--- живой исполнитель ---
+{
+  "at_ms": 1792064189590,
+  "capital_usd": 300.0,
+  "dry": false,
+  "entries_paused": false,
+  "halted": "часовой цикл молчит 3.0 ч при пределе 3 ч (§5) — позиции без сканера не управляет никто",
+  "lev_errors": null,
+  "limits_off": true,
+  "note": null,
+  "positions": [],
+  "realized_today_usd": 0.0,
+  "realized_total_usd": -21.265818699799986,
+  "rejects_row": 0,
+  "stale_entries_skipped": 79,
+  "tp_errors": null,
+  "wallet": {
+    "balance": 268.11562509,
+    "equity": 264.97302509
+  }
+}
+--- исполнитель Ladder ---
+
+sub_0a1d813d9612bc11: статусу 5841807 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+sub_13a2aa113c4cad59: статусу 4424006 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+sub_3f11698eb30279fa: статусу 6859105 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+sub_b0b417879b985874: статусу 6498806 с, режим live, позиций 0 (отметка у 0), пауза None, без входов True, ошибка None, стоп пола на бирже у 0 из 0, цель лимиткой у 0 из 0
+  чужое на счёте: нет
+конец: 2026-12-30T00:13:26Z
