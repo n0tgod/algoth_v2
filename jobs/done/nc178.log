@@ -63,3 +63,17 @@ train.log: строк 158809, изменён 12-30 07:47 UTC
   [12-30 07:46:54] матрица: 880 символов × 3662 часов, сечений с ≥30 именами: 3447, признаков 50
   [12-30 07:47:00] плоских имён (ход суток < 50 б.п.): 6 — EURUSDUSDT, GBPUSDUSDT, USD1USDT, USDCUSDT, USDEUSDT, USDJPYUSDT
 конец: 2026-12-30T07:54:51Z, код 0
+ВНИМАНИЕ: 2026-12-30T07:54:52Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc176.log                 | 19 +++++++++++
+ jobs/done/nc177.log                 | 29 +++++++++++++++++
+ jobs/done/nc178.done                |  1 +
+ jobs/done/nc178.log                 | 65 +++++++++++++++++++++++++++++++++++++
+ jobs/poke.log                       |  3 ++
+ jobs/queue-state.md                 |  2 +-
+ research/s8_loop/out/day_brake.json |  2 +-
+ 7 files changed, 119 insertions(+), 2 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   48b343ceb3..fa0df6ee3a  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
