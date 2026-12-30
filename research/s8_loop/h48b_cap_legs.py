@@ -190,6 +190,19 @@ def main():
         for sym, x in sorted(im.items(), key=lambda kv: -kv[1][0]):
             print(f"  {sym}: с пределом {x[0]}, нет в источнике {x[1]}, не закрыта {x[2]}, без цены {x[3]}, "
                   f"годных замеру {x[4]}, вход книги к входу источника {x[5] if x[5] is not None else '—'}")
+        print("\nноги с пределом по одной: рука, час решения, вход книги, час предела; у источника — состояние, "
+              "задержка решения после закрытия часа, вход:")
+        sx = {(t.get("arm") or "gbm", t.get("sym"), t.get("hour")): t for t in src if t.get("side") == "long"}
+        caps = sorted((t for t in new if t.get("side") == "short" and t.get("exit_reason") == TR.LIQ_REASON),
+                      key=lambda t: (t["sym"], str(t.get("hour")), t.get("arm") or "gbm"))
+        for t in caps:
+            q = sx.get((t.get("arm") or "gbm", t.get("sym"), t.get("hour"))) or {}
+            he = TR.hour_end(t["hour"]) if t.get("hour") else None
+            lag = (f"{(float(q['decided_at']) - he) / 60.0:.0f} мин"
+                   if q.get("decided_at") and he else "—")
+            print(f"  {t['sym']} {t.get('arm') or 'gbm'} {t.get('hour')}: вход {HR.entry_px(t)}, предел в {t.get('exit_hour')}; "
+                  f"источник: {q.get('state') or 'нет'}, задержка {lag}, вход {HR.entry_px(q) if q else None}, "
+                  f"итог {q.get('net_bp')}")
     print("конец сверки")
 
 
