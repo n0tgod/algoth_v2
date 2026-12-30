@@ -63,3 +63,16 @@ train.log: строк 158810, изменён 12-30 07:55 UTC
   [12-30 07:47:00] плоских имён (ход суток < 50 б.п.): 6 — EURUSDUSDT, GBPUSDUSDT, USD1USDT, USDCUSDT, USDEUSDT, USDJPYUSDT
   [12-30 07:55:24] корзина model_h24c/gbm: у 357 позиций из 7050 нет цены — решение не принимается
 конец: 2026-12-30T07:55:32Z, код 0
+ВНИМАНИЕ: 2026-12-30T07:55:33Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc179.done |  1 +
+ jobs/done/nc179.log  | 11 +++++++++
+ jobs/done/nc180.done |  1 +
+ jobs/done/nc180.log  | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/poke.log        |  2 ++
+ jobs/queue-state.md  |  2 +-
+ 6 files changed, 81 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   60a641aeea..15a05c659a  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
