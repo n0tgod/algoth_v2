@@ -1,0 +1,1 @@
+run tools/loggrep.py --file watchdog --pattern 12-29T21.[01] --days 3 --last 60
