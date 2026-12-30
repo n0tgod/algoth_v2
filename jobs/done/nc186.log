@@ -1,0 +1,89 @@
+== задание nc186 ==
+строка: run research/s8_loop/h48b_judge.py
+начало: 2026-12-30T08:03:40Z
+запускаю: .venv/bin/python research/s8_loop/h48b_judge.py 
+[08:03:41] контекст издержек из кэша: рядов funding 1179
+[08:03:45] выборов источника 4746, книги 2183; сделок книги 2909
+git add отказал: fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+git add сказал: fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+ВНИМАНИЕ: 2026-12-30T08:03:45Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+# Книга по повтору покупки `h48b`: суд записи вперёд
+
+Прогон 2026-12-30 08:03 UTC · книга заведена 2026-12-30 08:01 UTC · записи вперёд 0.0 сут · билет 100 $ · funding учтён · срок 48 ч.
+
+**Вердикт: рано: записи вперёд 0.0 сут из 30.** С1 сделок — НЕТ; С2 Σ > 0 — НЕТ; С3 t блоков — НЕТ; С4 выше шорта средней монеты — НЕТ; С5 без 3 лучших имён — НЕТ.
+
+Шорт средней крипто-монеты за те же часы, без издержек: не измерен — сделок записи вперёд меньше пяти.
+
+| выборка | сделок | на сделку | Σ $ | t блоки (блоков) | t дни | имён | без 3 лучших имён | худший день | худшая сделка |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| **запись вперёд** | 0 | — | — | — | — | — | — | — | — |
+| ПЕРЕСЧЁТ до заведения (в суд не входит) | 2843 | +3.21 % | +9 133 $ | 2.11 (67) | 2.5 | 141 | +6 124 $ | -1 447 $ | -100 % |
+
+Перенос истории: выборов 2183, ног 2909, до часа 2026-12-30-05.
+
+Касса книги (её собственные билеты, без funding): gbm 2989 $ при старте 3000 $; nn 4734 $ при старте 3000 $.
+
+## Сверка правила числом
+
+- Ног в книге 2909; с повтором покупки ниже 12: **0**; лонгов в книге: **0**; ног, которых нет среди сигналов источника на покупку: **0**.
+- Ног источника, прошедших порог с часа заведения: 0; не попало в книгу: **0**.
+- Сделок не шортом или со сроком не 48 ч: **0**.
+- Предел убытка (вход × 1.95): ног без предела в записи **0**; закрыто пределом 50; из них не ровно −100 % маржи или позже срока: **0**; закрытых с убытком больше маржи: **0**.
+
+конец: 2026-12-30T08:03:46Z, код 0
+git add отказал: fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+git add сказал: fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+ВНИМАНИЕ: 2026-12-30T08:03:46Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.

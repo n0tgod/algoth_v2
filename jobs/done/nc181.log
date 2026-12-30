@@ -1,0 +1,60 @@
+== задание nc181 ==
+строка: run tools/loggrep.py --file train --pattern rules-v1 --days 1 --last 20
+начало: 2026-12-30T08:03:40Z
+запускаю: .venv/bin/python tools/loggrep.py --file train --pattern rules-v1 --days 1 --last 20
+== research/s8_loop/out/train.log по образцу /rules-v1/ за 1 сут ==
+  совпадений 3
+  2026-12-30: 3
+  [12-30 08:01:14] правила ситуационной книги сменились (short_cap_up: нет → 2.85; short_cap_loss_bp: нет → 30000.0) — старые сделки отставлены в model_h24r.rules-v1, книга начинается заново
+  [12-30 08:01:25] правила ситуационной книги сменились (short_cap_up: нет → 2.85; short_cap_loss_bp: нет → 30000.0) — старые сделки отставлены в model_h24rt.rules-v1, книга начинается заново
+  [12-30 08:01:28] правила ситуационной книги сменились (buy_repeat_cap_up: нет → 0.95) — старые сделки отставлены в model_h48b.rules-v1, книга начинается заново
+конец: 2026-12-30T08:03:40Z, код 0
+git add отказал: fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+git add сказал: fatal: Unable to create '/root/algoth_v2/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+нечего публиковать: в индекс не попало ни одного файла.
+что git видит в артефактах (?? не отслеживается, !! погашен
+.gitignore, пусто — файла нет вовсе):
+ M research/ai_gate/out/lessons.log
+ M research/ai_gate/out/model_books.log
+ M research/ai_gate/out/paths.log
+ M research/dca_paper/out/DCA-pair.json
+ D research/dca_paper/out/DCA-pair.json.tmp
+ D research/dca_paper/out/DCA-short.json.tmp
+ M research/paper_monthly/out/daily.log
+ M research/s10_policy/out/tournament.log
+ M research/s8_loop/out/day_brake.json
+!! research/a1_universe/out/cache_api/
+!! research/a1_universe/out/funding/
+!! research/a1_universe/out/funding_binance/
+!! research/a1_universe/out/instruments.log
+!! research/a1_universe/out/klines/
+!! research/a1_universe/out/klines_1m.log
+!! research/a1_universe/out/refresh.log
+!! research/a2_storage/out/build_1m.log
+!! research/a2_storage/out/hygiene_1m.log
+!! research/a2_storage/out/parquet/
+!! research/a2_storage/out/restat_1m.log
+!! research/a4_cointegration/out/sweep_run.log
+!! research/a4_cointegration/out/walkforward_null1_run.log
+!! research/a4_cointegration/out/walkforward_run.log
+!! research/a4_cointegration/out/windows/
+!! research/a4_cointegration/out/windows_null1/
+!! research/ai_gate/out/gate.log
+!! research/ai_gate/out/gate_books.log
+!! research/ai_gate/out/record/
+!! research/asset_groups/out/daily_liquidity_1m.csv.gz
+!! research/b1_book/out/book/
+нет строк выше — прогон писал не в этот каталог;
+строки с !! — правило .gitignore этапа гасит отчёт.
