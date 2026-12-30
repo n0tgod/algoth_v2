@@ -8,3 +8,14 @@
 цикл S8: pid 2594807: FORCE_CYCLE нет, TRAIN_BUSY_MB нет; RSS 1588 МБ, возраст 13.2 ч
 флаг обучения: нет — обучение не идёт и не ждёт
 конец: 2026-12-30T21:30:30Z, код 0
+ВНИМАНИЕ: 2026-12-30T21:30:30Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc201.done |  1 +
+ jobs/done/nc201.log  | 10 ++++++++++
+ jobs/poke.log        |  3 +++
+ jobs/queue-state.md  |  2 +-
+ 4 files changed, 15 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   1a9b0899ca..29d1329331  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
