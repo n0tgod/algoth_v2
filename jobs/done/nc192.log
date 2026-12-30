@@ -89,3 +89,15 @@
   USELESSUSDT nn 2026-09-03-08: вход 0.14641500000000002, предел в None; источник: закрыта, задержка 8 мин, вход 0.1464604593887884, итог 7927.8
 конец сверки
 конец: 2026-12-30T08:12:13Z, код 0
+ВНИМАНИЕ: 2026-12-30T08:12:13Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc191.log  | 12 +++++++
+ jobs/done/nc192.done |  1 +
+ jobs/done/nc192.log  | 91 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ jobs/poke.log        |  3 ++
+ jobs/queue-state.md  |  2 +-
+ 5 files changed, 108 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   45f1cdf3be..217bf1dd97  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
