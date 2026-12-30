@@ -37,3 +37,15 @@
   UAIUSDT: с пределом 2, нет в источнике 0, не закрыта 0, без цены 0, годных замеру 2, вход книги к входу источника 0.9989
 конец сверки
 конец: 2026-12-30T08:10:57Z, код 0
+ВНИМАНИЕ: 2026-12-30T08:10:57Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc190.log  | 13 +++++++++++++
+ jobs/done/nc191.done |  1 +
+ jobs/done/nc191.log  | 39 +++++++++++++++++++++++++++++++++++++++
+ jobs/poke.log        |  3 +++
+ jobs/queue-state.md  |  2 +-
+ 5 files changed, 57 insertions(+), 1 deletion(-)
+To github.com:n0tgod/algoth_v2.git
+   83a1b463c9..298d003c41  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
