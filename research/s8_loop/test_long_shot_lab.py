@@ -263,15 +263,15 @@ def test_eligibility_names_every_exclusion():
           float(F.slip[0, 200]) == 7.0 and float(F.slip[5, 200]) == 100.0, str((F.slip[0, 200], F.slip[5, 200])))
 
 
-def cal_world(plant, seed=11, n=320, days=140):
-    """Имя j торгуется тем меньше, чем больше j: места 1…n. Подсадка: у имён j ≥ 255 случайный час +6 %,
+def cal_world(plant, seed=11, n=320, days=140, first=255):
+    """Имя j торгуется тем меньше, чем больше j: места 1…n. Подсадка: у имён j ≥ `first` случайный час +6 %,
     затем сутки по +0.4 % в час."""
     rng = np.random.default_rng(seed)
     n_h = days * 24
     r = rng.normal(0, 0.004, (n, n_h))
     if plant:
         ev = (rng.random((n, n_h)) < 0.004)
-        ev[:255] = False
+        ev[:first] = False
         for i, k in zip(*np.nonzero(ev)):
             r[i, k] = np.log(1.06)
             r[i, k + 1:k + 25] += 0.004
@@ -406,6 +406,76 @@ def test_first_premise_needs_both_halves():
           and L.shoots_more({"shot_search": 0.03, "shot_check": 0.03}, {"shot_search": 0.02, "shot_check": 0.02}), "")
     check("П1: ноль против нуля — нет", not L.shoots_more({"shot_search": 0.0, "shot_check": 0.0}, {"shot_search": 0.0, "shot_check": 0.0}), "")
     check("П1: половина не измерена — нет", not L.shoots_more(dict(lo, shot_check=None), hi) and not L.shoots_more(lo, {}), "")
+
+
+def test_size_is_habitual_turnover_strictly_before():
+    n_h = 1400
+    t24 = np.full((3, n_h), 100.0)
+    t24[0, 500:] = 900.0                                      # оборот вырос с часа 500 навсегда
+    t24[1, 700] = 1e9                                         # один безумный отсчёт
+    t24[2, :n_h - 10] = np.nan                                # почти нет записи
+    sz = L.size_of(t24)
+    check("размер: первые новые отсчёты из тридцати медиану не двигают", sz[0, 500] == 100.0 and sz[0, 501] == 100.0, str(sz[0, 498:503]))
+    check("размер — медиана 30 суточных отсчётов: переваливает, когда новых отсчётов больше половины",
+          sz[0, 500 + 24 * 14] == 100.0 and sz[0, 501 + 24 * 15] == 900.0 and sz[0, 501 + 24 * 30] == 900.0,
+          str((sz[0, 500 + 24 * 14], sz[0, 501 + 24 * 15])))
+    check("размер: один безумный отсчёт медиану не сдвигает", bool((sz[1, 31 * 24:] == 100.0).all()), "")
+    check("размер: отсчёты идут с шагом сутки от часа k−1, час сигнала в них не входит", sz[1, 701] == 100.0 and np.isfinite(sz[1, 24 * 6 + 1]) and np.isnan(sz[1, 24 * 6]),
+          str((sz[1, 24 * 6], sz[1, 24 * 6 + 1])))
+    check("размер: меньше 7 измеренных отсчётов — не измерен", np.isnan(sz[2]).all(), str(np.isfinite(sz[2]).sum()))
+    t24b = t24.copy()
+    t24b[:, 600:] = 5.0
+    szb = L.size_of(t24b)
+    check("размер в час k не зависит от оборота часа k и позже", bool(np.array_equal(szb[:, :601], sz[:, :601], equal_nan=True))
+          and szb[1, 601 + 24 * 15] == 5.0, str(szb[1, 601 + 24 * 15]))
+
+
+def test_size_scheme_keeps_a_pumped_small_coin_small():
+    n, n_h = 30, 1200
+    f = flat(n, n_h, turn=1.0)
+    scale = 1e6 * np.exp(-np.arange(n) / 6.0)[:, None]         # имя 29 — самое малое: ≈ 8 тыс. $ в час, 190 тыс. $ в сутки
+    f["buy"], f["sell"] = f["buy"] * scale, f["sell"] * scale
+    f["buy"][29, 1000:1030] *= 5000.0                          # памп: оборот малой монеты выше всех
+    f["sell"][29, 1000:1030] *= 5000.0
+    M = FakeM(f)
+    C, lo, hi = L.fund_mats(M, lambda s: zero_fund(n_h))
+    crypto = np.ones(n, dtype=bool)
+    Ft, Fs = L.Feat(M, crypto, C, "turn"), L.Feat(M, crypto, C, "size")
+    check("корзины по обороту суток: малая монета в пампе встаёт на первое место", float(Ft.rank[29, 1020]) == 1.0 and float(Ft.rank[29, 990]) == 30.0,
+          str((Ft.rank[29, 990], Ft.rank[29, 1020])))
+    check("корзины по размеру: она же остаётся последней", float(Fs.rank[29, 1020]) == 30.0 and float(Fs.rank[29, 990]) == 30.0,
+          str((Fs.rank[29, 990], Fs.rank[29, 1020])))
+    check("пол 250 тыс. $ убирал её из счёта до пампа, пол 25 тыс. $ — нет", not Ft.elig[29, 990] and bool(Fs.elig[29, 990]),
+          str((Ft.elig[29, 990], Fs.elig[29, 990])))
+    check("размер не измерен в первые дни — клетка вне счёта с названной причиной",
+          not Fs.elig[0, 100] and bool(Fs.why["размер не измерен"][0, 100]) and not Fs.why["размер не измерен"][0, 990], "")
+    check("схемы объявлены обе, нижняя и верхняя корзины названы",
+          L.SCHEMES["size"]["low"] == "S5" and L.SCHEMES["size"]["top"] == "S1" and L.SCHEMES["size"]["min_turn"] == 25000.0
+          and L.SCHEMES["turn"]["min_turn"] == 250000.0 and [b[0] for b in L.SIZE_BUCKETS] == ["ALL", "S1", "S2", "S3", "S4", "S5"]
+          and [(a, b) for _, _, a, b in L.SIZE_BUCKETS[1:]] == [(1, 20), (21, 100), (101, 250), (251, 400), (401, L.BIG)], "")
+
+
+def test_calibration_size_scheme_finds_the_small_coins():
+    M, series_of = cal_world(True, n=460, days=140, first=405)
+    res = L.run(M, np.ones(len(M.syms), dtype=bool), series_of, say=lambda *a: None, scheme="size")
+    by = {c["key"]: c for c in res["cells"]}
+    check("схема размера: ячеек 15 × 6 × 5", len(res["cells"]) == 450 and res["scheme"] == "size", str(len(res["cells"])))
+    c = by["IGN5/S5/X24"]
+    check("схема размера: подсадка в малых монетах отобрана и подтверждена в S5", c["selected"] and c.get("confirmed"), str((c["search"], c.get("crit"))))
+    check("схема размера: в крупных ничего не отобрано",
+          not any(x["selected"] for x in res["cells"] if x["bucket"] in ("S1", "S2", "S3")), str([x["key"] for x in res["cells"] if x["selected"]][:5]))
+    pr = res["premise"]
+    check("схема размера: посылки судятся по S5 против S1", pr["low"] == "S5" and pr["top"] == "S1" and pr["P1_shoot_more"]
+          and pr["P2_low_beats_top"] and pr["P3_low_positive"], str({k: v for k, v in pr.items() if k != "rows"}))
+    check("схема размера: малые монеты ниже пола 250 тыс. $ в счёте есть", by["ANY/S5/X24"]["all"]["n"] > 10000
+          and pr["rows"]["S5"]["turn_usd"] < 250000.0, str(pr["rows"]["S5"]["turn_usd"]))
+    check("схема размера: корзины не пересекаются и дают все допущенные",
+          sum(by[f"ANY/{b}/X24"]["all"]["n"] for b in ("S1", "S2", "S3", "S4", "S5")) == by["ANY/ALL/X24"]["all"]["n"], "")
+    text, tail = L.report(res, {"computed_at": "x", "secs": 1.0})
+    check("схема размера: отчёт назван своей схемой, корзины — своими словами, сравнение — с крупными",
+          "привычному размеру монеты" in text.splitlines()[0] and "размер: ниже 400" in text and "у крупных" in tail and "самых оборотных" not in tail,
+          text.splitlines()[0])
+    check("схема оборота: отчёт назван своей", "обороту последних суток" in L.report(cal(False), {"computed_at": "x", "secs": 1.0})[0].splitlines()[0], "")
 
 
 def test_stats_arithmetic():

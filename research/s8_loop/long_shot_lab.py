@@ -20,13 +20,16 @@
 Лучшая ячейка после просмотра результатом не считается: рядом стоит мера
 шума (связь поиска с проверкой по ячейкам).
 
-Запуск на VPS: run research/s8_loop/long_shot_lab.py
+Запуск на VPS: run research/s8_loop/long_shot_lab.py        — корзины по обороту последних суток
+               run research/s8_loop/long_shot_lab.py size   — итерация вторая и последняя: корзины по
+               привычному размеру монеты (медиана оборота за 30 суток), без пола 250 тыс. $
 """
 import json
 import os
 import subprocess
 import sys
 import time
+import warnings
 
 import numpy as np
 
@@ -68,6 +71,19 @@ BIG = 10 ** 9
 BUCKETS = [("ALL", "все допущенные", 1, BIG), ("B1", "места 1–20", 1, 20), ("B2", "места 21–100", 21, 100),
            ("B3", "места 101–250", 101, 250), ("B4", "ниже 250", 251, BIG)]
 LOW, TOP = "B4", "B1"             # посылка владельца: низколиквидные против самых оборотных
+# Итерация вторая и последняя (журнал 30.12): место по ПРИВЫЧНОМУ размеру, без пола 250 тыс. $.
+SIZE_DAYS, SIZE_MIN_DAYS = 30, 7  # размер монеты: медиана оборота 24 ч по стольким суточным отсчётам до сигнала
+SIZE_MIN_TURN = 25000.0           # билет 100 $ не больше 0.4 % суточного оборота
+SIZE_BUCKETS = [("ALL", "все допущенные", 1, BIG), ("S1", "размер: места 1–20", 1, 20), ("S2", "размер: места 21–100", 21, 100),
+                ("S3", "размер: места 101–250", 101, 250), ("S4", "размер: места 251–400", 251, 400),
+                ("S5", "размер: ниже 400", 401, BIG)]
+SCHEMES = {
+    "turn": {"buckets": BUCKETS, "low": LOW, "top": TOP, "min_turn": MIN_TURN, "out": "LONG-shot-lab",
+             "title": "корзины по обороту последних суток", "top_word": "самых оборотных"},
+    "size": {"buckets": SIZE_BUCKETS, "low": "S5", "top": "S1", "min_turn": SIZE_MIN_TURN, "out": "LONG-shot-lab-size",
+             "title": "корзины по привычному размеру монеты (медиана оборота за 30 суток), без пола 250 тыс. $",
+             "top_word": "крупных"},
+}
 EXITS = [{"key": "X24", "label": "срок 24 ч", "term": 24},
          {"key": "X72", "label": "срок 72 ч", "term": 72},
          {"key": "S10", "label": "стоп −10 % по закрытию, срок 72 ч", "term": 72, "stop": 0.10},
@@ -250,15 +266,40 @@ def roll_next_max(a, n):
     return np.where(cnt >= n / 2.0, acc, np.nan)
 
 
+def rank_of(val, crypto):
+    """Место имени в часе по величине `val[:, k]` среди крипто: 1 + число крипто-имён со значением больше; NaN — не измерено."""
+    n, n_h = val.shape
+    out = np.full((n, n_h), np.nan, dtype=np.float32)
+    for k in range(n_h):
+        col = val[:, k]
+        ok = np.isfinite(col)
+        if not ok.any():
+            continue
+        pool = np.sort(col[crypto & ok])
+        out[ok, k] = 1 + len(pool) - np.searchsorted(pool, col[ok], side="right")
+    return out
+
+
 def rank_matrix(t24, crypto):
     """Место по обороту за окно СТРОГО до часа сигнала (`TRN.rank_before`) — матрицей; NaN — не измерено."""
+    return rank_of(lag(t24, 1), crypto)
+
+
+def size_of(t24, days=SIZE_DAYS, min_days=SIZE_MIN_DAYS, chunk=64):
+    """Привычный размер монеты: медиана оборота 24 ч по `days` суточным отсчётам строго до часа (k−1, k−25, …).
+
+    Меньше `min_days` измеренных отсчётов — NaN: размер не измерен.
+    """
     n, n_h = t24.shape
-    out = np.full((n, n_h), np.nan, dtype=np.float32)
-    for k in range(1, n_h):
-        col = t24[:, k - 1]
-        pool = np.sort(col[crypto & np.isfinite(col)])
-        ok = np.isfinite(col)
-        out[ok, k] = 1 + len(pool) - np.searchsorted(pool, col[ok], side="right")
+    out = np.full((n, n_h), np.nan, dtype=np.float64)
+    for a in range(0, n, chunk):
+        part = np.asarray(t24[a:a + chunk], dtype=np.float64)
+        st = np.stack([lag(part, 1 + 24 * j) for j in range(days)])
+        cnt = np.isfinite(st).sum(axis=0)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)       # срез из одних NaN — это и есть «не измерено»
+            med = np.nanmedian(st, axis=0)
+        out[a:a + chunk] = np.where(cnt >= min_days, med, np.nan)
     return out
 
 
@@ -273,14 +314,19 @@ def fresh(raw, span=FRESH_H):
 class Feat:
     """Всё, что известно по закрытию часа сигнала, и кто допущен."""
 
-    def __init__(self, M, crypto, C):
+    def __init__(self, M, crypto, C, scheme="turn"):
+        sch = SCHEMES[scheme]
         g = lambda f: M.m[f].astype(np.float64)               # noqa: E731
         self.close, self.high, self.low = g("mid_close"), g("mid_high"), g("mid_low")
         buy, sell = g("buy"), g("sell")
         self.turn_h = np.where(np.isfinite(buy) & np.isfinite(sell), buy + sell, np.nan)
         self.t24 = TRN.turn24(M.m["buy"], M.m["sell"])
         self.turn_prev = lag(self.t24, 1)                     # оборот 24 ч строго до часа сигнала
-        self.rank = rank_matrix(self.t24, crypto)
+        if scheme == "size":
+            self.size = size_of(self.t24)
+            self.rank = rank_of(self.size, crypto)
+        else:
+            self.rank = rank_matrix(self.t24, crypto)
         with np.errstate(invalid="ignore", divide="ignore"):
             self.ret_1 = self.close / lag(self.close, 1) - 1.0
             self.ret_24 = self.close / lag(self.close, 24) - 1.0
@@ -301,11 +347,12 @@ class Feat:
         self.why = {"не крипто": ~crypto[:, None] & np.isfinite(self.close),
                     "записан меньше 168 ч": (k - first[:, None] < LISTED_H) & np.isfinite(self.close),
                     "оборот не измерен": ~np.isfinite(self.turn_prev) & np.isfinite(self.close),
-                    "оборот ниже порога": (self.turn_prev < MIN_TURN) & np.isfinite(self.close),
+                    "оборот ниже порога": (self.turn_prev < sch["min_turn"]) & np.isfinite(self.close),
+                    "размер не измерен": ~np.isfinite(self.rank) & np.isfinite(self.turn_prev) & np.isfinite(self.close),
                     "спред не измерен": ~np.isfinite(self.slip) & np.isfinite(self.close)}
         self.elig = (crypto[:, None] & np.isfinite(self.close) & (self.close > 0)
                      & (k - first[:, None] >= LISTED_H) & np.isfinite(self.turn_prev)
-                     & (self.turn_prev >= MIN_TURN) & np.isfinite(self.slip) & np.isfinite(self.rank))
+                     & (self.turn_prev >= sch["min_turn"]) & np.isfinite(self.slip) & np.isfinite(self.rank))
 
 
 def triggers(F):
@@ -465,7 +512,7 @@ def shoots_more(lo, hi):
     return all(a is not None and b is not None and a > 0 and a >= SHOT_RATIO * b for a, b in pairs)
 
 
-def premise(F, masks, cells):
+def premise(F, masks, cells, scheme="turn"):
     """Посылка владельца: стреляют ли низколиквидные чаще и зарабатывает ли на них лонг сам по себе."""
     with np.errstate(invalid="ignore", divide="ignore"):
         up = roll_next_max(F.high, SHOT_H) / F.close - 1.0
@@ -473,7 +520,9 @@ def premise(F, masks, cells):
     t_in = BASE + (k + 1) * HOUR
     rows = {}
     any_of = {(c["bucket"], c["exit"]): c for c in cells if c["trigger"] == BASELINE}
-    for key, label, _, _ in BUCKETS:
+    sch = SCHEMES[scheme]
+    LOW, TOP = sch["low"], sch["top"]
+    for key, label, _, _ in sch["buckets"]:
         bm = masks[key]
         ok = bm & np.isfinite(up)
         row = {"label": label, "names_per_hour": float(np.median(bm.sum(axis=0)[bm.sum(axis=0) > 0])) if bm.any() else None,
@@ -491,13 +540,14 @@ def premise(F, masks, cells):
     have = all(rows[b][p].get("n", 0) > 0 for b in (LOW, TOP) for p in ("search", "check"))
     p2 = have and all(rows[LOW][p]["mean_pct"] > rows[TOP][p]["mean_pct"] for p in ("search", "check"))
     p3 = have and all(rows[LOW][p]["mean_pct"] > 0 for p in ("search", "check"))
-    return {"rows": rows, "P1_shoot_more": bool(p1), "P2_low_beats_top": bool(p2), "P3_low_positive": bool(p3),
+    return {"rows": rows, "low": LOW, "top": TOP, "P1_shoot_more": bool(p1), "P2_low_beats_top": bool(p2), "P3_low_positive": bool(p3),
             "measured": bool(have)}
 
 
-def run(M, crypto, series_of, say=log, seed=20261230):
+def run(M, crypto, series_of, say=log, seed=20261230, scheme="turn"):
+    BUCKETS = SCHEMES[scheme]["buckets"]
     C, lo, hi = fund_mats(M, series_of)
-    F = Feat(M, crypto, C)
+    F = Feat(M, crypto, C, scheme)
     say(f"признаки готовы: клеток допущено {int(F.elig.sum())}, память {AT.mem_mb():.0f} МБ")
     excluded = {k: int(v.sum()) for k, v in F.why.items()}
     masks = {key: F.elig & (F.rank >= a) & (F.rank <= b) for key, _, a, b in BUCKETS}
@@ -536,8 +586,8 @@ def run(M, crypto, series_of, say=log, seed=20261230):
             c["null"] = null_share(I, K, net, bm, seeds, rng)
             c["crit"] = check_of(c, k_sel)
             c["confirmed"] = all(c["crit"].values())
-    prem = premise(F, masks, cells)
-    return {"cells": cells, "selected": k_sel, "seeds": seeds, "null_floor": 1.0 / seeds,
+    prem = premise(F, masks, cells, scheme)
+    return {"scheme": scheme, "cells": cells, "selected": k_sel, "seeds": seeds, "null_floor": 1.0 / seeds,
             "confirmed": [c["key"] for c in cells if c.get("confirmed")],
             "noise": noise_of(cells), "premise": prem, "excluded": excluded, "no_funding": no_fund,
             "eligible": int(F.elig.sum()), "names": int(F.elig.any(axis=1).sum()),
@@ -566,7 +616,8 @@ def _s(x):
 SAID = {"n": f"сделок ≥ {CHECK_MIN_N}", "sum_pos": "Σ > 0", "t_day": f"t по дням ≥ {T_MIN:g}",
         "t_ex": f"t над своей корзиной ≥ {T_MIN:g}", "no_top3": "Σ без трёх лучших имён > 0",
         "late": "вход часом позже: Σ > 0", "null": "случайные наборы не лучше"}
-TNAME, BNAME = dict(TRIGGERS), {k: lab for k, lab, _, _ in BUCKETS}
+TNAME = dict(TRIGGERS)
+BNAME = {k: lab for sch in SCHEMES.values() for k, lab, _, _ in sch["buckets"]}
 XNAME = {e["key"]: e["label"] for e in EXITS}
 
 
@@ -577,15 +628,16 @@ def words(res):
     if not pr["measured"]:
         L.append("Посылка не измерена: в одной из корзин или половин нет сделок.")
     else:
-        lo, hi = pr["rows"][LOW], pr["rows"][TOP]
+        lo, hi = pr["rows"][pr["low"]], pr["rows"][pr["top"]]
+        top_word = SCHEMES[res.get("scheme", "turn")]["top_word"]
         L.append(f"Посылка «низколиквидные стреляют чаще» (не меньше чем в {SHOT_RATIO:g} раза в обеих половинах): "
                  f"{'ДА' if pr['P1_shoot_more'] else 'НЕТ'} — рост на ≥ "
                  f"{SHOTS[0] * 100:.0f} % за {SHOT_H} ч следует за {_s(lo['shot_search'])} часов в поиске и {_s(lo['shot_check'])} в проверке "
                  f"у корзины «{lo['label']}» против {_s(hi['shot_search'])} и {_s(hi['shot_check'])} у «{hi['label']}».")
         L.append(f"Посылка «лонг на низколиквидных зарабатывает сам по себе» ({XNAME[PREMISE_EXIT]}, после издержек): "
                  f"{'ДА' if pr['P3_low_positive'] else 'НЕТ'} — на сделку {_p(lo['search']['mean_pct'])} в поиске и "
-                 f"{_p(lo['check']['mean_pct'])} в проверке; у самых оборотных {_p(hi['search']['mean_pct'])} и {_p(hi['check']['mean_pct'])}. "
-                 f"Лучше самых оборотных в обеих половинах: {'ДА' if pr['P2_low_beats_top'] else 'НЕТ'}.")
+                 f"{_p(lo['check']['mean_pct'])} в проверке; у {top_word} {_p(hi['search']['mean_pct'])} и {_p(hi['check']['mean_pct'])}. "
+                 f"Лучше {top_word} в обеих половинах: {'ДА' if pr['P2_low_beats_top'] else 'НЕТ'}.")
     k = res["selected"]
     if k == 0:
         L.append("По поиску не отобрано ни одной связки: ни одна ячейка из сетки не дала одновременно плюс на сделку, "
@@ -609,7 +661,9 @@ def words(res):
 
 
 def report(res, meta):
-    L = ["# Лонги по всему рынку: связки «корзина × триггер × выход»", "",
+    sch = SCHEMES[res.get("scheme", "turn")]
+    BUCKETS = sch["buckets"]
+    L = [f"# Лонги по всему рынку: связки «корзина × триггер × выход» — {sch['title']}", "",
          f"Прогон {meta['computed_at']} UTC · {meta['secs']:.0f} с · билет {TICKET:.0f} $ · издержки и funding учтены · "
          f"поиск до 2026-11-01, проверка после.", "", "## Вывод", ""]
     L += [f"- {x}" for x in words(res)]
@@ -687,6 +741,11 @@ def main():
         print(f"funding не загружен: {ctx.get('error')} — прогон остановлен, нулём не подменяется")
         return
     funding, to_asset = ctx["funding"], ctx["to_asset"]
+    scheme = sys.argv[1] if len(sys.argv) > 1 else "turn"
+    if scheme not in SCHEMES:
+        print(f"схема корзин «{scheme}» не объявлена: есть {sorted(SCHEMES)} — прогон не начат")
+        return
+    log(f"схема корзин: {scheme} — {SCHEMES[scheme]['title']}")
     inst = AT.instruments()
     log(f"справочник площадки: {len(inst)} контрактов")
     if not inst:
@@ -703,26 +762,27 @@ def main():
     for sym, i in M.row.items():
         crypto[i] = (inst.get(sym) or {}).get("symbol_type") not in AT.NON_CRYPTO
     try:
-        res = run(M, crypto, lambda s: funding.get(to_asset.get(s, s)))
+        res = run(M, crypto, lambda s: funding.get(to_asset.get(s, s)), scheme=scheme)
     except MemoryError as e:
         print(f"{e} — стоп, отчёт не пишется")
         return
     meta = {"computed_at": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "secs": round(time.time() - t0, 1),
-            "declared": {"split": "2026-11-01", "listed_h": LISTED_H, "min_turn": MIN_TURN, "fresh_h": FRESH_H,
+            "declared": {"split": "2026-11-01", "listed_h": LISTED_H, "min_turn": SCHEMES[scheme]["min_turn"], "fresh_h": FRESH_H, "scheme": scheme,
                          "min_n_search": MIN_N_SEARCH, "check_min_n": CHECK_MIN_N, "t_min": T_MIN, "null_max": NULL_MAX,
-                         "buckets": [(k, a, b) for k, _, a, b in BUCKETS], "exits": EXITS, "triggers": [k for k, _ in TRIGGERS]}}
+                         "buckets": [(k, a, b) for k, _, a, b in SCHEMES[scheme]["buckets"]], "exits": EXITS, "triggers": [k for k, _ in TRIGGERS]}}
     res["meta"] = meta
     text, tail = report(res, meta)
     os.makedirs(OUT, exist_ok=True)
-    for name, body in (("LONG-shot-lab.json", json.dumps(res, ensure_ascii=False, default=str)), ("LONG-shot-lab.md", text)):
+    stem = SCHEMES[scheme]["out"]
+    for name, body in ((stem + ".json", json.dumps(res, ensure_ascii=False, default=str)), (stem + ".md", text)):
         p = os.path.join(OUT, name)
         with open(p + ".tmp", "w", encoding="utf-8") as f:
             f.write(body)
         os.replace(p + ".tmp", p)
     print(text)                                               # в лог идёт хвост в 400 строк: главное — в конце
     print(tail)
-    print(f"полный отчёт: research/s8_loop/out/LONG-shot-lab.md; готово за {meta['secs']:.0f} с, пик памяти {AT.mem_mb():.0f} МБ")
-    subprocess.run([os.path.join(ROOT, "tools", "publish.sh"), "S8: связки лонгов по всему рынку (LONG-shot-lab)"],
+    print(f"полный отчёт: research/s8_loop/out/{stem}.md; готово за {meta['secs']:.0f} с, пик памяти {AT.mem_mb():.0f} МБ")
+    subprocess.run([os.path.join(ROOT, "tools", "publish.sh"), f"S8: связки лонгов по всему рынку ({stem})"],
                    cwd=ROOT, check=False)
 
 

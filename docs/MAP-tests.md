@@ -4571,7 +4571,7 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
-## research/s8_loop/test_long_shot_lab.py · 472 строк
+## research/s8_loop/test_long_shot_lab.py · 542 строк
 
 Стенд связок лонгов `long_shot_lab.py`: ядро пути, признаки, отбор и калибровочная пара.
 
@@ -4590,7 +4590,7 @@
 - L199 `trig_world()`
 - L221 `test_triggers_fire_where_planted()`
 - L242 `test_eligibility_names_every_exclusion()`
-- L266 `cal_world(plant, seed=11, n=320, days=140)` — Имя j торгуется тем меньше, чем больше j: места 1…n. Подсадка: у имён j ≥ 255 случайный час +6 %, затем сутки…
+- L266 `cal_world(plant, seed=11, n=320, days=140, first=255)` — Имя j торгуется тем меньше, чем больше j: места 1…n. Подсадка: у имён j ≥ `first` случайный час +6 %, затем с…
 - L287 `RES = {}`
 - L290 `cal(plant)`
 - L297 `test_calibration_noise_is_silent()`
@@ -4598,8 +4598,11 @@
 - L359 `test_selection_and_confirmation_thresholds()`
 - L379 `test_noise_meter_ignores_market_drift()`
 - L399 `test_first_premise_needs_both_halves()`
-- L411 `test_stats_arithmetic()`
-- L440 `test_null_share_is_uniform_for_random_entries()`
+- L411 `test_size_is_habitual_turnover_strictly_before()`
+- L433 `test_size_scheme_keeps_a_pumped_small_coin_small()`
+- L458 `test_calibration_size_scheme_finds_the_small_coins()`
+- L481 `test_stats_arithmetic()`
+- L510 `test_null_share_is_uniform_for_random_entries()`
 
 ## research/s8_loop/test_repeat_book.py · 217 строк
 
