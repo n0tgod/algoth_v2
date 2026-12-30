@@ -20,6 +20,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "research", "dca_paper"))
 import books as BK                                            # noqa: E402
 import repeat_rule as RPT                                     # noqa: E402
+import short_guard_rule as SGR                                # noqa: E402
 import h24_short_real as HR                                   # noqa: E402
 import h24_short_repeat as REP                                # noqa: E402
 import trades as TR                                           # noqa: E402
@@ -80,6 +81,26 @@ def rule_check(src_picks, own_picks, since_ts):
                     missed += 1
     return {"own_legs": len(own), "below_min": len(bad), "below_examples": bad[:5], "longs": longs,
             "source_passing": should, "missed": missed}
+
+
+def guard_check(own_picks, own_trades):
+    """Дальний жёсткий уровень числом: каждая нога его несёт, ни одна сделка не хуже −300 %."""
+    no_cap = sum(1 for p in own_picks for g in p.get(SGR.SIDE) or []
+                 if g.get("cap_up") != SGR.CAP_UP or g.get("cap_loss_bp") != SGR.LOSS_BP)
+    shut = [t for t in own_trades if t.get("state") == "закрыта" and t.get("net_bp") is not None]
+    liq = [t for t in shut if t.get("exit_reason") == TR.LIQ_REASON]
+    return {"no_cap": no_cap, "liq": len(liq),
+            "liq_bad": sum(1 for t in liq if float(t["net_bp"]) != -SGR.LOSS_BP),
+            "over_cap": sum(1 for t in shut if float(t["net_bp"]) < -SGR.LOSS_BP - 1e-6)}
+
+
+def guard_bad(g):
+    return bool(g["no_cap"] or g["liq_bad"] or g["over_cap"])
+
+
+def guard_line(g):
+    return (f"- Жёсткий уровень (вход × {1 + SGR.CAP_UP:.2f}, потеря {SGR.LOSS_BP / 100:.0f} %): ног без уровня **{g['no_cap']}**; "
+            f"закрыто уровнем {g['liq']}, из них не ровно на потере **{g['liq_bad']}**; сделок хуже предела **{g['over_cap']}**.")
 
 
 def history_agreement(src_picks, src_trades):
@@ -174,8 +195,9 @@ def report(res):
          f"- Ног в книге {rc['own_legs']}; из них ниже порога {RPT.MIN}: **{rc['below_min']}**; лонгов в книге: **{rc['longs']}**.",
          f"- Ног источника, прошедших порог с часа заведения: {rc['source_passing']}; не попало в книгу: **{rc['missed']}**.",
          f"- Правило по выборам против признака замера на истории книги 24 ч: совпадает у {ha['same_share']:.1%} из {ha['n']} шортов "
-         f"(оба «да» {ha['both']}, только правило {ha['only_rule']}, только замер {ha['only_measure']}).", ""]
-    if rc["below_min"] or rc["longs"] or rc["missed"]:
+         f"(оба «да» {ha['both']}, только правило {ha['only_rule']}, только замер {ha['only_measure']}).",
+         guard_line(res["guard"]), ""]
+    if rc["below_min"] or rc["longs"] or rc["missed"] or guard_bad(res["guard"]):
         L += ["**ВНИМАНИЕ: правило в записи нарушено — числа выше не судятся, пока причина не названа.**", ""]
     return "\n".join(L)
 
@@ -195,7 +217,7 @@ def main():
         print("в манифесте нет since_ts — начало записи вперёд неизвестно; суда нет")
         return
     wrong = {k: (man.get(k), w) for k, w in (("repeat_min", RPT.MIN), ("repeat_window_h", RPT.WINDOW_H),
-                                             ("repeat_side", RPT.SIDE)) if man.get(k) != w}
+                                             ("repeat_side", RPT.SIDE), *SGR.RULES.items()) if man.get(k) != w}
     if wrong:
         print(f"манифест книги писан другим правилом: {wrong} — суда нет")
         return
@@ -234,6 +256,7 @@ def main():
            "own": own, "base": base, "own_back": own_back, "base_back": base_back, "backfill": backfill,
            "verdict": verdict, "criteria": crit, "book_money": "; ".join(money),
            "rule_check": rule_check(src_picks, own_picks, float(since)),
+           "guard": guard_check(own_picks, own_tr),
            "history": history_agreement(src_picks, src_tr)}
     text = report(res)
     for name, body in (("H24R-judge.json", json.dumps(res, ensure_ascii=False, default=str)), ("H24R-judge.md", text)):

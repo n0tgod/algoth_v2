@@ -4571,7 +4571,7 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
-## research/s8_loop/test_repeat_book.py · 214 строк
+## research/s8_loop/test_repeat_book.py · 217 строк
 
 Книга по повтору `h24r`: правило счёта и проход цикла.
 
@@ -4583,8 +4583,8 @@
 - L38 `source_picks()` — Часы 0…6 — CCC у обеих рук, DDD у деревьев; EEE 11 раз (часы 1…5 обе руки + час 0 деревья); FFF 12 раз в часа…
 - L59 `test_rule_counts_only_the_past_within_the_window()`
 - L77 `test_cycle_writes_only_passing_shorts_forward()`
-- L130 `test_history_is_imported_once_by_the_same_rule_and_marked()` — CCC проходит порог с часа 6; книгу заводят на часе 9 — часы 6…8 переносятся пересчётом.
-- L181 `test_judge_verdict_comes_from_numbers_and_rule_check_counts()`
+- L133 `test_history_is_imported_once_by_the_same_rule_and_marked()` — CCC проходит порог с часа 6; книгу заводят на часе 9 — часы 6…8 переносятся пересчётом.
+- L184 `test_judge_verdict_comes_from_numbers_and_rule_check_counts()`
 
 ## research/s8_loop/test_s8.py · 6101 строк
 
@@ -4744,6 +4744,40 @@
 - L221 `test_run_and_report()`
 - L251 `main()`
 
+## research/s8_loop/test_short_guard_rule.py · 539 строк
+
+Дальний жёсткий уровень шортов книг 24 ч (`short_guard_rule.py`, владелец 29.12: «давай 285»).
+
+- L17 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L22 `FAILS = []`
+- L23 `SYMS = ['PUMPUSDT', 'NEARUSDT', 'EARLYUSDT', '…`
+- L24 `N_H = 80`
+- L25 `K = 60`
+- L28 `check(name, ok, detail='')`
+- L34 `hour(k)`
+- L40 `hts(k)`
+- L44 `world()`
+- L54 `leg(sym, guard=True, px=1.0)`
+- L59 `pick(k, arm, shorts, longs=(), back=False)`
+- L66 `write(mdir, picks, name='picks.jsonl')`
+- L73 `test_rule_numbers_are_the_lab_level()`
+- L95 `test_level_closes_only_a_leg_that_reached_it()`
+- L146 `test_hour_outside_the_grid_is_named_not_silent()`
+- L166 `test_history_event_is_a_recomputation_forward_event_is_a_record…`
+- L186 `test_term_review_of_the_source_book_skips_the_closed_leg_only()` — Книга 24 ч: уровень закрыл PUMP; таймерный разбор того же часа пишет остальные ноги, PUMP — нет.
+- L214 `test_liquidation_row_wins_over_a_term_row_in_any_order()`
+- L230 `test_open_mark_is_floored_at_the_leg_own_loss()`
+- L244 `source_picks(k_last)` — CCC в шортах обеих рук с часа 0: к часу 6 набрано 12 повторов. Ноги источника БЕЗ уровня (история).
+- L250 `term_review(k, arm, at_k)`
+- L256 `test_repeat_book_imports_history_with_the_level_and_judges_it()` — Книга по повтору: история переносится с уровнем; насос CCC в часе 12 закрывает ноги часов 6…10 (вход до насос…
+- L319 `test_book_written_before_the_rule_is_archived_with_its_history_…`
+- L349 `test_books_step_is_wired_to_the_rule()`
+- L365 `_step_ns(T, d, close, high, si, grid, j_last, logs)`
+- L377 `test_echo_books_step_block_restarts_both_books_with_the_level()` — Кусок шага книг исполняется как есть: книги, писанные до правила, уходят в архив вместе с отметкой переноса,…
+- L448 `test_source_book_step_block_guards_new_shorts_only()` — Кусок шага книги 24 ч: шорты нового выбора несут уровень, лонги и прежние выборы — нет; уровень судится до та…
+- L511 `_app_texts()`
+- L517 `test_app_notes_name_the_level_from_the_rule()`
+
 ## research/s8_loop/test_side_split.py · 173 строк
 
 Проверки `side_split.py`: сделки собираются ядром кассы, стороны не смешиваются, вердикт держит порог и полов…
@@ -4800,7 +4834,7 @@
 - L13 `HERE = os.path.dirname(os.path.abspath(__file_…`
 - L18 `main()`
 
-## research/s8_loop/test_turn_book.py · 259 строк
+## research/s8_loop/test_turn_book.py · 261 строк
 
 Книга по обороту `h24rt`: правило места и проход цикла.
 
@@ -4817,8 +4851,8 @@
 - L115 `source(k_live)` — Выборы книги по повтору: часы SIG-2…k_live у обеих рук; история источника несёт метку пересчёта.
 - L131 `write(mdir, picks, revs)`
 - L139 `test_cycle_imports_history_once_and_writes_only_top_names()`
-- L218 `test_court_uses_the_same_verdict_with_its_own_floor()`
-- L234 `test_book_is_registered_and_wired()`
+- L220 `test_court_uses_the_same_verdict_with_its_own_floor()`
+- L236 `test_book_is_registered_and_wired()`
 
 ## research/s9_sweep/test_b1_modules.py · 34 строк
 

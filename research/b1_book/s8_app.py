@@ -89,6 +89,19 @@ CUT_TAIL = 50
 STALE_H = 3.0                  # тот же порог, что у семейств Ladder
 ARMS = ("gbm", "nn")
 
+# Дальний жёсткий уровень шортов (владелец 29.12: «давай 285»). Числа — из
+# правила `s8_loop/short_guard_rule.py`, а не из текста: уровень вход × 3.85.
+GUARD_NOTE = ("Hard level on shorts, since 30 Dec: a short is closed when the hourly high reaches "
+              "entry × 3.85 (a rise of 285 %), with a loss of exactly 3 position sizes (exit "
+              "“liquidation”). Of 27 protection formats tested on 29 Dec only this far level kept the "
+              "income; any closer exit cost 10–50 % of it. It is a floor for the rare coin that keeps "
+              "rising, not a stop: a short can still lose up to three times its size.")
+GUARD_NOTE_H24 = ("Hard level on shorts picked since 30 Dec: closed when the hourly high reaches "
+                  "entry × 3.85 (a rise of 285 %), loss exactly 3 position sizes (exit “liquidation”). "
+                  "Shorts picked before that day ran without it; this book’s history is not recomputed.")
+GUARD_NOTE_BACK = ("The whole history is recomputed with this level. On it the level never fired "
+                   "(largest rise against a short: 189 %), so the numbers are those of the book before.")
+
 FUNDING_NOTE = ("Funding is NOT charged in this book’s money; fees and slippage are. "
                 "In the 28 Dec review funding took about half of the short side’s result.")
 
@@ -101,7 +114,7 @@ META = {
                      "independent model arms each take the top picks on both sides. One entry per "
                      "pick, no averaging, no leverage, exit when the 24-hour term ends. Each arm "
                      "keeps its own account, so one name can be held by both arms at once."),
-        "notes_en": [FUNDING_NOTE,
+        "notes_en": [FUNDING_NOTE, GUARD_NOTE_H24,
                      "Both sides are in this book. In the 28 Dec review its longs were at a loss and "
                      "shorts carried the result; the per-side tiles and daily rows show the split now."],
     },
@@ -114,11 +127,13 @@ META = {
                      "per pick, no averaging, no leverage, exit when the 24-hour term ends. The rule "
                      "was found on 28 Dec; everything before that day is the same rule recomputed "
                      "over history (“with backtest”), and only later trades are a forward record. "
-                     "It is judged on the forward record about 27 Jan."),
+                     "It is judged on the forward record about 30 Jan."),
         "notes_en": [FUNDING_NOTE,
                      "The rule was FOUND on this same history, so the “with backtest” number is "
                      "in-sample: it shows what was found, not what to expect. The forward record "
-                     "starts on 28 Dec — switch to “without backtest” to see only that."],
+                     "restarted on 30 Dec with the hard level — switch to “without backtest” to see "
+                     "only that.",
+                     GUARD_NOTE, GUARD_NOTE_BACK],
     },
     # Книга по обороту (владелец 29.12: «на топ20 заводи»): ноги книги по
     # повтору на 20 самых оборотных монетах. Правило — `s8_loop/turn_rule.py`.
@@ -133,11 +148,13 @@ META = {
                      "no leverage, exit when the 24-hour term ends. The rule was found on 29 Dec; "
                      "everything before that day is the same rule recomputed over history "
                      "(“with backtest”), and only later trades are a forward record. "
-                     "It is judged on the forward record about 28 Jan."),
+                     "It is judged on the forward record about 30 Jan."),
         "notes_en": [FUNDING_NOTE,
                      "The top-20 cut was FOUND on this same history, so the “with backtest” number "
                      "is in-sample: it shows what was found, not what to expect. The forward record "
-                     "starts on 29 Dec — switch to “without backtest” to see only that.",
+                     "restarted on 30 Dec with the hard level — switch to “without backtest” to see "
+                     "only that.",
+                     GUARD_NOTE, GUARD_NOTE_BACK,
                      "Most traded today does not mean large: the top-20 list changes every hour and "
                      "is mostly coins that are trading wildly right now."],
     },

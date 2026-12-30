@@ -165,8 +165,10 @@ def test_cycle_imports_history_once_and_writes_only_top_names():
         check("место и число отфильтрованных — в записи",
               live.get("turn_kept") == [2, 4] and live.get("turn_rank") == {"T03USDT": 3, "T20USDT": 20},
               str((live.get("turn_kept"), live.get("turn_rank"))))
-        check("нога скопирована дословно, счёт повтора источника сохранён, лонгов нет",
-              live["short"][0] == leg("T03USDT") and live["repeat_n"]["T03USDT"] == 14
+        import short_guard_rule as SGR
+        check("нога скопирована дословно с жёстким уровнем, счёт повтора источника сохранён, лонгов нет",
+              live["short"][0] == dict(leg("T03USDT"), cap_up=SGR.CAP_UP, cap_loss_bp=SGR.LOSS_BP)
+              and live["repeat_n"]["T03USDT"] == 14
               and all(p["long"] == [] for p in own), str(live))
         marked = dict(pk[-2], backfill=True)                  # выбор источника с меткой его пересчёта
         cp = T._turn_pick(marked, rank_of)

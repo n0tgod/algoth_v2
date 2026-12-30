@@ -55,6 +55,7 @@ import books as BK                                         # noqa: E402
 import repeat_rule as RPT                                  # noqa: E402
 import turn_rule as TRN                                    # noqa: E402
 import buy_repeat_rule as BRR                              # noqa: E402
+import short_guard_rule as SGR                             # noqa: E402
 import bookfeat as FB                                      # noqa: E402
 import gbm                                                 # noqa: E402
 import nn                                                  # noqa: E402
@@ -1187,8 +1188,17 @@ def review_arm(mdir, arm, hold_h, targets, si, grid, book_root, log_):
     if y is None:
         return None
     all_picks = _read_jsonl(os.path.join(mdir, "picks.jsonl"))
-    reviewed = {(r.get("arm") or "gbm", r.get("hour"))
-                for r in _read_jsonl(os.path.join(mdir, "review.jsonl"))}
+    # Досрочный разбор (`guard_early`: жёсткий уровень закрыл ОДНУ ногу)
+    # час не закрывает: остальные ноги ждут срока. Сама закрытая нога в
+    # таймерный разбор второй раз не идёт.
+    reviewed, early = set(), set()
+    for r in _read_jsonl(os.path.join(mdir, "review.jsonl")):
+        a = r.get("arm") or "gbm"
+        if r.get("early"):
+            early.update((a, r.get("hour"), q.get("sym"), q.get("side"))
+                         for q in r.get("rows") or [])
+        else:
+            reviewed.add((a, r.get("hour")))
     review = None
     # По возрастанию часа: счёт складывается последовательно, и
     # порядок сделок в нём обязан быть хронологическим.
@@ -1204,7 +1214,7 @@ def review_arm(mdir, arm, hold_h, targets, si, grid, book_root, log_):
         for side in ("long", "short"):
             for pk in lp.get(side) or []:
                 i = si.get(pk["sym"])
-                if i is None:
+                if i is None or (arm, lp["hour"], pk["sym"], side) in early:
                     continue
                 got = y[i, j]
                 if np.isfinite(got):
@@ -2237,6 +2247,10 @@ def echo_reviews(mdir, src_dir):
             for r in _read_jsonl(os.path.join(mdir, "review.jsonl"))}
     add = []
     for rv in _read_jsonl(os.path.join(src_dir, "review.jsonl")):
+        # Досрочный разбор источника (жёсткий уровень одной ноги) — не
+        # разбор часа: скопированный, он занял бы ключ и не пустил таймерный.
+        if rv.get("early"):
+            continue
         key = ((rv.get("arm") or "gbm"), rv.get("hour"))
         if key in have and key not in seen:
             add.append(rv)
@@ -2334,16 +2348,29 @@ def echo_own_reviews(mdir, src_dir):
         k = ((p.get("arm") or "gbm"), p.get("hour"))
         have[k] = {(g.get("sym"), s) for s in ("long", "short")
                    for g in p.get(s) or []}
-    seen = {((r.get("arm") or "gbm"), r.get("hour"))
-            for r in _read_jsonl(os.path.join(mdir, "review.jsonl"))}
+    # Свои досрочные разборы (`guard_early`: нога закрыта жёстким уровнем)
+    # таймерный разбор часа не заменяют — ключ занят только им; а нога,
+    # закрытая уровнем, из копии разбора источника исключается.
+    seen, early = set(), set()
+    for r in _read_jsonl(os.path.join(mdir, "review.jsonl")):
+        a = r.get("arm") or "gbm"
+        if r.get("early"):
+            early.update((a, r.get("hour"), q.get("sym"), q.get("side"))
+                         for q in r.get("rows") or [])
+        else:
+            seen.add((a, r.get("hour")))
     add = []
     for rv in _read_jsonl(os.path.join(src_dir, "review.jsonl")):
+        if rv.get("early"):
+            continue               # уровень источника — его запись, не наша
         key = ((rv.get("arm") or "gbm"), rv.get("hour"))
         if key not in have or key in seen:
             continue
         cp = dict(rv)
         cp["rows"] = [r for r in rv.get("rows") or []
-                      if (r.get("sym"), r.get("side")) in have[key]]
+                      if (r.get("sym"), r.get("side")) in have[key]
+                      and (key[0], key[1], r.get("sym"), r.get("side"))
+                      not in early]
         add.append(cp)
         seen.add(key)
     if add:
@@ -2371,7 +2398,9 @@ def _repeat_pick(pk, idx):
     for g in legs:
         n = RPT.count_at(idx, g.get("sym"), h0) if g.get("sym") else 0
         if n >= RPT.MIN:
-            kept.append(g)
+            # Дальний жёсткий уровень (владелец 29.12) — в запись ноги: и
+            # живой час, и перенос истории идут через эту функцию.
+            kept.append(SGR.guard_leg(g))
             cnt[g["sym"]] = n
     if not kept:
         return None
@@ -2477,7 +2506,7 @@ def entry_hour(mdir, grid, j_last):
     raise KeyError(f"каталога {name!r} нет в реестре книг")
 
 
-def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
+def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_, guard=None):
     """Один проход книги по повтору: шорты источника, давно стоящие в листе.
 
     Решение владельца 2026-12-28. Правило одно и живёт в
@@ -2508,6 +2537,10 @@ def repeat_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_):
             cp = _repeat_pick(pk, idx)
             if cp is not None:
                 write_pick(mdir, cp)
+    # Жёсткий уровень судится ДО копии разборов источника: нога, закрытая
+    # им, в таймерный разбор уже не идёт.
+    if guard is not None:
+        guard(mdir)
     n_add = echo_own_reviews(mdir, src_dir)
     rebuild_accounts(mdir, hold_h)
     return n_add
@@ -2544,6 +2577,156 @@ def _buy_repeat_pick(pk, idx):
     cp["buy_repeat_kept"] = [len(kept), len(legs)]
     cp["buy_repeat_n"] = cnt
     return cp
+
+
+def cap_hit_at(close, high, i, j, px, cap, j_to):
+    """Первый час, где цена дошла до жёсткого уровня ноги; иначе None.
+
+    Решение принято в час `j`, вход случается ВНУТРИ часа `j + 1`: его
+    максимум включает время до входа, поэтому в нём судится закрытие, а
+    максимумы — со следующего часа. Без матрицы максимумов — закрытия.
+    """
+    lvl = px * (1.0 + cap)
+    for k in range(j + 1, j_to + 1):
+        top = float(close[i, k])
+        if high is not None and k > j + 1:
+            hi = float(high[i, k])
+            if np.isfinite(hi) and not (np.isfinite(top) and top >= hi):
+                top = hi
+        if np.isfinite(top) and top >= lvl:
+            return k
+    return None
+
+
+def cap_row(g, side, cap, px_in, hour):
+    """Строка разбора ноги, закрытой жёстким уровнем: потеря — число правила."""
+    return {"sym": g["sym"], "side": side,
+            "expected": (round(g["fwd"], 1)
+                         if g.get("fwd") is not None else None),
+            "got": round(cap * 1e4, 1),
+            "net": -TR.liq_loss_bp(g),
+            "exit_hour": hour,
+            "exit_ts": TR.hour_end(hour),
+            # Цена уровня — для показа на графике.
+            "thru_px": px_in * (1.0 + cap),
+            "reason": TR.LIQ_REASON,
+            "basis": TR.LIQ_REASON}
+
+
+def guard_early(mdir, hold_h, close, si, grid, j_last, log_, now=None,
+                high=None):
+    """Досрочные разборы ног с жёстким уровнем у книги с ЧУЖИМ таймерным разбором.
+
+    Книга 24 ч разбирается по целям (`review_arm`), её эхо копируют её
+    разборы — ни тот, ни другой путь уровня не знает. Здесь он судится
+    отдельно и одинаково для всех трёх: у каждого выбора, до которого
+    таймерный разбор ещё не дошёл, шорт с `cap_up` проверяется по пути
+    (`cap_hit_at`, та же функция, что у `raw_review`); дошла цена до
+    уровня — пишется досрочный разбор одной ноги (`early`) с потерей из
+    записи ноги. Зовётся ДО таймерного разбора своего прохода: после него
+    выбор уже разобран и сюда не попадает. Нога без `cap_up` (выбрана до
+    правила) не судится вовсе.
+
+    Событие в перенесённой истории (до отметки переноса) — пересчёт без
+    момента записи; иначе — запись вперёд с моментом записи.
+    """
+    now = time.time() if now is None else float(now)
+    if j_last is None:
+        return 0
+    picks = [p for p in _read_jsonl(os.path.join(mdir, "picks.jsonl"))
+             if any(g.get("cap_up") is not None for g in p.get("short") or [])]
+    if not picks:
+        return 0
+    seen, early = set(), set()
+    for r in _read_jsonl(os.path.join(mdir, "review.jsonl")):
+        a = r.get("arm") or "gbm"
+        if r.get("early"):
+            early.update((a, r.get("hour"), q.get("sym"), q.get("side"))
+                         for q in r.get("rows") or [])
+        else:
+            seen.add((a, r.get("hour")))
+    try:
+        with open(os.path.join(mdir, REPEAT_BACKFILL), encoding="utf-8") as f:
+            moved_at = float((json.load(f) or {}).get("at") or 0.0)
+    except (OSError, ValueError, TypeError):
+        moved_at = 0.0
+    j_of = {h: j for j, h in enumerate(grid)}
+    add, blind = [], 0
+    for lp in sorted(picks, key=lambda p: p.get("hour") or ""):
+        arm = lp.get("arm") or "gbm"
+        if (arm, lp.get("hour")) in seen:
+            continue
+        if lp.get("hour") not in j_of:
+            blind += 1             # часа нет в сетке цен: судить нечем
+            continue
+        j = j_of[lp["hour"]]
+        cut = []
+        for g in lp.get("short") or []:
+            cap = g.get("cap_up")
+            i = si.get(g.get("sym"))
+            if cap is None or i is None \
+                    or (arm, lp["hour"], g["sym"], "short") in early:
+                continue
+            try:
+                px_in = float(g.get("px") or 0.0)
+            except (TypeError, ValueError):
+                px_in = 0.0
+            if not (np.isfinite(px_in) and px_in > 0):
+                px_in = float(close[i, j])
+            if not (np.isfinite(px_in) and px_in > 0):
+                continue
+            k = cap_hit_at(close, high, i, j, px_in, float(cap),
+                           min(j + hold_h, j_last))
+            if k is not None:
+                cut.append(cap_row(g, "short", float(cap), px_in, grid[k]))
+        if not cut:
+            continue
+        head = {"arm": arm, "hour": lp["hour"], "cost_bp": ROUND_COST_BP,
+                "got_of": "cap"}
+        old = [r for r in cut if lp.get("backfill") and r["exit_ts"]
+               and r["exit_ts"] < moved_at]
+        new = [r for r in cut if r not in old]
+        if old:
+            add.append(dict(head, rows=old, backfill=True, early=True))
+        if new:
+            add.append(dict(head, rows=new, at_ts=round(now, 3), early=True))
+        early.update((arm, lp["hour"], r["sym"], "short") for r in cut)
+    if blind and log_:
+        log_(f"жёсткий уровень {os.path.basename(mdir)}: выборов вне сетки "
+             f"цен {blind} — уровень по ним не судился")
+    if add:
+        with open(os.path.join(mdir, "review.jsonl"), "a",
+                  encoding="utf-8") as f:
+            for rv in add:
+                f.write(json.dumps(rv, ensure_ascii=False) + "\n")
+        if log_:
+            log_(f"жёсткий уровень {os.path.basename(mdir)}: закрыто ног "
+                 f"{sum(len(rv['rows']) for rv in add)}")
+    return len(add)
+
+
+def restart_marks(mdir, gone):
+    """Книга-эхо отставлена правилом — отметка переноса истории уезжает за ней.
+
+    `archive_book` возит только выборы, разбор и счета. С прежней отметкой
+    история не перенеслась бы вовсе, и новая книга началась бы пустой; с
+    прежним часом заведения запись под старым правилом считалась бы
+    записью вперёд (урок 29.12). → час заведения для манифеста: None у
+    отставленной (пишется заново), прежний — иначе.
+    """
+    if gone:
+        try:
+            os.replace(os.path.join(mdir, REPEAT_BACKFILL),
+                       os.path.join(gone, REPEAT_BACKFILL))
+        except FileNotFoundError:
+            pass
+        return None
+    try:
+        with open(os.path.join(mdir, "manifest.json"),
+                  encoding="utf-8") as f:
+            return (json.load(f) or {}).get("since_ts")
+    except (OSError, ValueError):
+        return None
 
 
 def raw_review(mdir, hold_h, close, si, grid, j_last, book_root, log_,
@@ -2601,17 +2784,7 @@ def raw_review(mdir, hold_h, close, si, grid, j_last, book_root, log_,
                   key=lambda p: p.get("hour") or "")
 
     def cap_hit(i, j, px, cap, j_to):
-        """Первый час, где цена дошла до предела; иначе None."""
-        lvl = px * (1.0 + cap)
-        for k in range(j + 1, j_to + 1):
-            top = float(close[i, k])
-            if high is not None and k > j + 1:
-                hi = float(high[i, k])
-                if np.isfinite(hi) and not (np.isfinite(top) and top >= hi):
-                    top = hi
-            if np.isfinite(top) and top >= lvl:
-                return k
-        return None
+        return cap_hit_at(close, high, i, j, px, cap, j_to)
 
     add = []
     for lp in pend:
@@ -2638,18 +2811,7 @@ def raw_review(mdir, hold_h, close, si, grid, j_last, book_root, log_,
                 k = (cap_hit(i, j, px_in, float(cap), min(je, j_last))
                      if cap is not None else None)
                 if k is not None:
-                    cut.append({"sym": g["sym"], "side": side,
-                                "expected": (round(g["fwd"], 1)
-                                             if g.get("fwd") is not None
-                                             else None),
-                                "got": round(float(cap) * 1e4, 1),
-                                "net": -TR.LIQ_LOSS_BP,
-                                "exit_hour": grid[k],
-                                "exit_ts": TR.hour_end(grid[k]),
-                                # Цена уровня — для показа на графике.
-                                "thru_px": px_in * (1.0 + float(cap)),
-                                "reason": TR.LIQ_REASON,
-                                "basis": TR.LIQ_REASON})
+                    cut.append(cap_row(g, side, float(cap), px_in, grid[k]))
                     continue
                 if not due:
                     continue
@@ -2760,7 +2922,7 @@ def _turn_pick(pk, rank_of):
     for g in legs:
         r = rank_of(g.get("sym"), pk.get("hour")) if g.get("sym") else None
         if TRN.passes(r):
-            kept.append(g)
+            kept.append(SGR.guard_leg(g))
             rk[g["sym"]] = r
     if not kept:
         return None
@@ -2799,7 +2961,8 @@ def turn_rank_of(mats, syms, grid, non_crypto=None):
     return rank_of
 
 
-def turn_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_, rank_of):
+def turn_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_, rank_of,
+                    guard=None):
     """Один проход книги по обороту: шорты книги по повтору на самых оборотных.
 
     Решение владельца 2026-12-29 («на топ20 заводи»). Правило одно и
@@ -2829,6 +2992,8 @@ def turn_echo_cycle(mdir, src_dir, cur_hour, hold_h, log_, rank_of):
             cp = _turn_pick(pk, rank_of)
             if cp is not None:
                 write_pick(mdir, cp)
+    if guard is not None:
+        guard(mdir)
     n_add = echo_own_reviews(mdir, src_dir)
     rebuild_accounts(mdir, hold_h)
     return n_add
@@ -3600,6 +3765,13 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
             mdir = book_dir(h)
             fresh_book_on_rank_change(mdir, rank_key_for(h), log_)
             os.makedirs(mdir, exist_ok=True)
+            # Дальний жёсткий уровень шортов книги 24 ч (владелец 29.12):
+            # судится ДО таймерного разбора; уровень несут шорты, выбранные
+            # с часа выкладки, — история источника не переписывается.
+            guarded = (h == BASKET_H)
+            if guarded:
+                guard_early(mdir, h, mats["mid_close"], si, grid, j_last,
+                            log_, high=mats.get("mid_high"))
             for arm, _ in ARMS:
                 review_arm(mdir, arm, h, targets, si, grid,
                            book_root, log_)
@@ -3610,7 +3782,7 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                     train_seq=seq_b,
                     rank_key=rank_key_for(h))
                 if pk:
-                    write_pick(mdir, pk)
+                    write_pick(mdir, SGR.guard_pick(pk) if guarded else pk)
             rebuild_accounts(mdir, h)
             # Манифест книги минимален: страница берёт из него
             # присутствие, версию и ГОРИЗОНТ — по нему же сборщик
@@ -3636,6 +3808,16 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
                   "rank_target": rk_h,
                   "probe": PROBE, "pretest": PRETEST}
             smp = os.path.join(mdir, "manifest.json")
+            if guarded:
+                # С какого часа шорты книги несут уровень: пишется один раз.
+                try:
+                    with open(smp, encoding="utf-8") as f:
+                        g_since = (json.load(f) or {}).get(
+                            "short_cap_since_ts")
+                except (OSError, ValueError):
+                    g_since = None
+                sm.update(SGR.RULES)
+                sm["short_cap_since_ts"] = g_since or time.time()
             with open(smp + ".tmp", "w", encoding="utf-8") as f:
                 json.dump(sm, f, ensure_ascii=False, indent=1)
             os.replace(smp + ".tmp", smp)
@@ -3813,20 +3995,24 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
     # только вперёд, с часа заведения (`since_ts` в манифесте); суд —
     # `h24r_judge.py` по критериям, объявленным в журнале до старта.
     rdir = MODEL_DIR + BK.suffix("h24r")
+
+    def guard_24(mdir):
+        return guard_early(mdir, BASKET_H, mats["mid_close"], si, grid,
+                           j_last, log_, high=mats.get("mid_high"))
     try:
         r_rules = {"repeat_min": RPT.MIN, "repeat_window_h": RPT.WINDOW_H,
-                   "repeat_side": RPT.SIDE}
-        fresh_sit_on_rules_change(rdir, log_, version=1, rules=r_rules)
+                   "repeat_side": RPT.SIDE,
+                   # Дальний жёсткий уровень (владелец 29.12): книга,
+                   # писанная без него, отставляется и начинается заново.
+                   **SGR.RULES}
+        r_gone = fresh_sit_on_rules_change(rdir, log_, version=1,
+                                           rules=r_rules)
         os.makedirs(rdir, exist_ok=True)
         rkey = rank_key_for(BASKET_H)
         n_r = (int((elig & np.isfinite(targets[rkey])).sum())
                if rkey in targets else 0)
         rmp = os.path.join(rdir, "manifest.json")
-        try:
-            with open(rmp, encoding="utf-8") as f:
-                r_since = (json.load(f) or {}).get("since_ts")
-        except (OSError, ValueError):
-            r_since = None
+        r_since = restart_marks(rdir, r_gone)
         try:
             with open(os.path.join(rdir, REPEAT_BACKFILL),
                       encoding="utf-8") as f:
@@ -3854,7 +4040,7 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
         os.replace(rmp + ".tmp", rmp)
         repeat_echo_cycle(rdir, book_dir(BASKET_H),
                           grid[j_last] if j_last is not None else None,
-                          BASKET_H, log_)
+                          BASKET_H, log_, guard=guard_24)
     except Exception as e:                            # noqa: BLE001
         log_(f"книга по повтору {os.path.basename(rdir)} не "
              f"сведена: {type(e).__name__}: {e}")
@@ -3870,18 +4056,15 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
         t_rules = {"turn_top": TRN.TOP, "turn_window_h": TRN.WINDOW_H,
                    "turn_min_hours": TRN.MIN_HOURS,
                    "repeat_min": RPT.MIN, "repeat_window_h": RPT.WINDOW_H,
-                   "repeat_side": RPT.SIDE}
-        fresh_sit_on_rules_change(tdir, log_, version=1, rules=t_rules)
+                   "repeat_side": RPT.SIDE, **SGR.RULES}
+        t_gone = fresh_sit_on_rules_change(tdir, log_, version=1,
+                                           rules=t_rules)
         os.makedirs(tdir, exist_ok=True)
         tkey = rank_key_for(BASKET_H)
         n_t = (int((elig & np.isfinite(targets[tkey])).sum())
                if tkey in targets else 0)
         tmp_ = os.path.join(tdir, "manifest.json")
-        try:
-            with open(tmp_, encoding="utf-8") as f:
-                t_since = (json.load(f) or {}).get("since_ts")
-        except (OSError, ValueError):
-            t_since = None
+        t_since = restart_marks(tdir, t_gone)
         try:
             with open(os.path.join(tdir, REPEAT_BACKFILL),
                       encoding="utf-8") as f:
@@ -3908,7 +4091,8 @@ def run_books(models_b, seq_b, man_b, *, x, mats, syms, targets, elig,
         os.replace(tmp_ + ".tmp", tmp_)
         turn_echo_cycle(tdir, rdir,
                         grid[j_last] if j_last is not None else None,
-                        BASKET_H, log_, turn_rank_of(mats, syms, grid))
+                        BASKET_H, log_, turn_rank_of(mats, syms, grid),
+                        guard=guard_24)
     except Exception as e:                            # noqa: BLE001
         log_(f"книга по обороту {os.path.basename(tdir)} не "
              f"сведена: {type(e).__name__}: {e}")

@@ -108,7 +108,10 @@ def test_cycle_writes_only_passing_shorts_forward():
               by["gbm"].get("repeat_kept") == [1, 4] and by["nn"].get("repeat_kept") == [1, 3]
               and all(p.get("repeat_n") == {"CCCUSDT": 12} for p in pks),
               str([(p.get("repeat_kept"), p.get("repeat_n")) for p in pks]))
-        check("нога скопирована дословно", by["gbm"]["short"][0] == leg("CCCUSDT"), str(by["gbm"]["short"]))
+        import short_guard_rule as SGR
+        check("нога скопирована дословно и несёт жёсткий уровень",
+              by["gbm"]["short"][0] == dict(leg("CCCUSDT"), cap_up=SGR.CAP_UP, cap_loss_bp=SGR.LOSS_BP),
+              str(by["gbm"]["short"]))
         rvs = T._read_jsonl(os.path.join(dst, "review.jsonl"))
         check("разборы — только своего часа и только своих ног",
               len(rvs) == 2 and all(rv["hour"] == hour(6) and

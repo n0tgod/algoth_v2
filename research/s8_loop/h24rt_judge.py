@@ -105,8 +105,9 @@ def report(res):
          f"- Ног в книге {rc['own_legs']}; из них вне топ-{TRN.TOP} при пересчёте: **{rc['over_top']}**; "
          f"нет в источнике: **{rc['not_in_source']}**; лонгов: **{rc['longs']}**.",
          f"- Ног источника в топ-{TRN.TOP} с часа заведения: {rc['source_passing']}; не попало в книгу: **{rc['missed']}**.",
-         f"- Место, записанное циклом, расходится с пересчётом у {rc['rank_differs']} ног.", ""]
-    if rc["over_top"] or rc["longs"] or rc["missed"] or rc["not_in_source"]:
+         f"- Место, записанное циклом, расходится с пересчётом у {rc['rank_differs']} ног.",
+         J.guard_line(res["guard"]), ""]
+    if rc["over_top"] or rc["longs"] or rc["missed"] or rc["not_in_source"] or J.guard_bad(res["guard"]):
         L += ["**ВНИМАНИЕ: правило в записи нарушено — числа выше не судятся, пока причина не названа.**", ""]
     return "\n".join(L)
 
@@ -138,7 +139,8 @@ def main():
         print("в манифесте нет since_ts — начало записи вперёд неизвестно; суда нет")
         return
     wrong = {k: (man.get(k), w) for k, w in (("turn_top", TRN.TOP), ("turn_window_h", TRN.WINDOW_H),
-                                             ("turn_min_hours", TRN.MIN_HOURS), ("repeat_min", RPT.MIN))
+                                             ("turn_min_hours", TRN.MIN_HOURS), ("repeat_min", RPT.MIN),
+                                             *J.SGR.RULES.items())
              if man.get(k) != w}
     if wrong:
         print(f"манифест книги писан другим правилом: {wrong} — суда нет")
@@ -177,7 +179,8 @@ def main():
            "since": time.strftime("%Y-%m-%d %H:%M", time.gmtime(float(since))), "days": round(days, 2),
            "own": own, "base": base, "own_back": own_back, "base_back": base_back, "backfill": backfill,
            "verdict": verdict, "criteria": crit, "book_money": money_of(own_dir), "base_money": money_of(src_dir),
-           "rule_check": rule_check(src_picks, own_picks, float(since), rank_of)}
+           "rule_check": rule_check(src_picks, own_picks, float(since), rank_of),
+           "guard": J.guard_check(own_picks, own_tr)}
     text = report(res)
     for name, body in (("H24RT-judge.json", json.dumps(res, ensure_ascii=False, default=str)),
                        ("H24RT-judge.md", text)):

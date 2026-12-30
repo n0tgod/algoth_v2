@@ -72,6 +72,20 @@ ROUND_COST_BP = 11.0
 # Число одно на разбор (`train.raw_review`) и на отметку открытой (`mark`).
 LIQ_LOSS_BP = 10000.0
 LIQ_REASON = "ликвидация"
+
+
+def liq_loss_bp(leg):
+    """Потеря ноги на её жёстком уровне, б.п. размера.
+
+    Умолчание — вся маржа 1× (`h48b`). Дальний уровень книг 24 ч
+    (`short_guard_rule.py`, владелец 29.12) несёт свою потерю в записи
+    ноги (`cap_loss_bp`): три размера при росте на 285 %.
+    """
+    try:
+        v = float((leg or {}).get("cap_loss_bp") or 0.0)
+    except (TypeError, ValueError):
+        v = 0.0
+    return v if v > 0 else LIQ_LOSS_BP
 LEVEL_EXITS = ("цена прошла обещанный ход против",
                "цена дошла до обещанной цели")
 
@@ -460,8 +474,16 @@ def build(picks, reviews, now=None, hold_h=HOLD_H, px_at=None, books=None):
     done = {}
     for rv in reviews or []:
         for r in rv.get("rows") or []:
-            done[(rv.get("arm") or "gbm", rv.get("hour"), r.get("sym"),
-                  r.get("side"))] = (r, rv)
+            key = (rv.get("arm") or "gbm", rv.get("hour"), r.get("sym"),
+                   r.get("side"))
+            # Нога, закрытая жёстким уровнем, закрыта: таймерный разбор
+            # того же выбора (книга 24 ч пишет его по всем ногам) её исход
+            # не перекрывает, в каком бы порядке записи ни легли.
+            old = done.get(key)
+            if old is not None and old[0].get("reason") == LIQ_REASON \
+                    and r.get("reason") != LIQ_REASON:
+                continue
+            done[key] = (r, rv)
     # Самый поздний РАЗОБРАННЫЙ час по каждой руке. Он и различает два
     # разных случая, которые прежде звались одним словом «без исхода»:
     # выбор, до которого разбор ещё не дошёл, и выбор, который разбор
@@ -573,6 +595,7 @@ def build(picks, reviews, now=None, hold_h=HOLD_H, px_at=None, books=None):
                     # Предел убытка ноги: рост цены от входа, на котором
                     # теряется вся её маржа; пусто — предела нет.
                     "cap_up": p.get("cap_up"),
+                    "cap_loss_bp": p.get("cap_loss_bp"),
                     "stop_of": p.get("adverse_of"),
                     # Ожидаемый ход в ПОЛЬЗУ позиции. У старых записей
                     # его нет, и тогда поле пустое, а не ноль: ноль
@@ -632,6 +655,10 @@ def build(picks, reviews, now=None, hold_h=HOLD_H, px_at=None, books=None):
                     # убытка: −100 % маржи, а не плоский круг).
                     if got.get("basis"):
                         tr["cost_basis"] = got["basis"]
+                    if got.get("reason") == LIQ_REASON:
+                        # Потеря на уровне — число правила: лесенка выхода
+                        # её не пересчитывает.
+                        tr["cum_out"] = None
                     tr.update(state="закрыта", got_bp=got.get("got"),
                               net_bp=got.get("net"), pnl=got.get("pnl"),
                               pos=got.get("pos"),
@@ -1897,8 +1924,9 @@ def mark(trades, prices, cost_bp=ROUND_COST_BP):
         t["unreal_net_bp"] = round(t["unreal_bp"] - cost_bp, 1)
         # Нога с пределом убытка больше своей маржи не теряет: между
         # проходами цикла цена может уйти дальше уровня, отметка — нет.
-        if t.get("cap_up") is not None and t["unreal_net_bp"] < -LIQ_LOSS_BP:
-            t["unreal_net_bp"] = -LIQ_LOSS_BP
+        if t.get("cap_up") is not None \
+                and t["unreal_net_bp"] < -liq_loss_bp(t):
+            t["unreal_net_bp"] = -liq_loss_bp(t)
         n += 1
     return n
 
