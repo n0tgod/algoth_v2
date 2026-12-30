@@ -22,3 +22,35 @@ remove the file manually to continue.
 нечего публиковать: в индекс не попало ни одного файла.
 что git видит в артефактах (?? не отслеживается, !! погашен
 .gitignore, пусто — файла нет вовсе):
+ M research/ai_gate/out/latest.json
+ M research/ai_gate/out/lessons.log
+ M research/ai_gate/out/model_books.log
+ M research/ai_gate/out/paths.log
+ M research/dca_paper/out/DCA-pair.json
+ D research/dca_paper/out/DCA-pair.json.tmp
+ M research/dca_paper/out/DCA-short.json
+ D research/dca_paper/out/DCA-short.json.tmp
+ M research/dca_paper/out/DCA-short.md
+ M research/dca_paper/out/fixed_short-2026-12-30.jsonl
+ M research/dca_paper/out/short-2026-12-30.jsonl
+ M research/dca_paper/out/watch/h24.json
+ M research/dca_paper/out/watch/latest.json
+ M research/dca_paper/out/watch/log.jsonl
+ M research/paper_monthly/out/daily.log
+ M research/s10_policy/out/tournament.log
+ M research/s8_loop/out/day_brake.json
+!! research/a1_universe/out/cache_api/
+!! research/a1_universe/out/funding/
+!! research/a1_universe/out/funding_binance/
+!! research/a1_universe/out/instruments.log
+!! research/a1_universe/out/klines/
+!! research/a1_universe/out/klines_1m.log
+!! research/a1_universe/out/refresh.log
+!! research/a2_storage/out/build_1m.log
+!! research/a2_storage/out/hygiene_1m.log
+!! research/a2_storage/out/parquet/
+!! research/a2_storage/out/restat_1m.log
+!! research/a4_cointegration/out/sweep_run.log
+!! research/a4_cointegration/out/walkforward_null1_run.log
+нет строк выше — прогон писал не в этот каталог;
+строки с !! — правило .gitignore этапа гасит отчёт.

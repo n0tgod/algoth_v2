@@ -54,3 +54,25 @@
   [12-29 20:23:37] память 4298 МБ, пик 6369 (прежние веса оценены)
   [12-29 20:45:19] канарейка (перемешанные цели, fwd_4h): медианный IC +0.0065
 конец: 2026-12-30T21:25:00Z, код 0
+ВНИМАНИЕ: 2026-12-30T21:25:00Z · публикация: больше 5 МБ, НЕ опубликованы — git-копия устарела, живая на сервере: research/dca_paper/out/DCA-pair.json (11 МБ)
+публикуется в ветку main:
+ jobs/done/nc197.done                               |   1 +
+ jobs/done/nc197.log                                |  56 +++++++++++
+ jobs/done/nc198.done                               |   1 +
+ jobs/done/nc198.log                                |  24 +++++
+ jobs/poke.log                                      |   4 +
+ jobs/queue-state.md                                |   2 +-
+ research/ai_gate/out/latest.json                   |   2 +-
+ research/dca_paper/out/DCA-short.json              |   2 +-
+ research/dca_paper/out/DCA-short.md                |  50 +++++-----
+ .../dca_paper/out/fixed_short-2026-12-30.jsonl     |  16 ++++
+ research/dca_paper/out/short-2026-12-30.jsonl      |  14 +++
+ research/dca_paper/out/watch/h24.json              |   2 +-
+ research/dca_paper/out/watch/latest.json           |   2 +-
+ research/dca_paper/out/watch/log.jsonl             | 104 ++++++++++-----------
+ research/s8_loop/out/day_brake.json                |   2 +-
+ 15 files changed, 199 insertions(+), 83 deletions(-)
+To github.com:n0tgod/algoth_v2.git
+   6d45231df9..e549d604a1  main -> main
+branch 'main' set up to track 'origin/main'.
+опубликовано
