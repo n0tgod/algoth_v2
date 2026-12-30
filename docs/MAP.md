@@ -4,7 +4,7 @@
 
 Как пользоваться: этот файл отвечает «где что лежит и что делает». Точное место — `docs/MAP-symbols.md` (функции, классы, константы со строками; искать грепом по имени), что закреплено тестами — `docs/MAP-tests.md`. История решений и уроки — `docs/memory/README.md`.
 
-Модулей кода: 769, строк: 291646, каталогов: 90.
+Модулей кода: 771, строк: 292794, каталогов: 90.
 
 
 ## корень — память проекта, идеи, README
@@ -786,6 +786,7 @@
 - `h48b_judge.py` · 290 строк — Суд книги по повтору покупки `h48b` и сверка её правила числом — только чтение.
 - `long_repeat_h48.py` · 250 строк — Шорт по повторяющимся сигналам на покупку: срок 48 ч против 24 ч (владелец 29.12).
 - `long_repeat_short.py` · 243 строк — Шорт по повторяющимся сигналам `h24` на ПОКУПКУ: статистика наблюдения (владелец 29.12).
+- `long_shot_lab.py` · 711 строк — Лонги по всему рынку: связки «корзина × триггер × выход» (владелец 30.12) — только чтение.
 - `min_order_test.py` · 335 строк — Замер правила минимального ордера 5 $ на малом депозите (владелец 29.12).
 - `negdur_restat.py` · 200 строк — Переоценка сделок с отрицательной длительностью — седьмой дефект кассы.
 - `nn.py` · 163 строк — Нейросеть на numpy — «AI-рука» турнира моделей (спека 08, объявлена до окна вердикта; испытаний в вердикте ст…
@@ -809,7 +810,7 @@
 - `turn_rank_test.py` · 289 строк — Книга `h24r` только на самых оборотных монетах: замер кассой (владелец 29.12).
 - `turn_rule.py` · 71 строк — Правило книги `h24rt`: шорт книги по повтору берётся только на самых оборотных монетах.
 - `why.py` · 141 строк — Почему час не становится сечением — по числам, а не по догадке.
-- тесты: `test_books.py` (294), `test_buy_repeat_book.py` (613), `test_buy_repeat_cap.py` (152), `test_cap_wick_check.py` (101), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_long_lab.py` (196), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_h24_short_repeat.py` (73), `test_repeat_book.py` (217), `test_s8.py` (6101), `test_sheet_supply.py` (117), `test_short_cap_books.py` (139), `test_short_guard_lab.py` (261), `test_short_guard_rule.py` (539), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64), `test_turn_book.py` (261)
+- тесты: `test_books.py` (294), `test_buy_repeat_book.py` (613), `test_buy_repeat_cap.py` (152), `test_cap_wick_check.py` (101), `test_cycle_health.py` (234), `test_frozen_sheet.py` (137), `test_h24_long_lab.py` (196), `test_h24_short_lab.py` (147), `test_h24_short_real.py` (133), `test_h24_short_repeat.py` (73), `test_long_shot_lab.py` (437), `test_repeat_book.py` (217), `test_s8.py` (6101), `test_sheet_supply.py` (117), `test_short_cap_books.py` (139), `test_short_guard_lab.py` (261), `test_short_guard_rule.py` (539), `test_side_split.py` (173), `test_side_wave.py` (102), `test_stall.py` (78), `test_train_effect.py` (59), `test_train_wait.py` (64), `test_turn_book.py` (261)
 - отчёты в `out/` (28): ASSET-types.md, BUY-repeat-cap.md, CAP-wick-check.md, CYCLE-health-1m.md, CYCLE-health-after-deploy2.md, CYCLE-health-deploy0831.md, H24-long-lab.md, H24-short-lab.md, H24-short-real.md, H24-short-repeat.md, H24R-judge.md, H24RT-judge.md, H48B-judge.md, LONG-repeat-h48.md, LONG-repeat-short.md, MIN-order-test.md, S8-backfill-live.md, S8-backfill-pretest.md, S8-probe-report.md, SHEET-supply-1m.md, SHORT-cap-books.md, SHORT-guard-lab.md, SIDE-split-1m.md, SIDE-wave-1m.md, SIDE-wave-agree.md, TRAIN-effect.md, TURN-rank-test.md, negdur-restat-remote.md
 
 ## research/s9_sweep — S9 — перебор правил ситуационной книги по журналу листов

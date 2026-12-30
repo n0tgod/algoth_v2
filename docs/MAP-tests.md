@@ -4571,6 +4571,34 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
+## research/s8_loop/test_long_shot_lab.py · 437 строк
+
+Стенд связок лонгов `long_shot_lab.py`: ядро пути, признаки, отбор и калибровочная пара.
+
+- L14 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L21 `FAILS = []`
+- L25 `check(name, ok, detail='')`
+- L31 `class FakeM`
+  - L32 `FakeM.__init__(self, fields, first=None)`
+- L40 `flat(n, n_h, px=100.0, turn=100000.0)`
+- L47 `zero_fund(n_h, rate=0.0, k0=-8, step=8)`
+- L52 `test_walk_equals_the_recorded_kernel()`
+- L94 `test_trailing_and_window_end()`
+- L114 `test_costs_and_funding()`
+- L155 `test_rank_matrix_is_the_book_rule()`
+- L176 `test_fresh_and_rolls()`
+- L199 `trig_world()`
+- L221 `test_triggers_fire_where_planted()`
+- L242 `test_eligibility_names_every_exclusion()`
+- L266 `cal_world(plant, seed=11, n=320, days=140)` — Имя j торгуется тем меньше, чем больше j: места 1…n. Подсадка: у имён j ≥ 255 случайный час +6 %, затем сутки…
+- L287 `RES = {}`
+- L290 `cal(plant)`
+- L297 `test_calibration_noise_is_silent()`
+- L319 `test_calibration_planted_effect_is_found_in_the_low_bucket()`
+- L356 `test_selection_and_confirmation_thresholds()`
+- L376 `test_stats_arithmetic()`
+- L405 `test_null_share_is_uniform_for_random_entries()`
+
 ## research/s8_loop/test_repeat_book.py · 217 строк
 
 Книга по повтору `h24r`: правило счёта и проход цикла.

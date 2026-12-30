@@ -9212,6 +9212,69 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L163 `report(res, meta)`
 - L191 `main()`
 
+## research/s8_loop/long_shot_lab.py · 711 строк
+
+Лонги по всему рынку: связки «корзина × триггер × выход» (владелец 30.12) — только чтение.
+
+- L33 `HERE = os.path.dirname(os.path.abspath(__file_…`
+- L34 `ROOT = os.path.dirname(os.path.dirname(HERE))`
+- L42 `OUT = os.path.join(HERE, 'out')`
+- L46 `SPLIT = LAB.SPLIT` — --- объявлено до прогона (журнал 30.12) -------------------------------------
+- L47 `LISTED_H = 168`
+- L48 `MIN_TURN = 250000.0`
+- L49 `FRESH_H = 24`
+- L50 `FEE_BP = HR.FLAT_ROUND_BP`
+- L51 `SLIP_BP = LAB.SLIP_OUT_DEFAULT`
+- L52 `STRESS_BP = LAB.STRESS_BP`
+- L53 `THRU = LAB.THRU`
+- L55 `T_MIN = 2.0`
+- L56 `NULL_MAX = 0.05`
+- L58 `CROSS_MIN = 20`
+- L60 `SHOT_H = 72`
+- L61 `SHOTS = (0.3, 0.5, 1.0)`
+- L62 `WORDS_TOP = 6`
+- L63 `MEM_LIMIT_MB = 2500`
+- L64 `FIELDS = ('mid_close', 'mid_high', 'mid_low', 'b…`
+- L66 `BIG = 10 ** 9`
+- L67 `BUCKETS = [('ALL', 'все допущенные', 1, BIG), ('B…`
+- L70 `EXITS = [{'key': 'X24', 'label': 'срок 24 ч', '…`
+- L75 `PREMISE_EXIT = 'X72'`
+- L76 `TRIGGERS = [('ANY', 'любой допущенный час'), ('BRK…`
+- L84 `BASELINE = 'ANY'`
+- L88 `log(msg)`
+- L94 `walk(close, high, term, stop=None, trail=None, take=None)` — Исход лонга для КАЖДОЙ клетки (имя, час сигнала) → (ход долей, часов до выхода, чем кончилось).
+- L160 `take_at(mat, off)` — Значение матрицы в час выхода клетки: `mat[i, k + off[i, k]]`.
+- L167 `fund_mats(M, series_of)` — Начисления funding по часам → (накопленная сумма ставок, первый и последний час ряда по имени).
+- L190 `long_funding_bp(C, lo, hi, off)` — Funding лонга за срок клетки, б.п.: начисления часов k+1…k+off; NaN — ряд не покрывает.
+- L204 `net_bp(gross, off, kind, slip, fund)` — Нетто лонга, б.п.: ход − комиссия − проскальзывание входа и выхода − стресс стопа + funding.
+- L216 `lag(a, n)` — Матрица, сдвинутая на `n` часов назад: `out[:, k] = a[:, k − n]`.
+- L226 `roll_prev(a, spans, fn)` — Экстремум за прошлые `N` часов (k−N…k−1) для каждого N из `spans`; меньше N/2 значений — NaN.
+- L240 `roll_next_max(a, n)` — Наибольшее значение за следующие `n` часов (k+1…k+n); меньше n/2 значений — NaN.
+- L252 `rank_matrix(t24, crypto)` — Место по обороту за окно СТРОГО до часа сигнала (`TRN.rank_before`) — матрицей; NaN — не измерено.
+- L264 `fresh(raw, span=FRESH_H)` — Свежий триггер: по имени его не было `span` часов до этого часа.
+- L272 `class Feat` — Всё, что известно по закрытию часа сигнала, и кто допущен.
+  - L275 `Feat.__init__(self, M, crypto, C)`
+- L310 `triggers(F)` — Сырые триггеры (до свежести и допуска): имя → булева матрица. NaN в признаке — триггера нет.
+- L333 `t_days(day, usd)` — t среднего дневной суммы по дням с выходами; меньше 5 дней — None.
+- L344 `cell_stats(I, K, net, off, mu, n_h)` — Числа связки на наборе клеток: по периодам `search`, `check`, `all`.
+- L383 `cross_mean(net, bm)` — Среднее нетто корзины по часу сигнала; меньше `CROSS_MIN` имён — NaN.
+- L392 `is_selected(c)`
+- L398 `null_share(I, K, net, bm, seeds, rng)` — Доля случайных наборов не хуже: те же корзина, дни входа и число входов в день; период — проверка.
+- L423 `check_of(c, k_sel)`
+- L433 `spearman(a, b)`
+- L442 `noise_of(cells)` — Отличим ли перебор от шума: связь поиска с проверкой по ячейкам (ANY не в счёт).
+- L455 `premise(F, masks, cells)` — Посылка владельца: стреляют ли низколиквидные чаще и зарабатывает ли на них лонг сам по себе.
+- L484 `run(M, crypto, series_of, say=log, seed=20261230)`
+- L536 `_p(x, nd=2)`
+- L540 `_u(x)`
+- L544 `_t(x)`
+- L548 `_s(x)`
+- L552 `SAID = {'n': f'сделок ≥ {CHECK_MIN_N}', 'sum_p…`
+- L556 `XNAME = {e['key']: e['label'] for e in EXITS}`
+- L559 `words(res)` — Вывод словами — только из чисел результата.
+- L595 `report(res, meta)`
+- L655 `main()`
+
 ## research/s8_loop/min_order_test.py · 335 строк
 
 Замер правила минимального ордера 5 $ на малом депозите (владелец 29.12).
