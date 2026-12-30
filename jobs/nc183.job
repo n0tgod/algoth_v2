@@ -1,0 +1,1 @@
+run tools/loggrep.py --file train --pattern model_h48b --days 1 --last 30

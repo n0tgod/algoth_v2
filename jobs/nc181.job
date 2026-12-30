@@ -1,0 +1,1 @@
+run tools/loggrep.py --file train --pattern rules-v1 --days 1 --last 20
