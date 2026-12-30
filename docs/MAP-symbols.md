@@ -9132,22 +9132,23 @@ S8.1, этап 2: признаки и цели из почасовых свод�
 - L115 `money_of(mdir)`
 - L127 `main()`
 
-## research/s8_loop/h48b_cap_legs.py · 149 строк
+## research/s8_loop/h48b_cap_legs.py · 197 строк
 
 Сверка книги `h48b` с пределом убытка против её же записи БЕЗ предела.
 
 - L26 `HERE = os.path.dirname(os.path.abspath(__file_…`
 - L27 `ROOT = os.path.dirname(os.path.dirname(HERE))`
-- L34 `OUT = os.path.join(HERE, 'out')`
-- L35 `BOOK = 'h48b'`
-- L36 `OLD_SUFFIX = '.rules-v1'`
-- L37 `EXPECT_COST = 440.0`
-- L38 `TOP = 12`
-- L41 `key_of(t)`
-- L45 `usd_of(t, fund_of)` — Деньги закрытой ноги мерой суда; None — нога не закрыта.
-- L54 `split(new, old, fund_of)` — → разбор разницы по ногам; чистая функция, проверяется тестом.
-- L86 `by_sym(rows)`
-- L96 `main()`
+- L35 `OUT = os.path.join(HERE, 'out')`
+- L36 `BOOK = 'h48b'`
+- L37 `OLD_SUFFIX = '.rules-v1'`
+- L38 `EXPECT_COST = 440.0`
+- L39 `TOP = 12`
+- L42 `key_of(t)`
+- L46 `usd_of(t, fund_of)` — Деньги закрытой ноги мерой суда; None — нога не закрыта.
+- L55 `split(new, old, fund_of)` — → разбор разницы по ногам; чистая функция, проверяется тестом.
+- L87 `in_measure(new, src)` — Ноги, закрытые пределом: была ли та же нога в выборке замера `buy_repeat_cap.py`.
+- L122 `by_sym(rows)`
+- L132 `main()`
 
 ## research/s8_loop/h48b_judge.py · 290 строк
 

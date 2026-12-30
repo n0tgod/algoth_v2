@@ -59,5 +59,31 @@ check("книга против самой себя: разницы нет",
 bs = M.by_sym(r["cap_was_closed"])
 check("по именам: хуже сверху", bs[0][0] == "CCC" and bs[-1][0] == "BBB")
 
+# --- была ли нога с пределом в выборке замера ---
+def src_leg(arm, sym, hour, net=10.0, px=1.0, closed=True):
+    return {"arm": arm, "sym": sym, "hour": hour, "side": "long", "state": "закрыта" if closed else "открыта",
+            "net_bp": net if closed else None, "px_live": px}
+
+
+def cap_leg(arm, sym, hour, px, liq=True):
+    t = leg(arm, sym, 0, -10000.0, liq=liq)
+    t.update(hour=hour, entry_px=px)
+    return t
+
+
+nb = [cap_leg("gbm", "QQQ", "h1", 2.0), cap_leg("gbm", "QQQ", "h2", 2.2), cap_leg("nn", "QQQ", "h3", 2.0),
+      cap_leg("gbm", "QQQ", "h4", 2.0), cap_leg("gbm", "TTT", "h1", 5.0), cap_leg("gbm", "ZZZ", "h1", 1.0, liq=False)]
+sb = [src_leg("gbm", "QQQ", "h1", px=2.0), src_leg("gbm", "QQQ", "h2", px=None), src_leg("nn", "QQQ", "h3", closed=False),
+      src_leg("gbm", "TTT", "h1", px=4.0), src_leg("gbm", "ZZZ", "h1"),
+      {"arm": "gbm", "sym": "QQQ", "hour": "h4", "side": "short", "state": "закрыта", "net_bp": 1.0, "px_live": 2.0}]
+im = M.in_measure(nb, sb)
+check("нога без предела в сверку с замером не входит", "ZZZ" not in im)
+check("QQQ: четыре ноги с пределом", im["QQQ"][0] == 4)
+check("шорт источника парой не считается: ноги в источнике нет", im["QQQ"][1] == 1)
+check("незакрытая в источнике названа", im["QQQ"][2] == 1)
+check("нога без цены входа названа", im["QQQ"][3] == 1)
+check("годная замеру одна", im["QQQ"][4] == 1 and im["QQQ"][5] == 1.0)
+check("отношение цен входа считается", im["TTT"][4] == 1 and im["TTT"][5] == 1.25)
+
 print(f"\nитог: {OK} ok, {FAIL} fail")
 sys.exit(1 if FAIL else 0)

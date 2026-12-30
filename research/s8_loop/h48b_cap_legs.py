@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "research", "dca_paper"))
 import books as BK                                            # noqa: E402
+import buy_repeat_rule as BRR                                 # noqa: E402
 import h24_short_real as HR                                   # noqa: E402
 import trades as TR                                           # noqa: E402
 
@@ -81,6 +82,41 @@ def split(new, old, fund_of):
         elif abs(uo - u) > 0.005:
             res["changed_other"].append(row)
     return res
+
+
+def in_measure(new, src):
+    """Ноги, закрытые пределом: была ли та же нога в выборке замера `buy_repeat_cap.py`.
+
+    Замер брал ЗАКРЫТЫЕ лонги книги-источника с ценой входа (`HR.entry_px`);
+    книга берёт каждый выбор источника. → {имя: [ног с пределом, из них в
+    источнике нет, не закрыта в источнике, без цены входа, годных замеру,
+    медиана отношения цены входа книги к цене входа источника]}.
+    """
+    s = {(t.get("arm") or "gbm", t.get("sym"), t.get("hour")): t for t in src if t.get("side") == "long"}
+    out = {}
+    for t in new:
+        if t.get("side") != "short" or t.get("exit_reason") != TR.LIQ_REASON:
+            continue
+        x = out.setdefault(t["sym"], [0, 0, 0, 0, 0, []])
+        x[0] += 1
+        q = s.get((t.get("arm") or "gbm", t.get("sym"), t.get("hour")))
+        if q is None:
+            x[1] += 1
+            continue
+        if q.get("state") != "закрыта" or q.get("net_bp") is None:
+            x[2] += 1
+            continue
+        pq, pn = HR.entry_px(q), HR.entry_px(t)
+        if not pq:
+            x[3] += 1
+            continue
+        x[4] += 1
+        if pn:
+            x[5].append(pn / pq)
+    for x in out.values():
+        r = sorted(x[5])
+        x[5] = round(r[len(r) // 2], 4) if r else None
+    return out
 
 
 def by_sym(rows):
@@ -142,6 +178,18 @@ def main():
         print("\nноги со сменой исхода без предела:")
         for a, s, h, uo, u in r["changed_other"][:TOP]:
             print(f"  {a} {s} {time.strftime('%m-%d %H', time.gmtime(h))}: {uo:+.1f} → {u:+.1f} $")
+    src, _ = SS.load_trades(os.path.join(OUT, BK.dirs()[BRR.SOURCE_KEY]), log=lambda *a: None)
+    if not src:
+        print("\nкнига-источник не прочитана — сверки с выборкой замера нет")
+    else:
+        im = in_measure(new, src)
+        tot = [sum(x[i] for x in im.values()) for i in range(5)]
+        print("\nноги с пределом против выборки замера (замер брал закрытые лонги источника с ценой входа):")
+        print(f"  всего {tot[0]}: в источнике нет {tot[1]}, в источнике не закрыта {tot[2]}, "
+              f"без цены входа {tot[3]}, годных замеру {tot[4]}")
+        for sym, x in sorted(im.items(), key=lambda kv: -kv[1][0]):
+            print(f"  {sym}: с пределом {x[0]}, нет в источнике {x[1]}, не закрыта {x[2]}, без цены {x[3]}, "
+                  f"годных замеру {x[4]}, вход книги к входу источника {x[5] if x[5] is not None else '—'}")
     print("конец сверки")
 
 

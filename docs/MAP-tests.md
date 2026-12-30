@@ -4571,7 +4571,7 @@
 - L32 `book(rng, n_names, effect, concentrated=False)`
 - L45 `test_planted_repeat_effect_survives_and_noise_or_concentration_…`
 
-## research/s8_loop/test_h48b_cap_legs.py · 63 строк
+## research/s8_loop/test_h48b_cap_legs.py · 89 строк
 
 Проверки разбора `h48b_cap_legs.split`: вклады сходятся с разницей, каждая нога в своей корзине.
 
@@ -4579,6 +4579,8 @@
 - L13 `check(name, cond)`
 - L23 `leg(arm, sym, h, net=None, liq=False, side='short')`
 - L32 `FUND = lambda s, a, b: 10.0`
+- L63 `src_leg(arm, sym, hour, net=10.0, px=1.0, closed=True)` — --- была ли нога с пределом в выборке замера ---
+- L68 `cap_leg(arm, sym, hour, px, liq=True)`
 
 ## research/s8_loop/test_long_shot_lab.py · 542 строк
 
